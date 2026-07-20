@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Trans, useLingui } from '@lingui/react/macro'
 import { PCA } from 'ml-pca'
 
 type WordPoint = {
@@ -22,6 +23,10 @@ type FeatureExtractor = (
   texts: string | string[],
   options?: { normalize?: boolean; pooling?: 'mean' },
 ) => Promise<TensorLike>
+
+type ExplorerStatus = 'idle' | 'loading-model' | 'projecting' | 'complete' | 'failed'
+
+type ExplorerError = 'too-few' | 'model-failed' | ''
 
 const MODEL_ID = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2'
 const MAX_WORDS = 30
@@ -202,13 +207,13 @@ function projectVectors(labels: string[], vectors: number[][]) {
 }
 
 export default function EmbeddingExplorer() {
+  const { t } = useLingui()
   const [input, setInput] = useState('')
   const [points, setPoints] = useState<WordPoint[]>([])
   const [selectedLabel, setSelectedLabel] = useState('')
-  const [message, setMessage] = useState(
-    'Enter at least two words or short phrases to project them on the map.',
-  )
-  const [error, setError] = useState('')
+  const [status, setStatus] = useState<ExplorerStatus>('idle')
+  const [error, setError] = useState<ExplorerError>('')
+  const [projectedCount, setProjectedCount] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
 
   const selected = points.find((point) => point.label === selectedLabel)
@@ -222,6 +227,22 @@ export default function EmbeddingExplorer() {
       )
     : []
   const vectorPreview = selected?.vector.slice(0, 8) ?? []
+  const statusMessage =
+    status === 'loading-model'
+      ? t`Loading the embedding model...`
+      : status === 'projecting'
+        ? t`Embedding words and projecting them...`
+        : status === 'complete'
+          ? t`Projected ${projectedCount} entries with ${MODEL_ID}.`
+          : status === 'failed'
+            ? t`The previous map is still shown.`
+            : t`Enter at least two words or short phrases to project them on the map.`
+  const errorMessage =
+    error === 'too-few'
+      ? t`Enter at least two unique words or phrases to draw the map.`
+      : error === 'model-failed'
+        ? t`The embedding model could not be loaded.`
+        : ''
 
   async function embedWords() {
     const labels = parseWords(input)
@@ -229,17 +250,17 @@ export default function EmbeddingExplorer() {
     setError('')
 
     if (labels.length < 2) {
-      setError('Enter at least two unique words or phrases to draw the map.')
+      setError('too-few')
       return
     }
 
     setIsLoading(true)
-    setMessage('Loading the embedding model...')
+    setStatus('loading-model')
 
     try {
       const extractor = await getExtractor()
 
-      setMessage('Embedding words and projecting them...')
+      setStatus('projecting')
 
       const output = (await extractor(labels, {
         pooling: 'mean',
@@ -250,18 +271,11 @@ export default function EmbeddingExplorer() {
 
       setPoints(projectedPoints)
       setSelectedLabel(projectedPoints[0].label)
-      setMessage(
-        `Projected ${projectedPoints.length} word${
-          projectedPoints.length === 1 ? '' : 's'
-        } with ${MODEL_ID}.`,
-      )
-    } catch (caughtError) {
-      setError(
-        caughtError instanceof Error
-          ? caughtError.message
-          : 'The embedding model could not be loaded.',
-      )
-      setMessage('The previous map is still shown.')
+      setProjectedCount(projectedPoints.length)
+      setStatus('complete')
+    } catch {
+      setError('model-failed')
+      setStatus('failed')
     } finally {
       setIsLoading(false)
     }
@@ -271,30 +285,36 @@ export default function EmbeddingExplorer() {
     <section className="embedding-explorer" aria-labelledby="embedding-explorer-title">
       <div className="embedding-explorer-header">
         <div>
-          <h3 id="embedding-explorer-title">Explore embeddings</h3>
-          <p>{message}</p>
+          <h3 id="embedding-explorer-title">
+            <Trans>Explore embeddings</Trans>
+          </h3>
+          <p>{statusMessage}</p>
         </div>
         <button disabled={isLoading} onClick={embedWords} type="button">
-          {isLoading ? 'Embedding...' : 'Embed'}
+          {isLoading ? <Trans>Embedding...</Trans> : <Trans>Embed</Trans>}
         </button>
       </div>
 
       <label className="embedding-input">
-        <span>Words or short phrases</span>
+        <span>
+          <Trans>Words or short phrases</Trans>
+        </span>
         <textarea
           disabled={isLoading}
+          aria-label={t`Words or short phrases`}
           onChange={(event) => setInput(event.currentTarget.value)}
+          placeholder={t`chat, chien, pizza, reine`}
           rows={3}
           value={input}
         />
       </label>
 
-      {error ? <p className="embedding-error">{error}</p> : null}
+      {errorMessage ? <p className="embedding-error">{errorMessage}</p> : null}
 
       <div className="embedding-layout">
         <div className="embedding-plot">
           <svg
-            aria-label="Two-dimensional projection of word embeddings"
+            aria-label={t`Two-dimensional projection of word embeddings`}
             role="img"
             viewBox="0 0 100 100"
           >
@@ -322,7 +342,7 @@ export default function EmbeddingExplorer() {
 
               return (
                 <g
-                  aria-label={`Select ${point.label}`}
+                  aria-label={t`Select ${point.label}`}
                   className="embedding-word"
                   key={point.label}
                   onClick={() => setSelectedLabel(point.label)}
@@ -361,12 +381,16 @@ export default function EmbeddingExplorer() {
         </div>
 
         <aside className="embedding-sidebar">
-          <div className="embedding-label">Selected word</div>
+          <div className="embedding-label">
+            <Trans>Selected word</Trans>
+          </div>
           <div className="embedding-selected-word">
-            {selected ? selected.label : 'None'}
+            {selected ? selected.label : <Trans>None</Trans>}
           </div>
 
-          <div className="embedding-label">Vector preview</div>
+          <div className="embedding-label">
+            <Trans>Vector preview</Trans>
+          </div>
           <div className="embedding-vector">
             {vectorPreview.map((value, index) => (
               <span key={`${selected?.label ?? 'empty'}-${index}`}>
@@ -375,7 +399,9 @@ export default function EmbeddingExplorer() {
             ))}
           </div>
 
-          <div className="embedding-label">Nearest words</div>
+          <div className="embedding-label">
+            <Trans>Nearest words</Trans>
+          </div>
           <div>
             {neighbors.map((neighbor) => (
               <div className="embedding-neighbor" key={neighbor.label}>
@@ -388,8 +414,11 @@ export default function EmbeddingExplorer() {
           </div>
 
           <p className="embedding-note">
-            Real embedding vectors usually contain hundreds of dimensions. This
-            view projects them down to two so we can inspect the neighborhood.
+            <Trans>
+              Real embedding vectors usually contain hundreds of dimensions.
+              This view projects them down to two so we can inspect the
+              neighborhood.
+            </Trans>
           </p>
         </aside>
       </div>

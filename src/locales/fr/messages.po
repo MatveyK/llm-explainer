@@ -17,7 +17,7 @@ msgstr ""
 msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 msgstr "Les <0>réglages d'échantillonnage</0> changent l'intensité avec laquelle le modèle favorise son option la plus probable. Une <1>température</1> basse est plus stable. Une température haute laisse entrer davantage de continuations improbables dans la course."
 
-#: src/chapters/TokensChapter.tsx:33
+#: src/chapters/Chapter1Tokens.tsx:33
 msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 msgstr "La <0>tokenisation</0> est le premier compromis. Elle permet à un <1>vocabulaire fini</1> de couvrir presque n'importe quel texte, mais elle signifie aussi que le modèle voit le langage à travers des pièces qui ne correspondent pas toujours aux découpages humains des mots."
 
@@ -25,7 +25,7 @@ msgstr "La <0>tokenisation</0> est le premier compromis. Elle permet à un <1>vo
 #~ msgid "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
 #~ msgstr "Vu de l'extérieur, un <0>modèle de langage</0> peut sembler étrangement fluide. À l'intérieur, c'est une machine en couches qui transforme le <1>texte en nombres</1>, compare ces nombres, puis choisit le <2>token suivant</2> une étape à la fois."
 
-#: src/chapters/IntroductionChapter.tsx:13
+#: src/chapters/Chapter0Introduction.tsx:13
 msgid "A <0>large language model (LLM)</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
 msgstr "Vu de l'extérieur, un <0>grand modèle de langage (LLM)</0> peut sembler étrangement fluide. À l'intérieur, c'est une machine en couches qui transforme le <1>texte en nombres</1>, compare ces nombres, puis choisit le <2>token suivant</2> une étape à la fois."
 
@@ -41,11 +41,11 @@ msgstr "Un parcours"
 #~ msgid "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
 #~ msgstr "Vu de l'extérieur, un modèle de langage peut sembler étrangement fluide. À l'intérieur, c'est une machine en couches qui transforme le texte en nombres, compare ces nombres, puis choisit le token suivant une étape à la fois."
 
-#: src/chapters/IntroductionChapter.tsx:10
+#: src/chapters/Chapter0Introduction.tsx:10
 msgid "A Machine Made of Small Steps"
 msgstr "Une machine faite de petites étapes"
 
-#: src/chapters/TokensChapter.tsx:18
+#: src/chapters/Chapter1Tokens.tsx:18
 msgid "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
 msgstr "Un modèle ne reçoit pas un paragraphe comme une pensée complète. Le texte est découpé en <0>tokens</0> : mots fréquents, <1>fragments de mots</1>, ponctuation, et parfois espaces isolés qui portent leur propre sens."
 
@@ -65,7 +65,7 @@ msgstr "Un bon outil d'explication doit garder les deux aspects visibles : la m�
 #~ msgid "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
 #~ msgstr "Un bon outil d'explication doit garder les deux aspects visibles : la mécanique est réellement puissante, et les sorties ont encore besoin de contexte, d'évaluation et d'un usage attentif."
 
-#: src/chapters/EmbeddingsChapter.tsx:25
+#: src/chapters/Chapter2Embeddings.tsx:26
 msgid "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
 msgstr "Après la tokenisation, chaque token devient un <0>vecteur</0>. On peut imaginer ce vecteur comme une <1>position</1> dans un très grand espace de sens, où les positions proches tendent à se comporter de façon similaire."
 
@@ -73,7 +73,7 @@ msgstr "Après la tokenisation, chaque token devient un <0>vecteur</0>. On peut 
 #~ msgid "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
 #~ msgstr "Après la tokenisation, chaque token devient un vecteur. On peut imaginer ce vecteur comme une position dans un très grand espace de sens, où les positions proches tendent à se comporter de façon similaire."
 
-#: src/chapters/IntroductionChapter.tsx:48
+#: src/chapters/Chapter0Introduction.tsx:48
 msgid "An <0>LLM</0> can seem complex at a first glance, but each individual component is not that hard. An <1>LLM</1> is just a culmination of years of research and data accumulation."
 msgstr "Un <0>LLM</0> peut sembler complexe au premier regard, mais chaque composant individuel n'est pas si difficile. Un <1>LLM</1> est simplement l'aboutissement d'années de recherche et d'accumulation de données."
 
@@ -97,11 +97,11 @@ msgstr "L'attention permet aux tokens de comparer leurs notes"
 msgid "Attention weights"
 msgstr "Poids d'attention"
 
-#: src/chapters/TokensChapter.tsx:13
+#: src/chapters/Chapter1Tokens.tsx:13
 msgid "Chapter 1"
 msgstr "Chapitre 1"
 
-#: src/chapters/EmbeddingsChapter.tsx:20
+#: src/chapters/Chapter2Embeddings.tsx:21
 msgid "Chapter 2"
 msgstr "Chapitre 2"
 
@@ -117,27 +117,55 @@ msgstr "Chapitre 4"
 msgid "Chapter 5"
 msgstr "Chapitre 5"
 
-#: src/chapters/EmbeddingsChapter.tsx:83
+#: src/components/EmbeddingExplorer.tsx:306
+msgid "chat, chien, pizza, reine"
+msgstr "chat, chien, pizza, reine"
+
+#: src/chapters/Chapter2Embeddings.tsx:84
 msgid "Context"
 msgstr "Contexte"
 
-#: src/chapters/IntroductionChapter.tsx:33
+#: src/chapters/Chapter0Introduction.tsx:33
 msgid "Each block represents a transformation the model applies before it can produce a continuation."
 msgstr "Chaque bloc représente une transformation que le modèle applique avant de pouvoir produire une continuation."
+
+#: src/components/EmbeddingExplorer.tsx:294
+msgid "Embed"
+msgstr "Projeter"
+
+#: src/components/EmbeddingExplorer.tsx:234
+msgid "Embedding words and projecting them..."
+msgstr "Création des embeddings et projection..."
+
+#: src/components/EmbeddingExplorer.tsx:294
+msgid "Embedding..."
+msgstr "Projection..."
 
 #: src/App.tsx:44
 msgid "Embeddings"
 msgstr "Embeddings"
 
 #: src/chapters/EmbeddingsChapter.tsx:22
-msgid "Embeddings Turn Pieces Into Position"
-msgstr "Les embeddings transforment les fragments en positions"
+#~ msgid "Embeddings Turn Pieces Into Position"
+#~ msgstr "Les embeddings transforment les fragments en positions"
+
+#: src/components/EmbeddingExplorer.tsx:242
+msgid "Enter at least two unique words or phrases to draw the map."
+msgstr "Entrez au moins deux mots ou expressions uniques pour dessiner la carte."
+
+#: src/components/EmbeddingExplorer.tsx:239
+msgid "Enter at least two words or short phrases to project them on the map."
+msgstr "Entrez au moins deux mots ou expressions courtes pour les projeter sur la carte."
+
+#: src/components/EmbeddingExplorer.tsx:289
+msgid "Explore embeddings"
+msgstr "Explorer les embeddings"
 
 #: src/chapters/LimitsChapter.tsx:10
 msgid "Fluency Is Not Understanding"
 msgstr "La fluidité n'est pas la compréhension"
 
-#: src/chapters/IntroductionChapter.tsx:31
+#: src/chapters/Chapter0Introduction.tsx:31
 msgid "From sentence to signal"
 msgstr "De la phrase au signal"
 
@@ -157,12 +185,16 @@ msgstr "La génération est une chaîne de choix"
 msgid "How Large Language Models Work"
 msgstr "Comment fonctionnent les grands modèles de langage"
 
+#: src/chapters/Chapter0Introduction.tsx:59
+msgid "Imagine you have to write a text for tomorrow. Not a simple text, but a text in the style of Montesquieu. How would you go about that ? You can copy-paste the whole existing text, of course. But that's just blatantly copying an already existing work. What if you could just give a first phrase and let a machine keep going for you ?"
+msgstr "Imaginez que vous deviez écrire un texte pour demain. Pas un simple texte, mais un texte dans le style de Montesquieu. Comment vous y prendriez-vous ? Vous pouvez bien sûr copier-coller tout le texte existant. Mais ce serait simplement copier sans détour une œuvre déjà existante. Et si vous pouviez seulement donner une première phrase et laisser une machine continuer pour vous ?"
+
 #: src/chapters/IntroductionChapter.tsx:8
 #~ msgid "Interactive essay"
 #~ msgstr "Essai interactif"
 
 #: src/App.tsx:38
-#: src/chapters/IntroductionChapter.tsx:8
+#: src/chapters/Chapter0Introduction.tsx:8
 msgid "Introduction"
 msgstr "Introduction"
 
@@ -174,13 +206,25 @@ msgstr "Langue"
 msgid "LLM Explainer"
 msgstr "Explorateur de LLM"
 
-#: src/chapters/TokensChapter.tsx:49
+#: src/components/EmbeddingExplorer.tsx:232
+msgid "Loading the embedding model..."
+msgstr "Chargement du modèle d'embedding..."
+
+#: src/chapters/Chapter1Tokens.tsx:49
 msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 msgstr "Déplacez le curseur pour révéler comment une phrase devient une séquence de fragments réutilisables."
+
+#: src/components/EmbeddingExplorer.tsx:403
+msgid "Nearest words"
+msgstr "Mots les plus proches"
 
 #: src/chapters/GenerationChapter.tsx:51
 msgid "Next-token sampler"
 msgstr "Échantillonneur du prochain token"
+
+#: src/components/EmbeddingExplorer.tsx:388
+msgid "None"
+msgstr "Aucun"
 
 #: src/chapters/AttentionChapter.tsx:24
 msgid "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
@@ -194,6 +238,10 @@ msgstr "Une fois les tokens positionnés, le <0>transformer</0> demande sans ces
 msgid "Pick the querying token. Taller bars show which tokens it reads from most strongly."
 msgstr "Choisissez le token qui interroge. Les barres les plus hautes indiquent les tokens qu'il lit le plus fortement."
 
+#: src/components/EmbeddingExplorer.tsx:236
+msgid "Projected {projectedCount} entries with {MODEL_ID}."
+msgstr "{projectedCount} entrées projetées avec {MODEL_ID}."
+
 #: src/chapters/GenerationChapter.tsx:53
 msgid "Raise the temperature to flatten the distribution and give the quieter options more room."
 msgstr "Augmentez la température pour aplatir la distribution et donner plus de place aux options discrètes."
@@ -202,11 +250,24 @@ msgstr "Augmentez la température pour aplatir la distribution et donner plus de
 msgid "Reading checklist"
 msgstr "Liste de lecture"
 
+#: src/components/EmbeddingExplorer.tsx:417
+msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
+msgstr "Les véritables vecteurs d'embedding comportent généralement des centaines de dimensions. Cette vue les projette en deux dimensions pour inspecter leur voisinage."
+
 #: src/chapters/GenerationChapter.tsx:30
 #~ msgid "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
 #~ msgstr "Les réglages d'échantillonnage changent l'intensité avec laquelle le modèle favorise son option la plus probable. Une température basse est plus stable. Une température haute laisse entrer davantage de continuations improbables dans la course."
 
-#: src/chapters/EmbeddingsChapter.tsx:54
+#. placeholder {0}: point.label
+#: src/components/EmbeddingExplorer.tsx:345
+msgid "Select {0}"
+msgstr "Sélectionner {0}"
+
+#: src/components/EmbeddingExplorer.tsx:385
+msgid "Selected word"
+msgstr "Mot sélectionné"
+
+#: src/chapters/Chapter2Embeddings.tsx:55
 msgid "Semantic map"
 msgstr "Carte sémantique"
 
@@ -214,11 +275,15 @@ msgstr "Carte sémantique"
 msgid "Temperature"
 msgstr "Température"
 
-#: src/chapters/EmbeddingsChapter.tsx:56
+#: src/components/EmbeddingExplorer.tsx:244
+msgid "The embedding model could not be loaded."
+msgstr "Le modèle d'embedding n'a pas pu être chargé."
+
+#: src/chapters/Chapter2Embeddings.tsx:57
 msgid "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
 msgstr "La bande mise en évidence représente le contexte : elle change les sens voisins les plus utiles à cet instant."
 
-#: src/chapters/EmbeddingsChapter.tsx:39
+#: src/chapters/Chapter2Embeddings.tsx:40
 msgid "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
 msgstr "Le modèle ne stocke jamais une définition de dictionnaire pour chaque point. Il apprend plutôt des <0>coordonnées</0> utiles à partir du <1>voisinage statistique</1> que chaque token garde dans les exemples d'entraînement."
 
@@ -237,6 +302,10 @@ msgstr "Le modèle produit du texte en <0>prédisant un token</0>, en l'ajoutant
 #: src/chapters/GenerationChapter.tsx:23
 #~ msgid "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
 #~ msgstr "Le modèle produit du texte en prédisant un token, en l'ajoutant au contexte, puis en prédisant à nouveau. Une réponse complète est la trace laissée par des milliers de petites décisions probabilistes."
+
+#: src/components/EmbeddingExplorer.tsx:238
+msgid "The previous map is still shown."
+msgstr "La carte précédente reste affichée."
 
 #: src/chapters/LimitsChapter.tsx:64
 msgid "The structure is ready for deeper chapters, richer simulations, and model-backed examples as the explainer grows."
@@ -258,7 +327,7 @@ msgstr "Ces mécanismes expliquent pourquoi un modèle peut sembler cohérent, m
 #~ msgid "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
 #~ msgstr "Cette page suit le rythme d'un essai visuel au long cours : une colonne de lecture étroite, une navigation discrète et de courtes démonstrations placées exactement là où l'idée doit être manipulée."
 
-#: src/chapters/TokensChapter.tsx:47
+#: src/chapters/Chapter1Tokens.tsx:47
 msgid "Token reveal"
 msgstr "Révélation des tokens"
 
@@ -270,11 +339,19 @@ msgstr "Révélation des tokens"
 msgid "Tokens"
 msgstr "Tokens"
 
-#: src/chapters/TokensChapter.tsx:15
+#: src/chapters/Chapter1Tokens.tsx:15
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Les tokens sont l'alphabet du modèle"
 
-#: src/chapters/TokensChapter.tsx:65
+#: src/components/EmbeddingExplorer.tsx:317
+msgid "Two-dimensional projection of word embeddings"
+msgstr "Projection bidimensionnelle d'embeddings de mots"
+
+#: src/components/EmbeddingExplorer.tsx:392
+msgid "Vector preview"
+msgstr "Aperçu du vecteur"
+
+#: src/chapters/Chapter1Tokens.tsx:65
 msgid "Visible tokens"
 msgstr "Tokens visibles"
 
@@ -289,3 +366,12 @@ msgstr "Qu'est-ce qui changerait si le prompt changeait légèrement ?"
 #: src/chapters/LimitsChapter.tsx:54
 msgid "Which part depends on hidden context?"
 msgstr "Quelle partie dépend d'un contexte caché ?"
+
+#: src/chapters/Chapter2Embeddings.tsx:23
+msgid "Word Embeddings"
+msgstr "Embeddings de mots"
+
+#: src/components/EmbeddingExplorer.tsx:300
+#: src/components/EmbeddingExplorer.tsx:304
+msgid "Words or short phrases"
+msgstr "Mots ou expressions courtes"
