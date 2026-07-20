@@ -12,15 +12,29 @@ export function LimitsChapter() {
       <p>
         <Trans>
           These mechanisms explain why a model can sound coherent, but they
-          also reveal its weak spots. The model is optimizing a continuation,
-          not directly checking truth, intent, or consequences.
+          also reveal its weak spots. The model is optimizing a{' '}
+          <mark className="keyword-highlight keyword-highlight-green">
+            continuation
+          </mark>
+          , not directly checking{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">
+            truth
+          </mark>
+          , intent, or consequences.
         </Trans>
       </p>
       <p>
         <Trans>
           A useful explainer should keep both sides visible: the machinery is
-          genuinely powerful, and the outputs still need context, evaluation,
-          and careful use.
+          genuinely powerful, and the outputs still need{' '}
+          <mark className="keyword-highlight keyword-highlight-yellow">
+            context
+          </mark>
+          ,{' '}
+          <mark className="keyword-highlight keyword-highlight-red">
+            evaluation
+          </mark>
+          , and careful use.
         </Trans>
       </p>
 

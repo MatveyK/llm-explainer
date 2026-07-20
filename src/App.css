@@ -140,6 +140,32 @@ p {
   line-height: 1.74;
 }
 
+.keyword-highlight {
+  border-radius: 5px;
+  padding: 0.03em 0.22em 0.08em;
+  background: var(--highlight-bg);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: #1f2428;
+  font-weight: 700;
+}
+
+.keyword-highlight-blue {
+  --highlight-bg: #cde9f5;
+}
+
+.keyword-highlight-green {
+  --highlight-bg: #d8eccf;
+}
+
+.keyword-highlight-yellow {
+  --highlight-bg: #f4e3a3;
+}
+
+.keyword-highlight-red {
+  --highlight-bg: #f1c9bb;
+}
+
 .chapter {
   padding: 3.5rem 0 0;
 }

@@ -23,15 +23,29 @@ export function EmbeddingsChapter() {
     >
       <p>
         <Trans>
-          After tokenization, every token becomes a vector. You can picture that
-          vector as a position in a very large meaning space, where nearby
-          positions tend to behave similarly.
+          After tokenization, every token becomes a{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">
+            vector
+          </mark>
+          . You can picture that vector as a{' '}
+          <mark className="keyword-highlight keyword-highlight-yellow">
+            position
+          </mark>{' '}
+          in a very large meaning space, where nearby positions tend to behave
+          similarly.
         </Trans>
       </p>
       <p>
         <Trans>
           The model never stores a dictionary definition for each point.
-          Instead, it learns useful coordinates from the statistical company
+          Instead, it learns useful{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">
+            coordinates
+          </mark>{' '}
+          from the{' '}
+          <mark className="keyword-highlight keyword-highlight-red">
+            statistical company
+          </mark>{' '}
           each token keeps across training examples.
         </Trans>
       </p>

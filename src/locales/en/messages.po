@@ -13,43 +13,75 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/chapters/LimitsChapter.tsx:30
+#: src/chapters/GenerationChapter.tsx:37
+msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
+msgstr "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
+
+#: src/chapters/TokensChapter.tsx:33
+msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
+msgstr "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
+
+#: src/chapters/IntroductionChapter.tsx:14
+msgid "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
+msgstr "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
+
+#: src/chapters/LimitsChapter.tsx:44
 msgid "A compact set of questions to keep beside any model response."
 msgstr "A compact set of questions to keep beside any model response."
 
+#: src/chapters/IntroductionChapter.tsx:8
+msgid "A journey"
+msgstr "A journey"
+
 #: src/chapters/IntroductionChapter.tsx:14
-msgid "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
-msgstr "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
+#~ msgid "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
+#~ msgstr "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
 
 #: src/chapters/TokensChapter.tsx:18
-msgid "A model does not receive a paragraph as one complete thought. The text is split into tokens: common words, word fragments, punctuation, and sometimes stray spaces that carry meaning of their own."
-msgstr "A model does not receive a paragraph as one complete thought. The text is split into tokens: common words, word fragments, punctuation, and sometimes stray spaces that carry meaning of their own."
+msgid "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
+msgstr "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
+
+#: src/chapters/TokensChapter.tsx:18
+#~ msgid "A model does not receive a paragraph as one complete thought. The text is split into tokens: common words, word fragments, punctuation, and sometimes stray spaces that carry meaning of their own."
+#~ msgstr "A model does not receive a paragraph as one complete thought. The text is split into tokens: common words, word fragments, punctuation, and sometimes stray spaces that carry meaning of their own."
 
 #: src/App.tsx:93
 #~ msgid "A starter app is ready with Transformers.js installed and imported. You can now add browser-side model pipelines when you are ready to build the explainer experience."
 #~ msgstr ""
 
+#: src/chapters/LimitsChapter.tsx:27
+msgid "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need <0>context</0>, <1>evaluation</1>, and careful use."
+msgstr "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need <0>context</0>, <1>evaluation</1>, and careful use."
+
 #: src/chapters/LimitsChapter.tsx:20
-msgid "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
-msgstr "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
+#~ msgid "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
+#~ msgstr "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
 
 #: src/chapters/EmbeddingsChapter.tsx:25
-msgid "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
-msgstr "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
+msgid "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
+msgstr "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
+
+#: src/chapters/EmbeddingsChapter.tsx:25
+#~ msgid "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
+#~ msgstr "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
 
 #: src/App.tsx:43
 msgid "Attention"
 msgstr "Attention"
 
+#: src/chapters/AttentionChapter.tsx:38
+msgid "Attention does not make the model conscious of a sentence. It gives every token a controlled way to <0>borrow information</0> from the rest of the <1>sequence</1>."
+msgstr "Attention does not make the model conscious of a sentence. It gives every token a controlled way to <0>borrow information</0> from the rest of the <1>sequence</1>."
+
 #: src/chapters/AttentionChapter.tsx:31
-msgid "Attention does not make the model conscious of a sentence. It gives every token a controlled way to borrow information from the rest of the sequence."
-msgstr "Attention does not make the model conscious of a sentence. It gives every token a controlled way to borrow information from the rest of the sequence."
+#~ msgid "Attention does not make the model conscious of a sentence. It gives every token a controlled way to borrow information from the rest of the sequence."
+#~ msgstr "Attention does not make the model conscious of a sentence. It gives every token a controlled way to borrow information from the rest of the sequence."
 
 #: src/chapters/AttentionChapter.tsx:21
 msgid "Attention Lets Tokens Compare Notes"
 msgstr "Attention Lets Tokens Compare Notes"
 
-#: src/chapters/AttentionChapter.tsx:39
+#: src/chapters/AttentionChapter.tsx:53
 msgid "Attention weights"
 msgstr "Attention weights"
 
@@ -73,11 +105,11 @@ msgstr "Chapter 4"
 msgid "Chapter 5"
 msgstr "Chapter 5"
 
-#: src/chapters/EmbeddingsChapter.tsx:69
+#: src/chapters/EmbeddingsChapter.tsx:83
 msgid "Context"
 msgstr "Context"
 
-#: src/chapters/IntroductionChapter.tsx:30
+#: src/chapters/IntroductionChapter.tsx:44
 msgid "Each block represents a transformation the model applies before it can produce a continuation."
 msgstr "Each block represents a transformation the model applies before it can produce a continuation."
 
@@ -93,7 +125,7 @@ msgstr "Embeddings Turn Pieces Into Position"
 msgid "Fluency Is Not Understanding"
 msgstr "Fluency Is Not Understanding"
 
-#: src/chapters/IntroductionChapter.tsx:28
+#: src/chapters/IntroductionChapter.tsx:42
 msgid "From sentence to signal"
 msgstr "From sentence to signal"
 
@@ -106,12 +138,16 @@ msgid "Generation Is a Chain of Choices"
 msgstr "Generation Is a Chain of Choices"
 
 #: src/chapters/IntroductionChapter.tsx:11
-msgid "How Large Language Models Read and Write"
-msgstr "How Large Language Models Read and Write"
+#~ msgid "How Large Language Models Read and Write"
+#~ msgstr "How Large Language Models Read and Write"
+
+#: src/chapters/IntroductionChapter.tsx:11
+msgid "How Large Language Models Work"
+msgstr "How Large Language Models Work"
 
 #: src/chapters/IntroductionChapter.tsx:8
-msgid "Interactive essay"
-msgstr "Interactive essay"
+#~ msgid "Interactive essay"
+#~ msgstr "Interactive essay"
 
 #: src/components/LanguageSwitcher.tsx:17
 msgid "Language"
@@ -121,77 +157,97 @@ msgstr "Language"
 msgid "LLM Explainer"
 msgstr "LLM Explainer"
 
-#: src/chapters/TokensChapter.tsx:35
+#: src/chapters/TokensChapter.tsx:49
 msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 msgstr "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 
-#: src/chapters/GenerationChapter.tsx:38
+#: src/chapters/GenerationChapter.tsx:51
 msgid "Next-token sampler"
 msgstr "Next-token sampler"
 
 #: src/chapters/AttentionChapter.tsx:24
-msgid "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
-msgstr "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
+msgid "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
+msgstr "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
 
-#: src/chapters/AttentionChapter.tsx:41
+#: src/chapters/AttentionChapter.tsx:24
+#~ msgid "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
+#~ msgstr "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
+
+#: src/chapters/AttentionChapter.tsx:55
 msgid "Pick the querying token. Taller bars show which tokens it reads from most strongly."
 msgstr "Pick the querying token. Taller bars show which tokens it reads from most strongly."
 
-#: src/chapters/GenerationChapter.tsx:40
+#: src/chapters/GenerationChapter.tsx:53
 msgid "Raise the temperature to flatten the distribution and give the quieter options more room."
 msgstr "Raise the temperature to flatten the distribution and give the quieter options more room."
 
-#: src/chapters/LimitsChapter.tsx:28
+#: src/chapters/LimitsChapter.tsx:42
 msgid "Reading checklist"
 msgstr "Reading checklist"
 
 #: src/chapters/GenerationChapter.tsx:30
-msgid "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
-msgstr "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
+#~ msgid "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
+#~ msgstr "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
 
-#: src/chapters/EmbeddingsChapter.tsx:40
+#: src/chapters/EmbeddingsChapter.tsx:54
 msgid "Semantic map"
 msgstr "Semantic map"
 
-#: src/chapters/GenerationChapter.tsx:69
+#: src/chapters/GenerationChapter.tsx:82
 msgid "Temperature"
 msgstr "Temperature"
 
-#: src/chapters/EmbeddingsChapter.tsx:42
+#: src/chapters/EmbeddingsChapter.tsx:56
 msgid "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
 msgstr "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
 
-#: src/chapters/EmbeddingsChapter.tsx:32
-msgid "The model never stores a dictionary definition for each point. Instead, it learns useful coordinates from the statistical company each token keeps across training examples."
-msgstr "The model never stores a dictionary definition for each point. Instead, it learns useful coordinates from the statistical company each token keeps across training examples."
+#: src/chapters/EmbeddingsChapter.tsx:39
+msgid "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
+msgstr "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
 
-#: src/chapters/GenerationChapter.tsx:48
+#: src/chapters/EmbeddingsChapter.tsx:32
+#~ msgid "The model never stores a dictionary definition for each point. Instead, it learns useful coordinates from the statistical company each token keeps across training examples."
+#~ msgstr "The model never stores a dictionary definition for each point. Instead, it learns useful coordinates from the statistical company each token keeps across training examples."
+
+#: src/chapters/GenerationChapter.tsx:61
 msgid "The model predicts the next"
 msgstr "The model predicts the next"
 
 #: src/chapters/GenerationChapter.tsx:23
-msgid "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
-msgstr "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
+msgid "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
+msgstr "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
 
-#: src/chapters/LimitsChapter.tsx:50
+#: src/chapters/GenerationChapter.tsx:23
+#~ msgid "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
+#~ msgstr "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
+
+#: src/chapters/LimitsChapter.tsx:64
 msgid "The structure is ready for deeper chapters, richer simulations, and model-backed examples as the explainer grows."
 msgstr "The structure is ready for deeper chapters, richer simulations, and model-backed examples as the explainer grows."
 
 #: src/chapters/LimitsChapter.tsx:13
-msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
-msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
+msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
+msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
+
+#: src/chapters/LimitsChapter.tsx:13
+#~ msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
+#~ msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
+
+#: src/chapters/IntroductionChapter.tsx:32
+msgid "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
+msgstr "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
 
 #: src/chapters/IntroductionChapter.tsx:21
-msgid "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
-msgstr "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
+#~ msgid "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
+#~ msgstr "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
 
-#: src/chapters/TokensChapter.tsx:33
+#: src/chapters/TokensChapter.tsx:47
 msgid "Token reveal"
 msgstr "Token reveal"
 
 #: src/chapters/TokensChapter.tsx:25
-msgid "Tokenization is the first compromise. It lets a finite vocabulary cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
-msgstr "Tokenization is the first compromise. It lets a finite vocabulary cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
+#~ msgid "Tokenization is the first compromise. It lets a finite vocabulary cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
+#~ msgstr "Tokenization is the first compromise. It lets a finite vocabulary cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 
 #: src/App.tsx:37
 msgid "Tokens"
@@ -201,18 +257,18 @@ msgstr "Tokens"
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Tokens Are the Model's Alphabet"
 
-#: src/chapters/TokensChapter.tsx:51
+#: src/chapters/TokensChapter.tsx:65
 msgid "Visible tokens"
 msgstr "Visible tokens"
 
-#: src/chapters/LimitsChapter.tsx:37
+#: src/chapters/LimitsChapter.tsx:51
 msgid "What evidence would confirm this answer?"
 msgstr "What evidence would confirm this answer?"
 
-#: src/chapters/LimitsChapter.tsx:43
+#: src/chapters/LimitsChapter.tsx:57
 msgid "What would change if the prompt changed slightly?"
 msgstr "What would change if the prompt changed slightly?"
 
-#: src/chapters/LimitsChapter.tsx:40
+#: src/chapters/LimitsChapter.tsx:54
 msgid "Which part depends on hidden context?"
 msgstr "Which part depends on hidden context?"

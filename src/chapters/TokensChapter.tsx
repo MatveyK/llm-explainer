@@ -17,13 +17,27 @@ export function TokensChapter() {
       <p>
         <Trans>
           A model does not receive a paragraph as one complete thought. The
-          text is split into tokens: common words, word fragments, punctuation,
-          and sometimes stray spaces that carry meaning of their own.
+          text is split into{' '}
+          <mark className="keyword-highlight keyword-highlight-green">
+            tokens
+          </mark>
+          : common words,{' '}
+          <mark className="keyword-highlight keyword-highlight-yellow">
+            word fragments
+          </mark>
+          , punctuation, and sometimes stray spaces that carry meaning of their
+          own.
         </Trans>
       </p>
       <p>
         <Trans>
-          Tokenization is the first compromise. It lets a finite vocabulary
+          <mark className="keyword-highlight keyword-highlight-green">
+            Tokenization
+          </mark>{' '}
+          is the first compromise. It lets a{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">
+            finite vocabulary
+          </mark>{' '}
           cover almost any text, but it also means the model sees language
           through pieces that do not always match how humans divide words.
         </Trans>

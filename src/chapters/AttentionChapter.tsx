@@ -22,16 +22,30 @@ export function AttentionChapter() {
     >
       <p>
         <Trans>
-          Once tokens have positions, the transformer repeatedly asks each token
-          which earlier tokens matter for the next calculation. This is the
-          attention mechanism: a learned way to route context.
+          Once tokens have positions, the{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">
+            transformer
+          </mark>{' '}
+          repeatedly asks each token which earlier tokens matter for the next
+          calculation. This is the{' '}
+          <mark className="keyword-highlight keyword-highlight-green">
+            attention mechanism
+          </mark>
+          : a learned way to route context.
         </Trans>
       </p>
       <p>
         <Trans>
           Attention does not make the model conscious of a sentence. It gives
-          every token a controlled way to borrow information from the rest of
-          the sequence.
+          every token a controlled way to{' '}
+          <mark className="keyword-highlight keyword-highlight-yellow">
+            borrow information
+          </mark>{' '}
+          from the rest of the{' '}
+          <mark className="keyword-highlight keyword-highlight-red">
+            sequence
+          </mark>
+          .
         </Trans>
       </p>
 
