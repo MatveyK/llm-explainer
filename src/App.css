@@ -89,14 +89,14 @@
   color: #fffdfa;
 }
 
-.article-hero,
+.page-title,
 .chapter {
   width: min(100%, 760px);
   margin: 0 auto;
 }
 
-.article-hero {
-  padding-bottom: 2.25rem;
+.page-title {
+  padding-bottom: 0.85rem;
 }
 
 .publish-date,

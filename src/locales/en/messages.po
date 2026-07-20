@@ -22,20 +22,28 @@ msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabula
 msgstr "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 
 #: src/chapters/IntroductionChapter.tsx:14
-msgid "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
-msgstr "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
+#~ msgid "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
+#~ msgstr "A <0>language model</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
+
+#: src/chapters/IntroductionChapter.tsx:13
+msgid "A <0>large language model (LLM)</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
+msgstr "A <0>large language model (LLM)</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
 
 #: src/chapters/LimitsChapter.tsx:44
 msgid "A compact set of questions to keep beside any model response."
 msgstr "A compact set of questions to keep beside any model response."
 
-#: src/chapters/IntroductionChapter.tsx:8
+#: src/components/PageTitle.tsx:7
 msgid "A journey"
 msgstr "A journey"
 
 #: src/chapters/IntroductionChapter.tsx:14
 #~ msgid "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
 #~ msgstr "A language model can look uncannily fluent from the outside. Inside, it is a layered machine that turns text into numbers, compares those numbers, and chooses the next token one step at a time."
+
+#: src/chapters/IntroductionChapter.tsx:10
+msgid "A Machine Made of Small Steps"
+msgstr "A Machine Made of Small Steps"
 
 #: src/chapters/TokensChapter.tsx:18
 msgid "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
@@ -65,7 +73,11 @@ msgstr "After tokenization, every token becomes a <0>vector</0>. You can picture
 #~ msgid "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
 #~ msgstr "After tokenization, every token becomes a vector. You can picture that vector as a position in a very large meaning space, where nearby positions tend to behave similarly."
 
-#: src/App.tsx:43
+#: src/chapters/IntroductionChapter.tsx:48
+msgid "An <0>LLM</0> can seem complex at a first glance, but each individual component is not that hard. An <1>LLM</1> is just a culmination of years of research and data accumulation."
+msgstr "An <0>LLM</0> can seem complex at a first glance, but each individual component is not that hard. An <1>LLM</1> is just a culmination of years of research and data accumulation."
+
+#: src/App.tsx:47
 msgid "Attention"
 msgstr "Attention"
 
@@ -109,11 +121,11 @@ msgstr "Chapter 5"
 msgid "Context"
 msgstr "Context"
 
-#: src/chapters/IntroductionChapter.tsx:44
+#: src/chapters/IntroductionChapter.tsx:33
 msgid "Each block represents a transformation the model applies before it can produce a continuation."
 msgstr "Each block represents a transformation the model applies before it can produce a continuation."
 
-#: src/App.tsx:40
+#: src/App.tsx:44
 msgid "Embeddings"
 msgstr "Embeddings"
 
@@ -125,11 +137,11 @@ msgstr "Embeddings Turn Pieces Into Position"
 msgid "Fluency Is Not Understanding"
 msgstr "Fluency Is Not Understanding"
 
-#: src/chapters/IntroductionChapter.tsx:42
+#: src/chapters/IntroductionChapter.tsx:31
 msgid "From sentence to signal"
 msgstr "From sentence to signal"
 
-#: src/App.tsx:46
+#: src/App.tsx:50
 msgid "Generation"
 msgstr "Generation"
 
@@ -141,7 +153,7 @@ msgstr "Generation Is a Chain of Choices"
 #~ msgid "How Large Language Models Read and Write"
 #~ msgstr "How Large Language Models Read and Write"
 
-#: src/chapters/IntroductionChapter.tsx:11
+#: src/components/PageTitle.tsx:10
 msgid "How Large Language Models Work"
 msgstr "How Large Language Models Work"
 
@@ -149,11 +161,16 @@ msgstr "How Large Language Models Work"
 #~ msgid "Interactive essay"
 #~ msgstr "Interactive essay"
 
+#: src/App.tsx:38
+#: src/chapters/IntroductionChapter.tsx:8
+msgid "Introduction"
+msgstr "Introduction"
+
 #: src/components/LanguageSwitcher.tsx:17
 msgid "Language"
 msgstr "Language"
 
-#: src/App.tsx:33
+#: src/App.tsx:34
 msgid "LLM Explainer"
 msgstr "LLM Explainer"
 
@@ -234,8 +251,8 @@ msgstr "These mechanisms explain why a model can sound coherent, but they also r
 #~ msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
 
 #: src/chapters/IntroductionChapter.tsx:32
-msgid "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
-msgstr "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
+#~ msgid "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
+#~ msgstr "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
 
 #: src/chapters/IntroductionChapter.tsx:21
 #~ msgid "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
@@ -249,7 +266,7 @@ msgstr "Token reveal"
 #~ msgid "Tokenization is the first compromise. It lets a finite vocabulary cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 #~ msgstr "Tokenization is the first compromise. It lets a finite vocabulary cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 
-#: src/App.tsx:37
+#: src/App.tsx:41
 msgid "Tokens"
 msgstr "Tokens"
 

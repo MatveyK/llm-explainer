@@ -1,20 +1,19 @@
 import { Trans } from '@lingui/react/macro'
+import { ChapterFrame } from '../components/ChapterFrame'
 import { DemoPanel } from '../components/DemoPanel'
 
 export function IntroductionChapter() {
   return (
-    <header className="article-hero" id="top">
-      <p className="publish-date">
-        <Trans>A journey</Trans>
-      </p>
-      <h1 id="app-title">
-        <Trans>How Large Language Models Work</Trans>
-      </h1>
+    <ChapterFrame
+      eyebrow={<Trans>Introduction</Trans>}
+      id="introduction"
+      title={<Trans>A Machine Made of Small Steps</Trans>}
+    >
       <p className="lede">
         <Trans>
           A{' '}
           <mark className="keyword-highlight keyword-highlight-blue">
-            language model
+            large language model (LLM)
           </mark>{' '}
           can look uncannily fluent from the outside. Inside, it is a layered
           machine that turns{' '}
@@ -26,16 +25,6 @@ export function IntroductionChapter() {
             next token
           </mark>{' '}
           one step at a time.
-        </Trans>
-      </p>
-      <p>
-        <Trans>
-          This page follows the rhythm of a{' '}
-          <mark className="keyword-highlight keyword-highlight-red">
-            longform visual essay
-          </mark>
-          : a narrow reading column, quiet navigation, and short demonstrations
-          placed exactly where the idea needs to be touched.
         </Trans>
       </p>
       <DemoPanel
@@ -55,6 +44,28 @@ export function IntroductionChapter() {
           <span>Next token</span>
         </div>
       </DemoPanel>
-    </header>
+      <p>
+        <Trans>
+          An{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">LLM</mark>{' '}
+          can seem complex at a first glance, but each individual component is
+          not that hard. An{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">LLM</mark>{' '}
+          is just a culmination of years of research and data accumulation.
+        </Trans>
+      </p>
+
+      <p>
+        <Trans>
+          Imagine you have to write a text for tomorrow. Not a simple text, but a text in the style of Montesquieu.
+          How would you go about that ? You can copy-paste the whole existing text, of course. But that's just blatantly copying
+          an already existing work. What if you could just give a first phrase and let a machine keep going for you ?
+        </Trans>
+      </p>
+
+      <p>
+        TODO Add a whole segment about the n-grams and their limitations here ?
+      </p>
+    </ChapterFrame>
   )
 }

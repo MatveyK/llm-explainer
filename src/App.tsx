@@ -7,6 +7,7 @@ import { IntroductionChapter } from './chapters/IntroductionChapter'
 import { LimitsChapter } from './chapters/LimitsChapter'
 import { TokensChapter } from './chapters/TokensChapter'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
+import { PageTitle } from './components/PageTitle'
 import { activateLocale, getInitialLocale } from './i18n'
 import type { AppLocale } from './i18n'
 import './App.css'
@@ -33,6 +34,9 @@ export function App() {
             <Trans>LLM Explainer</Trans>
           </a>
           <nav className="site-nav" aria-label="Chapters">
+            <a href="#introduction">
+              <Trans>Introduction</Trans>
+            </a>
             <a href="#tokens">
               <Trans>Tokens</Trans>
             </a>
@@ -48,6 +52,7 @@ export function App() {
           </nav>
         </header>
 
+        <PageTitle />
         <IntroductionChapter />
         <TokensChapter />
         <EmbeddingsChapter />
