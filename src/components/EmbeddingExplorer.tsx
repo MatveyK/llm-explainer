@@ -3,6 +3,7 @@ import { PCA } from 'ml-pca'
 
 type WordPoint = {
   color: string
+  group: number
   label: string
   vector: number[]
   x: number
@@ -101,6 +102,59 @@ function findNeighbors(selected: WordPoint, points: WordPoint[], count = 2) {
     .slice(0, count)
 }
 
+function createSimilarityGroups(vectors: number[][]) {
+  const parent = vectors.map((_, index) => index)
+
+  function find(index: number): number {
+    if (parent[index] !== index) {
+      parent[index] = find(parent[index])
+    }
+
+    return parent[index]
+  }
+
+  function union(a: number, b: number) {
+    const rootA = find(a)
+    const rootB = find(b)
+
+    if (rootA !== rootB) {
+      parent[rootB] = rootA
+    }
+  }
+
+  vectors.forEach((vector, index) => {
+    let closestIndex = index
+    let closestSimilarity = -Infinity
+
+    vectors.forEach((candidate, candidateIndex) => {
+      if (candidateIndex === index) {
+        return
+      }
+
+      const similarity = cosineSimilarity(vector, candidate)
+
+      if (similarity > closestSimilarity) {
+        closestSimilarity = similarity
+        closestIndex = candidateIndex
+      }
+    })
+
+    if (closestIndex !== index) {
+      union(index, closestIndex)
+    }
+  })
+
+  const groupIndexes = new Map<number, number>()
+
+  return vectors.map((_, index) => {
+    const root = find(index)
+    const groupIndex = groupIndexes.get(root) ?? groupIndexes.size
+
+    groupIndexes.set(root, groupIndex)
+    return groupIndex
+  })
+}
+
 function normalizeRange(value: number, min: number, max: number) {
   if (max === min) {
     return 50
@@ -113,6 +167,7 @@ function normalizeRange(value: number, min: number, max: number) {
 }
 
 function projectVectors(labels: string[], vectors: number[][]) {
+  const groups = createSimilarityGroups(vectors)
   const coordinates =
     vectors.length === 2
       ? [
@@ -133,6 +188,7 @@ function projectVectors(labels: string[], vectors: number[][]) {
   return labels.map((label, index) => ({
     label,
     vector: vectors[index],
+    group: groups[index],
     x:
       vectors.length === 2
         ? coordinates[index][0]
@@ -141,7 +197,7 @@ function projectVectors(labels: string[], vectors: number[][]) {
       vectors.length === 2
         ? coordinates[index][1]
         : 100 - normalizeRange(coordinates[index][1], minY, maxY),
-    color: dynamicColors[index % dynamicColors.length],
+    color: dynamicColors[groups[index] % dynamicColors.length],
   }))
 }
 
@@ -160,7 +216,11 @@ export default function EmbeddingExplorer() {
     () => (selected ? findNeighbors(selected, points) : []),
     [points, selected],
   )
-  const neighborLabels = new Set(neighbors.map((neighbor) => neighbor.label))
+  const selectedGroupPoints = selected
+    ? points.filter(
+        (point) => point.group === selected.group && point.label !== selected.label,
+      )
+    : []
   const vectorPreview = selected?.vector.slice(0, 8) ?? []
 
   async function embedWords() {
@@ -239,25 +299,26 @@ export default function EmbeddingExplorer() {
             viewBox="0 0 100 100"
           >
             {selected
-              ? neighbors.map((neighbor) => (
+              ? selectedGroupPoints.map((groupPoint) => (
               <line
                 className="embedding-connection"
-                key={`${selected.label}-${neighbor.label}`}
+                key={`${selected.label}-${groupPoint.label}`}
                 opacity="0.65"
                 stroke={selected.color}
                 strokeDasharray="1.5 1.5"
                 strokeWidth="0.55"
                 x1={selected.x}
-                x2={neighbor.x}
+                x2={groupPoint.x}
                 y1={selected.y}
-                y2={neighbor.y}
+                y2={groupPoint.y}
               />
                 ))
               : null}
 
             {points.map((point) => {
               const isSelected = point.label === selected?.label
-              const isNeighbor = neighborLabels.has(point.label)
+              const isSelectedGroupMember =
+                selected !== undefined && point.group === selected.group
 
               return (
                 <g
@@ -278,13 +339,13 @@ export default function EmbeddingExplorer() {
                     cx={point.x}
                     cy={point.y}
                     fill={point.color}
-                    opacity={isSelected || isNeighbor ? 1 : 0.42}
-                    r={isSelected ? 3.3 : isNeighbor ? 2.5 : 1.9}
+                    opacity={isSelectedGroupMember ? 1 : 0.42}
+                    r={isSelected ? 3.3 : isSelectedGroupMember ? 2.5 : 1.9}
                     stroke={isSelected ? 'white' : 'none'}
                     strokeWidth={isSelected ? 0.8 : 0}
                   />
                   <text
-                    fill={isSelected || isNeighbor ? '#202331' : '#858a9d'}
+                    fill={isSelectedGroupMember ? '#202331' : '#858a9d'}
                     fontSize="3.2"
                     fontWeight={isSelected ? 750 : 500}
                     textAnchor="middle"
