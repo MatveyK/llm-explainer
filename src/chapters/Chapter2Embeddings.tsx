@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import { DemoPanel } from '../components/DemoPanel'
+import EmbeddingExplorer from '../components/EmbeddingExplorer'
 
 const concepts = [
   { label: 'king', x: 72, y: 24 },
@@ -19,7 +20,7 @@ export function EmbeddingsChapter() {
     <ChapterFrame
       eyebrow={<Trans>Chapter 2</Trans>}
       id="embeddings"
-      title={<Trans>Embeddings Turn Pieces Into Position</Trans>}
+      title={<Trans>Word Embeddings</Trans>}
     >
       <p>
         <Trans>
@@ -92,6 +93,7 @@ export function EmbeddingsChapter() {
           </label>
         </div>
       </DemoPanel>
+      <EmbeddingExplorer />
     </ChapterFrame>
   )
 }
