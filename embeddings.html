@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Illustration des embeddings</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #f6f7fb;
+      color: #202331;
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    .card {
+      width: min(900px, 100%);
+      margin: auto;
+      padding: 28px;
+      background: white;
+      border: 1px solid #e5e7ef;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgb(30 35 60 / 8%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 0 24px;
+      color: #606579;
+      line-height: 1.55;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 24px;
+    }
+
+    .plot {
+      overflow: hidden;
+      background:
+        linear-gradient(#eef0f6 1px, transparent 1px),
+        linear-gradient(90deg, #eef0f6 1px, transparent 1px);
+      background-size: 40px 40px;
+      border: 1px solid #e2e5ee;
+      border-radius: 16px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    .word {
+      cursor: pointer;
+    }
+
+    .word circle,
+    .word text,
+    .connection {
+      transition: 180ms ease;
+    }
+
+    .sidebar {
+      padding: 18px;
+      background: #f8f8fc;
+      border-radius: 16px;
+    }
+
+    .label {
+      margin-top: 18px;
+      margin-bottom: 7px;
+      color: #777c90;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .label:first-child {
+      margin-top: 0;
+    }
+
+    .selected-word {
+      font-size: 24px;
+      font-weight: 750;
+    }
+
+    .vector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vector span,
+    .neighbor {
+      padding: 6px 8px;
+      background: white;
+      border: 1px solid #dedfea;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .neighbor {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+      font-family: inherit;
+    }
+
+    .score {
+      color: #777c90;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: #777c90;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 16px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <h1>Les mots sous forme de vecteurs</h1>
+
+    <p class="intro">
+      Un embedding représente un mot sous la forme d’une liste de nombres.
+      Les mots utilisés dans des contextes similaires reçoivent des vecteurs
+      similaires. On peut donc les imaginer comme des points proches dans un
+      « espace sémantique ».
+    </p>
+
+    <div class="layout">
+      <div class="plot">
+        <svg
+          id="embeddingPlot"
+          viewBox="0 0 100 100"
+          role="img"
+          aria-label="Illustration bidimensionnelle d’un espace d’embeddings de mots"
+        ></svg>
+      </div>
+
+      <aside class="sidebar">
+        <div class="label">Mot sélectionné</div>
+        <div id="selectedWord" class="selected-word"></div>
+
+        <div class="label">Exemple de vecteur</div>
+        <div id="vector" class="vector"></div>
+
+        <div class="label">Mots les plus proches</div>
+        <div id="neighbors"></div>
+
+        <p class="note">
+          Cette visualisation est une illustration pédagogique. Les véritables
+          vecteurs d’embedding comportent généralement des centaines, voire
+          des milliers de dimensions.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const words = [
+      {
+        word: "chat",
+        x: 18,
+        y: 24,
+        group: "animals",
+        vector: [0.80, 0.20, -0.40, 0.10]
+      },
+      {
+        word: "chien",
+        x: 26,
+        y: 30,
+        group: "animals",
+        vector: [0.79, 0.25, -0.38, 0.12]
+      },
+      {
+        word: "chaton",
+        x: 13,
+        y: 16,
+        group: "animals",
+        vector: [0.82, 0.18, -0.42, 0.08]
+      },
+
+      {
+        word: "roi",
+        x: 72,
+        y: 22,
+        group: "royalty",
+        vector: [-0.30, 0.70, 0.50, 0.20]
+      },
+      {
+        word: "reine",
+        x: 80,
+        y: 29,
+        group: "royalty",
+        vector: [-0.31, 0.72, 0.48, 0.25]
+      },
+      {
+        word: "trône",
+        x: 86,
+        y: 17,
+        group: "royalty",
+        vector: [-0.28, 0.68, 0.52, 0.18]
+      },
+
+      {
+        word: "pizza",
+        x: 20,
+        y: 75,
+        group: "food",
+        vector: [0.10, -0.60, 0.30, -0.50]
+      },
+      {
+        word: "pâtes",
+        x: 29,
+        y: 83,
+        group: "food",
+        vector: [0.12, -0.58, 0.32, -0.52]
+      },
+      {
+        word: "burger",
+        x: 13,
+        y: 87,
+        group: "food",
+        vector: [0.09, -0.62, 0.28, -0.48]
+      },
+
+      {
+        word: "ordinateur",
+        x: 74,
+        y: 76,
+        group: "technology",
+        vector: [-0.50, -0.20, -0.60, 0.70]
+      },
+      {
+        word: "téléphone",
+        x: 84,
+        y: 84,
+        group: "technology",
+        vector: [-0.52, -0.18, -0.58, 0.72]
+      },
+      {
+        word: "routeur",
+        x: 68,
+        y: 88,
+        group: "technology",
+        vector: [-0.48, -0.22, -0.62, 0.68]
+      }
+    ];
+
+    const colors = {
+      animals: "#16a36a",
+      royalty: "#7856e8",
+      food: "#e59a16",
+      technology: "#168dad"
+    };
+
+    const svg = document.querySelector("#embeddingPlot");
+    const selectedWordElement = document.querySelector("#selectedWord");
+    const vectorElement = document.querySelector("#vector");
+    const neighborsElement = document.querySelector("#neighbors");
+
+    let selected = words[0];
+
+    function cosineSimilarity(a, b) {
+      const dotProduct = a.reduce(
+        (total, value, index) => total + value * b[index],
+        0
+      );
+
+      const magnitude = vector =>
+        Math.sqrt(vector.reduce((total, value) => total + value ** 2, 0));
+
+      return dotProduct / (magnitude(a) * magnitude(b));
+    }
+
+    function findNeighbors(word, count = 2) {
+      return words
+        .filter(candidate => candidate.word !== word.word)
+        .map(candidate => ({
+          ...candidate,
+          similarity: cosineSimilarity(word.vector, candidate.vector)
+        }))
+        .sort((a, b) => b.similarity - a.similarity)
+        .slice(0, count);
+    }
+
+    function createSvgElement(name, attributes = {}) {
+      const element = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        name
+      );
+
+      Object.entries(attributes).forEach(([key, value]) => {
+        element.setAttribute(key, value);
+      });
+
+      return element;
+    }
+
+    function render() {
+      const neighbors = findNeighbors(selected);
+      const neighborNames = new Set(neighbors.map(item => item.word));
+
+      svg.replaceChildren();
+
+      // Dessiner d’abord les lignes afin qu’elles apparaissent
+      // derrière les points.
+      neighbors.forEach(neighbor => {
+        svg.appendChild(
+          createSvgElement("line", {
+            class: "connection",
+            x1: selected.x,
+            y1: selected.y,
+            x2: neighbor.x,
+            y2: neighbor.y,
+            stroke: colors[selected.group],
+            "stroke-width": 0.55,
+            "stroke-dasharray": "1.5 1.5",
+            opacity: 0.65
+          })
+        );
+      });
+
+      words.forEach(item => {
+        const isSelected = item.word === selected.word;
+        const isNeighbor = neighborNames.has(item.word);
+
+        const group = createSvgElement("g", {
+          class: "word",
+          tabindex: "0",
+          role: "button",
+          "aria-label": `Sélectionner ${item.word}`
+        });
+
+        const circle = createSvgElement("circle", {
+          cx: item.x,
+          cy: item.y,
+          r: isSelected ? 3.3 : isNeighbor ? 2.5 : 1.9,
+          fill: colors[item.group],
+          opacity: isSelected || isNeighbor ? 1 : 0.42,
+          stroke: isSelected ? "white" : "none",
+          "stroke-width": isSelected ? 0.8 : 0
+        });
+
+        const label = createSvgElement("text", {
+          x: item.x,
+          y: item.y - 4.5,
+          "text-anchor": "middle",
+          "font-size": 3.2,
+          "font-weight": isSelected ? 750 : 500,
+          fill: isSelected || isNeighbor ? "#202331" : "#858a9d"
+        });
+
+        label.textContent = item.word;
+
+        group.append(circle, label);
+
+        group.addEventListener("click", () => {
+          selected = item;
+          render();
+        });
+
+        group.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selected = item;
+            render();
+          }
+        });
+
+        svg.appendChild(group);
+      });
+
+      selectedWordElement.textContent = selected.word;
+
+      vectorElement.replaceChildren(
+        ...selected.vector.map(value => {
+          const element = document.createElement("span");
+          element.textContent = value.toFixed(2);
+          return element;
+        })
+      );
+
+      neighborsElement.replaceChildren(
+        ...neighbors.map(neighbor => {
+          const row = document.createElement("div");
+          row.className = "neighbor";
+
+          const name = document.createElement("span");
+          name.textContent = neighbor.word;
+
+          const score = document.createElement("span");
+          score.className = "score";
+          score.textContent = neighbor.similarity.toFixed(3);
+
+          row.append(name, score);
+          return row;
+        })
+      );
+    }
+
+    render();
+  </script>
+</body>
+</html>
