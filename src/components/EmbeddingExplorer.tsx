@@ -24,6 +24,8 @@ type FeatureExtractor = (
   options?: { normalize?: boolean; pooling?: 'mean' },
 ) => Promise<TensorLike>
 
+type ProjectionMode = 'pca' | 'raw'
+
 type ExplorerStatus = 'idle' | 'loading-model' | 'projecting' | 'complete' | 'failed'
 
 type ExplorerError = 'too-few' | 'model-failed' | ''
@@ -171,17 +173,28 @@ function normalizeRange(value: number, min: number, max: number) {
   )
 }
 
-function projectVectors(labels: string[], vectors: number[][]) {
+function projectVectors(
+  labels: string[],
+  vectors: number[][],
+  mode: ProjectionMode,
+  rawXDimension: number,
+  rawYDimension: number,
+) {
   const groups = createSimilarityGroups(vectors)
   const coordinates =
-    vectors.length === 2
-      ? [
-          [22, 50],
-          [78, 50],
-        ]
-      : (new PCA(vectors, { center: true, scale: false })
-          .predict(vectors, { nComponents: 2 })
-          .to2DArray() as number[][])
+    mode === 'raw'
+      ? vectors.map((vector) => [
+          vector[rawXDimension] ?? 0,
+          vector[rawYDimension] ?? 0,
+        ])
+      : vectors.length === 2
+        ? [
+            [22, 50],
+            [78, 50],
+          ]
+        : (new PCA(vectors, { center: true, scale: false })
+            .predict(vectors, { nComponents: 2 })
+            .to2DArray() as number[][])
 
   const xs = coordinates.map(([x]) => x)
   const ys = coordinates.map(([, y]) => y)
@@ -195,11 +208,11 @@ function projectVectors(labels: string[], vectors: number[][]) {
     vector: vectors[index],
     group: groups[index],
     x:
-      vectors.length === 2
+      mode === 'pca' && vectors.length === 2
         ? coordinates[index][0]
         : normalizeRange(coordinates[index][0], minX, maxX),
     y:
-      vectors.length === 2
+      mode === 'pca' && vectors.length === 2
         ? coordinates[index][1]
         : 100 - normalizeRange(coordinates[index][1], minY, maxY),
     color: dynamicColors[groups[index] % dynamicColors.length],
@@ -209,13 +222,39 @@ function projectVectors(labels: string[], vectors: number[][]) {
 export default function EmbeddingExplorer() {
   const { t } = useLingui()
   const [input, setInput] = useState('')
-  const [points, setPoints] = useState<WordPoint[]>([])
+  const [embeddedLabels, setEmbeddedLabels] = useState<string[]>([])
+  const [embeddedVectors, setEmbeddedVectors] = useState<number[][]>([])
   const [selectedLabel, setSelectedLabel] = useState('')
+  const [projectionMode, setProjectionMode] = useState<ProjectionMode>('pca')
+  const [rawXDimension, setRawXDimension] = useState(0)
+  const [rawYDimension, setRawYDimension] = useState(1)
   const [status, setStatus] = useState<ExplorerStatus>('idle')
   const [error, setError] = useState<ExplorerError>('')
   const [projectedCount, setProjectedCount] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
 
+  const maxDimension = (embeddedVectors[0]?.length ?? 1) - 1
+  const hasEmbeddings = embeddedVectors.length > 0
+  const points = useMemo(
+    () =>
+      embeddedVectors.length > 0
+        ? projectVectors(
+            embeddedLabels,
+            embeddedVectors,
+            projectionMode,
+            Math.min(rawXDimension, maxDimension),
+            Math.min(rawYDimension, maxDimension),
+          )
+        : [],
+    [
+      embeddedLabels,
+      embeddedVectors,
+      maxDimension,
+      projectionMode,
+      rawXDimension,
+      rawYDimension,
+    ],
+  )
   const selected = points.find((point) => point.label === selectedLabel)
   const neighbors = useMemo(
     () => (selected ? findNeighbors(selected, points) : []),
@@ -244,6 +283,19 @@ export default function EmbeddingExplorer() {
         ? t`The embedding model could not be loaded.`
         : ''
 
+  function updateRawDimension(
+    value: string,
+    setter: (dimension: number) => void,
+  ) {
+    const nextValue = Number(value)
+
+    if (!Number.isFinite(nextValue)) {
+      return
+    }
+
+    setter(Math.max(0, Math.min(Math.trunc(nextValue), maxDimension)))
+  }
+
   async function embedWords() {
     const labels = parseWords(input)
 
@@ -267,11 +319,13 @@ export default function EmbeddingExplorer() {
         normalize: true,
       })) as TensorLike
       const vectors = coerceVectors(output)
-      const projectedPoints = projectVectors(labels, vectors)
 
-      setPoints(projectedPoints)
-      setSelectedLabel(projectedPoints[0].label)
-      setProjectedCount(projectedPoints.length)
+      setEmbeddedLabels(labels)
+      setEmbeddedVectors(vectors)
+      setRawXDimension(0)
+      setRawYDimension(Math.min(1, vectors[0].length - 1))
+      setSelectedLabel(labels[0])
+      setProjectedCount(labels.length)
       setStatus('complete')
     } catch {
       setError('model-failed')
@@ -309,6 +363,69 @@ export default function EmbeddingExplorer() {
         />
       </label>
 
+      <div className="embedding-projection-controls">
+        <fieldset>
+          <legend>
+            <Trans>Projection</Trans>
+          </legend>
+          <label>
+            <input
+              checked={projectionMode === 'pca'}
+              name="embedding-projection-mode"
+              onChange={() => setProjectionMode('pca')}
+              type="radio"
+            />
+            <span>
+              <Trans>PCA</Trans>
+            </span>
+          </label>
+          <label>
+            <input
+              checked={projectionMode === 'raw'}
+              name="embedding-projection-mode"
+              onChange={() => setProjectionMode('raw')}
+              type="radio"
+            />
+            <span>
+              <Trans>Raw dimensions</Trans>
+            </span>
+          </label>
+        </fieldset>
+
+        <div className="embedding-dimension-controls">
+          <label>
+            <span>
+              <Trans>X dimension</Trans>
+            </span>
+            <input
+              disabled={!hasEmbeddings || projectionMode !== 'raw'}
+              max={Math.max(0, maxDimension)}
+              min="0"
+              onChange={(event) =>
+                updateRawDimension(event.currentTarget.value, setRawXDimension)
+              }
+              type="number"
+              value={Math.min(rawXDimension, Math.max(0, maxDimension))}
+            />
+          </label>
+          <label>
+            <span>
+              <Trans>Y dimension</Trans>
+            </span>
+            <input
+              disabled={!hasEmbeddings || projectionMode !== 'raw'}
+              max={Math.max(0, maxDimension)}
+              min="0"
+              onChange={(event) =>
+                updateRawDimension(event.currentTarget.value, setRawYDimension)
+              }
+              type="number"
+              value={Math.min(rawYDimension, Math.max(0, maxDimension))}
+            />
+          </label>
+        </div>
+      </div>
+
       {errorMessage ? <p className="embedding-error">{errorMessage}</p> : null}
 
       <div className="embedding-layout">
@@ -318,6 +435,26 @@ export default function EmbeddingExplorer() {
             role="img"
             viewBox="0 0 100 100"
           >
+            {points.length > 0 ? (
+              <>
+                <text className="embedding-axis-label" x="50" y="98">
+                  {projectionMode === 'raw'
+                    ? t`Dimension ${rawXDimension}`
+                    : t`Principal component 1`}
+                </text>
+                <text
+                  className="embedding-axis-label embedding-axis-label-y"
+                  transform="rotate(-90 4 50)"
+                  x="4"
+                  y="50"
+                >
+                  {projectionMode === 'raw'
+                    ? t`Dimension ${rawYDimension}`
+                    : t`Principal component 2`}
+                </text>
+              </>
+            ) : null}
+
             {selected
               ? selectedGroupPoints.map((groupPoint) => (
               <line

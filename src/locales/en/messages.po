@@ -117,7 +117,7 @@ msgstr "Chapter 4"
 msgid "Chapter 5"
 msgstr "Chapter 5"
 
-#: src/components/EmbeddingExplorer.tsx:306
+#: src/components/EmbeddingExplorer.tsx:360
 msgid "chat, chien, pizza, reine"
 msgstr "chat, chien, pizza, reine"
 
@@ -125,19 +125,27 @@ msgstr "chat, chien, pizza, reine"
 msgid "Context"
 msgstr "Context"
 
+#: src/components/EmbeddingExplorer.tsx:442
+msgid "Dimension {rawXDimension}"
+msgstr "Dimension {rawXDimension}"
+
+#: src/components/EmbeddingExplorer.tsx:452
+msgid "Dimension {rawYDimension}"
+msgstr "Dimension {rawYDimension}"
+
 #: src/chapters/Chapter0Introduction.tsx:33
 msgid "Each block represents a transformation the model applies before it can produce a continuation."
 msgstr "Each block represents a transformation the model applies before it can produce a continuation."
 
-#: src/components/EmbeddingExplorer.tsx:294
+#: src/components/EmbeddingExplorer.tsx:348
 msgid "Embed"
 msgstr "Embed"
 
-#: src/components/EmbeddingExplorer.tsx:234
+#: src/components/EmbeddingExplorer.tsx:273
 msgid "Embedding words and projecting them..."
 msgstr "Embedding words and projecting them..."
 
-#: src/components/EmbeddingExplorer.tsx:294
+#: src/components/EmbeddingExplorer.tsx:348
 msgid "Embedding..."
 msgstr "Embedding..."
 
@@ -149,15 +157,15 @@ msgstr "Embeddings"
 #~ msgid "Embeddings Turn Pieces Into Position"
 #~ msgstr "Embeddings Turn Pieces Into Position"
 
-#: src/components/EmbeddingExplorer.tsx:242
+#: src/components/EmbeddingExplorer.tsx:281
 msgid "Enter at least two unique words or phrases to draw the map."
 msgstr "Enter at least two unique words or phrases to draw the map."
 
-#: src/components/EmbeddingExplorer.tsx:239
+#: src/components/EmbeddingExplorer.tsx:278
 msgid "Enter at least two words or short phrases to project them on the map."
 msgstr "Enter at least two words or short phrases to project them on the map."
 
-#: src/components/EmbeddingExplorer.tsx:289
+#: src/components/EmbeddingExplorer.tsx:343
 msgid "Explore embeddings"
 msgstr "Explore embeddings"
 
@@ -206,7 +214,7 @@ msgstr "Language"
 msgid "LLM Explainer"
 msgstr "LLM Explainer"
 
-#: src/components/EmbeddingExplorer.tsx:232
+#: src/components/EmbeddingExplorer.tsx:271
 msgid "Loading the embedding model..."
 msgstr "Loading the embedding model..."
 
@@ -214,7 +222,7 @@ msgstr "Loading the embedding model..."
 msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 msgstr "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 
-#: src/components/EmbeddingExplorer.tsx:403
+#: src/components/EmbeddingExplorer.tsx:540
 msgid "Nearest words"
 msgstr "Nearest words"
 
@@ -222,7 +230,7 @@ msgstr "Nearest words"
 msgid "Next-token sampler"
 msgstr "Next-token sampler"
 
-#: src/components/EmbeddingExplorer.tsx:388
+#: src/components/EmbeddingExplorer.tsx:525
 msgid "None"
 msgstr "None"
 
@@ -234,23 +242,43 @@ msgstr "Once tokens have positions, the <0>transformer</0> repeatedly asks each 
 #~ msgid "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
 #~ msgstr "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
 
+#: src/components/EmbeddingExplorer.tsx:379
+msgid "PCA"
+msgstr "PCA"
+
 #: src/chapters/AttentionChapter.tsx:55
 msgid "Pick the querying token. Taller bars show which tokens it reads from most strongly."
 msgstr "Pick the querying token. Taller bars show which tokens it reads from most strongly."
 
-#: src/components/EmbeddingExplorer.tsx:236
+#: src/components/EmbeddingExplorer.tsx:443
+msgid "Principal component 1"
+msgstr "Principal component 1"
+
+#: src/components/EmbeddingExplorer.tsx:453
+msgid "Principal component 2"
+msgstr "Principal component 2"
+
+#: src/components/EmbeddingExplorer.tsx:275
 msgid "Projected {projectedCount} entries with {MODEL_ID}."
 msgstr "Projected {projectedCount} entries with {MODEL_ID}."
+
+#: src/components/EmbeddingExplorer.tsx:369
+msgid "Projection"
+msgstr "Projection"
 
 #: src/chapters/GenerationChapter.tsx:53
 msgid "Raise the temperature to flatten the distribution and give the quieter options more room."
 msgstr "Raise the temperature to flatten the distribution and give the quieter options more room."
 
+#: src/components/EmbeddingExplorer.tsx:390
+msgid "Raw dimensions"
+msgstr "Raw dimensions"
+
 #: src/chapters/LimitsChapter.tsx:42
 msgid "Reading checklist"
 msgstr "Reading checklist"
 
-#: src/components/EmbeddingExplorer.tsx:417
+#: src/components/EmbeddingExplorer.tsx:554
 msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
 msgstr "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
 
@@ -259,11 +287,11 @@ msgstr "Real embedding vectors usually contain hundreds of dimensions. This view
 #~ msgstr "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
 
 #. placeholder {0}: point.label
-#: src/components/EmbeddingExplorer.tsx:345
+#: src/components/EmbeddingExplorer.tsx:482
 msgid "Select {0}"
 msgstr "Select {0}"
 
-#: src/components/EmbeddingExplorer.tsx:385
+#: src/components/EmbeddingExplorer.tsx:522
 msgid "Selected word"
 msgstr "Selected word"
 
@@ -275,7 +303,7 @@ msgstr "Semantic map"
 msgid "Temperature"
 msgstr "Temperature"
 
-#: src/components/EmbeddingExplorer.tsx:244
+#: src/components/EmbeddingExplorer.tsx:283
 msgid "The embedding model could not be loaded."
 msgstr "The embedding model could not be loaded."
 
@@ -303,7 +331,7 @@ msgstr "The model produces text by <0>predicting one token</0>, adding it to the
 #~ msgid "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
 #~ msgstr "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
 
-#: src/components/EmbeddingExplorer.tsx:238
+#: src/components/EmbeddingExplorer.tsx:277
 msgid "The previous map is still shown."
 msgstr "The previous map is still shown."
 
@@ -343,11 +371,11 @@ msgstr "Tokens"
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Tokens Are the Model's Alphabet"
 
-#: src/components/EmbeddingExplorer.tsx:317
+#: src/components/EmbeddingExplorer.tsx:434
 msgid "Two-dimensional projection of word embeddings"
 msgstr "Two-dimensional projection of word embeddings"
 
-#: src/components/EmbeddingExplorer.tsx:392
+#: src/components/EmbeddingExplorer.tsx:529
 msgid "Vector preview"
 msgstr "Vector preview"
 
@@ -371,7 +399,15 @@ msgstr "Which part depends on hidden context?"
 msgid "Word Embeddings"
 msgstr "Word Embeddings"
 
-#: src/components/EmbeddingExplorer.tsx:300
-#: src/components/EmbeddingExplorer.tsx:304
+#: src/components/EmbeddingExplorer.tsx:354
+#: src/components/EmbeddingExplorer.tsx:358
 msgid "Words or short phrases"
 msgstr "Words or short phrases"
+
+#: src/components/EmbeddingExplorer.tsx:398
+msgid "X dimension"
+msgstr "X dimension"
+
+#: src/components/EmbeddingExplorer.tsx:413
+msgid "Y dimension"
+msgstr "Y dimension"

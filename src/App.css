@@ -408,6 +408,78 @@ p {
   line-height: 1.45;
 }
 
+.embedding-projection-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.embedding-projection-controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.embedding-projection-controls legend,
+.embedding-dimension-controls span {
+  width: 100%;
+  margin-bottom: 0.45rem;
+  color: #4a5258;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.embedding-projection-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 2.3rem;
+  border: 1px solid #dedfea;
+  border-radius: 8px;
+  padding: 0.42rem 0.62rem;
+  background: #f8f8fc;
+  color: #202331;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.embedding-projection-controls input {
+  accent-color: #202331;
+}
+
+.embedding-dimension-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.embedding-dimension-controls label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.embedding-dimension-controls input {
+  width: 5rem;
+  border: 1px solid #dedfea;
+  border-radius: 8px;
+  padding: 0.42rem 0.5rem;
+  background: #fff;
+  color: #202331;
+  font: inherit;
+  font-weight: 750;
+}
+
+.embedding-dimension-controls input:disabled {
+  background: #eef0f6;
+  color: #858a9d;
+}
+
 .embedding-error {
   margin: 0 0 0.85rem;
   border-left: 4px solid #b94432;
@@ -456,6 +528,17 @@ p {
 .embedding-word:focus-visible circle {
   stroke: #202331;
   stroke-width: 0.9;
+}
+
+.embedding-axis-label {
+  fill: #777c90;
+  font-size: 2.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.embedding-axis-label-y {
+  dominant-baseline: hanging;
 }
 
 .embedding-sidebar {
@@ -704,11 +787,16 @@ p {
   }
 
   .embedding-explorer-header,
-  .embedding-layout {
+  .embedding-layout,
+  .embedding-projection-controls {
     grid-template-columns: 1fr;
   }
 
   .embedding-explorer button {
+    width: 100%;
+  }
+
+  .embedding-dimension-controls input {
     width: 100%;
   }
 }
