@@ -13,6 +13,22 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. placeholder {0}: token.label
+#: src/components/AttentionMechanismExplorer.tsx:1102
+msgid "{0} is masked for this query"
+msgstr "{0} is masked for this query"
+
+#. placeholder {0}: formatPercent(inspectedWeight?.value ?? 0)
+#: src/components/AttentionMechanismExplorer.tsx:1154
+msgid "{0} of the query's attention"
+msgstr "{0} of the query's attention"
+
+#. placeholder {0}: token.label
+#. placeholder {1}: formatPercent(weight)
+#: src/components/AttentionMechanismExplorer.tsx:1132
+msgid "{0}: {1} attention"
+msgstr "{0}: {1} attention"
+
 #: src/chapters/GenerationChapter.tsx:37
 msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 msgstr "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
@@ -65,7 +81,7 @@ msgstr "A useful explainer should keep both sides visible: the machinery is genu
 #~ msgid "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
 #~ msgstr "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need context, evaluation, and careful use."
 
-#: src/chapters/Chapter2Embeddings.tsx:26
+#: src/chapters/Chapter2Embeddings.tsx:14
 msgid "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
 msgstr "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
 
@@ -81,7 +97,7 @@ msgstr "An <0>LLM</0> can seem complex at a first glance, but each individual co
 msgid "Attention"
 msgstr "Attention"
 
-#: src/chapters/AttentionChapter.tsx:38
+#: src/chapters/Chapter3Attention.tsx:39
 msgid "Attention does not make the model conscious of a sentence. It gives every token a controlled way to <0>borrow information</0> from the rest of the <1>sequence</1>."
 msgstr "Attention does not make the model conscious of a sentence. It gives every token a controlled way to <0>borrow information</0> from the rest of the <1>sequence</1>."
 
@@ -89,23 +105,43 @@ msgstr "Attention does not make the model conscious of a sentence. It gives ever
 #~ msgid "Attention does not make the model conscious of a sentence. It gives every token a controlled way to borrow information from the rest of the sequence."
 #~ msgstr "Attention does not make the model conscious of a sentence. It gives every token a controlled way to borrow information from the rest of the sequence."
 
-#: src/chapters/AttentionChapter.tsx:21
+#: src/components/AttentionMechanismExplorer.tsx:850
+msgid "Attention fan"
+msgstr "Attention fan"
+
+#: src/components/AttentionMechanismExplorer.tsx:1021
+msgid "Attention flow diagram"
+msgstr "Attention flow diagram"
+
+#: src/components/AttentionMechanismExplorer.tsx:860
+msgid "Attention head"
+msgstr "Attention head"
+
+#: src/chapters/Chapter3Attention.tsx:22
 msgid "Attention Lets Tokens Compare Notes"
 msgstr "Attention Lets Tokens Compare Notes"
 
-#: src/chapters/AttentionChapter.tsx:53
+#: src/chapters/Chapter3Attention.tsx:54
 msgid "Attention weights"
 msgstr "Attention weights"
+
+#: src/components/AttentionMechanismExplorer.tsx:751
+msgid "Broad"
+msgstr "Broad"
+
+#: src/components/AttentionMechanismExplorer.tsx:1016
+msgid "Causal attention fan"
+msgstr "Causal attention fan"
 
 #: src/chapters/Chapter1Tokens.tsx:13
 msgid "Chapter 1"
 msgstr "Chapter 1"
 
-#: src/chapters/Chapter2Embeddings.tsx:21
+#: src/chapters/Chapter2Embeddings.tsx:9
 msgid "Chapter 2"
 msgstr "Chapter 2"
 
-#: src/chapters/AttentionChapter.tsx:19
+#: src/chapters/Chapter3Attention.tsx:20
 msgid "Chapter 3"
 msgstr "Chapter 3"
 
@@ -121,13 +157,21 @@ msgstr "Chapter 5"
 msgid "chat, chien, pizza, reine"
 msgstr "chat, chien, pizza, reine"
 
+#: src/components/AttentionMechanismExplorer.tsx:747
+msgid "Content"
+msgstr "Content"
+
 #: src/chapters/Chapter2Embeddings.tsx:84
-msgid "Context"
-msgstr "Context"
+#~ msgid "Context"
+#~ msgstr "Context"
 
 #: src/chapters/Chapter0Introduction.tsx:33
 msgid "Each block represents a transformation the model applies before it can produce a continuation."
 msgstr "Each block represents a transformation the model applies before it can produce a continuation."
+
+#: src/components/AttentionMechanismExplorer.tsx:853
+msgid "Edit the sentence, choose a head, then pick the token doing the looking."
+msgstr "Edit the sentence, choose a head, then pick the token doing the looking."
 
 #: src/components/EmbeddingExplorer.tsx:294
 msgid "Embed"
@@ -149,6 +193,10 @@ msgstr "Embeddings"
 #~ msgid "Embeddings Turn Pieces Into Position"
 #~ msgstr "Embeddings Turn Pieces Into Position"
 
+#: src/components/AttentionMechanismExplorer.tsx:787
+msgid "Enter at least one token before running the model."
+msgstr "Enter at least one token before running the model."
+
 #: src/components/EmbeddingExplorer.tsx:242
 msgid "Enter at least two unique words or phrases to draw the map."
 msgstr "Enter at least two unique words or phrases to draw the map."
@@ -169,6 +217,10 @@ msgstr "Fluency Is Not Understanding"
 msgid "From sentence to signal"
 msgstr "From sentence to signal"
 
+#: src/components/AttentionMechanismExplorer.tsx:1131
+msgid "Future token: masked"
+msgstr "Future token: masked"
+
 #: src/App.tsx:50
 msgid "Generation"
 msgstr "Generation"
@@ -176,6 +228,14 @@ msgstr "Generation"
 #: src/chapters/GenerationChapter.tsx:20
 msgid "Generation Is a Chain of Choices"
 msgstr "Generation Is a Chain of Choices"
+
+#: src/components/AttentionMechanismExplorer.tsx:941
+msgid "Head"
+msgstr "Head"
+
+#: src/components/AttentionMechanismExplorer.tsx:965
+msgid "Head:"
+msgstr "Head:"
 
 #: src/chapters/IntroductionChapter.tsx:11
 #~ msgid "How Large Language Models Read and Write"
@@ -189,6 +249,14 @@ msgstr "How Large Language Models Work"
 msgid "Imagine you have to write a text for tomorrow. Not a simple text, but a text in the style of Montesquieu. How would you go about that ? You can copy-paste the whole existing text, of course. But that's just blatantly copying an already existing work. What if you could just give a first phrase and let a machine keep going for you ?"
 msgstr "Imagine you have to write a text for tomorrow. Not a simple text, but a text in the style of Montesquieu. How would you go about that ? You can copy-paste the whole existing text, of course. But that's just blatantly copying an already existing work. What if you could just give a first phrase and let a machine keep going for you ?"
 
+#: src/components/AttentionMechanismExplorer.tsx:1148
+msgid "Inspecting"
+msgstr "Inspecting"
+
+#: src/chapters/Chapter3Attention.tsx:91
+msgid "Interactive attention fan"
+msgstr "Interactive attention fan"
+
 #: src/chapters/IntroductionChapter.tsx:8
 #~ msgid "Interactive essay"
 #~ msgstr "Interactive essay"
@@ -198,17 +266,49 @@ msgstr "Imagine you have to write a text for tomorrow. Not a simple text, but a 
 msgid "Introduction"
 msgstr "Introduction"
 
+#: src/components/AttentionMechanismExplorer.tsx:1030
+msgid "KEYS / VALUES"
+msgstr "KEYS / VALUES"
+
 #: src/components/LanguageSwitcher.tsx:17
 msgid "Language"
 msgstr "Language"
+
+#: src/components/AttentionMechanismExplorer.tsx:926
+msgid "Layer"
+msgstr "Layer"
 
 #: src/App.tsx:34
 msgid "LLM Explainer"
 msgstr "LLM Explainer"
 
+#: src/components/AttentionMechanismExplorer.tsx:774
+msgid "Load a small GPT-style model to inspect one real attention head."
+msgstr "Load a small GPT-style model to inspect one real attention head."
+
+#: src/components/AttentionMechanismExplorer.tsx:911
+msgid "Load real model"
+msgstr "Load real model"
+
+#: src/components/AttentionMechanismExplorer.tsx:908
+msgid "Loading model..."
+msgstr "Loading model..."
+
 #: src/components/EmbeddingExplorer.tsx:232
 msgid "Loading the embedding model..."
 msgstr "Loading the embedding model..."
+
+#: src/components/AttentionMechanismExplorer.tsx:1008
+msgid "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
+msgstr "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
+
+#: src/components/AttentionMechanismExplorer.tsx:1153
+msgid "masked: future token"
+msgstr "masked: future token"
+
+#: src/components/AttentionMechanismExplorer.tsx:921
+msgid "Model:"
+msgstr "Model:"
 
 #: src/chapters/Chapter1Tokens.tsx:49
 msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
@@ -226,7 +326,7 @@ msgstr "Next-token sampler"
 msgid "None"
 msgstr "None"
 
-#: src/chapters/AttentionChapter.tsx:24
+#: src/chapters/Chapter3Attention.tsx:25
 msgid "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
 msgstr "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
 
@@ -234,13 +334,21 @@ msgstr "Once tokens have positions, the <0>transformer</0> repeatedly asks each 
 #~ msgid "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
 #~ msgstr "Once tokens have positions, the transformer repeatedly asks each token which earlier tokens matter for the next calculation. This is the attention mechanism: a learned way to route context."
 
-#: src/chapters/AttentionChapter.tsx:55
+#: src/chapters/Chapter3Attention.tsx:56
 msgid "Pick the querying token. Taller bars show which tokens it reads from most strongly."
 msgstr "Pick the querying token. Taller bars show which tokens it reads from most strongly."
+
+#: src/components/AttentionMechanismExplorer.tsx:743
+msgid "Previous token"
+msgstr "Previous token"
 
 #: src/components/EmbeddingExplorer.tsx:236
 msgid "Projected {projectedCount} entries with {MODEL_ID}."
 msgstr "Projected {projectedCount} entries with {MODEL_ID}."
+
+#: src/components/AttentionMechanismExplorer.tsx:1027
+msgid "QUERY"
+msgstr "QUERY"
 
 #: src/chapters/GenerationChapter.tsx:53
 msgid "Raise the temperature to flatten the distribution and give the quieter options more room."
@@ -250,9 +358,36 @@ msgstr "Raise the temperature to flatten the distribution and give the quieter o
 msgid "Reading checklist"
 msgstr "Reading checklist"
 
+#. placeholder {0}: realAttention.modelId
+#. placeholder {1}: realLayerIndex + 1
+#. placeholder {2}: realHeadIndex + 1
+#: src/components/AttentionMechanismExplorer.tsx:771
+msgid "Real attention from {0}, layer {1}, head {2}."
+msgstr "Real attention from {0}, layer {1}, head {2}."
+
 #: src/components/EmbeddingExplorer.tsx:417
 msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
 msgstr "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
+
+#: src/components/AttentionMechanismExplorer.tsx:977
+msgid "Real mode downloads the model in your browser only after you ask for it."
+msgstr "Real mode downloads the model in your browser only after you ask for it."
+
+#: src/components/AttentionMechanismExplorer.tsx:754
+msgid "Real model"
+msgstr "Real model"
+
+#: src/components/AttentionMechanismExplorer.tsx:918
+msgid "Run model"
+msgstr "Run model"
+
+#: src/components/AttentionMechanismExplorer.tsx:910
+msgid "Run model again"
+msgstr "Run model again"
+
+#: src/components/AttentionMechanismExplorer.tsx:918
+msgid "Running..."
+msgstr "Running..."
 
 #: src/chapters/GenerationChapter.tsx:30
 #~ msgid "Sampling settings change how sharply the model favors its most likely option. Lower temperature is steadier. Higher temperature lets more unlikely continuations enter the race."
@@ -263,27 +398,60 @@ msgstr "Real embedding vectors usually contain hundreds of dimensions. This view
 msgid "Select {0}"
 msgstr "Select {0}"
 
+#. placeholder {0}: token.label
+#. placeholder {1}: formatPercent(weight)
+#: src/components/AttentionMechanismExplorer.tsx:1103
+msgid "Select {0}, attention {1}"
+msgstr "Select {0}, attention {1}"
+
 #: src/components/EmbeddingExplorer.tsx:385
 msgid "Selected word"
 msgstr "Selected word"
 
 #: src/chapters/Chapter2Embeddings.tsx:55
-msgid "Semantic map"
-msgstr "Semantic map"
+#~ msgid "Semantic map"
+#~ msgstr "Semantic map"
+
+#. placeholder {0}: visibleTokens.length
+#: src/components/AttentionMechanismExplorer.tsx:970
+msgid "Showing {0} of {sourceTokenCount} tokens."
+msgstr "Showing {0} of {sourceTokenCount} tokens."
+
+#. placeholder {0}: visibleTokens.length
+#: src/components/AttentionMechanismExplorer.tsx:971
+msgid "Showing {0} tokens."
+msgstr "Showing {0} tokens."
+
+#: src/components/AttentionMechanismExplorer.tsx:1160
+msgid "Strongest keys"
+msgstr "Strongest keys"
 
 #: src/chapters/GenerationChapter.tsx:82
 msgid "Temperature"
 msgstr "Temperature"
+
+#: src/components/AttentionMechanismExplorer.tsx:883
+#: src/components/AttentionMechanismExplorer.tsx:886
+msgid "Text to inspect"
+msgstr "Text to inspect"
 
 #: src/components/EmbeddingExplorer.tsx:244
 msgid "The embedding model could not be loaded."
 msgstr "The embedding model could not be loaded."
 
 #: src/chapters/Chapter2Embeddings.tsx:57
-msgid "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
-msgstr "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
+#~ msgid "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
+#~ msgstr "The highlighted band stands in for context: it changes which neighboring meanings are most useful right now."
 
-#: src/chapters/Chapter2Embeddings.tsx:40
+#: src/components/AttentionMechanismExplorer.tsx:779
+msgid "The model could not be loaded. Check the network connection and try again."
+msgstr "The model could not be loaded. Check the network connection and try again."
+
+#: src/components/AttentionMechanismExplorer.tsx:986
+msgid "The model is loaded. Run it to replace the toy tokens with tokenizer tokens and real attention values."
+msgstr "The model is loaded. Run it to replace the toy tokens with tokenizer tokens and real attention values."
+
+#: src/chapters/Chapter2Embeddings.tsx:28
 msgid "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
 msgstr "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
 
@@ -303,6 +471,10 @@ msgstr "The model produces text by <0>predicting one token</0>, adding it to the
 #~ msgid "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
 #~ msgstr "The model produces text by predicting one token, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small probability decisions."
 
+#: src/components/AttentionMechanismExplorer.tsx:791
+msgid "The model run failed. The toy heads are still available."
+msgstr "The model run failed. The toy heads are still available."
+
 #: src/components/EmbeddingExplorer.tsx:238
 msgid "The previous map is still shown."
 msgstr "The previous map is still shown."
@@ -319,6 +491,22 @@ msgstr "These mechanisms explain why a model can sound coherent, but they also r
 #~ msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
 #~ msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a continuation, not directly checking truth, intent, or consequences."
 
+#: src/components/AttentionMechanismExplorer.tsx:763
+msgid "This head favors repeated words, similar word shapes, and content-bearing tokens."
+msgstr "This head favors repeated words, similar word shapes, and content-bearing tokens."
+
+#: src/components/AttentionMechanismExplorer.tsx:759
+msgid "This head mostly looks one step back, like a simple copying or continuation habit."
+msgstr "This head mostly looks one step back, like a simple copying or continuation habit."
+
+#: src/components/AttentionMechanismExplorer.tsx:767
+msgid "This head spreads attention across many earlier tokens instead of locking onto one."
+msgstr "This head spreads attention across many earlier tokens instead of locking onto one."
+
+#: src/components/AttentionMechanismExplorer.tsx:783
+msgid "This model export did not return attention tensors, so the toy heads are still available."
+msgstr "This model export did not return attention tensors, so the toy heads are still available."
+
 #: src/chapters/IntroductionChapter.tsx:32
 #~ msgid "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
 #~ msgstr "This page follows the rhythm of a <0>longform visual essay</0>: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
@@ -326,6 +514,10 @@ msgstr "These mechanisms explain why a model can sound coherent, but they also r
 #: src/chapters/IntroductionChapter.tsx:21
 #~ msgid "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
 #~ msgstr "This page follows the rhythm of a longform visual essay: a narrow reading column, quiet navigation, and short demonstrations placed exactly where the idea needs to be touched."
+
+#: src/components/AttentionMechanismExplorer.tsx:999
+msgid "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
+msgstr "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
 
 #: src/chapters/Chapter1Tokens.tsx:47
 msgid "Token reveal"
@@ -367,7 +559,7 @@ msgstr "What would change if the prompt changed slightly?"
 msgid "Which part depends on hidden context?"
 msgstr "Which part depends on hidden context?"
 
-#: src/chapters/Chapter2Embeddings.tsx:23
+#: src/chapters/Chapter2Embeddings.tsx:11
 msgid "Word Embeddings"
 msgstr "Word Embeddings"
 
@@ -375,3 +567,7 @@ msgstr "Word Embeddings"
 #: src/components/EmbeddingExplorer.tsx:304
 msgid "Words or short phrases"
 msgstr "Words or short phrases"
+
+#: src/chapters/Chapter3Attention.tsx:93
+msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
+msgstr "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
