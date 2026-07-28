@@ -1,0 +1,340 @@
+.attention-explorer {
+  display: grid;
+  gap: 1rem;
+  color: #1f2428;
+}
+
+.attention-explorer-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+}
+
+.attention-explorer h3 {
+  margin: 0;
+  color: #111416;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.attention-explorer-header p {
+  margin: 0.35rem 0 0;
+  color: #596066;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.attention-head-tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+  border: 1px solid #d8d1c6;
+  border-radius: 8px;
+  padding: 0.25rem;
+  background: #f3efe8;
+}
+
+.attention-head-tabs button {
+  min-height: 2.35rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.45rem 0.68rem;
+  background: transparent;
+  color: #4a5258;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.attention-head-tabs button:hover {
+  border-color: #c8c0b3;
+}
+
+.attention-head-tabs button[aria-selected='true'] {
+  border-color: #1d5f8f;
+  background: #e8f3f8;
+  color: #173d5f;
+}
+
+.attention-input {
+  display: grid;
+  gap: 0.45rem;
+  color: #4a5258;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.attention-input textarea {
+  width: 100%;
+  min-height: 5.25rem;
+  resize: vertical;
+  border: 1px solid #d8d1c6;
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fffdfa;
+  color: #1f2428;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.attention-input textarea:focus,
+.attention-token-button:focus-visible,
+.attention-head-tabs button:focus-visible {
+  outline: 3px solid rgba(29, 95, 143, 0.24);
+  outline-offset: 2px;
+}
+
+.attention-explorer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  color: #596066;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.attention-explorer-meta span {
+  border: 1px solid #e3ddd3;
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  background: #fbfaf7;
+}
+
+.attention-explorer-meta span:first-child {
+  border-color: #c8d7df;
+  background: #e8f3f8;
+  color: #173d5f;
+  font-weight: 800;
+}
+
+.attention-limit-note {
+  margin: 0;
+  border-left: 4px solid #b94432;
+  padding: 0.55rem 0.7rem;
+  background: #f8e6e0;
+  color: #753023;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.attention-fan-viewport {
+  overflow-x: auto;
+  border: 1px solid #d8d1c6;
+  border-radius: 8px;
+  background:
+    linear-gradient(#efe9df 1px, transparent 1px),
+    linear-gradient(90deg, #efe9df 1px, transparent 1px),
+    #fffdfa;
+  background-size: 2rem 2rem;
+}
+
+.attention-fan-canvas {
+  position: relative;
+  min-width: var(--attention-fan-width);
+  height: 21rem;
+}
+
+.attention-fan-lines {
+  position: absolute;
+  inset: 0.9rem 1rem 3.8rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 4.7rem);
+  overflow: visible;
+}
+
+.attention-query-chip,
+.attention-token-button {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.attention-query-chip {
+  top: 1rem;
+  z-index: 2;
+  display: grid;
+  min-width: 5.8rem;
+  justify-items: center;
+  border: 1px solid #b94432;
+  border-radius: 8px;
+  padding: 0.45rem 0.62rem;
+  background: #fff5e2;
+  box-shadow: 0 8px 24px rgba(185, 68, 50, 0.14);
+  text-align: center;
+}
+
+.attention-query-chip span {
+  color: #8d4b33;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.attention-query-chip strong {
+  max-width: 8rem;
+  overflow: hidden;
+  color: #111416;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-token-row {
+  position: absolute;
+  inset: auto 1rem 0.95rem;
+  height: 4.35rem;
+}
+
+.attention-token-button {
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.16rem;
+  width: 3.25rem;
+  height: 3.45rem;
+  border: 1px solid #bdc7b2;
+  border-radius: 6px;
+  padding: 0.42rem 0.28rem 0.28rem;
+  background: #f0f6eb;
+  color: #263820;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.attention-token-button:hover {
+  border-color: #2f6f66;
+}
+
+.attention-token-button[data-selected='true'] {
+  border-color: #b94432;
+  background: #f8e6e0;
+  color: #753023;
+}
+
+.attention-token-button[data-future='true'] {
+  border-style: dashed;
+  border-color: #d6d0c6;
+  background: #f4f1eb;
+  color: #8b8f92;
+}
+
+.attention-token-button span {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-token-button small {
+  color: inherit;
+  font-size: 0.66rem;
+  font-weight: 800;
+  opacity: 0.7;
+}
+
+.attention-details {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.attention-inspector,
+.attention-top-list {
+  min-width: 0;
+  border-top: 1px solid #e3ddd3;
+  padding-top: 0.75rem;
+}
+
+.attention-inspector {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.attention-detail-label {
+  color: #777c6f;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.attention-inspector strong {
+  overflow-wrap: anywhere;
+  color: #111416;
+  font-size: 1.35rem;
+}
+
+.attention-inspector span:last-child {
+  color: #596066;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.attention-top-list ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attention-top-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  border: 1px solid #e3ddd3;
+  border-radius: 6px;
+  padding: 0.43rem 0.52rem;
+  background: #fbfaf7;
+  color: #3f464b;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.attention-top-list li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-top-list li strong {
+  color: #8d4b33;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 780px) {
+  .attention-explorer-header,
+  .attention-details {
+    grid-template-columns: 1fr;
+  }
+
+  .attention-head-tabs {
+    width: 100%;
+  }
+
+  .attention-head-tabs button {
+    padding-inline: 0.45rem;
+    white-space: normal;
+  }
+
+  .attention-fan-canvas {
+    height: 19rem;
+  }
+}

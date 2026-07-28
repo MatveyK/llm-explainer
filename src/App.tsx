@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Trans } from '@lingui/react/macro'
-import { AttentionChapter } from './chapters/AttentionChapter'
+import { AttentionChapter } from './chapters/Chapter3Attention'
 import { EmbeddingsChapter } from './chapters/Chapter2Embeddings'
 import { GenerationChapter } from './chapters/GenerationChapter'
 import { IntroductionChapter } from './chapters/Chapter0Introduction'

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Trans } from '@lingui/react/macro'
+import { AttentionMechanismExplorer } from '../components/AttentionMechanismExplorer'
 import { ChapterFrame } from '../components/ChapterFrame'
 import { DemoPanel } from '../components/DemoPanel'
 
@@ -84,6 +85,18 @@ export function AttentionChapter() {
             ))}
           </div>
         </div>
+      </DemoPanel>
+
+      <DemoPanel
+        title={<Trans>Interactive attention fan</Trans>}
+        caption={
+          <Trans>
+            Write any text, choose an attention head, and inspect which earlier
+            tokens the selected query token can read.
+          </Trans>
+        }
+      >
+        <AttentionMechanismExplorer />
       </DemoPanel>
     </ChapterFrame>
   )

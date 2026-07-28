@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Transformers.js Attention Lab</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-strong: #ffffff;
+      --text: #152033;
+      --muted: #61708a;
+      --border: #dce3ef;
+      --accent: #6558e8;
+      --accent-2: #08a88a;
+      --warning: #b86b00;
+      --danger: #bd3d4b;
+      --shadow: 0 16px 44px rgba(31, 46, 77, 0.10);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1220;
+        --panel: rgba(22, 29, 47, 0.92);
+        --panel-strong: #161d2f;
+        --text: #ecf1ff;
+        --muted: #aab5cb;
+        --border: #2d3954;
+        --accent: #9a8fff;
+        --accent-2: #49d7bd;
+        --warning: #ffbd66;
+        --danger: #ff8590;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(101, 88, 232, 0.15), transparent 33rem),
+        radial-gradient(circle at 95% 10%, rgba(8, 168, 138, 0.12), transparent 30rem),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.72rem 1rem;
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform 130ms ease, opacity 130ms ease, box-shadow 130ms ease;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+    .primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #7b67f1);
+      box-shadow: 0 8px 22px rgba(101, 88, 232, 0.25);
+    }
+
+    .secondary {
+      color: var(--text);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+    }
+
+    .danger {
+      color: white;
+      background: var(--danger);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      color: var(--text);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.72rem 0.82rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    textarea { resize: vertical; min-height: 78px; }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    a { color: var(--accent); }
+
+    .shell {
+      width: min(1440px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 70px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 56px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(145deg, var(--panel), color-mix(in srgb, var(--panel) 72%, transparent));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      right: -150px;
+      top: -190px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 36%, transparent), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      border-radius: 999px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 9%, var(--panel-strong));
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 1.1rem 0 0.7rem;
+      font-size: clamp(2.15rem, 5vw, 4.7rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .lede {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+    }
+
+    .formula {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.35rem;
+    }
+
+    .formula span {
+      padding: 0.55rem 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 18px 0;
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding: 0.48rem 0.75rem;
+      border-radius: 999px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stack { display: grid; gap: 18px; }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-inner { padding: 20px; }
+
+    .sticky {
+      position: sticky;
+      top: 14px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+
+    .card h2 { font-size: 1.25rem; }
+    .card h3 { font-size: 1rem; }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .field { display: grid; gap: 0.42rem; margin-top: 1rem; }
+    .field label { font-size: 0.83rem; font-weight: 800; color: var(--muted); }
+
+    .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 0.72rem 0.82rem;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong));
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+      color: var(--muted);
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+    }
+
+    .status.success {
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--panel-strong));
+      border-color: color-mix(in srgb, var(--accent-2) 36%, var(--border));
+    }
+
+    .status.warning {
+      background: color-mix(in srgb, var(--warning) 10%, var(--panel-strong));
+      border-color: color-mix(in srgb, var(--warning) 34%, var(--border));
+    }
+
+    .status.error {
+      background: color-mix(in srgb, var(--danger) 10%, var(--panel-strong));
+      border-color: color-mix(in srgb, var(--danger) 34%, var(--border));
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .step {
+      min-height: 92px;
+      text-align: left;
+      color: var(--muted);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+    }
+
+    .step.active {
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong));
+    }
+
+    .step-number {
+      display: block;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .step strong { display: block; margin: 0.22rem 0 0.1rem; }
+
+    .token-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .token {
+      padding: 0.5rem 0.68rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .token:hover, .token.active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, var(--panel-strong));
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 18px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 0.24rem 0.5rem;
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+      background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong));
+      font-size: 0.75rem;
+      font-weight: 850;
+    }
+
+    .heatmap-scroll {
+      overflow: auto;
+      padding: 0 0 8px;
+    }
+
+    .heatmap {
+      display: grid;
+      align-items: stretch;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .heatmap .axis, .heatmap .corner, .heatmap .cell {
+      min-width: 48px;
+      min-height: 48px;
+      border-right: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+    }
+
+    .heatmap .axis {
+      position: sticky;
+      z-index: 2;
+      max-width: 90px;
+      padding: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--panel-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .heatmap .top { top: 0; }
+    .heatmap .left { left: 0; }
+    .heatmap .corner { position: sticky; left: 0; top: 0; z-index: 4; background: var(--panel-strong); }
+
+    .heatmap .cell {
+      position: relative;
+      color: white;
+      font-weight: 800;
+      cursor: crosshair;
+      text-shadow: 0 1px 2px rgba(0,0,0,.35);
+    }
+
+    .heatmap .cell.selected {
+      outline: 3px solid var(--text);
+      outline-offset: -3px;
+      z-index: 1;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .legend-gradient {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(101,88,232,.04), rgba(101,88,232,1));
+      border: 1px solid var(--border);
+    }
+
+    .bars { display: grid; gap: 8px; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(58px, 90px) minmax(80px, 1fr) 56px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .bar-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .bar-track {
+      height: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--border) 70%, transparent);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 220ms ease;
+    }
+
+    .flow-wrap {
+      overflow: auto;
+      min-height: 260px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background:
+        linear-gradient(color-mix(in srgb, var(--border) 24%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--border) 24%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    #flowSvg {
+      width: 100%;
+      min-width: 680px;
+      height: 280px;
+      display: block;
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .matrix-tab {
+      padding: 0.45rem 0.72rem;
+      color: var(--muted);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+    }
+
+    .matrix-tab.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong));
+    }
+
+    .table-scroll { overflow: auto; max-height: 360px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    th, td {
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      text-align: left;
+      background: var(--panel-strong);
+    }
+
+    th {
+      color: var(--muted);
+      background: color-mix(in srgb, var(--border) 24%, var(--panel-strong));
+    }
+
+    .explain {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .explain article {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel-strong);
+    }
+
+    .explain p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .code {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      border-radius: 14px;
+      color: #dfe8ff;
+      background: #101728;
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel-strong);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 0.9rem 1rem;
+      font-weight: 800;
+    }
+
+    details > div { padding: 0 1rem 1rem; }
+
+    .footer {
+      margin-top: 22px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 90ms ease, transform 90ms ease;
+      max-width: 270px;
+      padding: 0.55rem 0.68rem;
+      border-radius: 10px;
+      color: var(--text);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 0.78rem;
+    }
+
+    .tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1050px) {
+      .grid { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .viz-grid { grid-template-columns: 1fr; }
+      .steps, .explain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 18px, 1440px); padding-top: 10px; }
+      .hero { border-radius: 20px; }
+      .two, .steps, .explain { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 70px 1fr 45px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <span class="eyebrow">Interactive browser demo</span>
+      <h1>Transformers.js Attention Lab</h1>
+      <p class="lede">
+        Follow a sentence through embeddings, query/key/value projections, scaled dot-product scores,
+        softmax attention and weighted value mixing. The teaching mode always works locally; the model
+        probe optionally loads Transformers.js and checks whether a real ONNX graph exports attention tensors.
+      </p>
+      <div class="formula" aria-label="Attention formula">
+        <span>Q = XW<sub>Q</sub></span>
+        <span>K = XW<sub>K</sub></span>
+        <span>V = XW<sub>V</sub></span>
+        <span>S = QKᵀ / √d<sub>k</sub></span>
+        <span>A = softmax(S)</span>
+        <span>Y = AV</span>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Page sections">
+      <a href="#lab">Teaching lab</a>
+      <a href="#matrices">Matrices</a>
+      <a href="#probe">Transformers.js probe</a>
+      <a href="#notes">Interpretation notes</a>
+    </nav>
+
+    <main id="lab" class="grid">
+      <aside class="stack sticky">
+        <section class="card">
+          <div class="card-inner">
+            <h2>1. Configure the example</h2>
+            <p class="subtle">The toy model is deterministic: the same text and seed produce the same matrices.</p>
+
+            <div class="field">
+              <label for="sentence">Sentence</label>
+              <textarea id="sentence">The animal did not cross the road because it was tired.</textarea>
+            </div>
+
+            <div class="button-row">
+              <button id="applyText" class="primary">Recompute attention</button>
+              <button id="exampleText" class="secondary">Load example</button>
+            </div>
+
+            <div class="field">
+              <label for="tokenizerMode">Tokenisation</label>
+              <select id="tokenizerMode">
+                <option value="simple">Built-in teaching tokenizer</option>
+                <option value="transformers">Transformers.js AutoTokenizer</option>
+              </select>
+            </div>
+
+            <div id="tokenizerModelWrap" class="field" hidden>
+              <label for="tokenizerModel">Tokenizer model ID</label>
+              <input id="tokenizerModel" value="Xenova/bert-base-uncased" />
+              <button id="loadTokenizer" class="secondary">Load Transformers.js tokenizer</button>
+            </div>
+
+            <div class="two">
+              <div class="field">
+                <label for="heads">Heads</label>
+                <select id="heads">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="head">View head</label>
+                <select id="head"></select>
+              </div>
+            </div>
+
+            <div class="two">
+              <div class="field">
+                <label for="seed">Seed</label>
+                <input id="seed" type="number" value="42" min="1" max="999999" />
+              </div>
+              <div class="field">
+                <label for="temperature">Softmax temperature</label>
+                <input id="temperature" type="number" value="1" min="0.15" max="3" step="0.05" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="queryToken">Focused query token</label>
+              <select id="queryToken"></select>
+            </div>
+
+            <div id="tokenizerStatus" class="status">
+              Teaching mode uses a small local tokenizer and synthetic learned projections.
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <h2>What is “learned” here?</h2>
+            <p class="subtle">
+              In teaching mode, embeddings and W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub> are seeded synthetic
+              matrices. They illustrate the exact computation, but are not parameters from a pretrained language model.
+            </p>
+          </div>
+        </section>
+      </aside>
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-inner">
+            <div class="panel-title">
+              <div>
+                <h2>2. Walk through the mechanism</h2>
+                <p id="stepDescription" class="subtle">Input tokens become vectors containing token and position information.</p>
+              </div>
+              <span id="shapeBadge" class="badge">X: tokens × 8</span>
+            </div>
+            <div id="steps" class="steps">
+              <button class="step active" data-step="0"><span class="step-number">Step 1</span><strong>Embeddings</strong><small>X</small></button>
+              <button class="step" data-step="1"><span class="step-number">Step 2</span><strong>Project</strong><small>Q, K, V</small></button>
+              <button class="step" data-step="2"><span class="step-number">Step 3</span><strong>Compare</strong><small>QKᵀ / √dₖ</small></button>
+              <button class="step" data-step="3"><span class="step-number">Step 4</span><strong>Normalise</strong><small>softmax</small></button>
+              <button class="step" data-step="4"><span class="step-number">Step 5</span><strong>Mix values</strong><small>AV</small></button>
+            </div>
+            <div id="tokenStrip" class="token-strip" aria-label="Tokens"></div>
+          </div>
+        </section>
+
+        <section class="viz-grid">
+          <article class="card">
+            <div class="card-inner">
+              <div class="panel-title">
+                <div>
+                  <h2 id="heatmapTitle">Attention weights</h2>
+                  <p id="heatmapSubtitle" class="subtle">Each row sums to 1. Rows are queries; columns are keys.</p>
+                </div>
+                <span id="headBadge" class="badge">Head 1</span>
+              </div>
+              <div class="heatmap-scroll">
+                <div id="heatmap" class="heatmap" role="grid" aria-label="Attention heatmap"></div>
+              </div>
+              <div class="legend">
+                <span>0</span>
+                <div class="legend-gradient"></div>
+                <span>strong</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-inner">
+              <div class="panel-title">
+                <div>
+                  <h2>Focused query</h2>
+                  <p id="focusSummary" class="subtle"></p>
+                </div>
+              </div>
+              <div id="bars" class="bars"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <div class="panel-title">
+              <div>
+                <h2>3. Trace one token’s information flow</h2>
+                <p class="subtle">Line thickness and opacity correspond to the selected query’s attention weights.</p>
+              </div>
+            </div>
+            <div class="flow-wrap">
+              <svg id="flowSvg" viewBox="0 0 1000 280" role="img" aria-label="Attention flow diagram"></svg>
+            </div>
+          </div>
+        </section>
+
+        <section id="matrices" class="card">
+          <div class="card-inner">
+            <div class="panel-title">
+              <div>
+                <h2>4. Inspect the numbers</h2>
+                <p id="matrixDescription" class="subtle">The embedding matrix X.</p>
+              </div>
+            </div>
+            <div id="matrixTabs" class="matrix-tabs">
+              <button class="matrix-tab active" data-matrix="X">X</button>
+              <button class="matrix-tab" data-matrix="Q">Q</button>
+              <button class="matrix-tab" data-matrix="K">K</button>
+              <button class="matrix-tab" data-matrix="V">V</button>
+              <button class="matrix-tab" data-matrix="scores">Scores</button>
+              <button class="matrix-tab" data-matrix="attention">Attention</button>
+              <button class="matrix-tab" data-matrix="output">Output</button>
+            </div>
+            <div class="table-scroll">
+              <table id="matrixTable"></table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <h2>5. The same pipeline in plain language</h2>
+            <div class="explain" style="margin-top:12px">
+              <article><h3>Embed</h3><p>Turn each token into a numeric vector and add position information.</p></article>
+              <article><h3>Ask</h3><p>A query vector represents what the current token is looking for.</p></article>
+              <article><h3>Advertise</h3><p>A key vector represents what each possible source token offers.</p></article>
+              <article><h3>Choose</h3><p>Dot products and softmax turn compatibility scores into probabilities.</p></article>
+              <article><h3>Collect</h3><p>The probabilities mix value vectors into a new contextual representation.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section id="probe" class="card">
+          <div class="card-inner">
+            <div class="panel-title">
+              <div>
+                <h2>6. Probe a real Transformers.js model</h2>
+                <p class="subtle">
+                  This optional experiment downloads an ONNX model in your browser. It lists the returned output keys
+                  and visualises the first compatible attention tensor it finds.
+                </p>
+              </div>
+              <span class="badge">Network required</span>
+            </div>
+
+            <div class="two">
+              <div class="field">
+                <label for="probeModel">Model ID</label>
+                <input id="probeModel" value="Xenova/distilbert-base-uncased" />
+              </div>
+              <div class="field">
+                <label for="probeDevice">Device</label>
+                <select id="probeDevice">
+                  <option value="wasm">WASM — widest support</option>
+                  <option value="webgpu">WebGPU — faster when available</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="probeText">Probe text</label>
+              <input id="probeText" value="The animal did not cross the road because it was tired." />
+            </div>
+
+            <div class="button-row">
+              <button id="runProbe" class="primary">Load model and inspect outputs</button>
+              <button id="clearProbe" class="secondary">Clear probe</button>
+            </div>
+
+            <div id="probeStatus" class="status">
+              No model loaded. Many standard exports return hidden states or logits but not attention matrices.
+            </div>
+
+            <div id="probeResult" hidden style="margin-top:14px">
+              <h3>Returned output keys</h3>
+              <pre id="probeKeys" class="code"></pre>
+              <div id="realAttentionWrap" hidden style="margin-top:14px">
+                <h3>Detected real attention tensor</h3>
+                <p id="realAttentionMeta" class="subtle"></p>
+                <div class="heatmap-scroll">
+                  <div id="realHeatmap" class="heatmap" role="grid" aria-label="Model attention heatmap"></div>
+                </div>
+              </div>
+            </div>
+
+            <details style="margin-top:14px">
+              <summary>Why a model may have no <code>attentions</code> output</summary>
+              <div class="subtle">
+                Transformers.js executes exported model graphs. An export often exposes only task outputs such as
+                logits or last hidden states. To display real attention weights, the graph itself must retain and
+                expose those tensors as outputs. Setting a JavaScript flag cannot recover tensors that the ONNX
+                export discarded.
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <h2>Minimal Transformers.js pattern</h2>
+            <pre class="code"><code>import { AutoTokenizer, AutoModel } from
+  "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+const tokenizer = await AutoTokenizer.from_pretrained(modelId);
+const model = await AutoModel.from_pretrained(modelId, { device: "wasm" });
+
+const inputs = await tokenizer(text);
+const outputs = await model(inputs);
+
+console.log(Object.keys(outputs));
+console.log(outputs.attentions); // only when exported by the model graph</code></pre>
+          </div>
+        </section>
+
+        <section id="notes" class="card">
+          <div class="card-inner">
+            <h2>Interpret attention carefully</h2>
+            <p class="subtle">
+              A weight tells you how one head mixes value vectors for one query at one layer. It is useful for
+              inspecting behaviour, but it is not automatically a complete causal explanation of a model prediction.
+              Residual connections, feed-forward layers, other heads and later layers also transform information.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Teaching mode runs without a server. For the model probe, serve this file over HTTP—for example:
+      <code>python -m http.server 8000</code>—then open <code>http://localhost:8000/</code>.
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="status"></div>
+
+  <script type="module">
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+    const D_MODEL = 8;
+    const D_HEAD = 4;
+    const MAX_TOKENS = 18;
+
+    const state = {
+      tokens: [],
+      activeStep: 3,
+      activeMatrix: "X",
+      heads: [],
+      selectedHead: 0,
+      selectedQuery: 0,
+      tokenizer: null,
+      transformers: null,
+      usingTransformersTokenizer: false,
+    };
+
+    const stepCopy = [
+      {
+        description: "Input tokens become vectors containing token identity and position information.",
+        badge: () => `X: ${state.tokens.length} × ${D_MODEL}`,
+        matrix: "X",
+        title: "Embedding similarity preview",
+        subtitle: "A row-normalised similarity view helps show the structure before attention projections."
+      },
+      {
+        description: "Each head applies separate learned projections to form query, key and value vectors.",
+        badge: () => `Q, K, V: ${state.tokens.length} × ${D_HEAD}`,
+        matrix: "Q",
+        title: "Projected query/key similarity",
+        subtitle: "Rows are projected queries; columns are projected keys."
+      },
+      {
+        description: "Queries are compared with every key using scaled dot products.",
+        badge: () => `Scores: ${state.tokens.length} × ${state.tokens.length}`,
+        matrix: "scores",
+        title: "Scaled dot-product scores",
+        subtitle: "Scores are unnormalised and may be negative."
+      },
+      {
+        description: "Row-wise softmax converts scores into non-negative attention weights that sum to 1.",
+        badge: () => `A: ${state.tokens.length} × ${state.tokens.length}`,
+        matrix: "attention",
+        title: "Attention weights",
+        subtitle: "Each row sums to 1. Rows are queries; columns are keys."
+      },
+      {
+        description: "Attention weights mix the value vectors, creating a contextual output for every token.",
+        badge: () => `Y: ${state.tokens.length} × ${D_HEAD}`,
+        matrix: "output",
+        title: "Output-vector similarity",
+        subtitle: "A similarity view of contextual outputs after weighted value mixing."
+      }
+    ];
+
+    function hashString(text) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      return function () {
+        let t = seed += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function gaussian(rand) {
+      const u = Math.max(rand(), 1e-12);
+      const v = Math.max(rand(), 1e-12);
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function matrix(rows, cols, fn) {
+      return Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols }, (_, c) => fn(r, c))
+      );
+    }
+
+    function transpose(a) {
+      return a[0].map((_, c) => a.map(row => row[c]));
+    }
+
+    function matmul(a, b) {
+      const bt = transpose(b);
+      return a.map(row => bt.map(col => row.reduce((sum, value, i) => sum + value * col[i], 0)));
+    }
+
+    function rowSoftmax(a, temperature = 1) {
+      return a.map(row => {
+        const scaled = row.map(x => x / temperature);
+        const max = Math.max(...scaled);
+        const exps = scaled.map(x => Math.exp(x - max));
+        const sum = exps.reduce((acc, value) => acc + value, 0);
+        return exps.map(x => x / sum);
+      });
+    }
+
+    function cosine(a, b) {
+      const dot = a.reduce((sum, value, i) => sum + value * b[i], 0);
+      const na = Math.sqrt(a.reduce((sum, value) => sum + value * value, 0));
+      const nb = Math.sqrt(b.reduce((sum, value) => sum + value * value, 0));
+      return dot / Math.max(na * nb, 1e-9);
+    }
+
+    function similarityMatrix(a) {
+      const sims = a.map(rowA => a.map(rowB => cosine(rowA, rowB)));
+      return sims.map(row => {
+        const min = Math.min(...row);
+        const shifted = row.map(value => value - min + 0.001);
+        const sum = shifted.reduce((acc, value) => acc + value, 0);
+        return shifted.map(value => value / sum);
+      });
+    }
+
+    function simpleTokenize(text) {
+      return text
+        .trim()
+        .match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿ0-9]+)?|[^\sA-Za-zÀ-ÖØ-öø-ÿ0-9]/g)
+        ?.slice(0, MAX_TOKENS) ?? [];
+    }
+
+    function cleanModelTokens(tokens) {
+      return tokens
+        .filter(token => token !== null && token !== undefined)
+        .map(token => String(token))
+        .slice(0, MAX_TOKENS);
+    }
+
+    function makeEmbeddings(tokens, seed) {
+      return tokens.map((token, position) => {
+        const rand = mulberry32((seed ^ hashString(token) ^ Math.imul(position + 1, 2654435761)) >>> 0);
+        return Array.from({ length: D_MODEL }, (_, d) => {
+          const tokenFeature = gaussian(rand) * 0.55;
+          const angle = position / Math.pow(10000, (2 * Math.floor(d / 2)) / D_MODEL);
+          const positionFeature = d % 2 === 0 ? Math.sin(angle) : Math.cos(angle);
+          return tokenFeature + positionFeature * 0.35;
+        });
+      });
+    }
+
+    function makeProjection(seed, headIndex, offset) {
+      const rand = mulberry32((seed + headIndex * 1009 + offset * 9176) >>> 0);
+      const scale = 1 / Math.sqrt(D_MODEL);
+      return matrix(D_MODEL, D_HEAD, () => gaussian(rand) * scale);
+    }
+
+    function computeHead(X, seed, headIndex, temperature) {
+      const Wq = makeProjection(seed, headIndex, 1);
+      const Wk = makeProjection(seed, headIndex, 2);
+      const Wv = makeProjection(seed, headIndex, 3);
+      const Q = matmul(X, Wq);
+      const K = matmul(X, Wk);
+      const V = matmul(X, Wv);
+      const scores = matmul(Q, transpose(K)).map(row => row.map(value => value / Math.sqrt(D_HEAD)));
+      const attention = rowSoftmax(scores, temperature);
+      const output = matmul(attention, V);
+      return { Wq, Wk, Wv, Q, K, V, scores, attention, output };
+    }
+
+    async function importTransformers() {
+      if (state.transformers) return state.transformers;
+      const status = $("#tokenizerStatus");
+      status.className = "status";
+      status.textContent = "Loading the Transformers.js module from jsDelivr…";
+      state.transformers = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+      return state.transformers;
+    }
+
+    async function tokenizeCurrentText() {
+      const text = $("#sentence").value;
+      if ($("#tokenizerMode").value === "transformers" && state.tokenizer) {
+        const encoded = await state.tokenizer(text);
+        const idsTensor = encoded.input_ids;
+        const ids = Array.from(idsTensor.data ?? idsTensor);
+        const tokens = ids.map(id => state.tokenizer.decode([Number(id)], { skip_special_tokens: false }));
+        state.usingTransformersTokenizer = true;
+        return cleanModelTokens(tokens);
+      }
+      state.usingTransformersTokenizer = false;
+      return simpleTokenize(text);
+    }
+
+    async function recompute() {
+      let tokens;
+      try {
+        tokens = await tokenizeCurrentText();
+      } catch (error) {
+        setStatus($("#tokenizerStatus"), `Tokenizer error: ${error.message}`, "error");
+        tokens = simpleTokenize($("#sentence").value);
+        state.usingTransformersTokenizer = false;
+      }
+
+      if (!tokens.length) tokens = ["attention"];
+      state.tokens = tokens;
+
+      const seed = Number($("#seed").value) || 42;
+      const headCount = Number($("#heads").value) || 2;
+      const temperature = Math.max(0.15, Number($("#temperature").value) || 1);
+      const X = makeEmbeddings(tokens, seed);
+      state.X = X;
+      state.heads = Array.from({ length: headCount }, (_, i) => computeHead(X, seed, i, temperature));
+      state.selectedHead = Math.min(state.selectedHead, headCount - 1);
+      state.selectedQuery = Math.min(state.selectedQuery, tokens.length - 1);
+
+      populateHeadSelect();
+      populateQuerySelect();
+      renderTokenStrip();
+      renderAll();
+    }
+
+    function populateHeadSelect() {
+      const select = $("#head");
+      select.innerHTML = state.heads.map((_, i) => `<option value="${i}">Head ${i + 1}</option>`).join("");
+      select.value = String(state.selectedHead);
+    }
+
+    function populateQuerySelect() {
+      const select = $("#queryToken");
+      select.innerHTML = state.tokens.map((token, i) =>
+        `<option value="${i}">${i}: ${escapeHtml(token)}</option>`
+      ).join("");
+      select.value = String(state.selectedQuery);
+    }
+
+    function renderTokenStrip() {
+      $("#tokenStrip").innerHTML = state.tokens.map((token, i) =>
+        `<span class="token ${i === state.selectedQuery ? "active" : ""}" data-token-index="${i}" title="Focus query token ${i}">${escapeHtml(token)}</span>`
+      ).join("");
+      $$("#tokenStrip .token").forEach(el => {
+        el.addEventListener("click", () => {
+          state.selectedQuery = Number(el.dataset.tokenIndex);
+          $("#queryToken").value = String(state.selectedQuery);
+          renderAll();
+        });
+      });
+    }
+
+    function stepMatrix() {
+      const h = state.heads[state.selectedHead];
+      switch (state.activeStep) {
+        case 0: return similarityMatrix(state.X);
+        case 1: return rowSoftmax(matmul(h.Q, transpose(h.K)));
+        case 2: return normaliseSignedForDisplay(h.scores);
+        case 3: return h.attention;
+        case 4: return similarityMatrix(h.output);
+        default: return h.attention;
+      }
+    }
+
+    function normaliseSignedForDisplay(a) {
+      const flat = a.flat();
+      const min = Math.min(...flat);
+      const max = Math.max(...flat);
+      const range = Math.max(max - min, 1e-9);
+      return a.map(row => row.map(value => (value - min) / range));
+    }
+
+    function renderAll() {
+      renderStep();
+      renderHeatmap($("#heatmap"), state.tokens, stepMatrix(), {
+        selectedRow: state.selectedQuery,
+        rawMatrix: state.activeStep === 2 ? state.heads[state.selectedHead].scores : null
+      });
+      renderBars();
+      renderFlow();
+      renderMatrix();
+      $("#headBadge").textContent = `Head ${state.selectedHead + 1} of ${state.heads.length}`;
+      renderTokenStrip();
+    }
+
+    function renderStep() {
+      const copy = stepCopy[state.activeStep];
+      $("#stepDescription").textContent = copy.description;
+      $("#shapeBadge").textContent = copy.badge();
+      $("#heatmapTitle").textContent = copy.title;
+      $("#heatmapSubtitle").textContent = copy.subtitle;
+      $$(".step").forEach((el, i) => el.classList.toggle("active", i === state.activeStep));
+    }
+
+    function heatColour(value) {
+      const clamped = Math.max(0, Math.min(1, value));
+      const hue = 252 - clamped * 82;
+      const saturation = 72 + clamped * 12;
+      const lightness = 96 - clamped * 48;
+      return `hsl(${hue} ${saturation}% ${lightness}%)`;
+    }
+
+    function renderHeatmap(container, tokens, displayMatrix, options = {}) {
+      const n = tokens.length;
+      container.style.gridTemplateColumns = `minmax(66px, 88px) repeat(${n}, minmax(48px, 1fr))`;
+      const parts = [`<div class="corner">Q ↓ / K →</div>`];
+
+      for (const token of tokens) {
+        parts.push(`<div class="axis top" title="${escapeHtml(token)}">${escapeHtml(shortToken(token))}</div>`);
+      }
+
+      for (let r = 0; r < n; r++) {
+        parts.push(`<div class="axis left" title="${escapeHtml(tokens[r])}">${escapeHtml(shortToken(tokens[r]))}</div>`);
+        for (let c = 0; c < n; c++) {
+          const displayValue = displayMatrix[r]?.[c] ?? 0;
+          const rawValue = options.rawMatrix?.[r]?.[c] ?? displayValue;
+          const selected = options.selectedRow === r ? "selected" : "";
+          parts.push(
+            `<div class="cell ${selected}" data-row="${r}" data-col="${c}" ` +
+            `style="background:${heatColour(displayValue)}" ` +
+            `aria-label="${escapeHtml(tokens[r])} attends to ${escapeHtml(tokens[c])}: ${rawValue.toFixed(4)}">` +
+            `${rawValue.toFixed(rawValue >= 0 && rawValue <= 1 ? 2 : 1)}</div>`
+          );
+        }
+      }
+
+      container.innerHTML = parts.join("");
+      container.querySelectorAll(".cell").forEach(cell => {
+        cell.addEventListener("mouseenter", event => {
+          const r = Number(cell.dataset.row);
+          const c = Number(cell.dataset.col);
+          const value = options.rawMatrix?.[r]?.[c] ?? displayMatrix[r]?.[c] ?? 0;
+          showTooltip(
+            event,
+            `<strong>Query:</strong> ${escapeHtml(tokens[r])}<br>` +
+            `<strong>Key:</strong> ${escapeHtml(tokens[c])}<br>` +
+            `<strong>Value:</strong> ${value.toFixed(6)}`
+          );
+        });
+        cell.addEventListener("mousemove", moveTooltip);
+        cell.addEventListener("mouseleave", hideTooltip);
+        cell.addEventListener("click", () => {
+          if (container === $("#heatmap")) {
+            state.selectedQuery = Number(cell.dataset.row);
+            $("#queryToken").value = String(state.selectedQuery);
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderBars() {
+      const weights = state.heads[state.selectedHead].attention[state.selectedQuery];
+      const query = state.tokens[state.selectedQuery];
+      $("#focusSummary").textContent = `How “${query}” distributes one head’s attention across keys.`;
+      $("#bars").innerHTML = weights.map((value, i) => `
+        <div class="bar-row" title="${escapeHtml(state.tokens[i])}: ${value.toFixed(6)}">
+          <div class="bar-label">${escapeHtml(state.tokens[i])}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(value * 100, 0.4)}%"></div></div>
+          <div class="mono">${(value * 100).toFixed(1)}%</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFlow() {
+      const svg = $("#flowSvg");
+      const tokens = state.tokens;
+      const weights = state.heads[state.selectedHead].attention[state.selectedQuery];
+      const width = 1000;
+      const topY = 56;
+      const bottomY = 224;
+      const left = 65;
+      const right = width - 65;
+      const span = tokens.length > 1 ? (right - left) / (tokens.length - 1) : 0;
+      const qx = tokens.length > 1 ? left + state.selectedQuery * span : width / 2;
+
+      const paths = weights.map((weight, i) => {
+        const tx = tokens.length > 1 ? left + i * span : width / 2;
+        const controlY = 140;
+        const opacity = 0.12 + weight * 0.88;
+        const strokeWidth = 1 + weight * 16;
+        return `<path d="M ${qx} ${topY + 18} C ${qx} ${controlY}, ${tx} ${controlY}, ${tx} ${bottomY - 18}"
+          fill="none" stroke="var(--accent)" stroke-opacity="${opacity}" stroke-width="${strokeWidth}"
+          stroke-linecap="round"><title>${escapeHtml(tokens[state.selectedQuery])} → ${escapeHtml(tokens[i])}: ${weight.toFixed(6)}</title></path>`;
+      }).join("");
+
+      const topToken = nodeSvg(qx, topY, tokens[state.selectedQuery], true);
+      const bottomTokens = tokens.map((token, i) => {
+        const x = tokens.length > 1 ? left + i * span : width / 2;
+        return nodeSvg(x, bottomY, token, i === state.selectedQuery);
+      }).join("");
+
+      svg.innerHTML = `
+        <text x="22" y="24" fill="var(--muted)" font-size="13" font-weight="700">QUERY</text>
+        <text x="22" y="270" fill="var(--muted)" font-size="13" font-weight="700">KEYS / VALUES</text>
+        ${paths}
+        ${topToken}
+        ${bottomTokens}
+      `;
+    }
+
+    function nodeSvg(x, y, token, active) {
+      const label = shortToken(token, 10);
+      const w = Math.max(58, Math.min(108, 18 + label.length * 8));
+      const fill = active ? "var(--accent)" : "var(--panel-strong)";
+      const stroke = active ? "var(--accent)" : "var(--border)";
+      const text = active ? "white" : "var(--text)";
+      return `
+        <g>
+          <rect x="${x - w / 2}" y="${y - 18}" width="${w}" height="36" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5"></rect>
+          <text x="${x}" y="${y + 4}" text-anchor="middle" fill="${text}" font-size="12" font-family="ui-monospace, monospace">${escapeHtml(label)}</text>
+        </g>`;
+    }
+
+    function matrixByName(name) {
+      const h = state.heads[state.selectedHead];
+      const map = {
+        X: state.X,
+        Q: h.Q,
+        K: h.K,
+        V: h.V,
+        scores: h.scores,
+        attention: h.attention,
+        output: h.output,
+      };
+      return map[name];
+    }
+
+    function renderMatrix() {
+      const matrixData = matrixByName(state.activeMatrix);
+      const descriptions = {
+        X: "Embedding matrix X: one row per token, with token and position features.",
+        Q: "Query matrix Q = XWQ for the selected head.",
+        K: "Key matrix K = XWK for the selected head.",
+        V: "Value matrix V = XWV for the selected head.",
+        scores: "Scaled compatibility scores QKᵀ / √dk before softmax.",
+        attention: "Attention probabilities after row-wise softmax; each row sums to 1.",
+        output: "Contextual output Y = AV for the selected head."
+      };
+      $("#matrixDescription").textContent = descriptions[state.activeMatrix];
+      $$(".matrix-tab").forEach(el => el.classList.toggle("active", el.dataset.matrix === state.activeMatrix));
+
+      const cols = matrixData[0]?.length ?? 0;
+      const headerLabels = ["scores", "attention"].includes(state.activeMatrix)
+        ? state.tokens.map(shortToken)
+        : Array.from({ length: cols }, (_, i) => `d${i}`);
+
+      let html = `<thead><tr><th>token</th>${headerLabels.map(x => `<th>${escapeHtml(x)}</th>`).join("")}</tr></thead><tbody>`;
+      matrixData.forEach((row, r) => {
+        html += `<tr><td>${r}: ${escapeHtml(shortToken(state.tokens[r]))}</td>`;
+        html += row.map(value => `<td>${Number(value).toFixed(4)}</td>`).join("");
+        html += "</tr>";
+      });
+      html += "</tbody>";
+      $("#matrixTable").innerHTML = html;
+    }
+
+    function shortToken(token, max = 8) {
+      const normal = String(token).replace(/\s/g, "␠");
+      return normal.length > max ? `${normal.slice(0, max - 1)}…` : normal;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showTooltip(event, html) {
+      const tooltip = $("#tooltip");
+      tooltip.innerHTML = html;
+      tooltip.classList.add("visible");
+      moveTooltip(event);
+    }
+
+    function moveTooltip(event) {
+      const tooltip = $("#tooltip");
+      const pad = 14;
+      const width = tooltip.offsetWidth || 220;
+      const height = tooltip.offsetHeight || 80;
+      const x = Math.min(event.clientX + pad, window.innerWidth - width - pad);
+      const y = Math.min(event.clientY + pad, window.innerHeight - height - pad);
+      tooltip.style.left = `${Math.max(pad, x)}px`;
+      tooltip.style.top = `${Math.max(pad, y)}px`;
+    }
+
+    function hideTooltip() {
+      $("#tooltip").classList.remove("visible");
+    }
+
+    function setStatus(element, message, type = "") {
+      element.className = `status ${type}`.trim();
+      element.textContent = message;
+    }
+
+    function tensorSummary(value) {
+      if (value?.dims && value?.data) return `Tensor dims=[${value.dims.join(", ")}], type=${value.type ?? "unknown"}`;
+      if (Array.isArray(value)) return `Array(${value.length})`;
+      if (value && typeof value === "object") return value.constructor?.name ?? "Object";
+      return typeof value;
+    }
+
+    function findAttentionCandidate(outputs) {
+      const direct = outputs.attentions;
+      if (direct) {
+        if (Array.isArray(direct)) {
+          const candidate = direct.find(item => item?.dims && item?.data);
+          if (candidate) return { key: "attentions[]", tensor: candidate };
+        }
+        if (direct?.dims && direct?.data) return { key: "attentions", tensor: direct };
+      }
+
+      for (const [key, value] of Object.entries(outputs)) {
+        if (!/att(?:ention)?/i.test(key)) continue;
+        if (value?.dims && value?.data) return { key, tensor: value };
+        if (Array.isArray(value)) {
+          const candidate = value.find(item => item?.dims && item?.data);
+          if (candidate) return { key: `${key}[]`, tensor: candidate };
+        }
+      }
+      return null;
+    }
+
+    function tensorToAttentionMatrix(tensor) {
+      const dims = tensor.dims.map(Number);
+      const data = Array.from(tensor.data, Number);
+
+      // Common shapes:
+      // [batch, heads, query, key]
+      // [heads, query, key]
+      // [query, key]
+      let heads = 1;
+      let query = 0;
+      let key = 0;
+      let offset = 0;
+
+      if (dims.length === 4) {
+        [, heads, query, key] = dims;
+        offset = 0; // batch 0, head 0
+      } else if (dims.length === 3) {
+        [heads, query, key] = dims;
+        offset = 0; // head 0
+      } else if (dims.length === 2) {
+        [query, key] = dims;
+      } else {
+        throw new Error(`Unsupported attention rank ${dims.length}; expected 2–4 dimensions.`);
+      }
+
+      if (query > 128 || key > 128) {
+        throw new Error(`Attention matrix is ${query}×${key}; this demo limits rendering to 128×128.`);
+      }
+
+      const result = [];
+      for (let r = 0; r < query; r++) {
+        const row = [];
+        for (let c = 0; c < key; c++) {
+          row.push(data[offset + r * key + c]);
+        }
+        result.push(row);
+      }
+      return { matrix: result, dims, heads, query, key };
+    }
+
+    async function runModelProbe() {
+      const button = $("#runProbe");
+      const status = $("#probeStatus");
+      button.disabled = true;
+      $("#probeResult").hidden = true;
+      $("#realAttentionWrap").hidden = true;
+
+      try {
+        const modelId = $("#probeModel").value.trim();
+        const text = $("#probeText").value;
+        const requestedDevice = $("#probeDevice").value;
+        if (!modelId) throw new Error("Enter a model ID.");
+
+        if (requestedDevice === "webgpu" && !navigator.gpu) {
+          throw new Error("WebGPU is not available in this browser. Select WASM.");
+        }
+
+        setStatus(status, `Loading Transformers.js, tokenizer and model “${modelId}”…`);
+        const { AutoTokenizer, AutoModel } = await importTransformers();
+        const tokenizer = await AutoTokenizer.from_pretrained(modelId, {
+          progress_callback: progress => {
+            if (progress?.status === "progress" && Number.isFinite(progress.progress)) {
+              setStatus(status, `Downloading ${progress.file ?? "model data"}: ${Math.round(progress.progress)}%`);
+            }
+          }
+        });
+        const model = await AutoModel.from_pretrained(modelId, {
+          device: requestedDevice,
+          progress_callback: progress => {
+            if (progress?.status === "progress" && Number.isFinite(progress.progress)) {
+              setStatus(status, `Downloading ${progress.file ?? "model data"}: ${Math.round(progress.progress)}%`);
+            }
+          }
+        });
+
+        setStatus(status, "Running browser inference…");
+        const inputs = await tokenizer(text);
+        const outputs = await model(inputs);
+        const keys = Object.keys(outputs);
+        $("#probeResult").hidden = false;
+        $("#probeKeys").textContent = keys.length
+          ? keys.map(key => `${key}: ${tensorSummary(outputs[key])}`).join("\n")
+          : "(No enumerable output keys)";
+
+        const found = findAttentionCandidate(outputs);
+        if (!found) {
+          setStatus(
+            status,
+            `Inference succeeded, but no exported attention tensor was found. Returned keys: ${keys.join(", ") || "none"}.`,
+            "warning"
+          );
+          return;
+        }
+
+        const parsed = tensorToAttentionMatrix(found.tensor);
+        const tokenIds = Array.from(inputs.input_ids?.data ?? inputs.input_ids ?? []);
+        let tokens = tokenIds.map(id => tokenizer.decode([Number(id)], { skip_special_tokens: false }));
+        if (!tokens.length) tokens = Array.from({ length: parsed.key }, (_, i) => `t${i}`);
+        tokens = tokens.slice(0, parsed.key);
+        while (tokens.length < parsed.key) tokens.push(`t${tokens.length}`);
+
+        const display = normaliseAttentionRows(parsed.matrix);
+        renderHeatmap($("#realHeatmap"), tokens, display);
+        $("#realAttentionMeta").textContent =
+          `${found.key}; original dimensions [${parsed.dims.join(", ")}]. Displaying batch 0, head 0.`;
+        $("#realAttentionWrap").hidden = false;
+        setStatus(status, "Inference succeeded and an exported attention tensor was detected.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus($("#probeStatus"), `Model probe failed: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function normaliseAttentionRows(matrixData) {
+      return matrixData.map(row => {
+        const clean = row.map(value => Number.isFinite(value) ? value : 0);
+        const nonNegative = clean.every(value => value >= 0);
+        const sum = clean.reduce((acc, value) => acc + value, 0);
+        if (nonNegative && sum > 0) return clean.map(value => value / sum);
+        return rowSoftmax([clean])[0];
+      });
+    }
+
+    $("#applyText").addEventListener("click", recompute);
+    $("#exampleText").addEventListener("click", () => {
+      $("#sentence").value = "The animal did not cross the road because it was tired.";
+      recompute();
+    });
+
+    $("#tokenizerMode").addEventListener("change", () => {
+      const mode = $("#tokenizerMode").value;
+      $("#tokenizerModelWrap").hidden = mode !== "transformers";
+      if (mode === "simple") {
+        setStatus($("#tokenizerStatus"), "Teaching mode uses a small local tokenizer and synthetic learned projections.");
+        recompute();
+      } else if (!state.tokenizer) {
+        setStatus($("#tokenizerStatus"), "Load a Transformers.js tokenizer, then recompute.");
+      }
+    });
+
+    $("#loadTokenizer").addEventListener("click", async () => {
+      const button = $("#loadTokenizer");
+      button.disabled = true;
+      try {
+        const modelId = $("#tokenizerModel").value.trim();
+        const { AutoTokenizer } = await importTransformers();
+        setStatus($("#tokenizerStatus"), `Loading tokenizer “${modelId}”…`);
+        state.tokenizer = await AutoTokenizer.from_pretrained(modelId);
+        setStatus($("#tokenizerStatus"), `Loaded Transformers.js tokenizer “${modelId}”.`, "success");
+        await recompute();
+      } catch (error) {
+        console.error(error);
+        state.tokenizer = null;
+        setStatus($("#tokenizerStatus"), `Could not load tokenizer: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("#heads").addEventListener("change", recompute);
+    $("#seed").addEventListener("change", recompute);
+    $("#temperature").addEventListener("change", recompute);
+
+    $("#head").addEventListener("change", event => {
+      state.selectedHead = Number(event.target.value);
+      renderAll();
+    });
+
+    $("#queryToken").addEventListener("change", event => {
+      state.selectedQuery = Number(event.target.value);
+      renderAll();
+    });
+
+    $$(".step").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        state.activeStep = index;
+        state.activeMatrix = stepCopy[index].matrix;
+        renderAll();
+      });
+    });
+
+    $$(".matrix-tab").forEach(button => {
+      button.addEventListener("click", () => {
+        state.activeMatrix = button.dataset.matrix;
+        renderMatrix();
+      });
+    });
+
+    $("#runProbe").addEventListener("click", runModelProbe);
+    $("#clearProbe").addEventListener("click", () => {
+      $("#probeResult").hidden = true;
+      $("#realAttentionWrap").hidden = true;
+      $("#probeKeys").textContent = "";
+      setStatus(
+        $("#probeStatus"),
+        "No model loaded. Many standard exports return hidden states or logits but not attention matrices."
+      );
+    });
+
+    $("#sentence").addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") recompute();
+    });
+
+    await recompute();
+  </script>
+</body>
+</html>
