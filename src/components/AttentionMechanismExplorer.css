@@ -1,4 +1,5 @@
 .attention-explorer {
+  --attention-flow-accent: #6558e8;
   display: grid;
   gap: 1rem;
   color: #1f2428;
@@ -29,7 +30,7 @@
 
 .attention-head-tabs {
   display: inline-grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.3rem;
   border: 1px solid #d8d1c6;
   border-radius: 8px;
@@ -62,6 +63,86 @@
   color: #173d5f;
 }
 
+.attention-real-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.attention-real-controls button {
+  min-height: 2.4rem;
+  border: 1px solid #202331;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  background: #202331;
+  color: #fffdfa;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.attention-real-controls button + button {
+  border-color: #c9c2b6;
+  background: #fffdfa;
+  color: #3f464b;
+}
+
+.attention-real-controls button:disabled {
+  border-color: #b7bccb;
+  background: #b7bccb;
+  color: #fffdfa;
+  cursor: wait;
+}
+
+.attention-real-controls span,
+.attention-real-note {
+  color: #596066;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.attention-real-controls span {
+  font-weight: 800;
+}
+
+.attention-real-controls label {
+  display: inline-grid;
+  grid-template-columns: auto 4.25rem;
+  gap: 0.35rem;
+  align-items: center;
+  color: #4a5258;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.attention-real-controls select {
+  min-height: 2.35rem;
+  border: 1px solid #c9c2b6;
+  border-radius: 6px;
+  padding: 0.35rem 0.45rem;
+  background: #fffdfa;
+  color: #1f2428;
+  font: inherit;
+  font-weight: 800;
+}
+
+.attention-real-controls select:focus-visible {
+  outline: 3px solid rgba(29, 95, 143, 0.24);
+  outline-offset: 2px;
+}
+
+.attention-real-note {
+  margin: 0;
+  border-left: 4px solid #1d5f8f;
+  padding: 0.55rem 0.7rem;
+  background: #e8f3f8;
+  color: #173d5f;
+  font-weight: 700;
+}
+
 .attention-input {
   display: grid;
   gap: 0.45rem;
@@ -84,7 +165,7 @@
 }
 
 .attention-input textarea:focus,
-.attention-token-button:focus-visible,
+.attention-flow-node:focus-visible,
 .attention-head-tabs button:focus-visible {
   outline: 3px solid rgba(29, 95, 143, 0.24);
   outline-offset: 2px;
@@ -137,113 +218,79 @@
 }
 
 .attention-fan-canvas {
-  position: relative;
   min-width: var(--attention-fan-width);
-  height: 21rem;
 }
 
 .attention-fan-lines {
-  position: absolute;
-  inset: 0.9rem 1rem 3.8rem;
-  width: calc(100% - 2rem);
-  height: calc(100% - 4.7rem);
+  display: block;
+  width: 100%;
+  height: auto;
   overflow: visible;
 }
 
-.attention-query-chip,
-.attention-token-button {
-  position: absolute;
-  transform: translateX(-50%);
-}
-
-.attention-query-chip {
-  top: 1rem;
-  z-index: 2;
-  display: grid;
-  min-width: 5.8rem;
-  justify-items: center;
-  border: 1px solid #b94432;
-  border-radius: 8px;
-  padding: 0.45rem 0.62rem;
-  background: #fff5e2;
-  box-shadow: 0 8px 24px rgba(185, 68, 50, 0.14);
-  text-align: center;
-}
-
-.attention-query-chip span {
-  color: #8d4b33;
-  font-size: 0.68rem;
+.attention-flow-axis {
+  fill: #596066;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.attention-query-chip strong {
-  max-width: 8rem;
-  overflow: hidden;
-  color: #111416;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.92rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.attention-flow-line {
+  transition:
+    opacity 160ms ease,
+    stroke-width 160ms ease,
+    stroke 160ms ease;
 }
 
-.attention-token-row {
-  position: absolute;
-  inset: auto 1rem 0.95rem;
-  height: 4.35rem;
-}
-
-.attention-token-button {
-  bottom: 0;
-  z-index: 3;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 0.16rem;
-  width: 3.25rem;
-  height: 3.45rem;
-  border: 1px solid #bdc7b2;
-  border-radius: 6px;
-  padding: 0.42rem 0.28rem 0.28rem;
-  background: #f0f6eb;
-  color: #263820;
-  font: inherit;
-  font-weight: 800;
-  letter-spacing: 0;
+.attention-flow-node {
   cursor: pointer;
+  outline: none;
 }
 
-.attention-token-button:hover {
-  border-color: #2f6f66;
+.attention-flow-node rect {
+  fill: #fffdfa;
+  stroke: #d8d1c6;
+  stroke-width: 1.5;
+  transition:
+    fill 160ms ease,
+    stroke 160ms ease,
+    stroke-width 160ms ease;
 }
 
-.attention-token-button[data-selected='true'] {
-  border-color: #b94432;
-  background: #f8e6e0;
-  color: #753023;
-}
-
-.attention-token-button[data-future='true'] {
-  border-style: dashed;
-  border-color: #d6d0c6;
-  background: #f4f1eb;
-  color: #8b8f92;
-}
-
-.attention-token-button span {
-  overflow: hidden;
+.attention-flow-node text {
+  fill: #1f2428;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  line-height: 1.15;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 750;
+  pointer-events: none;
+  user-select: none;
 }
 
-.attention-token-button small {
-  color: inherit;
-  font-size: 0.66rem;
-  font-weight: 800;
-  opacity: 0.7;
+.attention-flow-node:hover rect,
+.attention-flow-node:focus-visible rect {
+  stroke: var(--attention-flow-accent);
+  stroke-width: 2;
+}
+
+.attention-flow-node[data-selected='true'] rect,
+.attention-flow-node-query rect {
+  fill: var(--attention-flow-accent);
+  stroke: var(--attention-flow-accent);
+}
+
+.attention-flow-node[data-selected='true'] text,
+.attention-flow-node-query text {
+  fill: #fffdfa;
+}
+
+.attention-flow-node[data-future='true'] rect {
+  fill: #f4f1eb;
+  stroke: #d6d0c6;
+  stroke-dasharray: 4 3;
+}
+
+.attention-flow-node[data-future='true'] text {
+  fill: #8b8f92;
 }
 
 .attention-details {
@@ -327,6 +374,7 @@
 
   .attention-head-tabs {
     width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .attention-head-tabs button {
@@ -335,6 +383,6 @@
   }
 
   .attention-fan-canvas {
-    height: 19rem;
+    min-width: max(var(--attention-fan-width), 760px);
   }
 }
