@@ -55,13 +55,13 @@ type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
 
 const MODEL_OPTIONS: ModelOption[] = [
   {
-    id: 'Xenova/distilgpt2',
-    label: 'DistilGPT-2',
+    id: 'onnx-community/Qwen2.5-0.5B',
+    label: 'Qwen2.5 0.5B',
     dtype: 'q4',
   },
   {
-    id: 'Xenova/gpt2',
-    label: 'GPT-2',
+    id: 'Xenova/distilgpt2',
+    label: 'DistilGPT-2',
     dtype: 'q4',
   },
 ]
@@ -292,9 +292,7 @@ async function getRealPredictions(
 export function NextTokenPredictionDemo() {
   const { t } = useLingui()
   const requestIdRef = useRef(0)
-  const [realPrompt, setRealPrompt] = useState(
-    'Language models predict the next',
-  )
+  const [realPrompt, setRealPrompt] = useState('Le chat dort sur')
   const [selectedModelId, setSelectedModelId] = useState(MODEL_OPTIONS[0].id)
   const [temperature, setTemperature] = useState(0.8)
   const [realOptions, setRealOptions] = useState<PredictionOption[]>([])
@@ -454,8 +452,8 @@ export function NextTokenPredictionDemo() {
                   <option key={option.id} value={option.id}>
                     {option.label} -{' '}
                     {option.id === 'Xenova/distilgpt2'
-                      ? t`Small + fast`
-                      : t`Larger + slower`}
+                      ? t`Fast English baseline`
+                      : t`Multilingual / French`}
                   </option>
                 ))}
               </select>

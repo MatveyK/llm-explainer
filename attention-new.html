@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Attention Works — Interactive Transformer Demo</title>
+
+  <!-- Single-page React app. No build step required. -->
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+  <script type="module">
+    window.loadTransformersJS = () =>
+      import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm");
+  </script>
+
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: rgba(255,255,255,.92);
+      --panel-2: #fbfcff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d9dfeb;
+      --accent: #635bff;
+      --accent-2: #8c84ff;
+      --accent-soft: #efefff;
+      --good: #087a55;
+      --shadow: 0 16px 42px rgba(20, 31, 55, .08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(99,91,255,.08), transparent 28rem),
+        radial-gradient(circle at 90% 10%, rgba(89,180,255,.10), transparent 25rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 34px 0 64px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #4e46cf;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      max-width: 850px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 17px;
+      max-width: 800px;
+    }
+
+    .hero-note {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.65);
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(290px, .75fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .mode-banner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.72);
+    }
+
+    .mode-banner > div:not(.mode-separator) {
+      display: grid;
+      align-content: start;
+      gap: 7px;
+    }
+
+    .mode-banner strong {
+      font-size: 16px;
+    }
+
+    .mode-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .mode-separator {
+      display: grid;
+      place-items: center;
+      color: #9aa3b5;
+      font-size: 24px;
+      padding: 0 4px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .mode-pill.simulated,
+    .simulated-badge {
+      background: #fff3dc;
+      color: #79520e;
+    }
+
+    .mode-pill.realmode {
+      background: #eaf8f2;
+      color: var(--good);
+    }
+
+    .fixed-label {
+      margin-bottom: 8px;
+      color: #3c465b;
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+    }
+
+    .fixed-note {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .real-model-panel {
+      border-color: #b9dfd2;
+      background:
+        linear-gradient(180deg, rgba(234,248,242,.56), rgba(255,255,255,.92) 115px);
+    }
+
+    .mode-section-title {
+      margin-top: 9px !important;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(210,216,229,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel + .panel { margin-top: 20px; }
+
+    .panel-head {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 20px 22px 0;
+    }
+
+    .panel-head h2, .panel-head h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 9px;
+      background: #f1f4f9;
+      color: #536078;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.real { background: #eaf8f2; color: var(--good); }
+
+    .compose {
+      padding: 18px 22px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: white;
+      color: #465168;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .chip:hover { border-color: #b6bdf0; }
+    .chip.active {
+      color: #433bc0;
+      border-color: #c9c5ff;
+      background: var(--accent-soft);
+    }
+
+    .primary, .secondary {
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+    .secondary {
+      background: white;
+      border-color: var(--line);
+      color: #465168;
+    }
+    .secondary:hover { border-color: #bbbff0; }
+
+    .stage {
+      padding: 14px 22px 22px;
+    }
+
+    .stage-copy {
+      margin: 4px 0 16px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .attention-canvas {
+      position: relative;
+      min-height: 330px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #ffffff 67%, #fafbfe 67%, #fafbfe 100%);
+      overflow: hidden;
+    }
+
+    .arc-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 230px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .token-row {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 52px;
+      display: flex;
+      gap: 5px;
+      align-items: end;
+      justify-content: center;
+      flex-wrap: nowrap;
+    }
+
+    .token {
+      appearance: none;
+      min-width: 38px;
+      max-width: 100px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px 7px;
+      color: #27324a;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: .15s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .token:hover { background: #f4f4ff; }
+    .token.selected {
+      color: #3c35b4;
+      background: var(--accent-soft);
+      border-color: #c7c2ff;
+      font-weight: 800;
+    }
+
+    .token.target {
+      box-shadow: inset 0 -3px 0 rgba(99,91,255,.65);
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .selected-summary {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      color: #373185;
+      line-height: 1.55;
+    }
+
+    .selected-summary strong { color: #29236d; }
+
+    .controls {
+      padding: 20px 22px 22px;
+    }
+
+    .control {
+      margin-top: 17px;
+    }
+
+    .control:first-child { margin-top: 0; }
+
+    .control-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .control-line label {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .control-value {
+      font-size: 13px;
+      color: #4c46c4;
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .head-story {
+      margin-top: 17px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--panel-2);
+    }
+
+    .head-story strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .head-story p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 13px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 11px;
+      padding: 18px 22px 22px;
+    }
+
+    .attention-rank-panel {
+      border-color: #c9c5ff;
+      background:
+        radial-gradient(circle at 95% 0%, rgba(99,91,255,.10), transparent 20rem),
+        var(--panel);
+    }
+
+    .attention-rank-content {
+      display: grid;
+      grid-template-columns: minmax(170px, .45fr) minmax(0, 1.55fr);
+      gap: 22px;
+      align-items: center;
+      padding: 18px 22px 24px;
+    }
+
+    .attention-rank-lead {
+      min-height: 164px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #d4d0ff;
+    }
+
+    .attention-rank-kicker {
+      color: #5851c7;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .attention-rank-word {
+      margin-top: 8px;
+      font-size: clamp(25px, 4vw, 38px);
+      font-weight: 850;
+      letter-spacing: -.035em;
+      overflow-wrap: anywhere;
+    }
+
+    .attention-rank-percent {
+      margin-top: 4px;
+      color: #433bc0;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bars-prominent {
+      padding: 0;
+      gap: 14px;
+    }
+
+    .bar-row.prominent {
+      grid-template-columns: 24px 90px minmax(0,1fr) 52px;
+      gap: 11px;
+      font-size: 14px;
+    }
+
+    .bar-rank {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f0f1f6;
+      color: #657087;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .bar-row.prominent:first-child .bar-rank {
+      background: var(--accent);
+      color: white;
+    }
+
+    .bar-row.prominent .bar-track { height: 12px; }
+    .bar-row.prominent .bar-label { font-size: 15px; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0,1fr) 46px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .bar-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #eceff5;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+
+    .bar-num {
+      text-align: right;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    details {
+      border-top: 1px solid var(--line);
+    }
+
+    details summary {
+      list-style: none;
+      padding: 16px 22px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    details summary::-webkit-details-marker { display:none; }
+    details summary::after {
+      content: "＋";
+      float: right;
+      color: var(--muted);
+    }
+    details[open] summary::after { content: "−"; }
+
+    .technical {
+      padding: 0 22px 22px;
+    }
+
+    .heatmap-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .heatmap {
+      display: grid;
+      width: max-content;
+      gap: 2px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .heat-label {
+      width: 38px;
+      font-size: 10px;
+      color: var(--muted);
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .heat-y {
+      width: 72px;
+      text-align: right;
+      padding-right: 6px;
+    }
+
+    .heat-cell {
+      width: 34px;
+      height: 28px;
+      border-radius: 5px;
+      border: 1px solid rgba(99,91,255,.06);
+    }
+
+    .warning {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fff9e8;
+      border: 1px solid #f0dfad;
+      color: #725a18;
+      border-radius: 13px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+
+
+
+
+    .source-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .model-runner {
+      padding: 18px 22px 22px;
+    }
+
+    .model-runner > p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .model-load-button {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    .model-load-button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .model-loading {
+      display: grid;
+      gap: 10px;
+    }
+
+    .model-loading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .model-progress-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8ecef;
+    }
+
+    .model-progress-fill {
+      height: 100%;
+      min-width: 2px;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width .2s ease;
+    }
+
+    .real-input-area {
+      display: grid;
+      gap: 10px;
+    }
+
+    .real-input-label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .real-textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 84px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+      color: var(--text);
+      outline: none;
+      line-height: 1.45;
+    }
+
+    .real-textarea:focus {
+      border-color: #9d97ff;
+      box-shadow: 0 0 0 3px rgba(99,91,255,.10);
+    }
+
+    .real-textarea:disabled {
+      opacity: .72;
+      cursor: progress;
+    }
+
+    .token-count {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .token-count.over {
+      color: #9a4c13;
+      font-weight: 800;
+    }
+
+    .local-file-note {
+      margin-top: 12px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 1px solid #ead8b0;
+      background: #fffaf0;
+      color: #755c22;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .mode-banner { grid-template-columns: 1fr; }
+      .mode-separator { transform: rotate(90deg); padding: 0; }
+      .attention-rank-content { grid-template-columns: 1fr; }
+      .attention-rank-lead { min-height: 0; }
+      .hero-note { display: none; }
+      .attention-canvas { min-height: 315px; }
+      .token-row {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 6px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app { width: min(100% - 16px, 1180px); padding-top: 20px; }
+      .panel-head, .compose, .stage, .controls, .bars, .technical, .model-runner {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .attention-canvas { min-height: 300px; }
+      .bar-row { grid-template-columns: 64px minmax(0,1fr) 42px; }
+      .bar-row.prominent { grid-template-columns: 22px 68px minmax(0,1fr) 42px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useRef, useState } = React;
+
+    const PRESETS = [
+      {
+        name: "Pronoun",
+        text: "The dog chased the ball because it was excited .",
+        focus: 6,
+        story: "Pronouns often need information from earlier nouns."
+      },
+      {
+        name: "Fact",
+        text: "The capital of France is Paris .",
+        focus: 5,
+        story: "A useful head may connect a relation such as “capital of” with the entity “France”."
+      },
+      {
+        name: "Agreement",
+        text: "The keys on the table are missing .",
+        focus: 5,
+        story: "Some heads become sensitive to grammatical relationships over distance."
+      },
+      {
+        name: "Repetition",
+        text: "Alice gave Bob a book and Bob thanked Alice .",
+        focus: 6,
+        story: "Repeated names can make token-to-token relationships easy to spot."
+      }
+    ];
+
+    function tokenize(text) {
+      return (text.match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿ0-9]+)?|[^\sA-Za-zÀ-ÖØ-öø-ÿ0-9]/g) || [])
+        .slice(0, 18);
+    }
+
+    function hashString(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      return function() {
+        let t = seed += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      }
+    }
+
+    function wordKind(token) {
+      const t = token.toLowerCase();
+      if (/^[.,!?;:]$/.test(t)) return "punct";
+      if (["the","a","an","this","that","these","those"].includes(t)) return "det";
+      if (["it","he","she","they","him","her","them","who","which","that"].includes(t)) return "pron";
+      if (["is","are","was","were","be","been","am","gave","chased","thanked"].includes(t)) return "verb";
+      if (["of","on","in","at","to","from","because","and","but","with"].includes(t)) return "link";
+      if (/^[A-Z]/.test(token)) return "proper";
+      return "content";
+    }
+
+    const HEAD_ARCHETYPES = [
+      ["Nearby words", "This head favors tokens close to the current position."],
+      ["Earlier nouns", "This head often gives extra weight to content words and names."],
+      ["Previous token", "This head strongly favors the immediately preceding token."],
+      ["Repeated words", "This head lights up when a word has appeared before."],
+      ["Grammar links", "This head tends to emphasize verbs, pronouns and connecting words."],
+      ["Long range", "This head is biased toward information farther back in the context."],
+      ["Punctuation", "This head sometimes anchors on boundaries and punctuation."],
+      ["Broad context", "This head spreads attention across several earlier positions."],
+      ["Names & entities", "This head tends to emphasize capitalized words and entity-like tokens."],
+      ["Self-focused", "This head keeps a large amount of attention on the current token."],
+      ["Alternating", "This teaching head creates a patterned mix to show that heads can differ."],
+      ["Recency + content", "This head combines a recency bias with preference for informative words."]
+    ];
+
+    function teachingAttention(tokens, layer, head) {
+      const n = tokens.length;
+      const archetype = head % HEAD_ARCHETYPES.length;
+      const seed = hashString(tokens.join("|") + ":" + layer + ":" + head);
+      const rnd = mulberry32(seed);
+      const matrix = [];
+
+      for (let q = 0; q < n; q++) {
+        let scores = [];
+        for (let k = 0; k < n; k++) {
+          if (k > q) {
+            scores.push(0);
+            continue;
+          }
+
+          const distance = q - k;
+          const same = tokens[q].toLowerCase() === tokens[k].toLowerCase();
+          const kind = wordKind(tokens[k]);
+          let s = 0.08 + rnd() * 0.06;
+
+          // Layer slightly changes whether the pattern is local or semantic.
+          const semanticMix = layer / 11;
+
+          switch (archetype) {
+            case 0:
+              s += 1.5 / (1 + distance);
+              break;
+            case 1:
+              s += (kind === "content" || kind === "proper" ? 1.05 : .12) * (.45 + semanticMix);
+              s += .25 / (1 + distance);
+              break;
+            case 2:
+              s += distance === 1 ? 2.4 : .14 / (1 + distance);
+              break;
+            case 3:
+              s += same && k < q ? 2.5 : .12;
+              s += .18 / (1 + distance);
+              break;
+            case 4:
+              s += ["verb","pron","link"].includes(kind) ? 1.0 : .14;
+              s += .2 / (1 + distance);
+              break;
+            case 5:
+              s += .12 + distance * .12 * (.3 + semanticMix);
+              break;
+            case 6:
+              s += kind === "punct" ? 1.8 : .15 / (1 + distance);
+              break;
+            case 7:
+              s += .45 + rnd() * .22;
+              break;
+            case 8:
+              s += kind === "proper" ? 1.7 : .12;
+              s += .18 / (1 + distance);
+              break;
+            case 9:
+              s += k === q ? 2.2 : .2 / (1 + distance);
+              break;
+            case 10:
+              s += ((q - k) % 2 === 0 ? .9 : .18) + .12 / (1 + distance);
+              break;
+            default:
+              s += (kind === "content" || kind === "proper" ? .75 : .1);
+              s += .8 / (1 + distance);
+          }
+
+          // Small relationship hints for the canned educational examples.
+          const qtok = tokens[q].toLowerCase();
+          const ktok = tokens[k].toLowerCase();
+          if (["it","he","she","they"].includes(qtok) && ["dog","alice","bob","keys"].includes(ktok)) {
+            s += .8 * semanticMix;
+          }
+          if (qtok === "paris" && ktok === "france") s += 1.2 * semanticMix;
+
+          scores.push(Math.max(.0001, s));
+        }
+
+        const total = scores.reduce((a,b) => a+b, 0) || 1;
+        matrix.push(scores.map(v => v / total));
+      }
+      return matrix;
+    }
+
+    function normalizeMatrix(matrix) {
+      return matrix.map((row, q) => {
+        const trimmed = row.map((v, k) => k > q ? 0 : Math.max(0, Number(v) || 0));
+        const sum = trimmed.reduce((a,b) => a+b, 0);
+        return sum ? trimmed.map(v => v/sum) : trimmed;
+      });
+    }
+
+    function topAttention(tokens, row, limit=5) {
+      return row
+        .map((value, index) => ({ index, token: tokens[index], value }))
+        .filter(d => d.value > 0)
+        .sort((a,b) => b.value - a.value)
+        .slice(0, limit);
+    }
+
+    function AttentionStage({ tokens, matrix, selected, setSelected, maxLinks }) {
+      const rowRef = useRef(null);
+      const [points, setPoints] = useState([]);
+
+      useEffect(() => {
+        const update = () => {
+          const container = rowRef.current?.parentElement;
+          if (!container || !rowRef.current) return;
+          const parentRect = container.getBoundingClientRect();
+          const buttons = [...rowRef.current.querySelectorAll("button[data-token-index]")];
+          setPoints(buttons.map(btn => {
+            const r = btn.getBoundingClientRect();
+            return {
+              x: r.left - parentRect.left + r.width / 2,
+              y: r.top - parentRect.top + 4
+            };
+          }));
+        };
+        update();
+        window.addEventListener("resize", update);
+        return () => window.removeEventListener("resize", update);
+      }, [tokens]);
+
+      const row = matrix[selected] || [];
+      const visible = topAttention(tokens, row, maxLinks)
+        .filter(d => d.index !== selected || visibleSelf(row, selected));
+
+      function visibleSelf(r, i) {
+        return (r[i] || 0) > .12;
+      }
+
+      const targetPoint = points[selected];
+      const maxWeight = Math.max(.001, ...visible.map(d => d.value));
+
+      return (
+        <div className="attention-canvas">
+          <svg className="arc-svg" aria-label="Attention connections">
+            {targetPoint && visible.map((d) => {
+              const source = points[d.index];
+              if (!source) return null;
+
+              // Self-attention is shown as a small loop.
+              if (d.index === selected) {
+                const x = source.x;
+                const y = source.y - 8;
+                return (
+                  <path
+                    key={"self-"+d.index}
+                    d={`M ${x-7} ${y} C ${x-28} ${y-42}, ${x+28} ${y-42}, ${x+7} ${y}`}
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth={1.3 + 7 * (d.value/maxWeight)}
+                    strokeOpacity={.25 + .65 * (d.value/maxWeight)}
+                    strokeLinecap="round"
+                  />
+                );
+              }
+
+              const dx = Math.abs(targetPoint.x - source.x);
+              const lift = Math.min(150, 36 + dx * .27);
+              const y0 = source.y;
+              const y1 = targetPoint.y;
+              const c1x = source.x + (targetPoint.x-source.x) * .25;
+              const c2x = source.x + (targetPoint.x-source.x) * .75;
+              const cy = Math.min(y0, y1) - lift;
+
+              return (
+                <path
+                  key={d.index}
+                  d={`M ${source.x} ${y0} C ${c1x} ${cy}, ${c2x} ${cy}, ${targetPoint.x} ${y1}`}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth={1 + 8 * (d.value/maxWeight)}
+                  strokeOpacity={.18 + .72 * (d.value/maxWeight)}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+          </svg>
+
+          <div ref={rowRef} className="token-row">
+            {tokens.map((token, i) => (
+              <button
+                key={i}
+                type="button"
+                data-token-index={i}
+                className={`token ${i === selected ? "selected target" : ""}`}
+                title={`Token ${i}: ${token}`}
+                onClick={() => setSelected(i)}
+              >
+                {token}
+              </button>
+            ))}
+          </div>
+
+          <div className="stage-caption">
+            <span>Earlier context ←</span>
+            <span>Click a token to ask: “where is this head looking?”</span>
+          </div>
+        </div>
+      );
+    }
+
+    function Heatmap({ tokens, matrix }) {
+      const cols = tokens.length + 1;
+      return (
+        <div className="heatmap-wrap">
+          <div
+            className="heatmap"
+            style={{ gridTemplateColumns: `72px repeat(${tokens.length}, 34px)` }}
+          >
+            <div />
+            {tokens.map((t,i) => <div key={"x"+i} className="heat-label" title={t}>{t}</div>)}
+            {matrix.map((row,q) => (
+              <React.Fragment key={q}>
+                <div className="heat-label heat-y" title={tokens[q]}>{tokens[q]}</div>
+                {row.map((v,k) => (
+                  <div
+                    key={q+"-"+k}
+                    className="heat-cell"
+                    title={`${tokens[q]} → ${tokens[k]}: ${(v*100).toFixed(1)}%`}
+                    style={{
+                      background: k > q
+                        ? "#f1f3f7"
+                        : `rgba(99, 91, 255, ${Math.min(.92, .05 + v * 2.4)})`
+                    }}
+                  />
+                ))}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    const MODEL_ID = "dbernsohn/distilgpt2-onnx";
+    const MODEL_LABEL = "DistilGPT-2";
+    const MAX_REAL_TOKENS = 24;
+
+    function attentionOutputsToArrays(result) {
+      const keys = Object.keys(result)
+        .filter(key => /^attentions\.\d+$/.test(key))
+        .sort((a, b) => Number(a.split(".")[1]) - Number(b.split(".")[1]));
+
+      if (!keys.length) {
+        throw new Error("This model did not return attention tensors.");
+      }
+
+      return keys.map(key => {
+        const tensor = result[key];
+        const dims = tensor.dims || [];
+        const heads = dims[1];
+        const seqLen = dims[2];
+
+        if (!heads || !seqLen || dims[3] !== seqLen) {
+          throw new Error(`Unexpected attention shape for ${key}: [${dims.join(", ")}]`);
+        }
+
+        const layer = [];
+        for (let h = 0; h < heads; h++) {
+          const matrix = [];
+          for (let q = 0; q < seqLen; q++) {
+            const row = [];
+            for (let k = 0; k < seqLen; k++) {
+              const index = h * seqLen * seqLen + q * seqLen + k;
+              row.push(Math.max(0, Number(tensor.data[index]) || 0));
+            }
+            matrix.push(row);
+          }
+          layer.push(matrix);
+        }
+        return layer;
+      });
+    }
+
+    function displayModelTokens(tokenizer, inputs) {
+      const ids = Array.from(inputs.input_ids.data);
+      return ids.map(id => {
+        let piece = tokenizer.decode(
+          [id],
+          { skip_special_tokens: false, clean_up_tokenization_spaces: false }
+        );
+
+        piece = String(piece ?? "").replace(/\n/g, "↵");
+        if (piece.startsWith(" ")) piece = "␠" + piece.slice(1);
+        return piece || "∅";
+      });
+    }
+
+    function App() {
+      const [presetIndex, setPresetIndex] = useState(0);
+      const [tokens, setTokens] = useState(tokenize(PRESETS[0].text));
+      const [selected, setSelected] = useState(PRESETS[0].focus);
+      const [layer, setLayer] = useState(4);
+      const [head, setHead] = useState(1);
+      const [maxLinks, setMaxLinks] = useState(4);
+      const [realData, setRealData] = useState(null);
+
+      const [modelState, setModelState] = useState("idle");
+      const [modelProgress, setModelProgress] = useState(0);
+      const [modelStatus, setModelStatus] = useState("");
+      const [modelError, setModelError] = useState("");
+      const [realPhrase, setRealPhrase] = useState("The dog chased the ball because it was tired.");
+      const [realTokenCount, setRealTokenCount] = useState(null);
+
+      const tokenizerRef = useRef(null);
+      const modelRef = useRef(null);
+      const TensorRef = useRef(null);
+
+      const layerCount = realData ? realData.attentions.length : 12;
+      const headCount = realData ? realData.attentions[0].length : 12;
+
+      const matrix = useMemo(() => {
+        if (realData) {
+          return realData.attentions[Math.min(layer, layerCount-1)][Math.min(head, headCount-1)];
+        }
+        return teachingAttention(tokens, layer, head);
+      }, [tokens, layer, head, realData, layerCount, headCount]);
+
+      const selectedRow = matrix[Math.min(selected, matrix.length-1)] || [];
+      const top = topAttention(tokens, selectedRow, 5);
+      const archetype = HEAD_ARCHETYPES[head % HEAD_ARCHETYPES.length];
+
+      useEffect(() => {
+        if (selected >= tokens.length) setSelected(Math.max(0, tokens.length-1));
+      }, [tokens, selected]);
+
+      useEffect(() => {
+        if (layer >= layerCount) setLayer(layerCount-1);
+        if (head >= headCount) setHead(headCount-1);
+      }, [layerCount, headCount]);
+
+      function choosePreset(i) {
+        const p = PRESETS[i];
+        setPresetIndex(i);
+        setTokens(tokenize(p.text));
+        setSelected(Math.min(p.focus, tokenize(p.text).length-1));
+        setRealData(null);
+      }
+
+      function countRealTokens(text) {
+        const tokenizer = tokenizerRef.current;
+        if (!tokenizer || !text.trim()) {
+          setRealTokenCount(text.trim() ? null : 0);
+          return null;
+        }
+        try {
+          const ids = tokenizer.encode(text, { add_special_tokens: false });
+          const count = ids.length;
+          setRealTokenCount(count);
+          return count;
+        } catch {
+          setRealTokenCount(null);
+          return null;
+        }
+      }
+
+      async function loadRealModel() {
+        if (["loading", "ready", "analyzing"].includes(modelState)) return;
+
+        setModelState("loading");
+        setModelProgress(0);
+        setModelError("");
+        setModelStatus("Loading Transformers.js…");
+
+        try {
+          if (typeof window.loadTransformersJS !== "function") {
+            throw new Error("Transformers.js loader is unavailable.");
+          }
+          const transformers = await window.loadTransformersJS();
+          const { AutoTokenizer, AutoModel, Tensor, env } = transformers;
+
+          if (env && "useBrowserCache" in env) {
+            env.useBrowserCache = true;
+          }
+
+          const progressCallback = info => {
+            const file = String(info?.file || info?.name || "");
+            const isModel = /\.onnx(?:$|\?)/.test(file) || file.includes("model");
+            if (!isModel) return;
+
+            const raw = Number(info?.progress);
+            const calculated = Number(info?.total) > 0
+              ? (Number(info.loaded || 0) / Number(info.total)) * 100
+              : NaN;
+            const percent = Number.isFinite(raw)
+              ? (raw <= 1 && Number.isFinite(calculated) && calculated > 1 ? calculated : raw)
+              : Number.isFinite(calculated) ? calculated : NaN;
+
+            if (Number.isFinite(percent)) {
+              setModelProgress(previous => Math.max(previous, Math.min(100, percent)));
+              setModelStatus("Downloading DistilGPT-2…");
+            }
+          };
+
+          setModelStatus("Preparing tokenizer…");
+          const tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID, {
+            progress_callback: progressCallback,
+          });
+
+          setModelStatus("Downloading DistilGPT-2…");
+          const model = await AutoModel.from_pretrained(MODEL_ID, {
+            dtype: "fp32",
+            model_file_name: "model",
+            progress_callback: progressCallback,
+          });
+
+          tokenizerRef.current = tokenizer;
+          modelRef.current = model;
+          TensorRef.current = Tensor;
+
+          setModelProgress(100);
+          setModelStatus("Model ready");
+          setModelState("ready");
+
+          const ids = tokenizer.encode(realPhrase, { add_special_tokens: false });
+          setRealTokenCount(ids.length);
+        } catch (error) {
+          console.error(error);
+          setModelState("error");
+          setModelStatus("");
+          setModelError(
+            "The model could not be loaded. Check your internet connection and try again. " +
+            (error?.message || "")
+          );
+        }
+      }
+
+      async function analyzeRealPhrase() {
+        const tokenizer = tokenizerRef.current;
+        const model = modelRef.current;
+        const Tensor = TensorRef.current;
+        const text = realPhrase.trim();
+
+        if (!tokenizer || !model || !Tensor) {
+          setModelError("Load the model first.");
+          return;
+        }
+        if (!text) {
+          setModelError("Enter a short phrase first.");
+          return;
+        }
+
+        try {
+          const ids = tokenizer.encode(text, { add_special_tokens: false });
+          const tokenCount = ids.length;
+          setRealTokenCount(tokenCount);
+
+          if (tokenCount > MAX_REAL_TOKENS) {
+            setModelError(`Please shorten the phrase to ${MAX_REAL_TOKENS} model tokens or fewer.`);
+            return;
+          }
+          if (tokenCount < 2) {
+            setModelError("Use at least two model tokens so there is attention to compare.");
+            return;
+          }
+
+          setModelState("analyzing");
+          setModelError("");
+          setModelStatus("Computing real attention…");
+
+          // Yield once so React can paint the busy state before main-thread inference.
+          await new Promise(resolve => setTimeout(resolve, 30));
+
+          const inputs = tokenizer(text, {
+            add_special_tokens: false,
+            truncation: true,
+            max_length: MAX_REAL_TOKENS,
+          });
+          const seqLen = inputs.input_ids.dims[1];
+
+          const result = await model.forward({
+            input_ids: inputs.input_ids,
+            attention_mask: new Tensor(
+              "int64",
+              new BigInt64Array(seqLen).fill(1n),
+              [1, seqLen]
+            ),
+            position_ids: new Tensor(
+              "int64",
+              BigInt64Array.from({ length: seqLen }, (_, i) => BigInt(i)),
+              [1, seqLen]
+            ),
+          });
+
+          const attentions = attentionOutputsToArrays(result);
+          const modelTokens = displayModelTokens(tokenizer, inputs);
+
+          setRealData({
+            tokens: modelTokens,
+            attentions,
+            model: MODEL_LABEL,
+            phrase: text,
+          });
+          setTokens(modelTokens);
+          setPresetIndex(-1);
+          setLayer(Math.max(0, attentions.length - 1));
+          setHead(0);
+          setSelected(Math.max(0, modelTokens.length - 1));
+          setModelState("ready");
+          setModelStatus("Model ready");
+        } catch (error) {
+          console.error(error);
+          setModelState("ready");
+          setModelStatus("Model ready");
+          setModelError("Attention analysis failed. " + (error?.message || ""));
+        }
+      }
+
+      function resetTeaching() {
+        setRealData(null);
+        setLayer(4);
+        setHead(1);
+        choosePreset(0);
+      }
+
+      const selectedToken = tokens[selected] || "";
+      const topOther = top.find(d => d.index !== selected) || top[0];
+      const summary = topOther
+        ? <>For <strong>“{selectedToken}”</strong>, this head gives its strongest visible weight to <strong>“{topOther.token}”</strong> ({Math.round(topOther.value*100)}%).</>
+        : <>Select a token to inspect its attention.</>;
+
+      const currentPreset = presetIndex >= 0 ? PRESETS[presetIndex] : null;
+
+      return (
+        <main className="app">
+          <section className="hero">
+            <div>
+              <span className="eyebrow">Interactive transformer explainer</span>
+              <h1>Attention is a way of deciding what to read from.</h1>
+              <p>
+                Start with a fixed, simulated example to understand the idea. Then switch to
+                a real DistilGPT-2 model in your browser to inspect what an actual transformer produced.
+              </p>
+            </div>
+            <div className="hero-note">
+              <strong>Two deliberately separate modes:</strong><br/>
+              “Explore the idea” uses authored examples. “Real model” runs DistilGPT-2 locally in your browser and displays its actual attention weights.
+            </div>
+          </section>
+
+          <div className="grid">
+            <div>
+              <section className="mode-banner">
+                <div>
+                  <span className="mode-pill simulated">Explore the idea</span>
+                  <strong>Fixed simulated examples</strong>
+                  <p>
+                    These sentences and attention patterns are curated to make the concept easy to see.
+                    They are <em>not</em> outputs from GPT-2 or any other trained model.
+                  </p>
+                </div>
+                <div className="mode-separator" aria-hidden="true">→</div>
+                <div>
+                  <span className="mode-pill realmode">Real model</span>
+                  <strong>Actual DistilGPT-2 weights</strong>
+                  <p>
+                    Load DistilGPT-2 once, type a short phrase, and the same visualizer will show the model's real attention tensors.
+                  </p>
+                </div>
+              </section>
+              <section className="panel">
+                <div className="panel-head">
+                  <div>
+                    <h2>{realData ? "Inspect real attention" : "Explore the idea"}</h2>
+                    <div className="subtle">
+                      {realData
+                        ? "These weights were computed by DistilGPT-2 in your browser."
+                        : "Choose one of the fixed examples, then click a token to see a simplified attention pattern."}
+                    </div>
+                  </div>
+                  <span className={`badge ${realData ? "real" : "simulated-badge"}`}>
+                    {realData ? "REAL MODEL · DistilGPT-2" : "SIMULATED · concept example"}
+                  </span>
+                </div>
+
+                <div className="compose">
+                  {!realData && (
+                    <div>
+                      <div className="fixed-label">Fixed teaching examples</div>
+                      <div className="preset-row">
+                        {PRESETS.map((p,i) => (
+                          <button
+                            key={p.name}
+                            type="button"
+                            className={`chip ${presetIndex === i ? "active" : ""}`}
+                            onClick={() => choosePreset(i)}
+                          >
+                            {p.name}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="fixed-note">
+                        The wording is intentionally fixed. These examples illustrate the concept; they do not run inference on your text.
+                      </div>
+                    </div>
+                  )}
+</div>
+
+                <div className="stage">
+                  <p className="stage-copy">
+                    {realData
+                      ? "Click any token. The arcs represent DistilGPT-2 attention weights computed for this phrase."
+                      : currentPreset?.story || "Choose any token. Causal attention only points to the current token or earlier tokens."}
+                  </p>
+
+                  <AttentionStage
+                    tokens={tokens}
+                    matrix={matrix}
+                    selected={selected}
+                    setSelected={setSelected}
+                    maxLinks={maxLinks}
+                  />
+
+                  <div className="selected-summary" aria-live="polite">
+                    {summary}
+                  </div>
+                </div>
+
+                <details>
+                  <summary>Show the full attention matrix</summary>
+                  <div className="technical">
+                    <div className="subtle">
+                      Rows are query tokens (“the token being processed”); columns are key tokens
+                      (“possible places to read from”).
+                    </div>
+                    <Heatmap tokens={tokens} matrix={matrix} />
+                    <div className="warning">
+                      <strong>Important:</strong> attention is not a complete explanation of a model’s reasoning.
+                      It shows where a head reads from, not exactly what information it extracted or how much that
+                      information ultimately changed the output.
+                    </div>
+                  </div>
+                </details>
+              </section>
+
+              <section className="panel attention-rank-panel">
+                <div className="panel-head">
+                  <div>
+                    <h2>Strongest attention</h2>
+                    <div className="subtle">
+                      The tokens this head reads from most while processing “{selectedToken}”.
+                    </div>
+                  </div>
+                  <span className={`badge ${realData ? "real" : "simulated-badge"}`}>
+                    {realData ? "REAL" : "SIMULATED"} · Layer {layer + 1} · Head {head + 1}
+                  </span>
+                </div>
+
+                <div className="attention-rank-content">
+                  <div className="attention-rank-lead">
+                    {top[0] ? (
+                      <>
+                        <div className="attention-rank-kicker">Top connection</div>
+                        <div className="attention-rank-word">“{top[0].token}”</div>
+                        <div className="attention-rank-percent">{Math.round(top[0].value*100)}%</div>
+                      </>
+                    ) : null}
+                  </div>
+
+                  <div className="bars bars-prominent">
+                    {top.map((d, i) => (
+                      <div className="bar-row prominent" key={d.index}>
+                        <div className="bar-rank">{i + 1}</div>
+                        <div className="bar-label" title={d.token}>{d.token}</div>
+                        <div className="bar-track">
+                          <div className="bar-fill" style={{width: `${Math.max(2,d.value*100)}%`}} />
+                        </div>
+                        <div className="bar-num">{Math.round(d.value*100)}%</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+
+            </div>
+
+            <aside>
+              <section className="panel">
+                <div className="panel-head">
+                  <div>
+                    <h3>Change the head</h3>
+                    <div className="subtle">Different heads can read from different places.</div>
+                  </div>
+                </div>
+
+                <div className="controls">
+                  <div className="control">
+                    <div className="control-line">
+                      <label htmlFor="layer">Layer</label>
+                      <span className="control-value">{layer + 1} / {layerCount}</span>
+                    </div>
+                    <input
+                      id="layer"
+                      type="range"
+                      min="0"
+                      max={layerCount-1}
+                      value={layer}
+                      onChange={e => setLayer(Number(e.target.value))}
+                    />
+                  </div>
+
+                  <div className="control">
+                    <div className="control-line">
+                      <label htmlFor="head">Head</label>
+                      <span className="control-value">{head + 1} / {headCount}</span>
+                    </div>
+                    <input
+                      id="head"
+                      type="range"
+                      min="0"
+                      max={headCount-1}
+                      value={head}
+                      onChange={e => setHead(Number(e.target.value))}
+                    />
+                  </div>
+
+                  <div className="control">
+                    <div className="control-line">
+                      <label htmlFor="links">Visible connections</label>
+                      <span className="control-value">{maxLinks}</span>
+                    </div>
+                    <input
+                      id="links"
+                      type="range"
+                      min="1"
+                      max={Math.min(8, tokens.length)}
+                      value={Math.min(maxLinks, Math.min(8,tokens.length))}
+                      onChange={e => setMaxLinks(Number(e.target.value))}
+                    />
+                  </div>
+
+                  {!realData && (
+                    <div className="head-story">
+                      <strong>{archetype[0]}</strong>
+                      <p>
+                        {archetype[1]} This label describes the synthetic teaching pattern, not a guaranteed
+                        universal function of a real model head.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+
+
+              <section className="panel real-model-panel">
+                <div className="panel-head">
+                  <div>
+                    <span className="mode-pill realmode">Real model</span>
+                    <h3 className="mode-section-title">Run DistilGPT-2</h3>
+                    <div className="subtle">Actual attention, computed entirely in your browser.</div>
+                  </div>
+                  {modelState === "ready" && <span className="badge real">Ready</span>}
+                </div>
+
+                <div className="model-runner">
+                  {(modelState === "idle" || modelState === "error") && (
+                    <>
+                      <p>
+                        Load an attention-enabled DistilGPT-2 model once. The model is about
+                        <strong> 84 MB</strong>; Transformers.js will use the browser cache when available.
+                      </p>
+                      <button type="button" className="primary model-load-button" onClick={loadRealModel}>
+                        Load real model
+                      </button>
+                      <div className="source-note">
+                        Model: <code>{MODEL_ID}</code> · 6 layers · 12 attention heads
+                      </div>
+                    </>
+                  )}
+
+                  {modelState === "loading" && (
+                    <div className="model-loading" aria-live="polite">
+                      <div className="model-loading-row">
+                        <strong>{modelStatus || "Loading model…"}</strong>
+                        <span>{Math.round(modelProgress)}%</span>
+                      </div>
+                      <div className="model-progress-track">
+                        <div className="model-progress-fill" style={{ width: `${modelProgress}%` }} />
+                      </div>
+                      <div className="source-note">
+                        First load downloads the model. A later visit can reuse the browser cache when supported.
+                      </div>
+                    </div>
+                  )}
+
+                  {(modelState === "ready" || modelState === "analyzing") && (
+                    <div className="real-input-area">
+                      <label className="real-input-label" htmlFor="realPhrase">
+                        Phrase to analyze
+                      </label>
+                      <textarea
+                        id="realPhrase"
+                        className="real-textarea"
+                        rows="3"
+                        value={realPhrase}
+                        disabled={modelState === "analyzing"}
+                        onChange={e => {
+                          setRealPhrase(e.target.value);
+                          setModelError("");
+                          countRealTokens(e.target.value);
+                        }}
+                        onKeyDown={e => {
+                          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+                            analyzeRealPhrase();
+                          }
+                        }}
+                      />
+                      <div className={`token-count ${realTokenCount > MAX_REAL_TOKENS ? "over" : ""}`}>
+                        {realTokenCount == null
+                          ? "Token count appears here"
+                          : `${realTokenCount} / ${MAX_REAL_TOKENS} model tokens`}
+                      </div>
+
+                      <button
+                        type="button"
+                        className="primary model-load-button"
+                        disabled={
+                          modelState === "analyzing" ||
+                          !realPhrase.trim() ||
+                          realTokenCount == null ||
+                          realTokenCount > MAX_REAL_TOKENS
+                        }
+                        onClick={analyzeRealPhrase}
+                      >
+                        {modelState === "analyzing" ? "Analyzing…" : "Analyze real attention"}
+                      </button>
+
+                      <div className="source-note">
+                        Tip: <code>Ctrl/⌘ + Enter</code> also analyzes. A <code>␠</code> marker on a displayed
+                        model token means that token begins with a space.
+                      </div>
+
+                      {realData && (
+                        <button type="button" className="secondary" onClick={resetTeaching}>
+                          Return to Explore the idea
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {modelError && (
+                    <div className="warning" role="alert">
+                      {modelError}
+                    </div>
+                  )}
+
+                  {location.protocol === "file:" && (
+                    <div className="local-file-note">
+                      For reliable browser caching, serve this file from <code>localhost</code> or HTTPS instead of opening it as <code>file://</code>.
+                    </div>
+                  )}
+
+                  <div className="source-note">
+                    No text is sent to an inference API. The model and tokenizer are downloaded from Hugging Face,
+                    then inference runs locally with Transformers.js.
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+          <div className="footer-note">
+            “Explore the idea” uses fixed simulated examples. “Real model” runs DistilGPT-2 in the browser and visualizes the attention tensors it computes.
+          </div>
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

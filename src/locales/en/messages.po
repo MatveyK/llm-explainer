@@ -97,7 +97,7 @@ msgstr "Attention Lets Tokens Compare Notes"
 msgid "Broad"
 msgstr "Broad"
 
-#: src/components/NextTokenPredictionDemo.tsx:310
+#: src/components/NextTokenPredictionDemo.tsx:308
 msgid "Calculating the next-token distribution..."
 msgstr "Calculating the next-token distribution..."
 
@@ -129,7 +129,7 @@ msgstr "Chapter 5"
 msgid "chat, chien, pizza, reine"
 msgstr "chat, chien, pizza, reine"
 
-#: src/components/NextTokenPredictionDemo.tsx:312
+#: src/components/NextTokenPredictionDemo.tsx:310
 msgid "Choose a token to append it and immediately see the next wheel."
 msgstr "Choose a token to append it and immediately see the next wheel."
 
@@ -161,7 +161,7 @@ msgstr "Embedding..."
 msgid "Embeddings"
 msgstr "Embeddings"
 
-#: src/components/NextTokenPredictionDemo.tsx:316
+#: src/components/NextTokenPredictionDemo.tsx:314
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Enter a prompt before asking the model for the next token."
 
@@ -180,6 +180,10 @@ msgstr "Enter at least two words or short phrases to project them on the map."
 #: src/components/EmbeddingExplorer.tsx:289
 msgid "Explore embeddings"
 msgstr "Explore embeddings"
+
+#: src/components/NextTokenPredictionDemo.tsx:455
+msgid "Fast English baseline"
+msgstr "Fast English baseline"
 
 #: src/chapters/LimitsChapter.tsx:10
 msgid "Fluency Is Not Understanding"
@@ -238,10 +242,6 @@ msgstr "KEYS / VALUES"
 msgid "Language"
 msgstr "Language"
 
-#: src/components/NextTokenPredictionDemo.tsx:452
-msgid "Larger + slower"
-msgstr "Larger + slower"
-
 #: src/components/AttentionMechanismExplorer.tsx:926
 msgid "Layer"
 msgstr "Layer"
@@ -250,7 +250,7 @@ msgstr "Layer"
 msgid "LLM Explainer"
 msgstr "LLM Explainer"
 
-#: src/components/NextTokenPredictionDemo.tsx:313
+#: src/components/NextTokenPredictionDemo.tsx:311
 msgid "Load a model to see real next-token probabilities."
 msgstr "Load a model to see real next-token probabilities."
 
@@ -263,7 +263,7 @@ msgid "Load real model"
 msgstr "Load real model"
 
 #. placeholder {0}: selectedModel.label
-#: src/components/NextTokenPredictionDemo.tsx:308
+#: src/components/NextTokenPredictionDemo.tsx:306
 msgid "Loading {0} in the browser..."
 msgstr "Loading {0} in the browser..."
 
@@ -283,7 +283,7 @@ msgstr "Long input is capped so the lines stay readable. The hidden tokens are s
 msgid "masked: future token"
 msgstr "masked: future token"
 
-#: src/components/NextTokenPredictionDemo.tsx:435
+#: src/components/NextTokenPredictionDemo.tsx:439
 msgid "Model"
 msgstr "Model"
 
@@ -295,15 +295,19 @@ msgstr "Model:"
 msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 msgstr "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 
+#: src/components/NextTokenPredictionDemo.tsx:456
+msgid "Multilingual / French"
+msgstr "Multilingual / French"
+
 #: src/components/EmbeddingExplorer.tsx:403
 msgid "Nearest words"
 msgstr "Nearest words"
 
-#: src/components/NextTokenPredictionDemo.tsx:485
+#: src/components/NextTokenPredictionDemo.tsx:489
 msgid "next"
 msgstr "next"
 
-#: src/components/NextTokenPredictionDemo.tsx:387
+#: src/components/NextTokenPredictionDemo.tsx:385
 msgid "Next-token prediction wheel"
 msgstr "Next-token prediction wheel"
 
@@ -315,15 +319,15 @@ msgstr "None"
 msgid "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
 msgstr "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
 
-#: src/components/NextTokenPredictionDemo.tsx:344
+#: src/components/NextTokenPredictionDemo.tsx:342
 msgid "Other tokens"
 msgstr "Other tokens"
 
-#: src/components/NextTokenPredictionDemo.tsx:411
+#: src/components/NextTokenPredictionDemo.tsx:415
 msgid "Predict"
 msgstr "Predict"
 
-#: src/components/NextTokenPredictionDemo.tsx:411
+#: src/components/NextTokenPredictionDemo.tsx:415
 msgid "Predicting..."
 msgstr "Predicting..."
 
@@ -335,7 +339,7 @@ msgstr "Previous token"
 msgid "Projected {projectedCount} entries with {MODEL_ID}."
 msgstr "Projected {projectedCount} entries with {MODEL_ID}."
 
-#: src/components/NextTokenPredictionDemo.tsx:417
+#: src/components/NextTokenPredictionDemo.tsx:421
 msgid "Prompt"
 msgstr "Prompt"
 
@@ -363,11 +367,11 @@ msgid "Real mode downloads the model in your browser only after you ask for it."
 msgstr "Real mode downloads the model in your browser only after you ask for it."
 
 #: src/components/AttentionMechanismExplorer.tsx:754
-#: src/components/NextTokenPredictionDemo.tsx:404
+#: src/components/NextTokenPredictionDemo.tsx:402
 msgid "Real model"
 msgstr "Real model"
 
-#: src/components/NextTokenPredictionDemo.tsx:484
+#: src/components/NextTokenPredictionDemo.tsx:488
 msgid "Real next-token probability wheel"
 msgstr "Real next-token probability wheel"
 
@@ -408,15 +412,11 @@ msgstr "Showing {0} of {sourceTokenCount} tokens."
 msgid "Showing {0} tokens."
 msgstr "Showing {0} tokens."
 
-#: src/components/NextTokenPredictionDemo.tsx:451
-msgid "Small + fast"
-msgstr "Small + fast"
-
 #: src/components/AttentionMechanismExplorer.tsx:1160
 msgid "Strongest keys"
 msgstr "Strongest keys"
 
-#: src/components/NextTokenPredictionDemo.tsx:460
+#: src/components/NextTokenPredictionDemo.tsx:464
 msgid "Temperature"
 msgstr "Temperature"
 
@@ -430,11 +430,11 @@ msgid "The embedding model could not be loaded."
 msgstr "The embedding model could not be loaded."
 
 #: src/components/AttentionMechanismExplorer.tsx:779
-#: src/components/NextTokenPredictionDemo.tsx:318
+#: src/components/NextTokenPredictionDemo.tsx:316
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "The model could not be loaded. Check the network connection and try again."
 
-#: src/components/NextTokenPredictionDemo.tsx:320
+#: src/components/NextTokenPredictionDemo.tsx:318
 msgid "The model could not produce probabilities for that prompt."
 msgstr "The model could not produce probabilities for that prompt."
 
@@ -486,7 +486,7 @@ msgstr "This model export did not return attention tensors, so the toy heads are
 msgid "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
 msgstr "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
 
-#: src/components/NextTokenPredictionDemo.tsx:486
+#: src/components/NextTokenPredictionDemo.tsx:490
 msgid "token"
 msgstr "token"
 
@@ -502,7 +502,7 @@ msgstr "Tokens"
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Tokens Are the Model's Alphabet"
 
-#: src/components/NextTokenPredictionDemo.tsx:407
+#: src/components/NextTokenPredictionDemo.tsx:405
 msgid "Transformers.js probabilities"
 msgstr "Transformers.js probabilities"
 
@@ -518,7 +518,7 @@ msgstr "Vector preview"
 msgid "Visible tokens"
 msgstr "Visible tokens"
 
-#: src/components/NextTokenPredictionDemo.tsx:390
+#: src/components/NextTokenPredictionDemo.tsx:388
 msgid "Watch generation as a sequence of probability choices: inspect the wheel, append one token, and the next prediction appears automatically."
 msgstr "Watch generation as a sequence of probability choices: inspect the wheel, append one token, and the next prediction appears automatically."
 
