@@ -6,7 +6,7 @@ import EmbeddingExplorer from '../components/EmbeddingExplorer'
 export function EmbeddingsChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 2</Trans>}
+      eyebrow={<Trans>Chapter 5</Trans>}
       id="embeddings"
       title={<Trans>Word Embeddings</Trans>}
     >

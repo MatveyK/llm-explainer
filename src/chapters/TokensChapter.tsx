@@ -10,7 +10,7 @@ export function TokensChapter() {
 
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 1</Trans>}
+      eyebrow={<Trans>Chapter 4</Trans>}
       id="tokens"
       title={<Trans>Tokens Are the Model's Alphabet</Trans>}
     >

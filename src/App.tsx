@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Trans } from '@lingui/react/macro'
-import { AttentionChapter } from './chapters/Chapter3Attention'
-import { EmbeddingsChapter } from './chapters/Chapter2Embeddings'
-import { GenerationChapter } from './chapters/Chapter4Generation'
-import { IntroductionChapter } from './chapters/Chapter0Introduction'
-import { LimitsChapter } from './chapters/LimitsChapter'
-import { TokensChapter } from './chapters/Chapter1Tokens'
+import { AttentionChapter } from './chapters/AttentionChapter'
+import { ConclusionChapter } from './chapters/ConclusionChapter'
+import { EmbeddingsChapter } from './chapters/EmbeddingsChapter'
+import { GenerationChapter } from './chapters/GenerationChapter'
+import { IntroductionChapter } from './chapters/IntroductionChapter'
+import { TokensChapter } from './chapters/TokensChapter'
+import { TrainingChapter } from './chapters/TrainingChapter'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { PageTitle } from './components/PageTitle'
 import { activateLocale, getInitialLocale } from './i18n'
@@ -37,28 +38,35 @@ export function App() {
             <a href="#introduction">
               <Trans>Introduction</Trans>
             </a>
+            <a href="#generation">
+              <Trans>Token generation</Trans>
+            </a>
+            <a href="#training">
+              <Trans>Training</Trans>
+            </a>
             <a href="#tokens">
-              <Trans>Tokens</Trans>
+              <Trans>Tokenization</Trans>
             </a>
             <a href="#embeddings">
-              <Trans>Embeddings</Trans>
+              <Trans>Word embeddings</Trans>
             </a>
             <a href="#attention">
               <Trans>Attention</Trans>
             </a>
-            <a href="#generation">
-              <Trans>Generation</Trans>
+            <a href="#conclusion">
+              <Trans>Conclusion</Trans>
             </a>
           </nav>
         </header>
 
         <PageTitle />
         <IntroductionChapter />
+        <GenerationChapter />
+        <TrainingChapter />
         <TokensChapter />
         <EmbeddingsChapter />
         <AttentionChapter />
-        <GenerationChapter />
-        <LimitsChapter />
+        <ConclusionChapter />
       </article>
     </main>
   )
