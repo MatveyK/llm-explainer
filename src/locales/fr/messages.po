@@ -14,18 +14,18 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {0}: token.label
-#: src/components/AttentionMechanismExplorer.tsx:1102
+#: src/components/AttentionMechanismExplorer.tsx:1443
 msgid "{0} is masked for this query"
 msgstr "{0} est masqué pour cette requête"
 
 #. placeholder {0}: formatPercent(inspectedWeight?.value ?? 0)
-#: src/components/AttentionMechanismExplorer.tsx:1154
-msgid "{0} of the query's attention"
-msgstr "{0} de l'attention de la requête"
+#: src/components/AttentionMechanismExplorer.tsx:1528
+#~ msgid "{0} of the query's attention"
+#~ msgstr "{0} de l'attention de la requête"
 
 #. placeholder {0}: token.label
 #. placeholder {1}: formatPercent(weight)
-#: src/components/AttentionMechanismExplorer.tsx:1132
+#: src/components/AttentionMechanismExplorer.tsx:1476
 msgid "{0}: {1} attention"
 msgstr "{0} : {1} d'attention"
 
@@ -44,6 +44,10 @@ msgstr "Vu de l'extérieur, un <0>grand modèle de langage (LLM)</0> peut semble
 #: src/chapters/LimitsChapter.tsx:44
 msgid "A compact set of questions to keep beside any model response."
 msgstr "Une courte liste de questions à garder près de toute réponse du modèle."
+
+#: src/components/AttentionMechanismExplorer.tsx:1137
+#~ msgid "A head does not have to be a pointer. Sometimes it blends a wider slice of context."
+#~ msgstr "Une tête n'a pas besoin d'être un pointeur. Parfois, elle mélange une portion plus large du contexte."
 
 #: src/components/PageTitle.tsx:7
 msgid "A journey"
@@ -69,6 +73,30 @@ msgstr "Après la tokenisation, chaque token devient un <0>vecteur</0>. On peut 
 msgid "An <0>LLM</0> can seem complex at a first glance, but each individual component is not that hard. An <1>LLM</1> is just a culmination of years of research and data accumulation."
 msgstr "Un <0>LLM</0> peut sembler complexe au premier regard, mais chaque composant individuel n'est pas si difficile. Un <1>LLM</1> est simplement l'aboutissement d'années de recherche et d'accumulation de données."
 
+#: src/components/AttentionMechanismExplorer.tsx:1218
+msgid "Analysis failed. Try again or return to the example."
+msgstr "L’analyse a échoué. Réessayez ou revenez à l’exemple."
+
+#: src/components/AttentionMechanismExplorer.tsx:1598
+#~ msgid "Analyze again"
+#~ msgstr "Analyser à nouveau"
+
+#: src/components/AttentionMechanismExplorer.tsx:1317
+msgid "Analyze attention"
+msgstr "Analyser l’attention"
+
+#: src/components/AttentionMechanismExplorer.tsx:1599
+#~ msgid "Analyze real attention"
+#~ msgstr "Analyser l'attention réelle"
+
+#: src/components/AttentionMechanismExplorer.tsx:1316
+msgid "Analyzing..."
+msgstr "Analyse..."
+
+#: src/components/AttentionMechanismExplorer.tsx:1498
+msgid "attends to"
+msgstr "porte son attention sur"
+
 #: src/App.tsx:47
 msgid "Attention"
 msgstr "Attention"
@@ -78,32 +106,76 @@ msgid "Attention does not make the model conscious of a sentence. It gives every
 msgstr "L'attention ne rend pas le modèle conscient d'une phrase. Elle donne à chaque token une manière contrôlée d'<0>emprunter de l'information</0> au reste de la <1>séquence</1>."
 
 #: src/components/AttentionMechanismExplorer.tsx:850
-msgid "Attention fan"
-msgstr "Éventail d'attention"
+#~ msgid "Attention fan"
+#~ msgstr "Éventail d'attention"
 
-#: src/components/AttentionMechanismExplorer.tsx:1021
+#: src/components/AttentionMechanismExplorer.tsx:1375
 msgid "Attention flow diagram"
 msgstr "Diagramme du flux d'attention"
 
 #: src/components/AttentionMechanismExplorer.tsx:860
-msgid "Attention head"
-msgstr "Tête d'attention"
+#~ msgid "Attention head"
+#~ msgstr "Tête d'attention"
+
+#: src/components/AttentionMechanismExplorer.tsx:1126
+msgid "Attention is spread across several earlier tokens."
+msgstr "L’attention se répartit entre plusieurs tokens précédents."
 
 #: src/chapters/Chapter3Attention.tsx:11
 msgid "Attention Lets Tokens Compare Notes"
 msgstr "L'attention permet aux tokens de comparer leurs notes"
 
+#: src/components/AttentionMechanismExplorer.tsx:1325
+msgid "Attention scenario"
+msgstr "Scénario d'attention"
+
+#: src/components/AttentionMechanismExplorer.tsx:1272
+#~ msgid "Attention scenarios"
+#~ msgstr "Scénarios d'attention"
+
+#: src/components/AttentionMechanismExplorer.tsx:1495
+msgid "Attention share"
+msgstr "Part d’attention"
+
+#: src/components/AttentionMechanismExplorer.tsx:1326
+#~ msgid "Attention shows where this head reads from before the rest of the network keeps transforming the information."
+#~ msgstr "L'attention montre où cette tête lit avant que le reste du réseau continue de transformer l'information."
+
+#: src/components/AttentionMechanismExplorer.tsx:1489
+msgid "AVAILABLE TOKENS"
+msgstr "TOKENS DISPONIBLES"
+
+#: src/components/AttentionMechanismExplorer.tsx:1320
+msgid "Back to example"
+msgstr "Revenir à l’exemple"
+
+#: src/components/AttentionMechanismExplorer.tsx:1369
+msgid "Bidirectional attention fan"
+msgstr "Éventail d'attention bidirectionnelle"
+
+#: src/components/AttentionMechanismExplorer.tsx:1066
+msgid "bidirectional encoder"
+msgstr "encodeur bidirectionnel"
+
 #: src/components/AttentionMechanismExplorer.tsx:751
-msgid "Broad"
-msgstr "Large"
+#~ msgid "Broad"
+#~ msgstr "Large"
+
+#: src/components/AttentionMechanismExplorer.tsx:1127
+msgid "Broad context"
+msgstr "Contexte large"
 
 #: src/components/NextTokenPredictionDemo.tsx:308
 msgid "Calculating the next-token distribution..."
 msgstr "Calcul de la distribution du prochain token..."
 
-#: src/components/AttentionMechanismExplorer.tsx:1016
+#: src/components/AttentionMechanismExplorer.tsx:1369
 msgid "Causal attention fan"
 msgstr "Éventail d'attention causale"
+
+#: src/components/AttentionMechanismExplorer.tsx:1065
+msgid "causal decoder"
+msgstr "décodeur causal"
 
 #: src/chapters/Chapter1Tokens.tsx:13
 msgid "Chapter 1"
@@ -129,21 +201,37 @@ msgstr "Chapitre 5"
 msgid "chat, chien, pizza, reine"
 msgstr "chat, chien, pizza, reine"
 
+#: src/chapters/Chapter3Attention.tsx:45
+#~ msgid "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
+#~ msgstr "Choisissez un scénario d'attention fixe, inspectez le token de requête sélectionné, puis comparez avec une exécution d'un modèle réel."
+
 #: src/components/NextTokenPredictionDemo.tsx:310
 msgid "Choose a token to append it and immediately see the next wheel."
 msgstr "Choisissez un token pour l'ajouter et voir aussitôt la roue suivante."
 
+#: src/components/AttentionMechanismExplorer.tsx:1553
+#~ msgid "Compare the teaching pattern with one real layer."
+#~ msgstr "Comparer le motif pédagogique avec une vraie couche."
+
 #: src/components/AttentionMechanismExplorer.tsx:747
-msgid "Content"
-msgstr "Contenu"
+#~ msgid "Content"
+#~ msgstr "Contenu"
+
+#: src/components/AttentionMechanismExplorer.tsx:1322
+msgid "Downloads once. Runs in your browser."
+msgstr "Téléchargé une fois. Exécuté dans votre navigateur."
 
 #: src/chapters/Chapter0Introduction.tsx:33
 msgid "Each block represents a transformation the model applies before it can produce a continuation."
 msgstr "Chaque bloc représente une transformation que le modèle applique avant de pouvoir produire une continuation."
 
+#: src/components/AttentionMechanismExplorer.tsx:1489
+msgid "EARLIER TOKENS + ITSELF"
+msgstr "TOKENS PRÉCÉDENTS + LUI-MÊME"
+
 #: src/components/AttentionMechanismExplorer.tsx:853
-msgid "Edit the sentence, choose a head, then pick the token doing the looking."
-msgstr "Modifiez la phrase, choisissez une tête, puis sélectionnez le token qui regarde."
+#~ msgid "Edit the sentence, choose a head, then pick the token doing the looking."
+#~ msgstr "Modifiez la phrase, choisissez une tête, puis sélectionnez le token qui regarde."
 
 #: src/components/EmbeddingExplorer.tsx:294
 msgid "Embed"
@@ -165,7 +253,7 @@ msgstr "Embeddings"
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Entrez un prompt avant de demander au modèle le prochain token."
 
-#: src/components/AttentionMechanismExplorer.tsx:787
+#: src/components/AttentionMechanismExplorer.tsx:1214
 msgid "Enter at least one token before running the model."
 msgstr "Entrez au moins un token avant de lancer le modèle."
 
@@ -177,6 +265,10 @@ msgstr "Entrez au moins deux mots ou expressions uniques pour dessiner la carte.
 msgid "Enter at least two words or short phrases to project them on the map."
 msgstr "Entrez au moins deux mots ou expressions courtes pour les projeter sur la carte."
 
+#: src/components/AttentionMechanismExplorer.tsx:1291
+msgid "Example sentence"
+msgstr "Phrase d’exemple"
+
 #: src/components/EmbeddingExplorer.tsx:289
 msgid "Explore embeddings"
 msgstr "Explorer les embeddings"
@@ -184,6 +276,10 @@ msgstr "Explorer les embeddings"
 #: src/components/NextTokenPredictionDemo.tsx:455
 msgid "Fast English baseline"
 msgstr "Référence anglaise rapide"
+
+#: src/components/AttentionMechanismExplorer.tsx:1286
+#~ msgid "Fixed phrase"
+#~ msgstr "Phrase fixe"
 
 #: src/chapters/LimitsChapter.tsx:10
 msgid "Fluency Is Not Understanding"
@@ -193,7 +289,7 @@ msgstr "La fluidité n'est pas la compréhension"
 msgid "From sentence to signal"
 msgstr "De la phrase au signal"
 
-#: src/components/AttentionMechanismExplorer.tsx:1131
+#: src/components/AttentionMechanismExplorer.tsx:1475
 msgid "Future token: masked"
 msgstr "Token futur : masqué"
 
@@ -205,13 +301,13 @@ msgstr "Génération"
 msgid "Generation Is a Chain of Choices"
 msgstr "La génération est une chaîne de choix"
 
-#: src/components/AttentionMechanismExplorer.tsx:941
+#: src/components/AttentionMechanismExplorer.tsx:1549
 msgid "Head"
 msgstr "Tête"
 
 #: src/components/AttentionMechanismExplorer.tsx:965
-msgid "Head:"
-msgstr "Tête :"
+#~ msgid "Head:"
+#~ msgstr "Tête :"
 
 #: src/components/PageTitle.tsx:10
 msgid "How Large Language Models Work"
@@ -221,9 +317,9 @@ msgstr "Comment fonctionnent les grands modèles de langage"
 msgid "Imagine you have to write a text for tomorrow. Not a simple text, but a text in the style of Montesquieu. How would you go about that ? You can copy-paste the whole existing text, of course. But that's just blatantly copying an already existing work. What if you could just give a first phrase and let a machine keep going for you ?"
 msgstr "Imaginez que vous deviez écrire un texte pour demain. Pas un simple texte, mais un texte dans le style de Montesquieu. Comment vous y prendriez-vous ? Vous pouvez bien sûr copier-coller tout le texte existant. Mais ce serait simplement copier sans détour une œuvre déjà existante. Et si vous pouviez seulement donner une première phrase et laisser une machine continuer pour vous ?"
 
-#: src/components/AttentionMechanismExplorer.tsx:1148
-msgid "Inspecting"
-msgstr "Inspection"
+#: src/components/AttentionMechanismExplorer.tsx:1522
+#~ msgid "Inspecting"
+#~ msgstr "Inspection"
 
 #: src/chapters/Chapter3Attention.tsx:43
 msgid "Interactive attention fan"
@@ -234,17 +330,27 @@ msgstr "Éventail d'attention interactif"
 msgid "Introduction"
 msgstr "Introduction"
 
-#: src/components/AttentionMechanismExplorer.tsx:1030
-msgid "KEYS / VALUES"
-msgstr "CLÉS / VALEURS"
+#: src/components/AttentionMechanismExplorer.tsx:1117
+#~ msgid "It helps show the causal mask: the query can read itself and earlier tokens, but not future tokens."
+#~ msgstr "Cela aide à montrer le masque causal : la requête peut lire son propre token et les tokens précédents, mais pas les tokens futurs."
+
+#: src/components/AttentionMechanismExplorer.tsx:1402
+#~ msgid "KEYS / VALUES"
+#~ msgstr "CLÉS / VALEURS"
 
 #: src/components/LanguageSwitcher.tsx:17
 msgid "Language"
 msgstr "Langue"
 
-#: src/components/AttentionMechanismExplorer.tsx:926
+#: src/components/AttentionMechanismExplorer.tsx:1541
 msgid "Layer"
 msgstr "Couche"
+
+#. placeholder {0}: realLayerIndex + 1
+#. placeholder {1}: realHeadIndex + 1
+#: src/components/AttentionMechanismExplorer.tsx:1316
+#~ msgid "Layer {0}, head {1}"
+#~ msgstr "Couche {0}, tête {1}"
 
 #: src/App.tsx:34
 msgid "LLM Explainer"
@@ -255,19 +361,19 @@ msgid "Load a model to see real next-token probabilities."
 msgstr "Chargez un modèle pour voir de vraies probabilités du prochain token."
 
 #: src/components/AttentionMechanismExplorer.tsx:774
-msgid "Load a small GPT-style model to inspect one real attention head."
-msgstr "Chargez un petit modèle de style GPT pour inspecter une vraie tête d'attention."
+#~ msgid "Load a small GPT-style model to inspect one real attention head."
+#~ msgstr "Chargez un petit modèle de style GPT pour inspecter une vraie tête d'attention."
 
 #: src/components/AttentionMechanismExplorer.tsx:911
-msgid "Load real model"
-msgstr "Charger le vrai modèle"
+#~ msgid "Load real model"
+#~ msgstr "Charger le vrai modèle"
 
 #. placeholder {0}: selectedModel.label
 #: src/components/NextTokenPredictionDemo.tsx:306
 msgid "Loading {0} in the browser..."
 msgstr "Chargement de {0} dans le navigateur..."
 
-#: src/components/AttentionMechanismExplorer.tsx:908
+#: src/components/AttentionMechanismExplorer.tsx:1315
 msgid "Loading model..."
 msgstr "Chargement du modèle..."
 
@@ -275,21 +381,53 @@ msgstr "Chargement du modèle..."
 msgid "Loading the embedding model..."
 msgstr "Chargement du modèle d'embedding..."
 
-#: src/components/AttentionMechanismExplorer.tsx:1008
-msgid "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
-msgstr "Les entrées longues sont limitées pour que les lignes restent lisibles. Les tokens masqués restent dans la zone de texte, mais cette vue ne dessine que le premier ensemble."
+#: src/components/AttentionMechanismExplorer.tsx:1343
+msgid "Loading the model. The first run can take a moment."
+msgstr "Chargement du modèle. La première analyse peut prendre un moment."
 
-#: src/components/AttentionMechanismExplorer.tsx:1153
-msgid "masked: future token"
-msgstr "masqué : token futur"
+#: src/components/AttentionMechanismExplorer.tsx:1008
+#~ msgid "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
+#~ msgstr "Les entrées longues sont limitées pour que les lignes restent lisibles. Les tokens masqués restent dans la zone de texte, mais cette vue ne dessine que le premier ensemble."
+
+#: src/components/AttentionMechanismExplorer.tsx:1372
+#~ msgid "Long real input is capped so the lines stay readable. Shorten the phrase if you want every model token on screen."
+#~ msgstr "L'entrée réelle longue est limitée pour que les lignes restent lisibles. Raccourcissez la phrase si vous voulez afficher tous les tokens du modèle."
+
+#: src/components/AttentionMechanismExplorer.tsx:1345
+msgid "Make this sentence your own, then analyze its attention."
+msgstr "Personnalisez cette phrase, puis analysez son attention."
+
+#: src/components/AttentionMechanismExplorer.tsx:1527
+#~ msgid "masked: future token"
+#~ msgstr "masqué : token futur"
+
+#: src/components/AttentionMechanismExplorer.tsx:1504
+msgid "Masked: this token comes later."
+msgstr "Masqué : ce token vient après."
+
+#: src/components/AttentionMechanismExplorer.tsx:1340
+#~ msgid "Mode: fixed scenario"
+#~ msgstr "Mode : scénario fixe"
+
+#: src/components/AttentionMechanismExplorer.tsx:1340
+#~ msgid "Mode: real model"
+#~ msgstr "Mode : modèle réel"
 
 #: src/components/NextTokenPredictionDemo.tsx:439
 msgid "Model"
 msgstr "Modèle"
 
-#: src/components/AttentionMechanismExplorer.tsx:921
-msgid "Model:"
-msgstr "Modèle :"
+#: src/components/AttentionMechanismExplorer.tsx:1536
+msgid "Model details"
+msgstr "Détails du modèle"
+
+#: src/components/AttentionMechanismExplorer.tsx:1615
+#~ msgid "Model:"
+#~ msgstr "Modèle :"
+
+#: src/components/AttentionMechanismExplorer.tsx:1531
+msgid "Most attention goes to the first token. Try another layer or head using the controls above."
+msgstr "Le premier token reçoit presque toute l’attention. Essayez une autre couche ou tête avec les commandes ci-dessus."
 
 #: src/chapters/Chapter1Tokens.tsx:49
 msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
@@ -298,6 +436,10 @@ msgstr "Déplacez le curseur pour révéler comment une phrase devient une séqu
 #: src/components/NextTokenPredictionDemo.tsx:456
 msgid "Multilingual / French"
 msgstr "Multilingue / français"
+
+#: src/components/AttentionMechanismExplorer.tsx:1114
+msgid "Names and objects receive more attention than connecting words."
+msgstr "Les noms et les objets reçoivent plus d’attention que les mots de liaison."
 
 #: src/components/EmbeddingExplorer.tsx:403
 msgid "Nearest words"
@@ -315,13 +457,34 @@ msgstr "Roue de prédiction du prochain token"
 msgid "None"
 msgstr "Aucun"
 
+#: src/components/AttentionMechanismExplorer.tsx:1122
+#~ msgid "Notice how function words stay quieter while objects and names become stronger places to read from."
+#~ msgstr "Remarquez que les mots fonctionnels restent plus discrets, tandis que les objets et les noms deviennent des endroits plus forts où lire."
+
+#: src/components/AttentionMechanismExplorer.tsx:1115
+msgid "Nouns and names"
+msgstr "Noms communs et noms propres"
+
+#: src/components/AttentionMechanismExplorer.tsx:1504
+msgid "of the selected token’s attention"
+msgstr "de l’attention du token sélectionné"
+
 #: src/chapters/Chapter3Attention.tsx:14
 msgid "Once tokens have positions, the <0>transformer</0> repeatedly asks each token which earlier tokens matter for the next calculation. This is the <1>attention mechanism</1>: a learned way to route context."
 msgstr "Une fois les tokens positionnés, le <0>transformer</0> demande sans cesse à chaque token quels tokens précédents comptent pour le prochain calcul. C'est le <1>mécanisme d'attention</1> : une façon apprise d'acheminer le contexte."
 
+#: src/components/AttentionMechanismExplorer.tsx:1538
+msgid "One head shows where it reads information, which may not match an obvious word relationship."
+msgstr "Une tête montre où elle lit l’information, sans forcément révéler un lien évident entre les mots."
+
 #: src/components/NextTokenPredictionDemo.tsx:342
 msgid "Other tokens"
 msgstr "Autres tokens"
+
+#: src/components/AttentionMechanismExplorer.tsx:1567
+#: src/components/AttentionMechanismExplorer.tsx:1570
+#~ msgid "Phrase to analyze"
+#~ msgstr "Phrase à analyser"
 
 #: src/components/NextTokenPredictionDemo.tsx:415
 msgid "Predict"
@@ -331,7 +494,7 @@ msgstr "Prédire"
 msgid "Predicting..."
 msgstr "Prédiction..."
 
-#: src/components/AttentionMechanismExplorer.tsx:743
+#: src/components/AttentionMechanismExplorer.tsx:1111
 msgid "Previous token"
 msgstr "Token précédent"
 
@@ -343,30 +506,41 @@ msgstr "{projectedCount} entrées projetées avec {MODEL_ID}."
 msgid "Prompt"
 msgstr "Prompt"
 
-#: src/components/AttentionMechanismExplorer.tsx:1027
-msgid "QUERY"
-msgstr "REQUÊTE"
+#: src/components/AttentionMechanismExplorer.tsx:1123
+msgid "Pronoun link"
+msgstr "Lien de pronom"
+
+#: src/components/AttentionMechanismExplorer.tsx:1398
+#~ msgid "QUERY"
+#~ msgstr "REQUÊTE"
 
 #: src/chapters/LimitsChapter.tsx:42
 msgid "Reading checklist"
 msgstr "Liste de lecture"
 
+#: src/components/AttentionMechanismExplorer.tsx:1344
+msgid "Reading your sentence…"
+msgstr "Lecture de votre phrase…"
+
 #. placeholder {0}: realAttention.modelId
 #. placeholder {1}: realLayerIndex + 1
 #. placeholder {2}: realHeadIndex + 1
 #: src/components/AttentionMechanismExplorer.tsx:771
-msgid "Real attention from {0}, layer {1}, head {2}."
-msgstr "Attention réelle de {0}, couche {1}, tête {2}."
+#~ msgid "Real attention from {0}, layer {1}, head {2}."
+#~ msgstr "Attention réelle de {0}, couche {1}, tête {2}."
 
 #: src/components/EmbeddingExplorer.tsx:417
 msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
 msgstr "Les véritables vecteurs d'embedding comportent généralement des centaines de dimensions. Cette vue les projette en deux dimensions pour inspecter leur voisinage."
 
 #: src/components/AttentionMechanismExplorer.tsx:977
-msgid "Real mode downloads the model in your browser only after you ask for it."
-msgstr "Le mode réel télécharge le modèle dans votre navigateur seulement quand vous le demandez."
+#~ msgid "Real mode downloads the model in your browser only after you ask for it."
+#~ msgstr "Le mode réel télécharge le modèle dans votre navigateur seulement quand vous le demandez."
 
-#: src/components/AttentionMechanismExplorer.tsx:754
+#: src/components/AttentionMechanismExplorer.tsx:1660
+#~ msgid "Real mode downloads the selected model in your browser and runs inference locally. Standard exports often omit attention tensors, so this demo needs attention-enabled ONNX models."
+#~ msgstr "Le mode réel télécharge le modèle sélectionné dans votre navigateur et exécute l'inférence localement. Les exports standards omettent souvent les tenseurs d'attention, donc cette démo a besoin de modèles ONNX exportant l'attention."
+
 #: src/components/NextTokenPredictionDemo.tsx:402
 msgid "Real model"
 msgstr "Vrai modèle"
@@ -375,17 +549,34 @@ msgstr "Vrai modèle"
 msgid "Real next-token probability wheel"
 msgstr "Roue réelle des probabilités du prochain token"
 
+#: src/components/AttentionMechanismExplorer.tsx:1119
+msgid "Repeated name"
+msgstr "Nom répété"
+
+#: src/components/AttentionMechanismExplorer.tsx:1608
+#~ msgid "Return to scenarios"
+#~ msgstr "Retour aux scénarios"
+
 #: src/components/AttentionMechanismExplorer.tsx:918
-msgid "Run model"
-msgstr "Lancer le modèle"
+#~ msgid "Run model"
+#~ msgstr "Lancer le modèle"
 
 #: src/components/AttentionMechanismExplorer.tsx:910
-msgid "Run model again"
-msgstr "Relancer le modèle"
+#~ msgid "Run model again"
+#~ msgstr "Relancer le modèle"
 
 #: src/components/AttentionMechanismExplorer.tsx:918
-msgid "Running..."
-msgstr "Exécution..."
+#~ msgid "Running..."
+#~ msgstr "Exécution..."
+
+#. placeholder {0}: scenarioCopy.label
+#: src/components/AttentionMechanismExplorer.tsx:1345
+#~ msgid "Scenario: {0}"
+#~ msgstr "Scénario : {0}"
+
+#: src/chapters/Chapter3Attention.tsx:45
+msgid "See which tokens receive the most attention."
+msgstr "Découvrez quels tokens reçoivent le plus d’attention."
 
 #. placeholder {0}: point.label
 #: src/components/EmbeddingExplorer.tsx:345
@@ -394,27 +585,48 @@ msgstr "Sélectionner {0}"
 
 #. placeholder {0}: token.label
 #. placeholder {1}: formatPercent(weight)
-#: src/components/AttentionMechanismExplorer.tsx:1103
+#: src/components/AttentionMechanismExplorer.tsx:1444
 msgid "Select {0}, attention {1}"
 msgstr "Sélectionner {0}, attention {1}"
+
+#: src/components/AttentionMechanismExplorer.tsx:1367
+msgid "SELECTED TOKEN"
+msgstr "TOKEN SÉLECTIONNÉ"
 
 #: src/components/EmbeddingExplorer.tsx:385
 msgid "Selected word"
 msgstr "Mot sélectionné"
 
-#. placeholder {0}: visibleTokens.length
-#: src/components/AttentionMechanismExplorer.tsx:970
-msgid "Showing {0} of {sourceTokenCount} tokens."
-msgstr "{0} tokens affichés sur {sourceTokenCount}."
+#: src/components/AttentionMechanismExplorer.tsx:1603
+#~ msgid "Show real result"
+#~ msgstr "Afficher le résultat réel"
 
 #. placeholder {0}: visibleTokens.length
-#: src/components/AttentionMechanismExplorer.tsx:971
-msgid "Showing {0} tokens."
-msgstr "{0} tokens affichés."
+#: src/components/AttentionMechanismExplorer.tsx:1349
+#~ msgid "Showing {0} of {sourceTokenCount} tokens."
+#~ msgstr "{0} tokens affichés sur {sourceTokenCount}."
 
-#: src/components/AttentionMechanismExplorer.tsx:1160
-msgid "Strongest keys"
-msgstr "Clés les plus fortes"
+#. placeholder {0}: visibleTokens.length
+#: src/components/AttentionMechanismExplorer.tsx:1526
+msgid "Showing {0} of {sourceTokenCount} tokens. Shorten the sentence to see every token."
+msgstr "{0} tokens affichés sur {sourceTokenCount}. Raccourcissez la phrase pour voir tous les tokens."
+
+#. placeholder {0}: visibleTokens.length
+#: src/components/AttentionMechanismExplorer.tsx:1350
+#~ msgid "Showing {0} tokens."
+#~ msgstr "{0} tokens affichés."
+
+#: src/components/AttentionMechanismExplorer.tsx:1275
+#~ msgid "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
+#~ msgstr "Commencez par une phrase fixe, choisissez un motif, puis sélectionnez le token qui regarde."
+
+#: src/components/AttentionMechanismExplorer.tsx:1534
+#~ msgid "Strongest keys"
+#~ msgstr "Clés les plus fortes"
+
+#: src/components/AttentionMechanismExplorer.tsx:1353
+msgid "Teaching example"
+msgstr "Exemple pédagogique"
 
 #: src/components/NextTokenPredictionDemo.tsx:464
 msgid "Temperature"
@@ -422,14 +634,22 @@ msgstr "Température"
 
 #: src/components/AttentionMechanismExplorer.tsx:883
 #: src/components/AttentionMechanismExplorer.tsx:886
-msgid "Text to inspect"
-msgstr "Texte à inspecter"
+#~ msgid "Text to inspect"
+#~ msgstr "Texte à inspecter"
 
 #: src/components/EmbeddingExplorer.tsx:244
 msgid "The embedding model could not be loaded."
 msgstr "Le modèle d'embedding n'a pas pu être chargé."
 
-#: src/components/AttentionMechanismExplorer.tsx:779
+#: src/components/AttentionMechanismExplorer.tsx:1377
+#~ msgid "The fixed phrase is capped so the lines stay readable."
+#~ msgstr "La phrase fixe est limitée pour que les lignes restent lisibles."
+
+#: src/components/AttentionMechanismExplorer.tsx:1556
+#~ msgid "The fixed scenarios are designed to be obvious. A real model head is messier: the current layer may show a useful link, a positional habit, or something that is hard to name."
+#~ msgstr "Les scénarios fixes sont conçus pour être évidents. Une tête de modèle réel est plus confuse : la couche actuelle peut montrer un lien utile, une habitude positionnelle ou quelque chose de difficile à nommer."
+
+#: src/components/AttentionMechanismExplorer.tsx:1206
 #: src/components/NextTokenPredictionDemo.tsx:316
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "Le modèle n'a pas pu être chargé. Vérifiez la connexion réseau puis réessayez."
@@ -439,8 +659,8 @@ msgid "The model could not produce probabilities for that prompt."
 msgstr "Le modèle n'a pas pu produire de probabilités pour ce prompt."
 
 #: src/components/AttentionMechanismExplorer.tsx:986
-msgid "The model is loaded. Run it to replace the toy tokens with tokenizer tokens and real attention values."
-msgstr "Le modèle est chargé. Lancez-le pour remplacer les tokens jouets par les tokens du tokenizer et de vraies valeurs d'attention."
+#~ msgid "The model is loaded. Run it to replace the toy tokens with tokenizer tokens and real attention values."
+#~ msgstr "Le modèle est chargé. Lancez-le pour remplacer les tokens jouets par les tokens du tokenizer et de vraies valeurs d'attention."
 
 #: src/chapters/Chapter2Embeddings.tsx:28
 msgid "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
@@ -450,41 +670,114 @@ msgstr "Le modèle ne stocke jamais une définition de dictionnaire pour chaque 
 msgid "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
 msgstr "Le modèle produit du texte en <0>prédisant un token</0>, en l'ajoutant au contexte, puis en prédisant à nouveau. Une réponse complète est la trace laissée par des milliers de petites <1>décisions probabilistes</1>."
 
+#: src/components/AttentionMechanismExplorer.tsx:1198
+#~ msgid "The model run failed. The fixed scenarios are still available."
+#~ msgstr "L'exécution du modèle a échoué. Les scénarios fixes restent disponibles."
+
 #: src/components/AttentionMechanismExplorer.tsx:791
-msgid "The model run failed. The toy heads are still available."
-msgstr "L'exécution du modèle a échoué. Les têtes jouets restent disponibles."
+#~ msgid "The model run failed. The toy heads are still available."
+#~ msgstr "L'exécution du modèle a échoué. Les têtes jouets restent disponibles."
+
+#: src/components/AttentionMechanismExplorer.tsx:1127
+#~ msgid "The pattern is useful for showing that repeated tokens can create a visible bridge across the phrase."
+#~ msgstr "Ce motif sert à montrer que des tokens répétés peuvent créer un pont visible à travers la phrase."
 
 #: src/components/EmbeddingExplorer.tsx:238
 msgid "The previous map is still shown."
 msgstr "La carte précédente reste affichée."
 
+#: src/components/AttentionMechanismExplorer.tsx:1122
+msgid "The pronoun looks back to the object it refers to."
+msgstr "Le pronom regarde l’objet auquel il fait référence."
+
+#: src/components/AttentionMechanismExplorer.tsx:1118
+msgid "The second mention of a name looks back to the first."
+msgstr "La seconde mention d’un nom regarde la première."
+
+#: src/components/AttentionMechanismExplorer.tsx:1110
+msgid "The selected token looks mostly at its neighbor on the left."
+msgstr "Le token sélectionné regarde surtout son voisin de gauche."
+
 #: src/chapters/LimitsChapter.tsx:64
 msgid "The structure is ready for deeper chapters, richer simulations, and model-backed examples as the explainer grows."
 msgstr "La structure est prête pour des chapitres plus profonds, des simulations plus riches et des exemples appuyés par un modèle à mesure que l'explication grandit."
+
+#: src/components/AttentionMechanismExplorer.tsx:1132
+#~ msgid "The thickest line points back to the object, which is a simplified version of reference tracking."
+#~ msgstr "La ligne la plus épaisse revient vers l'objet, une version simplifiée du suivi de référence."
 
 #: src/chapters/LimitsChapter.tsx:13
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
 msgstr "Ces mécanismes expliquent pourquoi un modèle peut sembler cohérent, mais ils révèlent aussi ses faiblesses. Le modèle optimise une <0>continuation</0>, il ne vérifie pas directement la <1>vérité</1>, l'intention ou les conséquences."
 
+#. placeholder {0}: realAttention.modelLabel
+#: src/components/AttentionMechanismExplorer.tsx:1321
+#~ msgid "These weights came from {0}. This single layer and head may show a relation, a position habit, or no obvious human-readable pattern."
+#~ msgstr "Ces poids viennent de {0}. Cette couche et cette tête uniques peuvent montrer une relation, une habitude positionnelle ou aucun motif évident lisible par un humain."
+
+#: src/components/AttentionMechanismExplorer.tsx:1359
+msgid "This head can read tokens on either side of the selected token."
+msgstr "Cette tête peut lire les tokens avant et après le token sélectionné."
+
 #: src/components/AttentionMechanismExplorer.tsx:763
-msgid "This head favors repeated words, similar word shapes, and content-bearing tokens."
-msgstr "Cette tête favorise les mots répétés, les formes de mots similaires et les tokens porteurs de contenu."
+#~ msgid "This head favors repeated words, similar word shapes, and content-bearing tokens."
+#~ msgstr "Cette tête favorise les mots répétés, les formes de mots similaires et les tokens porteurs de contenu."
 
 #: src/components/AttentionMechanismExplorer.tsx:759
-msgid "This head mostly looks one step back, like a simple copying or continuation habit."
-msgstr "Cette tête regarde surtout un pas en arrière, comme une habitude simple de copie ou de continuation."
+#~ msgid "This head mostly looks one step back, like a simple copying or continuation habit."
+#~ msgstr "Cette tête regarde surtout un pas en arrière, comme une habitude simple de copie ou de continuation."
+
+#: src/components/AttentionMechanismExplorer.tsx:1358
+msgid "This head reads the selected token and earlier tokens. Later tokens are masked."
+msgstr "Cette tête lit le token sélectionné et les précédents. Les suivants sont masqués."
 
 #: src/components/AttentionMechanismExplorer.tsx:767
-msgid "This head spreads attention across many earlier tokens instead of locking onto one."
-msgstr "Cette tête répartit l'attention sur de nombreux tokens précédents au lieu de se fixer sur un seul."
+#~ msgid "This head spreads attention across many earlier tokens instead of locking onto one."
+#~ msgstr "Cette tête répartit l'attention sur de nombreux tokens précédents au lieu de se fixer sur un seul."
+
+#: src/components/AttentionMechanismExplorer.tsx:1210
+msgid "This model did not return attention weights. Try again or return to the example."
+msgstr "Ce modèle n’a pas renvoyé de poids d’attention. Réessayez ou revenez à l’exemple."
+
+#: src/components/AttentionMechanismExplorer.tsx:1190
+#~ msgid "This model export did not return attention tensors, so the fixed scenarios are still available."
+#~ msgstr "Cet export du modèle n'a pas renvoyé de tenseurs d'attention, donc les scénarios fixes restent disponibles."
 
 #: src/components/AttentionMechanismExplorer.tsx:783
-msgid "This model export did not return attention tensors, so the toy heads are still available."
-msgstr "Cet export du modèle n'a pas renvoyé de tenseurs d'attention ; les têtes jouets restent donc disponibles."
+#~ msgid "This model export did not return attention tensors, so the toy heads are still available."
+#~ msgstr "Cet export du modèle n'a pas renvoyé de tenseurs d'attention ; les têtes jouets restent donc disponibles."
 
-#: src/components/AttentionMechanismExplorer.tsx:999
-msgid "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
-msgstr "Cette vraie tête utilise surtout le premier token comme puits d'attention. Essayez une autre couche ou une autre tête pour inspecter un motif plus local."
+#: src/components/AttentionMechanismExplorer.tsx:1333
+#~ msgid "This model reads the whole phrase at once. Its bidirectional attention lets the selected token attend to words before and after it. Links to later words are expected here; the teaching scenarios instead use causal attention, which masks later tokens."
+#~ msgstr "Ce modèle lit toute la phrase en une seule fois. Son attention bidirectionnelle permet au token sélectionné de porter son attention sur les mots placés avant et après lui. Les liens vers les mots suivants sont donc attendus ici ; les scénarios pédagogiques utilisent une attention causale, qui masque les tokens suivants."
+
+#: src/components/AttentionMechanismExplorer.tsx:1332
+#~ msgid "This model uses causal attention: the selected token can attend to itself and earlier tokens. Later tokens are masked, as in the teaching scenarios."
+#~ msgstr "Ce modèle utilise une attention causale : le token sélectionné peut porter son attention sur lui-même et sur les tokens précédents. Les tokens suivants sont masqués, comme dans les scénarios pédagogiques."
+
+#: src/components/AttentionMechanismExplorer.tsx:1362
+#~ msgid "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
+#~ msgstr "Cette vraie tête utilise surtout le premier token comme puits d'attention. Essayez une autre couche ou une autre tête pour inspecter un motif plus local."
+
+#: src/components/AttentionMechanismExplorer.tsx:1115
+#~ msgid "This scenario exaggerates a head that mostly reads the token immediately before the query token."
+#~ msgstr "Ce scénario accentue une tête qui lit surtout le token juste avant le token de requête."
+
+#: src/components/AttentionMechanismExplorer.tsx:1120
+#~ msgid "This scenario gives extra weight to nouns and names that carry the main objects in the sentence."
+#~ msgstr "Ce scénario donne plus de poids aux noms communs et aux noms propres qui portent les objets principaux de la phrase."
+
+#: src/components/AttentionMechanismExplorer.tsx:1130
+#~ msgid "This scenario highlights a pronoun-like token reading from the object it refers to."
+#~ msgstr "Ce scénario met en évidence un token de type pronom qui lit depuis l'objet auquel il fait référence."
+
+#: src/components/AttentionMechanismExplorer.tsx:1125
+#~ msgid "This scenario makes the second mention of a name look back to the earlier mention of the same name."
+#~ msgstr "Ce scénario fait regarder la deuxième mention d'un nom vers la mention précédente du même nom."
+
+#: src/components/AttentionMechanismExplorer.tsx:1135
+#~ msgid "This scenario spreads attention across several useful earlier tokens instead of choosing one dominant source."
+#~ msgstr "Ce scénario répartit l'attention sur plusieurs tokens précédents utiles au lieu de choisir une source dominante."
 
 #: src/components/NextTokenPredictionDemo.tsx:490
 msgid "token"
@@ -502,9 +795,21 @@ msgstr "Tokens"
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Les tokens sont l'alphabet du modèle"
 
+#: src/components/AttentionMechanismExplorer.tsx:1508
+msgid "Top attention tokens"
+msgstr "Tokens les plus regardés"
+
 #: src/components/NextTokenPredictionDemo.tsx:405
 msgid "Transformers.js probabilities"
 msgstr "Probabilités Transformers.js"
+
+#: src/components/AttentionMechanismExplorer.tsx:1564
+msgid "Try a real model"
+msgstr "Essayer un modèle réel"
+
+#: src/components/AttentionMechanismExplorer.tsx:1317
+msgid "Try again"
+msgstr "Réessayer"
 
 #: src/components/EmbeddingExplorer.tsx:317
 msgid "Two-dimensional projection of word embeddings"
@@ -526,6 +831,10 @@ msgstr "Observez la génération comme une suite de choix probabilistes : inspec
 msgid "What evidence would confirm this answer?"
 msgstr "Quelles preuves confirmeraient cette réponse ?"
 
+#: src/components/AttentionMechanismExplorer.tsx:1312
+#~ msgid "What to notice"
+#~ msgstr "À observer"
+
 #: src/chapters/LimitsChapter.tsx:57
 msgid "What would change if the prompt changed slightly?"
 msgstr "Qu'est-ce qui changerait si le prompt changeait légèrement ?"
@@ -544,5 +853,9 @@ msgid "Words or short phrases"
 msgstr "Mots ou expressions courtes"
 
 #: src/chapters/Chapter3Attention.tsx:45
-msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
-msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
+#~ msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
+#~ msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
+
+#: src/components/AttentionMechanismExplorer.tsx:1291
+msgid "Your sentence"
+msgstr "Votre phrase"

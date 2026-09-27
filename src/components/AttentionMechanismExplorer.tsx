@@ -1,9 +1,18 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
+import type { AppLocale } from '../i18n'
 import './AttentionMechanismExplorer.css'
 
-type AttentionHeadId = 'previous' | 'content' | 'broad' | 'real'
+type AttentionScenarioId =
+  | 'previous-token'
+  | 'nouns-entities'
+  | 'repeated-name'
+  | 'pronoun-object'
+  | 'broad-context'
+
+type AttentionViewMode = 'teaching' | 'real'
+type AttentionArchitecture = 'causal-decoder' | 'bidirectional-encoder'
 
 type AttentionTokenKind = 'content' | 'function' | 'number' | 'punctuation'
 
@@ -30,6 +39,14 @@ type TensorLike = {
   tolist: () => unknown[]
 }
 
+type TokenizerCallOptions = {
+  add_special_tokens?: boolean
+  max_length?: number
+  truncation?: boolean
+}
+
+type TokenizerOutput = Record<string, TensorLike>
+
 type TokenizerLike = {
   decode: (
     tokenIds: number[] | bigint[],
@@ -50,14 +67,10 @@ type TokenizerLike = {
       add_special_tokens?: boolean
     },
   ) => string[]
-  _call: (
+  _call?: (
     text: string,
-    options?: {
-      add_special_tokens?: boolean
-      max_length?: number
-      truncation?: boolean
-    },
-  ) => Record<string, TensorLike>
+    options?: TokenizerCallOptions,
+  ) => Promise<TokenizerOutput> | TokenizerOutput
 }
 
 type ModelLike = {
@@ -82,8 +95,10 @@ type RealAttentionLayer = {
 }
 
 type RealAttentionResult = {
+  architecture: AttentionArchitecture
   layers: RealAttentionLayer[]
   modelId: string
+  modelLabel: string
   sourceTokenCount: number
   suggestedHeadIndex: number
   suggestedLayerIndex: number
@@ -100,11 +115,38 @@ type RealAttentionError =
   | 'missing-attentions'
   | 'too-few-tokens'
 
-const DEFAULT_TEXT =
-  'The tired cat sat on the warm mat because the cat wanted rest.'
+type ScenarioTarget = {
+  normalized: string
+  occurrence?: number
+  weight: number
+}
+
+type TeachingScenarioPattern = {
+  query: Omit<ScenarioTarget, 'weight'>
+  targets: ScenarioTarget[]
+}
+
+type TeachingScenarioCopy = {
+  description: string
+  label: string
+}
+
+type RealAttentionModelConfig = {
+  addSpecialTokens?: boolean
+  architecture: AttentionArchitecture
+  configModelId?: string
+  dtype: string
+  label: string
+  modelFileName?: string
+  modelId: string
+  requiresAttentionMask?: boolean
+  requiresPositionIds?: boolean
+  requiresTokenTypeIds?: boolean
+  subfolder?: string
+  tokenizerModelId?: string
+}
+
 const DEFAULT_MAX_TOKENS = 24
-const REAL_MODEL_ID = 'dbernsohn/distilgpt2-onnx'
-const REAL_MODEL_DTYPE = 'fp32'
 const FLOW_HEIGHT = 280
 const FLOW_TOP_Y = 56
 const FLOW_BOTTOM_Y = 224
@@ -112,8 +154,122 @@ const FLOW_SIDE_PADDING = 65
 const TOKEN_PATTERN =
   /[\p{L}\p{M}]+(?:[.'-][\p{L}\p{M}]+)*|\p{N}+(?:[.,]\p{N}+)*|[^\s]/gu
 
+const TEACHING_PHRASES: Record<AppLocale, string> = {
+  en: 'Alice placed the red book on the table because Alice wanted to read it again.',
+  fr: 'Alice a posé le livre rouge sur la table car Alice voulait le relire.',
+}
+
+const REAL_MODEL_EXAMPLES: Record<AppLocale, string> = {
+  en: TEACHING_PHRASES.en,
+  fr: TEACHING_PHRASES.fr,
+}
+
+const SCENARIO_IDS: AttentionScenarioId[] = [
+  'previous-token',
+  'nouns-entities',
+  'repeated-name',
+  'pronoun-object',
+  'broad-context',
+]
+
+const SCENARIO_PATTERNS: Record<
+  AttentionScenarioId,
+  Record<AppLocale, TeachingScenarioPattern>
+> = {
+  'previous-token': {
+    en: {
+      query: { normalized: 'wanted' },
+      targets: [{ normalized: 'alice', occurrence: 1, weight: 2.6 }],
+    },
+    fr: {
+      query: { normalized: 'voulait' },
+      targets: [{ normalized: 'alice', occurrence: 1, weight: 2.6 }],
+    },
+  },
+  'nouns-entities': {
+    en: {
+      query: { normalized: 'read' },
+      targets: [
+        { normalized: 'book', weight: 2.7 },
+        { normalized: 'table', weight: 1.65 },
+        { normalized: 'alice', occurrence: 0, weight: 1.2 },
+        { normalized: 'alice', occurrence: 1, weight: 1.1 },
+      ],
+    },
+    fr: {
+      query: { normalized: 'relire' },
+      targets: [
+        { normalized: 'livre', weight: 2.7 },
+        { normalized: 'table', weight: 1.65 },
+        { normalized: 'alice', occurrence: 0, weight: 1.2 },
+        { normalized: 'alice', occurrence: 1, weight: 1.1 },
+      ],
+    },
+  },
+  'repeated-name': {
+    en: {
+      query: { normalized: 'alice', occurrence: 1 },
+      targets: [{ normalized: 'alice', occurrence: 0, weight: 4 }],
+    },
+    fr: {
+      query: { normalized: 'alice', occurrence: 1 },
+      targets: [{ normalized: 'alice', occurrence: 0, weight: 4 }],
+    },
+  },
+  'pronoun-object': {
+    en: {
+      query: { normalized: 'it' },
+      targets: [
+        { normalized: 'book', weight: 4.2 },
+        { normalized: 'red', weight: 1.05 },
+      ],
+    },
+    fr: {
+      query: { normalized: 'le', occurrence: 1 },
+      targets: [
+        { normalized: 'livre', weight: 4.2 },
+        { normalized: 'rouge', weight: 1.05 },
+      ],
+    },
+  },
+  'broad-context': {
+    en: {
+      query: { normalized: 'again' },
+      targets: [],
+    },
+    fr: {
+      query: { normalized: 'relire' },
+      targets: [],
+    },
+  },
+}
+
+const REAL_MODEL_CONFIGS: Record<AppLocale, RealAttentionModelConfig> = {
+  en: {
+    architecture: 'causal-decoder',
+    dtype: 'fp32',
+    label: 'DistilGPT-2',
+    modelFileName: 'model',
+    modelId: 'dbernsohn/distilgpt2-onnx',
+    requiresPositionIds: true,
+  },
+  fr: {
+    addSpecialTokens: true,
+    architecture: 'bidirectional-encoder',
+    dtype: 'q8',
+    configModelId: 'Xenova/paraphrase-multilingual-MiniLM-L12-v2',
+    label: 'Multilingual MiniLM',
+    modelFileName: 'model',
+    modelId: 'naranor/SetFit-Multilingual-ONNX-Router-V1',
+    requiresTokenTypeIds: true,
+    subfolder: '',
+    tokenizerModelId: 'Xenova/paraphrase-multilingual-MiniLM-L12-v2',
+  },
+}
+
 const FUNCTION_WORDS = new Set([
   'a',
+  'again',
   'an',
   'and',
   'as',
@@ -121,6 +277,7 @@ const FUNCTION_WORDS = new Set([
   'because',
   'but',
   'by',
+  'car',
   'ce',
   'ces',
   'dans',
@@ -146,6 +303,7 @@ const FUNCTION_WORDS = new Set([
   'que',
   'qui',
   'she',
+  'sur',
   'the',
   'to',
   'un',
@@ -153,19 +311,55 @@ const FUNCTION_WORDS = new Set([
   'with',
 ])
 
-const HEAD_IDS: AttentionHeadId[] = ['previous', 'content', 'broad', 'real']
+const realAttentionResourcesPromises = new Map<
+  string,
+  Promise<RealAttentionResources>
+>()
 
-let realAttentionResourcesPromise: Promise<RealAttentionResources> | null = null
+function getRealModelCacheKey(config: RealAttentionModelConfig) {
+  return [
+    config.modelId,
+    config.tokenizerModelId ?? config.modelId,
+    config.configModelId ?? 'default-config',
+    config.dtype,
+    config.modelFileName ?? 'default-model',
+    config.subfolder ?? 'onnx',
+  ].join(':')
+}
 
-function getRealAttentionResources() {
-  realAttentionResourcesPromise ??= import('@huggingface/transformers').then(
-    async ({ AutoModel, AutoTokenizer, Tensor }) => {
+function getRealAttentionResources(config: RealAttentionModelConfig) {
+  const cacheKey = getRealModelCacheKey(config)
+  const cachedResources = realAttentionResourcesPromises.get(cacheKey)
+
+  if (cachedResources) {
+    return cachedResources
+  }
+
+  const resourcesPromise = import('@huggingface/transformers')
+    .then(async ({ AutoConfig, AutoModel, AutoTokenizer, Tensor }) => {
+      const modelOptions: Record<string, unknown> = {
+        dtype: config.dtype,
+      }
+      const tokenizerModelId = config.tokenizerModelId ?? config.modelId
+      const resolvedConfig = config.configModelId
+        ? await AutoConfig.from_pretrained(config.configModelId)
+        : null
+
+      if (config.modelFileName) {
+        modelOptions.model_file_name = config.modelFileName
+      }
+
+      if (config.subfolder !== undefined) {
+        modelOptions.subfolder = config.subfolder
+      }
+
+      if (resolvedConfig) {
+        modelOptions.config = resolvedConfig
+      }
+
       const [tokenizer, model] = await Promise.all([
-        AutoTokenizer.from_pretrained(REAL_MODEL_ID),
-        AutoModel.from_pretrained(REAL_MODEL_ID, {
-          dtype: REAL_MODEL_DTYPE,
-          model_file_name: 'model',
-        }),
+        AutoTokenizer.from_pretrained(tokenizerModelId),
+        AutoModel.from_pretrained(config.modelId, modelOptions),
       ])
 
       return {
@@ -173,10 +367,15 @@ function getRealAttentionResources() {
         Tensor: Tensor as TensorConstructor,
         tokenizer: tokenizer as TokenizerLike,
       }
-    },
-  )
+    })
+    .catch((error) => {
+      realAttentionResourcesPromises.delete(cacheKey)
+      throw error
+    })
 
-  return realAttentionResourcesPromise
+  realAttentionResourcesPromises.set(cacheKey, resourcesPromise)
+
+  return resourcesPromise
 }
 
 function normalizeToken(token: string) {
@@ -204,12 +403,7 @@ function getTokenKind(label: string): AttentionTokenKind {
 function parseTokens(input: string) {
   const matches = input.match(TOKEN_PATTERN) ?? []
 
-  return matches.map((label, index) => ({
-    id: `${label}-${index}`,
-    kind: getTokenKind(label),
-    label,
-    normalized: normalizeToken(label),
-  }))
+  return matches.map((label, index) => toAttentionToken(label, index))
 }
 
 function getFlowTokenX(index: number, count: number, width: number) {
@@ -232,122 +426,138 @@ function getStableVariation(token: AttentionToken, index: number) {
   return (hash % 11) / 24
 }
 
-function sharesStem(a: AttentionToken, b: AttentionToken) {
-  if (a.normalized.length < 4 || b.normalized.length < 4) {
+function getTokenOccurrence(tokens: AttentionToken[], tokenIndex: number) {
+  return (
+    tokens
+      .slice(0, tokenIndex + 1)
+      .filter((token) => token.normalized === tokens[tokenIndex].normalized)
+      .length - 1
+  )
+}
+
+function targetMatchesToken(
+  target: Omit<ScenarioTarget, 'weight'>,
+  tokens: AttentionToken[],
+  tokenIndex: number,
+) {
+  const token = tokens[tokenIndex]
+
+  if (!token || token.normalized !== target.normalized) {
     return false
   }
 
   return (
-    a.normalized.slice(0, 4) === b.normalized.slice(0, 4) ||
-    a.normalized.slice(-4) === b.normalized.slice(-4)
+    target.occurrence === undefined ||
+    getTokenOccurrence(tokens, tokenIndex) === target.occurrence
   )
 }
 
-function scorePreviousHead(
+function getTargetBoost(
+  targets: ScenarioTarget[],
   tokens: AttentionToken[],
-  queryIndex: number,
   keyIndex: number,
 ) {
-  const key = tokens[keyIndex]
-  const distance = queryIndex - keyIndex
-  let score = keyIndex === queryIndex ? 0.95 : 0.22 / (distance + 1)
-
-  if (distance === 1) {
-    score += 2.6
-  }
-
-  if (key.kind === 'punctuation') {
-    score *= 0.35
-  }
-
-  return score
+  return targets.reduce(
+    (boost, target) =>
+      targetMatchesToken(target, tokens, keyIndex) ? boost + target.weight : boost,
+    0,
+  )
 }
 
-function scoreContentHead(
+function getScenarioQueryIndex(
   tokens: AttentionToken[],
-  queryIndex: number,
-  keyIndex: number,
+  scenarioId: AttentionScenarioId,
+  locale: AppLocale,
 ) {
-  const query = tokens[queryIndex]
-  const key = tokens[keyIndex]
-  const distance = queryIndex - keyIndex
-  let score = 0.16 + 0.42 / (distance + 1)
+  const queryTarget = SCENARIO_PATTERNS[scenarioId][locale].query
+  const foundIndex = tokens.findIndex((_, tokenIndex) =>
+    targetMatchesToken(queryTarget, tokens, tokenIndex),
+  )
 
-  if (keyIndex === queryIndex) {
-    score += 1.15
+  if (foundIndex !== -1) {
+    return foundIndex
   }
 
-  if (
-    keyIndex !== queryIndex &&
-    key.normalized.length > 1 &&
-    key.normalized === query.normalized
-  ) {
-    score += 2.45
+  for (let index = tokens.length - 1; index >= 0; index -= 1) {
+    if (tokens[index].kind !== 'punctuation') {
+      return index
+    }
   }
 
-  if (key.kind === query.kind) {
-    score += 0.5
-  }
-
-  if (key.kind === 'content' && query.kind === 'content') {
-    score += 0.45
-  }
-
-  if (sharesStem(query, key)) {
-    score += 1.1
-  }
-
-  if (distance === 1) {
-    score += 0.45
-  }
-
-  if (key.kind === 'punctuation') {
-    score *= 0.38
-  }
-
-  return score
+  return Math.max(0, tokens.length - 1)
 }
 
-function scoreBroadHead(
+function isNameLike(token: AttentionToken) {
+  return token.normalized === 'alice' || /^[A-ZÀ-ÖØ-Þ]/.test(token.label)
+}
+
+function scoreTeachingScenario(
   tokens: AttentionToken[],
   queryIndex: number,
   keyIndex: number,
+  scenarioId: AttentionScenarioId,
+  locale: AppLocale,
 ) {
   const key = tokens[keyIndex]
-  const distance = queryIndex - keyIndex
-  let score = 0.72 + getStableVariation(key, keyIndex)
-
-  score += 0.18 / (distance + 1)
-
-  if (keyIndex === queryIndex) {
-    score += 0.22
-  }
+  const distance = Math.max(0, queryIndex - keyIndex)
+  const pattern = SCENARIO_PATTERNS[scenarioId][locale]
+  let score = 0.08 + 0.18 / (distance + 1)
 
   if (key.kind === 'punctuation') {
-    score *= 0.5
+    score *= 0.3
   }
 
-  return score
+  if (keyIndex === queryIndex) {
+    score += scenarioId === 'broad-context' ? 0.2 : 0.35
+  }
+
+  if (scenarioId === 'previous-token') {
+    score += keyIndex === queryIndex - 1 ? 3.4 : 0
+  }
+
+  if (scenarioId === 'nouns-entities') {
+    score += key.kind === 'content' ? 0.58 : 0
+    score += isNameLike(key) ? 0.7 : 0
+  }
+
+  if (scenarioId === 'repeated-name') {
+    const query = tokens[queryIndex]
+
+    if (key.normalized === query.normalized && keyIndex < queryIndex) {
+      score += 1.7
+    }
+  }
+
+  if (scenarioId === 'pronoun-object') {
+    score += key.kind === 'content' ? 0.32 : 0
+    score += distance === 1 ? 0.35 : 0
+  }
+
+  if (scenarioId === 'broad-context') {
+    score += key.kind === 'punctuation' ? 0.05 : 0.72 + getStableVariation(key, keyIndex)
+    score += isNameLike(key) ? 0.18 : 0
+  }
+
+  score += getTargetBoost(pattern.targets, tokens, keyIndex)
+
+  return Math.max(0, score)
 }
 
 function getAttentionWeights(
   tokens: AttentionToken[],
   queryIndex: number,
-  headId: AttentionHeadId,
+  scenarioId: AttentionScenarioId,
+  locale: AppLocale,
 ): AttentionWeight[] {
   const rawScores = tokens.map((token, keyIndex) => {
     if (keyIndex > queryIndex) {
       return { token, value: 0 }
     }
 
-    const score =
-      headId === 'previous'
-        ? scorePreviousHead(tokens, queryIndex, keyIndex)
-        : headId === 'content'
-          ? scoreContentHead(tokens, queryIndex, keyIndex)
-          : scoreBroadHead(tokens, queryIndex, keyIndex)
-
-    return { token, value: Math.max(0, score) }
+    return {
+      token,
+      value: scoreTeachingScenario(tokens, queryIndex, keyIndex, scenarioId, locale),
+    }
   })
   const total = rawScores.reduce((sum, weight) => sum + weight.value, 0)
 
@@ -374,7 +584,7 @@ function createWeightsFromValues(tokens: AttentionToken[], values: number[]) {
   }))
 }
 
-function getTopWeights(weights: AttentionWeight[], count = 5) {
+function getTopWeights(weights: AttentionWeight[], count = 3) {
   return [...weights]
     .filter((weight) => weight.value > 0)
     .sort((a, b) => b.value - a.value)
@@ -391,15 +601,6 @@ function truncateLabel(label: string) {
 
 function getFlowNodeWidth(label: string) {
   return Math.max(58, Math.min(108, 18 + truncateLabel(label).length * 8))
-}
-
-function getAttentionStroke(weight: number, maxWeight: number) {
-  const intensity = maxWeight === 0 ? 0 : weight / maxWeight
-  const red = Math.round(225 - intensity * 40)
-  const green = Math.round(181 - intensity * 95)
-  const blue = Math.round(78 - intensity * 30)
-
-  return `rgb(${red} ${green} ${blue})`
 }
 
 function toAttentionToken(label: string, index: number): AttentionToken {
@@ -443,9 +644,9 @@ function flattenAttentionSource(value: unknown): TensorLike[] {
 }
 
 function getAttentionLayerIndex(name: string) {
-  const match = name.match(/attentions\.(\d+)/)
+  const match = name.match(/attentions?\.(\d+)|attentions?[_-](\d+)/i)
 
-  return match ? Number(match[1]) : 0
+  return match ? Number(match[1] ?? match[2]) : 0
 }
 
 function findAttentionTensors(
@@ -462,7 +663,7 @@ function findAttentionTensors(
     )
   const shapeCandidates = Object.values(outputs)
     .flatMap(flattenAttentionSource)
-    .map((tensor) => ({ layerIndex: 0, tensor }))
+    .map((tensor, layerIndex) => ({ layerIndex, tensor }))
   const candidates = namedCandidates.length > 0 ? namedCandidates : shapeCandidates
 
   return candidates
@@ -485,18 +686,24 @@ function readAttentionLayers(
 ) {
   const dims = attentionTensor.dims
   const headCount = dims[dims.length - 3] ?? 1
-  const layerCount = dims.length >= 5 ? Math.max(1, dims[dims.length - 4] ?? 1) : 1
+  const isFiveDimensional = dims.length >= 5
+  const batchFirst = isFiveDimensional && dims[0] === 1
+  const layerCount = isFiveDimensional
+    ? Math.max(1, batchFirst ? (dims[1] ?? 1) : (dims[0] ?? 1))
+    : 1
+  const batchCount = isFiveDimensional && !batchFirst ? Math.max(1, dims[1] ?? 1) : 1
   const data = attentionTensor.data
   const matrixStride = sequenceLength * sequenceLength
-  const headStride = headCount * matrixStride
+  const layerStride = batchCount * headCount * matrixStride
 
   return Array.from({ length: layerCount }, (_, layerOffset) => ({
-    layerIndex: dims.length >= 5 ? layerOffset : fallbackLayerIndex,
+    layerIndex: isFiveDimensional ? layerOffset : fallbackLayerIndex,
     heads: Array.from({ length: headCount }, (_, headIndex) => {
-      const offset =
-        dims.length >= 5
-          ? layerOffset * headStride + headIndex * matrixStride
-          : headIndex * matrixStride
+      const offset = isFiveDimensional
+        ? batchFirst
+          ? layerOffset * headCount * matrixStride + headIndex * matrixStride
+          : layerOffset * layerStride + headIndex * matrixStride
+        : headIndex * matrixStride
 
       return Array.from({ length: sequenceLength }, (_, queryIndex) =>
         Array.from({ length: sequenceLength }, (_, keyIndex) =>
@@ -528,17 +735,21 @@ function getPreferredQueryIndex(tokens: AttentionToken[]) {
     'il',
     'ils',
     'it',
+    'la',
+    'le',
+    'les',
+    'leur',
+    'lui',
     'she',
     'that',
     'they',
     'this',
   ])
-  const pronounIndex = tokens.findIndex(
-    (token, index) => index > 1 && pronouns.has(token.normalized),
-  )
 
-  if (pronounIndex !== -1) {
-    return pronounIndex
+  for (let index = tokens.length - 1; index > 1; index -= 1) {
+    if (pronouns.has(tokens[index].normalized)) {
+      return index
+    }
   }
 
   for (let index = tokens.length - 1; index >= 0; index -= 1) {
@@ -550,25 +761,39 @@ function getPreferredQueryIndex(tokens: AttentionToken[]) {
   return Math.max(0, tokens.length - 1)
 }
 
-function normalizeRow(row: number[], queryIndex: number) {
-  const causalValues = row.map((value, keyIndex) =>
-    keyIndex <= queryIndex ? Math.max(0, value) : 0,
+function normalizeRow(
+  row: number[],
+  queryIndex: number,
+  architecture: AttentionArchitecture,
+) {
+  const usableValues = row.map((value, keyIndex) =>
+    architecture === 'causal-decoder' && keyIndex > queryIndex
+      ? 0
+      : Math.max(0, value),
   )
-  const total = causalValues.reduce((sum, value) => sum + value, 0)
+  const total = usableValues.reduce((sum, value) => sum + value, 0)
 
   if (total === 0) {
-    return causalValues
+    return usableValues
   }
 
-  return causalValues.map((value) => value / total)
+  return usableValues.map((value) => value / total)
 }
 
-function scoreRealHead(matrix: number[][], queryIndex: number) {
-  const row = normalizeRow(matrix[queryIndex] ?? [], queryIndex)
+function scoreRealHead(
+  matrix: number[][],
+  queryIndex: number,
+  architecture: AttentionArchitecture,
+) {
+  const row = normalizeRow(matrix[queryIndex] ?? [], queryIndex, architecture)
   const candidateKeys = row
     .map((value, keyIndex) => ({ keyIndex, value }))
-    .filter(({ keyIndex }) => keyIndex > 0 && keyIndex < queryIndex)
-  const strongestEarlier = candidateKeys.reduce(
+    .filter(
+      ({ keyIndex }) =>
+        keyIndex !== queryIndex &&
+        !(architecture === 'causal-decoder' && keyIndex > queryIndex),
+    )
+  const strongestContext = candidateKeys.reduce(
     (max, candidate) => Math.max(max, candidate.value),
     0,
   )
@@ -579,14 +804,23 @@ function scoreRealHead(matrix: number[][], queryIndex: number) {
     0,
   )
 
-  return strongestEarlier * 2 + entropy * 0.08 - firstTokenWeight * 1.4 - selfWeight * 0.35
+  return (
+    strongestContext * 2 +
+    entropy * 0.08 -
+    firstTokenWeight * 1.4 -
+    selfWeight * 0.35
+  )
 }
 
-function chooseIllustrativeHead(layers: RealAttentionLayer[], queryIndex: number) {
+function chooseIllustrativeHead(
+  layers: RealAttentionLayer[],
+  queryIndex: number,
+  architecture: AttentionArchitecture,
+) {
   return layers.reduce(
     (best, layer) =>
       layer.heads.reduce((currentBest, matrix, headIndex) => {
-        const score = scoreRealHead(matrix, queryIndex)
+        const score = scoreRealHead(matrix, queryIndex, architecture)
 
         return score > currentBest.score
           ? {
@@ -604,10 +838,80 @@ function chooseIllustrativeHead(layers: RealAttentionLayer[], queryIndex: number
   )
 }
 
-async function runRealAttention(sourceText: string, maxTokens: number) {
-  const { model, Tensor, tokenizer } = await getRealAttentionResources()
-  const modelInputs = tokenizer._call(sourceText, {
-    add_special_tokens: false,
+function createInt64Tensor(
+  Tensor: TensorConstructor,
+  data: BigInt64Array,
+  dims: number[],
+) {
+  return new Tensor('int64', data, dims)
+}
+
+class RealAttentionRunError extends Error {
+  code: RealAttentionError
+
+  constructor(code: RealAttentionError, message: string = code) {
+    super(message)
+    this.code = code
+  }
+}
+
+function getRealAttentionErrorCode(error: unknown): RealAttentionError {
+  if (error instanceof RealAttentionRunError) {
+    return error.code
+  }
+
+  const message = error instanceof Error ? error.message : ''
+
+  if (message === 'missing-attentions') {
+    return 'missing-attentions'
+  }
+
+  if (message === 'too-few-tokens') {
+    return 'too-few-tokens'
+  }
+
+  return 'run-failed'
+}
+
+async function tokenizeRealText(
+  tokenizer: TokenizerLike,
+  text: string,
+  options: TokenizerCallOptions,
+) {
+  const callableTokenizer = tokenizer as TokenizerLike &
+    ((
+      text: string,
+      options?: TokenizerCallOptions,
+    ) => Promise<TokenizerOutput> | TokenizerOutput)
+
+  if (typeof callableTokenizer === 'function') {
+    return await callableTokenizer(text, options)
+  }
+
+  if (tokenizer._call) {
+    return await tokenizer._call(text, options)
+  }
+
+  throw new RealAttentionRunError('run-failed')
+}
+
+async function runRealAttention(
+  sourceText: string,
+  maxTokens: number,
+  config: RealAttentionModelConfig,
+) {
+  let resources: RealAttentionResources
+
+  try {
+    resources = await getRealAttentionResources(config)
+  } catch (error) {
+    throw new RealAttentionRunError('load-failed', String(error))
+  }
+
+  const { model, Tensor, tokenizer } = resources
+  const addSpecialTokens = config.addSpecialTokens ?? false
+  const modelInputs = await tokenizeRealText(tokenizer, sourceText, {
+    add_special_tokens: addSpecialTokens,
     max_length: maxTokens,
     truncation: true,
   })
@@ -616,31 +920,66 @@ async function runRealAttention(sourceText: string, maxTokens: number) {
   const tokenIds = inputIds ? getTokenIdsFromInput(inputIds) : []
 
   if (sequenceLength < 1 || tokenIds.length < 1) {
-    throw new Error('too-few-tokens')
+    throw new RealAttentionRunError('too-few-tokens')
   }
 
-  const allTokenIds = tokenizer.encode(sourceText, { add_special_tokens: false })
-  const attentionMask = new Tensor(
-    'int64',
-    new BigInt64Array(sequenceLength).fill(1n),
-    [1, sequenceLength],
-  )
-  const positionIds = new Tensor(
-    'int64',
-    BigInt64Array.from({ length: sequenceLength }, (_, index) => BigInt(index)),
-    [1, sequenceLength],
-  )
-  const outputs = await model.forward({
-    input_ids: inputIds,
-    attention_mask: attentionMask,
-    position_ids: positionIds,
+  const allTokenIds = tokenizer.encode(sourceText, {
+    add_special_tokens: addSpecialTokens,
   })
+  const attentionMask =
+    modelInputs.attention_mask ??
+    createInt64Tensor(
+      Tensor,
+      new BigInt64Array(sequenceLength).fill(1n),
+      [1, sequenceLength],
+    )
+  const modelFeeds: Record<string, unknown> = {
+    input_ids: inputIds,
+  }
+
+  if (config.requiresAttentionMask ?? true) {
+    modelFeeds.attention_mask = attentionMask
+  }
+
+  if (config.requiresPositionIds) {
+    modelFeeds.position_ids = createInt64Tensor(
+      Tensor,
+      BigInt64Array.from({ length: sequenceLength }, (_, index) => BigInt(index)),
+      [1, sequenceLength],
+    )
+  }
+
+  if (config.requiresTokenTypeIds) {
+    modelFeeds.token_type_ids =
+      modelInputs.token_type_ids ??
+      createInt64Tensor(
+        Tensor,
+        new BigInt64Array(sequenceLength).fill(0n),
+        [1, sequenceLength],
+      )
+  }
+
+  if (modelInputs.token_type_ids && !modelFeeds.token_type_ids) {
+    modelFeeds.token_type_ids = modelInputs.token_type_ids
+  }
+
+  let outputs: Record<string, unknown>
+
+  try {
+    outputs = await model.forward(modelFeeds)
+  } catch (error) {
+    throw new RealAttentionRunError('run-failed', String(error))
+  }
+
   const attentionMatches = findAttentionTensors(outputs, sequenceLength)
 
   if (attentionMatches.length === 0) {
-    throw new Error('missing-attentions')
+    throw new RealAttentionRunError('missing-attentions')
   }
-  const rawTokens = tokenizer.tokenize(sourceText, { add_special_tokens: false })
+
+  const rawTokens = tokenizer.tokenize(sourceText, {
+    add_special_tokens: addSpecialTokens,
+  })
   const tokens = tokenIds.map((tokenId, index) =>
     toAttentionToken(
       getReadableModelToken(tokenizer, tokenId, rawTokens[index] ?? String(tokenId)),
@@ -655,11 +994,17 @@ async function runRealAttention(sourceText: string, maxTokens: number) {
     ),
   )
   const suggestedQueryIndex = getPreferredQueryIndex(tokens)
-  const suggestedHead = chooseIllustrativeHead(layers, suggestedQueryIndex)
+  const suggestedHead = chooseIllustrativeHead(
+    layers,
+    suggestedQueryIndex,
+    config.architecture,
+  )
 
   return {
+    architecture: config.architecture,
     layers,
-    modelId: REAL_MODEL_ID,
+    modelId: config.modelId,
+    modelLabel: config.label,
     sourceTokenCount: allTokenIds.length,
     suggestedHeadIndex: suggestedHead.headIndex,
     suggestedLayerIndex: suggestedHead.layerIndex,
@@ -669,14 +1014,31 @@ async function runRealAttention(sourceText: string, maxTokens: number) {
 }
 
 export function AttentionMechanismExplorer({
-  initialText = DEFAULT_TEXT,
+  initialText,
   maxTokens = DEFAULT_MAX_TOKENS,
 }: AttentionMechanismExplorerProps) {
-  const { t } = useLingui()
+  const { i18n, t } = useLingui()
+  const activeLocale: AppLocale = i18n.locale === 'en' ? 'en' : 'fr'
   const titleId = useId()
-  const [input, setInput] = useState(initialText)
-  const [headId, setHeadId] = useState<AttentionHeadId>('content')
-  const [selectedIndex, setSelectedIndex] = useState(4)
+  const editorRef = useRef<HTMLTextAreaElement>(null)
+  const fanViewportRef = useRef<HTMLDivElement>(null)
+  const requestId = useRef(0)
+  const tokenLimit = Math.max(1, Math.floor(maxTokens))
+  const teachingPhrase = TEACHING_PHRASES[activeLocale]
+  const realModelConfig = REAL_MODEL_CONFIGS[activeLocale]
+  const teachingTokens = useMemo(
+    () => parseTokens(teachingPhrase).slice(0, tokenLimit),
+    [teachingPhrase, tokenLimit],
+  )
+  const [scenarioId, setScenarioId] =
+    useState<AttentionScenarioId>('previous-token')
+  const [viewMode, setViewMode] = useState<AttentionViewMode>('teaching')
+  const [realInput, setRealInput] = useState(
+    initialText ?? REAL_MODEL_EXAMPLES[activeLocale],
+  )
+  const [selectedIndex, setSelectedIndex] = useState(() =>
+    getScenarioQueryIndex(teachingTokens, 'previous-token', activeLocale),
+  )
   const [focusedKeyIndex, setFocusedKeyIndex] = useState<number | null>(null)
   const [realAttention, setRealAttention] =
     useState<RealAttentionResult | null>(null)
@@ -684,95 +1046,160 @@ export function AttentionMechanismExplorer({
   const [realError, setRealError] = useState<RealAttentionError>('')
   const [realLayerIndex, setRealLayerIndex] = useState(0)
   const [realHeadIndex, setRealHeadIndex] = useState(0)
-  const tokenLimit = Math.max(1, Math.floor(maxTokens))
-  const sourceText = input.trim().length > 0 ? input : initialText
-  const allTokens = useMemo(() => parseTokens(sourceText), [sourceText])
-  const toyTokens = allTokens.slice(0, tokenLimit)
-  const isRealHead = headId === 'real'
-  const visibleTokens =
-    isRealHead && realAttention ? realAttention.tokens : toyTokens
+  const isRealMode = viewMode === 'real'
+  const hasRealResult = isRealMode && realAttention !== null
+  const isBusy = realStatus === 'loading' || realStatus === 'running'
+  const showVisualization = !isRealMode || (hasRealResult && !isBusy && !realError)
+  const visibleTokens = hasRealResult ? realAttention.tokens : teachingTokens
   const queryIndex = Math.min(selectedIndex, Math.max(visibleTokens.length - 1, 0))
   const selectedRealLayer = realAttention?.layers.find(
     (layer) => layer.layerIndex === realLayerIndex,
   )
   const selectedRealMatrix = selectedRealLayer?.heads[realHeadIndex]
+  const activeArchitecture = hasRealResult
+    ? realAttention.architecture
+    : 'causal-decoder'
+  const usesCausalMask = activeArchitecture === 'causal-decoder'
+  const activeArchitectureLabel =
+    activeArchitecture === 'causal-decoder'
+      ? t`causal decoder`
+      : t`bidirectional encoder`
   const weights = useMemo(
     () =>
-      isRealHead
+      hasRealResult
         ? createWeightsFromValues(
             visibleTokens,
             selectedRealMatrix?.[queryIndex] ?? [],
           )
-        : getAttentionWeights(visibleTokens, queryIndex, headId),
-    [headId, isRealHead, queryIndex, selectedRealMatrix, visibleTokens],
+        : getAttentionWeights(
+            visibleTokens,
+            queryIndex,
+            scenarioId,
+            activeLocale,
+          ),
+    [
+      activeLocale,
+      hasRealResult,
+      queryIndex,
+      scenarioId,
+      selectedRealMatrix,
+      visibleTokens,
+    ],
   )
   const queryToken = visibleTokens[queryIndex]
-  const inspectedIndex = focusedKeyIndex ?? queryIndex
-  const inspectedWeight = weights[inspectedIndex]
   const topWeights = getTopWeights(weights)
-  const maxWeight = weights.reduce(
-    (max, weight) => Math.max(max, weight.value),
-    0,
+  const strongestIndex = weights.findIndex(
+    (weight) => weight.token.id === topWeights[0]?.token.id,
   )
-  const sourceTokenCount =
-    isRealHead && realAttention ? realAttention.sourceTokenCount : allTokens.length
+  const inspectedIndex = focusedKeyIndex ?? Math.max(0, strongestIndex)
+  const inspectedWeight = weights[inspectedIndex]
+  const sourceTokenCount = hasRealResult
+    ? realAttention.sourceTokenCount
+    : parseTokens(teachingPhrase).length
   const hiddenCount = Math.max(0, sourceTokenCount - visibleTokens.length)
-  const fanWidth = Math.max(1000, visibleTokens.length * 76)
+  const fanWidth = Math.max(760, visibleTokens.length * 76)
   const hasFirstTokenSink =
-    isRealHead && realAttention && queryIndex > 1 && (weights[0]?.value ?? 0) > 0.45
+    hasRealResult && queryIndex > 1 && (weights[0]?.value ?? 0) > 0.45
+
+  function getTokenColor(tokenId: string) {
+    const rank = topWeights.findIndex((weight) => weight.token.id === tokenId)
+    return rank < 0 ? 'var(--attention-muted)' : `var(--attention-rank-${rank + 1})`
+  }
+  const scenarioCopies: Record<AttentionScenarioId, TeachingScenarioCopy> = {
+    'previous-token': {
+      description: t`The selected token looks mostly at its neighbor on the left.`,
+      label: t`Previous token`,
+    },
+    'nouns-entities': {
+      description: t`Names and objects receive more attention than connecting words.`,
+      label: t`Nouns and names`,
+    },
+    'repeated-name': {
+      description: t`The second mention of a name looks back to the first.`,
+      label: t`Repeated name`,
+    },
+    'pronoun-object': {
+      description: t`The pronoun looks back to the object it refers to.`,
+      label: t`Pronoun link`,
+    },
+    'broad-context': {
+      description: t`Attention is spread across several earlier tokens.`,
+      label: t`Broad context`,
+    },
+  }
+  const scenarioCopy = scenarioCopies[scenarioId]
 
   useEffect(() => {
-    if (headId !== 'real') {
+    requestId.current += 1
+    setViewMode('teaching')
+    setScenarioId('previous-token')
+    setRealInput(initialText ?? REAL_MODEL_EXAMPLES[activeLocale])
+    setRealAttention(null)
+    setRealError('')
+    setRealStatus('idle')
+    setRealLayerIndex(0)
+    setRealHeadIndex(0)
+    setFocusedKeyIndex(null)
+    return () => {
+      requestId.current += 1
+    }
+  }, [activeLocale, initialText, tokenLimit])
+
+  useEffect(() => {
+    if (viewMode !== 'teaching') {
       return
     }
 
-    if (realAttention) {
-      setRealLayerIndex(realAttention.suggestedLayerIndex)
-      setRealHeadIndex(realAttention.suggestedHeadIndex)
-      setSelectedIndex((currentIndex) =>
-        Math.min(
-          realAttention.suggestedQueryIndex,
-          Math.max(0, realAttention.tokens.length - 1),
-        ),
-      )
-    }
-  }, [headId, realAttention])
+    setSelectedIndex(getScenarioQueryIndex(teachingTokens, scenarioId, activeLocale))
+    setFocusedKeyIndex(null)
+  }, [activeLocale, scenarioId, teachingTokens, viewMode])
 
-  function getHeadLabel(nextHeadId: AttentionHeadId) {
-    if (nextHeadId === 'previous') {
-      return t`Previous token`
+  useEffect(() => {
+    if (!realAttention) {
+      return
     }
 
-    if (nextHeadId === 'content') {
-      return t`Content`
+    setRealLayerIndex((currentLayerIndex) =>
+      realAttention.layers.some((layer) => layer.layerIndex === currentLayerIndex)
+        ? currentLayerIndex
+        : realAttention.suggestedLayerIndex,
+    )
+    setRealHeadIndex((currentHeadIndex) =>
+      currentHeadIndex < (selectedRealLayer?.heads.length ?? 0)
+        ? currentHeadIndex
+        : Math.min(
+            realAttention.suggestedHeadIndex,
+            Math.max(0, (selectedRealLayer?.heads.length ?? 1) - 1),
+          ),
+    )
+  }, [realAttention, selectedRealLayer?.heads.length])
+
+  useEffect(() => {
+    if (isRealMode) {
+      editorRef.current?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+        block: 'center',
+      })
+      editorRef.current?.focus({ preventScroll: true })
     }
+  }, [isRealMode])
 
-    if (nextHeadId === 'broad') {
-      return t`Broad`
+  useEffect(() => {
+    const viewport = fanViewportRef.current
+    if (!viewport) return
+
+    const centerQuery = () => {
+      viewport.scrollLeft =
+        getFlowTokenX(queryIndex, visibleTokens.length, fanWidth) -
+        viewport.clientWidth / 2
     }
-
-    return t`Real model`
-  }
-
-  function getHeadDescription() {
-    if (headId === 'previous') {
-      return t`This head mostly looks one step back, like a simple copying or continuation habit.`
-    }
-
-    if (headId === 'content') {
-      return t`This head favors repeated words, similar word shapes, and content-bearing tokens.`
-    }
-
-    if (headId === 'broad') {
-      return t`This head spreads attention across many earlier tokens instead of locking onto one.`
-    }
-
-    if (realAttention) {
-      return t`Real attention from ${realAttention.modelId}, layer ${realLayerIndex + 1}, head ${realHeadIndex + 1}.`
-    }
-
-    return t`Load a small GPT-style model to inspect one real attention head.`
-  }
+    centerQuery()
+    const observer = new ResizeObserver(centerQuery)
+    observer.observe(viewport)
+    return () => observer.disconnect()
+  }, [fanWidth, queryIndex, showVisualization, visibleTokens.length])
 
   function getRealErrorMessage() {
     if (realError === 'load-failed') {
@@ -780,7 +1207,7 @@ export function AttentionMechanismExplorer({
     }
 
     if (realError === 'missing-attentions') {
-      return t`This model export did not return attention tensors, so the toy heads are still available.`
+      return t`This model did not return attention weights. Try again or return to the example.`
     }
 
     if (realError === 'too-few-tokens') {
@@ -788,31 +1215,55 @@ export function AttentionMechanismExplorer({
     }
 
     if (realError === 'run-failed') {
-      return t`The model run failed. The toy heads are still available.`
+      return t`Analysis failed. Try again or return to the example.`
     }
 
     return ''
   }
 
-  async function loadRealModel() {
+  function selectScenario(nextScenarioId: AttentionScenarioId) {
+    requestId.current += 1
+    setRealStatus(realAttention ? 'ready' : 'idle')
     setRealError('')
-    setRealStatus('loading')
+    setScenarioId(nextScenarioId)
+    setViewMode('teaching')
+    setSelectedIndex(
+      getScenarioQueryIndex(teachingTokens, nextScenarioId, activeLocale),
+    )
+    setFocusedKeyIndex(null)
+  }
 
-    try {
-      await getRealAttentionResources()
-      setRealStatus('ready')
-    } catch {
-      setRealError('load-failed')
-      setRealStatus('failed')
-    }
+  function enterRealMode() {
+    setViewMode('real')
+    setSelectedIndex(realAttention?.suggestedQueryIndex ?? 0)
+    setFocusedKeyIndex(null)
   }
 
   async function runRealModel() {
+    const currentRequest = ++requestId.current
+    const textToAnalyze = realInput.trim()
+
+    if (!textToAnalyze) {
+      setRealError('too-few-tokens')
+      setRealStatus('failed')
+      return
+    }
+
     setRealError('')
-    setRealStatus((status) => (status === 'idle' ? 'loading' : 'running'))
+    setRealStatus(
+      realAttentionResourcesPromises.has(getRealModelCacheKey(realModelConfig))
+        ? 'running'
+        : 'loading',
+    )
 
     try {
-      const result = await runRealAttention(sourceText, tokenLimit)
+      const result = await runRealAttention(
+        textToAnalyze,
+        tokenLimit,
+        realModelConfig,
+      )
+
+      if (currentRequest !== requestId.current) return
 
       setRealAttention(result)
       setRealLayerIndex(result.suggestedLayerIndex)
@@ -823,17 +1274,8 @@ export function AttentionMechanismExplorer({
       setFocusedKeyIndex(null)
       setRealStatus('ready')
     } catch (error) {
-      const message = error instanceof Error ? error.message : ''
-
-      setRealError(
-        message === 'missing-attentions'
-          ? 'missing-attentions'
-          : message === 'too-few-tokens'
-            ? 'too-few-tokens'
-            : realStatus === 'loading'
-              ? 'load-failed'
-              : 'run-failed',
-      )
+      if (currentRequest !== requestId.current) return
+      setRealError(getRealAttentionErrorCode(error))
       setRealStatus('failed')
     }
   }
@@ -844,331 +1286,286 @@ export function AttentionMechanismExplorer({
       className="attention-explorer"
       style={{ '--attention-fan-width': `${fanWidth}px` } as CSSProperties}
     >
-      <div className="attention-explorer-header">
-        <div>
-          <h3 id={titleId}>
-            <Trans>Attention fan</Trans>
-          </h3>
-          <p>
-            <Trans>
-              Edit the sentence, choose a head, then pick the token doing the
-              looking.
-            </Trans>
-          </p>
-        </div>
-        <div
-          aria-label={t`Attention head`}
-          className="attention-head-tabs"
-          role="tablist"
-        >
-          {HEAD_IDS.map((nextHeadId) => (
-            <button
-              aria-selected={headId === nextHeadId}
-              key={nextHeadId}
-              onClick={() => {
-                setHeadId(nextHeadId)
-                setFocusedKeyIndex(null)
-              }}
-              role="tab"
-              type="button"
-            >
-              {getHeadLabel(nextHeadId)}
-            </button>
-          ))}
-        </div>
+      <div className="attention-sentence-panel">
+        <label className="attention-detail-label" htmlFor={isRealMode ? `${titleId}-input` : undefined} id={titleId}>
+          {isRealMode ? <Trans>Your sentence</Trans> : <Trans>Example sentence</Trans>}
+        </label>
+        {isRealMode ? (
+          <textarea
+            id={`${titleId}-input`}
+            ref={editorRef}
+            disabled={isBusy}
+            onChange={(event) => {
+              requestId.current += 1
+              setRealInput(event.currentTarget.value)
+              setRealAttention(null)
+              setRealError('')
+              setRealStatus('idle')
+              setFocusedKeyIndex(null)
+            }}
+            rows={3}
+            value={realInput}
+          />
+        ) : <p>{teachingPhrase}</p>}
       </div>
 
-      <label className="attention-input">
-        <span>
-          <Trans>Text to inspect</Trans>
-        </span>
-        <textarea
-          aria-label={t`Text to inspect`}
-          onChange={(event) => {
-            setInput(event.currentTarget.value)
-            setSelectedIndex((currentIndex) =>
-              Math.min(currentIndex, Math.max(0, tokenLimit - 1)),
-            )
-            setFocusedKeyIndex(null)
-            setRealAttention(null)
-          }}
-          rows={3}
-          value={input}
-        />
-      </label>
-
-      {isRealHead ? (
-        <div className="attention-real-controls">
-          <button
-            disabled={realStatus === 'loading' || realStatus === 'running'}
-            onClick={realAttention ? runRealModel : loadRealModel}
-            type="button"
-          >
-            {realStatus === 'loading'
-              ? t`Loading model...`
-              : realAttention
-                ? t`Run model again`
-                : t`Load real model`}
+      {isRealMode ? (
+        <div className="attention-real-actions">
+          <button disabled={isBusy || !realInput.trim()} onClick={runRealModel} type="button">
+            {realStatus === 'loading' ? t`Loading model...`
+              : realStatus === 'running' ? t`Analyzing...`
+                : realError ? t`Try again` : t`Analyze attention`}
           </button>
-          <button
-            disabled={realStatus === 'loading' || realStatus === 'running'}
-            onClick={runRealModel}
-            type="button"
-          >
-            {realStatus === 'running' ? t`Running...` : t`Run model`}
-          </button>
-          <span>
-            <Trans>Model:</Trans> {REAL_MODEL_ID}
-          </span>
-          {realAttention ? (
-            <>
+          {hasRealResult && showVisualization ? (
+            <div className="attention-real-selects">
               <label>
                 <Trans>Layer</Trans>
-                <select
-                  onChange={(event) =>
-                    setRealLayerIndex(Number(event.currentTarget.value))
-                  }
-                  value={realLayerIndex}
-                >
+                <select onChange={(event) => { setRealLayerIndex(Number(event.currentTarget.value)); setFocusedKeyIndex(null) }} value={realLayerIndex}>
                   {realAttention.layers.map((layer) => (
-                    <option key={layer.layerIndex} value={layer.layerIndex}>
-                      {layer.layerIndex + 1}
-                    </option>
+                    <option key={layer.layerIndex} value={layer.layerIndex}>{layer.layerIndex + 1}</option>
                   ))}
                 </select>
               </label>
               <label>
                 <Trans>Head</Trans>
-                <select
-                  onChange={(event) =>
-                    setRealHeadIndex(Number(event.currentTarget.value))
-                  }
-                  value={realHeadIndex}
-                >
-                  {Array.from(
-                    { length: selectedRealLayer?.heads.length ?? 0 },
-                    (_, index) => (
-                      <option key={index} value={index}>
-                        {index + 1}
-                      </option>
-                    ),
-                  )}
+                <select onChange={(event) => { setRealHeadIndex(Number(event.currentTarget.value)); setFocusedKeyIndex(null) }} value={realHeadIndex}>
+                  {Array.from({ length: selectedRealLayer?.heads.length ?? 0 }, (_, index) => (
+                    <option key={index} value={index}>{index + 1}</option>
+                  ))}
                 </select>
               </label>
-            </>
+            </div>
+          ) : null}
+          <button className="attention-secondary-action" onClick={() => selectScenario(scenarioId)} type="button">
+            <Trans>Back to example</Trans>
+          </button>
+        </div>
+      ) : (
+        <div aria-label={t`Attention scenario`} className="attention-scenario-tabs" role="group">
+          {SCENARIO_IDS.map((nextScenarioId) => (
+            <button
+              aria-pressed={scenarioId === nextScenarioId}
+              key={nextScenarioId}
+              onClick={() => selectScenario(nextScenarioId)}
+              type="button"
+            >
+              {scenarioCopies[nextScenarioId].label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!showVisualization ? (
+        <div className="attention-empty-state" aria-busy={isBusy}>
+          {realError ? <p role="alert">{getRealErrorMessage()}</p> : (
+            <p role="status">
+              {realStatus === 'loading' ? t`Loading the model. The first run can take a moment.`
+                : realStatus === 'running' ? t`Reading your sentence…`
+                  : t`Make this sentence your own, then analyze its attention.`}
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="attention-visualization">
+          <div className="attention-scenario-copy">
+            <span className="attention-detail-label">
+              {hasRealResult ? realAttention.modelLabel : t`Teaching example`}
+            </span>
+            <p>
+              {hasRealResult
+                ? usesCausalMask
+                  ? t`This head reads the selected token and earlier tokens. Later tokens are masked.`
+                  : t`This head can read tokens on either side of the selected token.`
+                : scenarioCopy.description}
+            </p>
+          </div>
+          {hasRealResult ? (
+            <p className="attention-interpretation-note">
+              <Trans>One head shows where it reads information, which may not match an obvious word relationship.</Trans>
+            </p>
+          ) : null}
+          <div className="attention-diagram">
+            <span className="attention-diagram-label"><Trans>SELECTED TOKEN</Trans></span>
+            <div
+              aria-label={usesCausalMask ? t`Causal attention fan` : t`Bidirectional attention fan`}
+              className="attention-fan-viewport"
+              ref={fanViewportRef}
+            >
+              <div className="attention-fan-canvas">
+                <svg
+                  aria-label={t`Attention flow diagram`}
+                  className="attention-fan-lines"
+                  role="group"
+                  viewBox={`0 0 ${fanWidth} ${FLOW_HEIGHT}`}
+                >
+                  {weights.map((weight, keyIndex) => {
+                    if (!queryToken || weight.value === 0) {
+                      return null
+                    }
+
+                    const queryX = getFlowTokenX(
+                      queryIndex,
+                      visibleTokens.length,
+                      fanWidth,
+                    )
+                    const keyX = getFlowTokenX(keyIndex, visibleTokens.length, fanWidth)
+                    const isInspected = inspectedIndex === keyIndex
+                    const isTop = topWeights.some((top) => top.token.id === weight.token.id)
+                    const opacity = isInspected ? 1 : isTop ? 0.8 : 0.18
+                    const strokeWidth = 1 + weight.value * 16
+
+                    return (
+                      <path
+                        className="attention-flow-line"
+                        d={`M ${queryX} ${FLOW_TOP_Y + 18} C ${queryX} 140, ${keyX} 140, ${keyX} ${FLOW_BOTTOM_Y - 18}`}
+                        fill="none"
+                        key={`${queryToken.id}-${weight.token.id}`}
+                        opacity={opacity}
+                        stroke={getTokenColor(weight.token.id)}
+                        strokeLinecap="round"
+                        strokeWidth={isInspected ? strokeWidth + 1 : strokeWidth}
+                      />
+                    )
+                  })}
+
+                  {queryToken ? (
+                    <g
+                      className="attention-flow-node attention-flow-node-query"
+                      transform={`translate(${getFlowTokenX(
+                        queryIndex,
+                        visibleTokens.length,
+                        fanWidth,
+                      )} ${FLOW_TOP_Y})`}
+                    >
+                      <rect
+                        height="36"
+                        rx="8"
+                        width={getFlowNodeWidth(queryToken.label)}
+                        x={-getFlowNodeWidth(queryToken.label) / 2}
+                        y="-18"
+                      />
+                      <text textAnchor="middle" y="4">
+                        {truncateLabel(queryToken.label)}
+                      </text>
+                    </g>
+                  ) : null}
+
+                  {visibleTokens.map((token, index) => {
+                    const weight = weights[index]?.value ?? 0
+                    const isSelected = index === queryIndex
+                    const isFuture = usesCausalMask && index > queryIndex
+                    const x = getFlowTokenX(index, visibleTokens.length, fanWidth)
+                    const nodeWidth = getFlowNodeWidth(token.label)
+
+                    return (
+                      <g
+                        aria-label={
+                          isFuture
+                            ? t`${token.label} is masked for this query`
+                            : t`Select ${token.label}, attention ${formatPercent(weight)}`
+                        }
+                        aria-pressed={isSelected}
+                        className="attention-flow-node"
+                        data-future={isFuture}
+                        data-selected={isSelected}
+                        data-inspected={inspectedIndex === index}
+                        data-top={topWeights.some((top) => top.token.id === token.id)}
+                        style={{ '--attention-token-color': getTokenColor(token.id) } as CSSProperties}
+                        key={token.id}
+                        onBlur={() => setFocusedKeyIndex(null)}
+                        onClick={() => {
+                          setSelectedIndex(index)
+                          setFocusedKeyIndex(null)
+                        }}
+                        onFocus={() => setFocusedKeyIndex(index)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            setSelectedIndex(index)
+                            setFocusedKeyIndex(null)
+                          }
+                        }}
+                        onMouseEnter={() => setFocusedKeyIndex(index)}
+                        onMouseLeave={() => setFocusedKeyIndex(null)}
+                        role="button"
+                        tabIndex={0}
+                        transform={`translate(${x} ${FLOW_BOTTOM_Y})`}
+                      >
+                        <title>
+                          {isFuture
+                            ? t`Future token: masked`
+                            : t`${token.label}: ${formatPercent(weight)} attention`}
+                        </title>
+                        <rect height="36" rx="8" width={nodeWidth} x={-nodeWidth / 2} y="-18" />
+                        <text textAnchor="middle" y="4">
+                          {truncateLabel(token.label)}
+                        </text>
+                      </g>
+                    )
+                  })}
+                </svg>
+              </div>
+            </div>
+            <span className="attention-diagram-label">
+              {usesCausalMask ? <Trans>EARLIER TOKENS + ITSELF</Trans> : <Trans>AVAILABLE TOKENS</Trans>}
+            </span>
+          </div>
+
+          <div className="attention-details">
+            <div aria-live="polite" className="attention-inspector" style={{ '--attention-token-color': getTokenColor(inspectedWeight?.token.id ?? '') } as CSSProperties}>
+              <span className="attention-detail-label"><Trans>Attention share</Trans></span>
+              <div className="attention-token-pair">
+                <span className="attention-query-label">{queryToken?.label}</span>
+                <span aria-label={t`attends to`}>→</span>
+                <span className="attention-destination-label">{inspectedWeight?.token.label}</span>
+              </div>
+              <strong className="attention-percentage">{formatPercent(inspectedWeight?.value ?? 0)}</strong>
+              <span className="attention-inspector-note">
+                {usesCausalMask && inspectedIndex > queryIndex
+                  ? t`Masked: this token comes later.` : t`of the selected token’s attention`}
+              </span>
+            </div>
+            <div className="attention-top-list">
+              <span className="attention-detail-label"><Trans>Top attention tokens</Trans></span>
+              <ol>
+                {topWeights.map((weight, rank) => (
+                  <li key={weight.token.id} style={{ '--attention-token-color': getTokenColor(weight.token.id) } as CSSProperties}>
+                    <span className="attention-rank">#{rank + 1}</span>
+                    <span className="attention-ranked-token" title={weight.token.label}>{weight.token.label}</span>
+                    <strong>{formatPercent(weight.value)}</strong>
+                    <div className="attention-weight-track" aria-hidden="true">
+                      <span style={{ width: `${weight.value * 100}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          {hiddenCount > 0 ? (
+            <p className="attention-limit-note">
+              {t`Showing ${visibleTokens.length} of ${sourceTokenCount} tokens. Shorten the sentence to see every token.`}
+            </p>
+          ) : null}
+          {hasFirstTokenSink ? (
+            <p className="attention-real-note">
+              <Trans>Most attention goes to the first token. Try another layer or head using the controls above.</Trans>
+            </p>
+          ) : null}
+          {hasRealResult ? (
+            <details className="attention-model-details">
+              <summary><Trans>Model details</Trans></summary>
+              <p>{realAttention.modelId} · {activeArchitectureLabel}</p>
+            </details>
           ) : null}
         </div>
-      ) : null}
+      )}
 
-      <div className="attention-explorer-meta">
-        <span>
-          <Trans>Head:</Trans> {getHeadLabel(headId)}
-        </span>
-        <span>{getHeadDescription()}</span>
-        <span>
-          {hiddenCount > 0
-            ? t`Showing ${visibleTokens.length} of ${sourceTokenCount} tokens.`
-            : t`Showing ${visibleTokens.length} tokens.`}
-        </span>
-      </div>
-
-      {isRealHead && realStatus === 'idle' ? (
-        <p className="attention-real-note">
-          <Trans>
-            Real mode downloads the model in your browser only after you ask for
-            it.
-          </Trans>
-        </p>
-      ) : null}
-
-      {isRealHead && !realAttention && realStatus === 'ready' ? (
-        <p className="attention-real-note">
-          <Trans>
-            The model is loaded. Run it to replace the toy tokens with tokenizer
-            tokens and real attention values.
-          </Trans>
-        </p>
-      ) : null}
-
-      {realError ? (
-        <p className="attention-limit-note">{getRealErrorMessage()}</p>
-      ) : null}
-
-      {hasFirstTokenSink ? (
-        <p className="attention-real-note">
-          <Trans>
-            This real head is mostly using the first token as an attention sink.
-            Try another layer or head to inspect a more local pattern.
-          </Trans>
-        </p>
-      ) : null}
-
-      {hiddenCount > 0 ? (
-        <p className="attention-limit-note">
-          <Trans>
-            Long input is capped so the lines stay readable. The hidden tokens
-            are still in the text box, but this view only draws the first set.
-          </Trans>
-        </p>
-      ) : null}
-
-      <div
-        aria-label={t`Causal attention fan`}
-        className="attention-fan-viewport"
-      >
-        <div className="attention-fan-canvas">
-          <svg
-            aria-label={t`Attention flow diagram`}
-            className="attention-fan-lines"
-            role="img"
-            viewBox={`0 0 ${fanWidth} ${FLOW_HEIGHT}`}
-          >
-            <text className="attention-flow-axis" x="22" y="24">
-              <Trans>QUERY</Trans>
-            </text>
-            <text className="attention-flow-axis" x="22" y="270">
-              <Trans>KEYS / VALUES</Trans>
-            </text>
-
-            {weights.map((weight, keyIndex) => {
-              if (!queryToken || weight.value === 0) {
-                return null
-              }
-
-              const queryX = getFlowTokenX(
-                queryIndex,
-                visibleTokens.length,
-                fanWidth,
-              )
-              const keyX = getFlowTokenX(keyIndex, visibleTokens.length, fanWidth)
-              const isInspected = inspectedIndex === keyIndex
-              const opacity = isInspected
-                ? 0.95
-                : 0.12 + weight.value * 0.88
-              const strokeWidth =
-                1 + weight.value * 16
-
-              return (
-                <path
-                  className="attention-flow-line"
-                  d={`M ${queryX} ${FLOW_TOP_Y + 18} C ${queryX} 140, ${keyX} 140, ${keyX} ${FLOW_BOTTOM_Y - 18}`}
-                  fill="none"
-                  key={`${queryToken.id}-${weight.token.id}`}
-                  opacity={opacity}
-                  stroke={
-                    isInspected
-                      ? getAttentionStroke(weight.value, maxWeight)
-                      : 'var(--attention-flow-accent)'
-                  }
-                  strokeLinecap="round"
-                  strokeWidth={isInspected ? strokeWidth + 1 : strokeWidth}
-                />
-              )
-            })}
-
-            {queryToken ? (
-              <g
-                className="attention-flow-node attention-flow-node-query"
-                transform={`translate(${getFlowTokenX(
-                  queryIndex,
-                  visibleTokens.length,
-                  fanWidth,
-                )} ${FLOW_TOP_Y})`}
-              >
-                <rect
-                  height="36"
-                  rx="8"
-                  width={getFlowNodeWidth(queryToken.label)}
-                  x={-getFlowNodeWidth(queryToken.label) / 2}
-                  y="-18"
-                />
-                <text textAnchor="middle" y="4">
-                  {truncateLabel(queryToken.label)}
-                </text>
-              </g>
-            ) : null}
-
-            {visibleTokens.map((token, index) => {
-              const weight = weights[index]?.value ?? 0
-              const isSelected = index === queryIndex
-              const isFuture = index > queryIndex
-              const x = getFlowTokenX(index, visibleTokens.length, fanWidth)
-              const nodeWidth = getFlowNodeWidth(token.label)
-
-              return (
-                <g
-                  aria-label={
-                    isFuture
-                      ? t`${token.label} is masked for this query`
-                      : t`Select ${token.label}, attention ${formatPercent(weight)}`
-                  }
-                  aria-pressed={isSelected}
-                  className="attention-flow-node"
-                  data-future={isFuture}
-                  data-selected={isSelected}
-                  key={token.id}
-                  onBlur={() => setFocusedKeyIndex(null)}
-                  onClick={() => {
-                    setSelectedIndex(index)
-                    setFocusedKeyIndex(null)
-                  }}
-                  onFocus={() => setFocusedKeyIndex(index)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      setSelectedIndex(index)
-                      setFocusedKeyIndex(null)
-                    }
-                  }}
-                  onMouseEnter={() => setFocusedKeyIndex(index)}
-                  onMouseLeave={() => setFocusedKeyIndex(null)}
-                  role="button"
-                  tabIndex={0}
-                  transform={`translate(${x} ${FLOW_BOTTOM_Y})`}
-                >
-                  <title>
-                    {isFuture
-                      ? t`Future token: masked`
-                      : t`${token.label}: ${formatPercent(weight)} attention`}
-                  </title>
-                  <rect height="36" rx="8" width={nodeWidth} x={-nodeWidth / 2} y="-18" />
-                  <text textAnchor="middle" y="4">
-                    {truncateLabel(token.label)}
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
+      {!isRealMode ? (
+        <div className="attention-real-actions attention-real-entry">
+          <button onClick={enterRealMode} type="button"><Trans>Try a real model</Trans><span aria-hidden="true"> →</span></button>
         </div>
-      </div>
-
-      <div className="attention-details">
-        <div aria-live="polite" className="attention-inspector">
-          <span className="attention-detail-label">
-            <Trans>Inspecting</Trans>
-          </span>
-          <strong>{inspectedWeight?.token.label ?? queryToken?.label}</strong>
-          <span>
-            {inspectedIndex > queryIndex
-              ? t`masked: future token`
-              : t`${formatPercent(inspectedWeight?.value ?? 0)} of the query's attention`}
-          </span>
-        </div>
-
-        <div className="attention-top-list">
-          <span className="attention-detail-label">
-            <Trans>Strongest keys</Trans>
-          </span>
-          <ol>
-            {topWeights.map((weight) => (
-              <li key={weight.token.id}>
-                <span>{weight.token.label}</span>
-                <strong>{formatPercent(weight.value)}</strong>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+      ) : null}
     </section>
   )
 }

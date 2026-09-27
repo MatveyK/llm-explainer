@@ -43,8 +43,7 @@ export function AttentionChapter() {
         title={<Trans>Interactive attention fan</Trans>}
         caption={
           <Trans>
-            Write any text, choose an attention head, and inspect which earlier
-            tokens the selected query token can read.
+            See which tokens receive the most attention.
           </Trans>
         }
       >
