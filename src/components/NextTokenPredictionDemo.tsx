@@ -1,21 +1,8 @@
-import { useMemo, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { PredictionWheel } from './PredictionWheel'
+import type { PredictionOption } from './PredictionWheel'
 import './NextTokenPredictionDemo.css'
-
-type PredictionOption = {
-  color: string
-  id: string
-  isOther?: boolean
-  probability: number
-  token: string
-}
-
-type ModelOption = {
-  dtype: 'q4'
-  id: string
-  label: string
-}
 
 type TensorLike = {
   data: ArrayLike<number | bigint>
@@ -53,18 +40,10 @@ type ModelResources = {
 type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
 
-const MODEL_OPTIONS: ModelOption[] = [
-  {
-    id: 'onnx-community/Qwen2.5-0.5B',
-    label: 'Qwen2.5 0.5B',
-    dtype: 'q4',
-  },
-  {
-    id: 'Xenova/distilgpt2',
-    label: 'DistilGPT-2',
-    dtype: 'q4',
-  },
-]
+const MODEL = {
+  id: 'onnx-community/Qwen2.5-0.5B',
+  dtype: 'q4',
+} as const
 
 const COLORS = [
   '#b94432',
@@ -79,25 +58,19 @@ const COLORS = [
 const MAX_PROMPT_TOKENS = 96
 const TOP_K = 7
 const MIN_VISIBLE_PROBABILITY = 0.0025
-const WHEEL_SIZE = 260
-const WHEEL_RADIUS = 108
-const WHEEL_CENTER = WHEEL_SIZE / 2
+let modelResources: Promise<ModelResources> | undefined
 
-const modelCache = new Map<string, Promise<ModelResources>>()
-
-function getModelResources(option: ModelOption) {
-  const cached = modelCache.get(option.id)
-
-  if (cached) {
-    return cached
+function getModelResources() {
+  if (modelResources) {
+    return modelResources
   }
 
-  const resourcesPromise = import('@huggingface/transformers')
+  modelResources = import('@huggingface/transformers')
     .then(async ({ AutoModelForCausalLM, AutoTokenizer }) => {
       const [tokenizer, model] = await Promise.all([
-        AutoTokenizer.from_pretrained(option.id),
-        AutoModelForCausalLM.from_pretrained(option.id, {
-          dtype: option.dtype,
+        AutoTokenizer.from_pretrained(MODEL.id),
+        AutoModelForCausalLM.from_pretrained(MODEL.id, {
+          dtype: MODEL.dtype,
         }),
       ])
 
@@ -107,32 +80,11 @@ function getModelResources(option: ModelOption) {
       }
     })
     .catch((error: unknown) => {
-      modelCache.delete(option.id)
+      modelResources = undefined
       throw error
     })
 
-  modelCache.set(option.id, resourcesPromise)
-  return resourcesPromise
-}
-
-function formatProbability(value: number) {
-  if (value >= 0.1) {
-    return `${Math.round(value * 100)}%`
-  }
-
-  return `${(value * 100).toFixed(1)}%`
-}
-
-function makeDisplayToken(token: string) {
-  if (token === '\n') {
-    return '\\n'
-  }
-
-  if (token.trim().length === 0) {
-    return token.replace(/ /g, 'space')
-  }
-
-  return token.replace(/\n/g, '\\n').replace(/^\s+/, '·')
+  return modelResources
 }
 
 function clampTemperature(value: number) {
@@ -164,51 +116,12 @@ function getNextLogits(logits: TensorLike, sequenceLength: number) {
 function softmaxFromLogits(logits: number[], temperature: number) {
   const safeTemperature = clampTemperature(temperature)
   const scaled = logits.map((value) => value / safeTemperature)
-  const maxLogit = Math.max(...scaled)
+  // Qwen's vocabulary exceeds the argument limit of Math.max(...values).
+  const maxLogit = scaled.reduce((max, value) => Math.max(max, value), Number.NEGATIVE_INFINITY)
   const exps = scaled.map((value) => Math.exp(value - maxLogit))
   const total = exps.reduce((sum, value) => sum + value, 0)
 
   return exps.map((value) => (total === 0 ? 0 : value / total))
-}
-
-function polarToCartesian(angle: number, radius: number) {
-  const radians = ((angle - 90) * Math.PI) / 180
-
-  return {
-    x: WHEEL_CENTER + radius * Math.cos(radians),
-    y: WHEEL_CENTER + radius * Math.sin(radians),
-  }
-}
-
-function describeArc(startAngle: number, endAngle: number) {
-  const start = polarToCartesian(endAngle, WHEEL_RADIUS)
-  const end = polarToCartesian(startAngle, WHEEL_RADIUS)
-  const largeArcFlag = endAngle - startAngle <= 180 ? 0 : 1
-
-  return [
-    `M ${WHEEL_CENTER} ${WHEEL_CENTER}`,
-    `L ${start.x} ${start.y}`,
-    `A ${WHEEL_RADIUS} ${WHEEL_RADIUS} 0 ${largeArcFlag} 0 ${end.x} ${end.y}`,
-    'Z',
-  ].join(' ')
-}
-
-function createWheelSlices(options: PredictionOption[]) {
-  let cursor = 0
-
-  return options.map((option) => {
-    const startAngle = cursor * 360
-    const endAngle = (cursor + option.probability) * 360
-
-    cursor += option.probability
-    return {
-      ...option,
-      endAngle,
-      labelAngle: (startAngle + endAngle) / 2,
-      path: describeArc(startAngle, endAngle),
-      startAngle,
-    }
-  })
 }
 
 function normalizeOptions(options: PredictionOption[]) {
@@ -226,11 +139,10 @@ function normalizeOptions(options: PredictionOption[]) {
 
 async function getRealPredictions(
   prompt: string,
-  modelOption: ModelOption,
-  otherTokenLabel: string,
   temperature: number,
+  resources: ModelResources,
 ) {
-  const { model, tokenizer } = await getModelResources(modelOption)
+  const { model, tokenizer } = resources
   const inputs = tokenizer._call(prompt, {
     add_special_tokens: false,
     max_length: MAX_PROMPT_TOKENS,
@@ -282,7 +194,7 @@ async function getRealPredictions(
             id: 'other',
             isOther: true,
             probability: Math.max(0, 1 - visibleMass),
-            token: otherTokenLabel,
+            token: '',
           },
         ]
       : decoded,
@@ -291,24 +203,30 @@ async function getRealPredictions(
 
 export function NextTokenPredictionDemo() {
   const { t } = useLingui()
+  const starterPhrases = [
+    t`The cat sleeps on`,
+    t`Once upon a`,
+    t`The capital of Italy is Rome.\nThe capital of Germany is Berlin.\nThe capital of France is`,
+  ]
   const requestIdRef = useRef(0)
-  const [realPrompt, setRealPrompt] = useState('Le chat dort sur')
-  const [selectedModelId, setSelectedModelId] = useState(MODEL_OPTIONS[0].id)
+  const busyRef = useRef(false)
+  const [realPrompt, setRealPrompt] = useState(() => starterPhrases[0])
   const [temperature, setTemperature] = useState(0.8)
   const [realOptions, setRealOptions] = useState<PredictionOption[]>([])
   const [status, setStatus] = useState<PredictionStatus>('idle')
   const [error, setError] = useState<PredictionError>('')
-  const selectedModel =
-    MODEL_OPTIONS.find((option) => option.id === selectedModelId) ??
-    MODEL_OPTIONS[0]
+  const [lastAddedToken, setLastAddedToken] = useState('')
+  const isBusy = status === 'loading' || status === 'predicting'
   const statusMessage =
     status === 'loading'
-      ? t`Loading ${selectedModel.label} in the browser...`
+      ? t`Loading Qwen in your browser. The first prediction may take a moment.`
       : status === 'predicting'
         ? t`Calculating the next-token distribution...`
         : status === 'ready'
-          ? t`Choose a token to append it and immediately see the next wheel.`
-          : t`Load a model to see real next-token probabilities.`
+          ? t`Choose a token on the wheel to continue.`
+          : status === 'failed'
+            ? t`Click Predict to try again.`
+            : t`Choose a phrase, then click Predict to begin.`
   const errorMessage =
     error === 'empty-prompt'
       ? t`Enter a prompt before asking the model for the next token.`
@@ -317,316 +235,169 @@ export function NextTokenPredictionDemo() {
         : error === 'predict-failed'
           ? t`The model could not produce probabilities for that prompt.`
           : ''
-  const isBusy = status === 'loading' || status === 'predicting'
+
+  useEffect(() => () => {
+    requestIdRef.current += 1
+  }, [])
+
+  function clearPredictions() {
+    requestIdRef.current += 1
+    setRealOptions([])
+    setStatus('idle')
+    setError('')
+    setLastAddedToken('')
+  }
 
   async function predictRealTokens(prompt = realPrompt) {
-    const trimmedPrompt = prompt.trim()
-
+    // React state updates are batched; the ref also guards rapid input events.
+    if (busyRef.current) return
     setError('')
 
-    if (!trimmedPrompt) {
+    if (!prompt.trim()) {
       setError('empty-prompt')
       return
     }
 
-    const nextRequestId = requestIdRef.current + 1
-    const isModelCached = modelCache.has(selectedModel.id)
-
-    requestIdRef.current = nextRequestId
-    setStatus(isModelCached ? 'predicting' : 'loading')
+    const nextRequestId = ++requestIdRef.current
+    let failureStage: PredictionError = 'load-failed'
+    busyRef.current = true
+    setStatus(modelResources ? 'predicting' : 'loading')
 
     try {
-      const predictions = await getRealPredictions(
-        trimmedPrompt,
-        selectedModel,
-        t`Other tokens`,
-        temperature,
-      )
+      const resources = await getModelResources()
+      if (requestIdRef.current !== nextRequestId) return
 
-      if (requestIdRef.current !== nextRequestId) {
-        return
-      }
+      failureStage = 'predict-failed'
+      setStatus('predicting')
+      const predictions = await getRealPredictions(prompt, temperature, resources)
+      if (requestIdRef.current !== nextRequestId) return
 
       setRealOptions(predictions)
       setStatus('ready')
     } catch (caughtError) {
-      if (requestIdRef.current !== nextRequestId) {
-        return
-      }
+      if (requestIdRef.current !== nextRequestId) return
 
       setError(
         caughtError instanceof Error && caughtError.message === 'empty-prompt'
           ? 'empty-prompt'
-          : isModelCached
-            ? 'predict-failed'
-            : 'load-failed',
+          : failureStage,
       )
       setStatus('failed')
+    } finally {
+      busyRef.current = false
     }
   }
 
   function appendRealToken(option: PredictionOption) {
-    if (option.isOther) {
-      return
-    }
+    if (option.isOther || busyRef.current || status !== 'ready') return
 
     const nextPrompt = `${realPrompt}${option.token}`
-
     setRealPrompt(nextPrompt)
-    setRealOptions([])
+    setLastAddedToken(option.token)
     void predictRealTokens(nextPrompt)
   }
 
   return (
     <section className="next-token-demo" aria-labelledby="next-token-demo-title">
       <div className="next-token-demo__header">
-        <div>
-          <h3 id="next-token-demo-title">
-            <Trans>Next-token prediction wheel</Trans>
-          </h3>
-          <p>
-            <Trans>
-              Watch generation as a sequence of probability choices: inspect the
-              wheel, append one token, and the next prediction appears
-              automatically.
-            </Trans>
-          </p>
-        </div>
+        <span className="next-token-label"><Trans>One token at a time</Trans></span>
+        <h3 id="next-token-demo-title">
+          <Trans>Next-token prediction wheel</Trans>
+        </h3>
+        <p>
+          <Trans>
+            Start a phrase, then choose its next token on the wheel. Each choice
+            opens up new possibilities.
+          </Trans>
+        </p>
       </div>
 
-      <div className="next-token-demo__grid">
-        <section className="next-token-card" aria-labelledby="real-wheel-title">
-          <div className="next-token-card__header">
-            <div>
-              <span className="next-token-label">
-                <Trans>Real model</Trans>
-              </span>
-              <h4 id="real-wheel-title">
-                <Trans>Transformers.js probabilities</Trans>
-              </h4>
-            </div>
+      <div className="next-token-composer">
+        <div aria-label={t`Starter phrases`} className="next-token-starters" role="group">
+          {starterPhrases.map((phrase, index) => (
             <button
+              aria-pressed={realPrompt === phrase}
+              className={phrase.includes('\n') ? 'next-token-starter-multiline' : undefined}
               disabled={isBusy}
+              key={index}
               onClick={() => {
-                void predictRealTokens()
+                setRealPrompt(phrase)
+                clearPredictions()
               }}
               type="button"
             >
-              {isBusy ? <Trans>Predicting...</Trans> : <Trans>Predict</Trans>}
+              {phrase}<span aria-hidden="true">…</span>
             </button>
-          </div>
+          ))}
+        </div>
 
-          <label className="next-token-field">
+        <label className="next-token-field">
+          <span><Trans>Your phrase</Trans></span>
+          <textarea
+            disabled={isBusy}
+            onChange={(event) => {
+              setRealPrompt(event.currentTarget.value)
+              clearPredictions()
+            }}
+            rows={Math.max(2, Math.min(6, realPrompt.split('\n').length))}
+            value={realPrompt}
+          />
+        </label>
+
+        <div className="next-token-controls">
+          <label className="next-token-field next-token-temperature">
             <span>
-              <Trans>Prompt</Trans>
+              <Trans>Temperature</Trans>
+              <output>{temperature.toFixed(1)}</output>
             </span>
-            <textarea
+            <input
               disabled={isBusy}
+              max="1.8"
+              min="0.2"
               onChange={(event) => {
-                setRealPrompt(event.currentTarget.value)
-                setRealOptions([])
-                setStatus('idle')
-                setError('')
+                setTemperature(Number(event.currentTarget.value))
+                clearPredictions()
               }}
-              rows={3}
-              value={realPrompt}
+              step="0.1"
+              type="range"
+              value={temperature}
             />
           </label>
+          <button
+            className="next-token-predict"
+            disabled={isBusy}
+            onClick={() => { void predictRealTokens() }}
+            type="button"
+          >
+            {isBusy ? <Trans>Predicting...</Trans> : <Trans>Predict</Trans>}
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
 
-          <div className="next-token-controls">
-            <label className="next-token-field">
-              <span>
-                <Trans>Model</Trans>
-              </span>
-              <select
-                disabled={isBusy}
-                onChange={(event) => {
-                  setSelectedModelId(event.currentTarget.value)
-                  setRealOptions([])
-                  setStatus('idle')
-                  setError('')
-                }}
-                value={selectedModelId}
-              >
-                {MODEL_OPTIONS.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.label} -{' '}
-                    {option.id === 'Xenova/distilgpt2'
-                      ? t`Fast English baseline`
-                      : t`Multilingual / French`}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="next-token-field">
-              <span>
-                <Trans>Temperature</Trans> {temperature.toFixed(1)}
-              </span>
-              <input
-                disabled={isBusy}
-                max="1.8"
-                min="0.2"
-                onChange={(event) =>
-                  setTemperature(Number(event.currentTarget.value))
-                }
-                step="0.1"
-                type="range"
-                value={temperature}
-              />
-            </label>
-          </div>
-
-          <p className="next-token-status">{statusMessage}</p>
-          {errorMessage ? (
-            <p className="next-token-error">{errorMessage}</p>
+      <div className="next-token-stage">
+        <p className="next-token-status" role="status" aria-atomic="true">
+          {lastAddedToken && status === 'ready' ? (
+            <span className="next-token-sr-only">
+              <Trans>Added {lastAddedToken} to your phrase.</Trans>{' '}
+            </span>
           ) : null}
-
-          {realOptions.length > 0 ? (
-            <>
-              <ProbabilityWheel
-                ariaLabel={t`Real next-token probability wheel`}
-                centerLabel={t`next`}
-                centerSubLabel={t`token`}
-                onSelect={appendRealToken}
-                options={realOptions}
-              />
-              <PredictionList onSelect={appendRealToken} options={realOptions} />
-            </>
-          ) : (
-            <div className="next-token-empty" aria-hidden="true">
-              <div className="next-token-empty__wheel" />
-            </div>
-          )}
-        </section>
+          {statusMessage}
+        </p>
+        {errorMessage ? <p className="next-token-error" role="alert">{errorMessage}</p> : null}
+        <PredictionWheel
+          busy={isBusy}
+          disabled={status !== 'ready'}
+          onSelect={appendRealToken}
+          options={realOptions}
+        />
+        <p className="next-token-caption">
+          <Trans>
+            Larger slices mean more likely tokens. A token can be a word, part of
+            a word, or punctuation.
+          </Trans>
+        </p>
       </div>
     </section>
-  )
-}
-
-type ProbabilityWheelProps = {
-  ariaLabel: string
-  centerLabel: string
-  centerSubLabel: string
-  onSelect: (option: PredictionOption) => void
-  options: PredictionOption[]
-}
-
-function ProbabilityWheel({
-  ariaLabel,
-  centerLabel,
-  centerSubLabel,
-  onSelect,
-  options,
-}: ProbabilityWheelProps) {
-  const normalizedOptions = useMemo(() => normalizeOptions(options), [options])
-  const slices = useMemo(
-    () => createWheelSlices(normalizedOptions),
-    [normalizedOptions],
-  )
-
-  return (
-    <div className="next-token-wheel-wrap">
-      <svg
-        aria-label={ariaLabel}
-        className="next-token-wheel"
-        role="img"
-        viewBox={`0 0 ${WHEEL_SIZE} ${WHEEL_SIZE}`}
-      >
-        <circle
-          className="next-token-wheel__rim"
-          cx={WHEEL_CENTER}
-          cy={WHEEL_CENTER}
-          r={WHEEL_RADIUS + 7}
-        />
-        {slices.map((slice) => {
-          const labelPoint = polarToCartesian(slice.labelAngle, 68)
-          const canSelect = !slice.isOther
-
-          return (
-            <g key={slice.id}>
-              <path
-                className="next-token-wheel__slice"
-                d={slice.path}
-                fill={slice.color}
-                onClick={() => canSelect && onSelect(slice)}
-                opacity={slice.isOther ? 0.62 : 1}
-                role={canSelect ? 'button' : undefined}
-                tabIndex={canSelect ? 0 : undefined}
-                onKeyDown={(event) => {
-                  if (canSelect && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault()
-                    onSelect(slice)
-                  }
-                }}
-              />
-              {slice.probability >= 0.07 ? (
-                <text
-                  className="next-token-wheel__label"
-                  dominantBaseline="middle"
-                  textAnchor="middle"
-                  x={labelPoint.x}
-                  y={labelPoint.y}
-                >
-                  {formatProbability(slice.probability)}
-                </text>
-              ) : null}
-            </g>
-          )
-        })}
-        <circle
-          className="next-token-wheel__hub"
-          cx={WHEEL_CENTER}
-          cy={WHEEL_CENTER}
-          r="34"
-        />
-        <text
-          className="next-token-wheel__hub-text"
-          dominantBaseline="middle"
-          textAnchor="middle"
-          x={WHEEL_CENTER}
-          y={WHEEL_CENTER - 4}
-        >
-          {centerLabel}
-        </text>
-        <text
-          className="next-token-wheel__hub-subtext"
-          dominantBaseline="middle"
-          textAnchor="middle"
-          x={WHEEL_CENTER}
-          y={WHEEL_CENTER + 12}
-        >
-          {centerSubLabel}
-        </text>
-      </svg>
-      <div className="next-token-pointer" aria-hidden="true" />
-    </div>
-  )
-}
-
-type PredictionListProps = {
-  onSelect: (option: PredictionOption) => void
-  options: PredictionOption[]
-}
-
-function PredictionList({ onSelect, options }: PredictionListProps) {
-  return (
-    <div className="next-token-options">
-      {options.map((option) => (
-        <button
-          disabled={option.isOther}
-          key={option.id}
-          onClick={() => onSelect(option)}
-          style={{ '--option-color': option.color } as CSSProperties}
-          type="button"
-        >
-          <span className="next-token-swatch" />
-          <span className="next-token-option-text">
-            {makeDisplayToken(option.token)}
-          </span>
-          <strong>{formatProbability(option.probability)}</strong>
-        </button>
-      ))}
-    </div>
   )
 }
