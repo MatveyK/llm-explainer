@@ -87,7 +87,7 @@ msgstr "Un modèle réel combine ces opérations dans de nombreuses couches. Ce 
 msgid "Add {token}, {probability}"
 msgstr "Ajouter {token}, {probability}"
 
-#: src/components/NextTokenPredictionDemo.tsx:382
+#: src/components/NextTokenPredictionDemo.tsx:394
 msgid "Added {lastAddedToken} to your phrase."
 msgstr "{lastAddedToken} ajouté à votre phrase."
 
@@ -207,7 +207,7 @@ msgstr "encodeur bidirectionnel"
 msgid "Broad context"
 msgstr "Contexte large"
 
-#: src/components/NextTokenPredictionDemo.tsx:224
+#: src/components/NextTokenPredictionDemo.tsx:230
 msgid "Calculating the next-token distribution..."
 msgstr "Calcul de la distribution du prochain token..."
 
@@ -255,7 +255,7 @@ msgstr "chat, chien, pizza, reine"
 #~ msgid "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
 #~ msgstr "Choisissez un scénario d'attention fixe, inspectez le token de requête sélectionné, puis comparez avec une exécution d'un modèle réel."
 
-#: src/components/NextTokenPredictionDemo.tsx:229
+#: src/components/NextTokenPredictionDemo.tsx:235
 msgid "Choose a phrase, then click Predict to begin."
 msgstr "Choisissez une phrase, puis cliquez sur Prédire pour commencer."
 
@@ -263,11 +263,11 @@ msgstr "Choisissez une phrase, puis cliquez sur Prédire pour commencer."
 #~ msgid "Choose a token from the list to continue."
 #~ msgstr "Choisissez un token dans la liste pour continuer."
 
-#: src/components/NextTokenPredictionDemo.tsx:226
+#: src/components/NextTokenPredictionDemo.tsx:232
 msgid "Choose a token on the wheel to continue."
-msgstr ""
+msgstr "Choisissez un token sur la roue pour continuer."
 
-#: src/components/NextTokenPredictionDemo.tsx:228
+#: src/components/NextTokenPredictionDemo.tsx:234
 msgid "Click Predict to try again."
 msgstr "Cliquez sur Prédire pour réessayer."
 
@@ -315,7 +315,7 @@ msgstr "Projection..."
 msgid "Embeddings"
 msgstr "Plongements"
 
-#: src/components/NextTokenPredictionDemo.tsx:232
+#: src/components/NextTokenPredictionDemo.tsx:238
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Entrez un prompt avant de demander au modèle le prochain token."
 
@@ -338,6 +338,10 @@ msgstr "Phrase d’exemple"
 #: src/components/EmbeddingExplorer.tsx:289
 msgid "Explore embeddings"
 msgstr "Explorer les embeddings"
+
+#: src/components/NextTokenPredictionDemo.tsx:222
+msgid "Favors the most likely tokens."
+msgstr "Favorise les tokens les plus probables."
 
 #: src/components/AttentionMechanismExplorer.tsx:1286
 #~ msgid "Fixed phrase"
@@ -411,6 +415,10 @@ msgstr "Introduction"
 #~ msgid "It helps show the causal mask: the query can read itself and earlier tokens, but not future tokens."
 #~ msgstr "Cela aide à montrer le masque causal : la requête peut lire son propre token et les tokens précédents, mais pas les tokens futurs."
 
+#: src/components/NextTokenPredictionDemo.tsx:225
+msgid "Keeps the model's original probabilities."
+msgstr "Conserve les probabilités du modèle."
+
 #: src/components/AttentionMechanismExplorer.tsx:1402
 #~ msgid "KEYS / VALUES"
 #~ msgstr "CLÉS / VALEURS"
@@ -419,7 +427,7 @@ msgstr "Introduction"
 msgid "Language"
 msgstr "Langue"
 
-#: src/components/NextTokenPredictionDemo.tsx:395
+#: src/components/NextTokenPredictionDemo.tsx:407
 msgid "Larger slices mean more likely tokens. A token can be a word, part of a word, or punctuation."
 msgstr "Plus une part est grande, plus le token est probable. Un token peut être un mot, un fragment de mot ou un signe de ponctuation."
 
@@ -449,7 +457,7 @@ msgstr "Explorateur de LLM"
 msgid "Loading model..."
 msgstr "Chargement du modèle..."
 
-#: src/components/NextTokenPredictionDemo.tsx:222
+#: src/components/NextTokenPredictionDemo.tsx:228
 msgid "Loading Qwen in your browser. The first prediction may take a moment."
 msgstr "Chargement de Qwen dans votre navigateur. La première prédiction peut prendre un moment."
 
@@ -522,7 +530,7 @@ msgstr "prochain"
 msgid "Next-token choices"
 msgstr "Choix du prochain token"
 
-#: src/components/NextTokenPredictionDemo.tsx:305
+#: src/components/NextTokenPredictionDemo.tsx:311
 msgid "Next-token prediction wheel"
 msgstr "Roue de prédiction du prochain token"
 
@@ -554,7 +562,7 @@ msgstr "Il était une"
 msgid "One head shows where it reads information, which may not match an obvious word relationship."
 msgstr "Une tête montre où elle lit l’information, sans forcément révéler un lien évident entre les mots."
 
-#: src/components/NextTokenPredictionDemo.tsx:303
+#: src/components/NextTokenPredictionDemo.tsx:309
 msgid "One token at a time"
 msgstr "Un token à la fois"
 
@@ -571,12 +579,12 @@ msgstr "Les scores de sortie deviennent des probabilités pour le token suivant.
 #~ msgid "Phrase to analyze"
 #~ msgstr "Phrase à analyser"
 
-#: src/components/NextTokenPredictionDemo.tsx:372
+#: src/components/NextTokenPredictionDemo.tsx:384
 #: src/components/PredictionWheel.tsx:279
 msgid "Predict"
 msgstr "Prédire"
 
-#: src/components/NextTokenPredictionDemo.tsx:372
+#: src/components/NextTokenPredictionDemo.tsx:384
 msgid "Predicting..."
 msgstr "Prédiction..."
 
@@ -718,19 +726,23 @@ msgstr "{0} tokens affichés sur {sourceTokenCount}. Raccourcissez la phrase pou
 msgid "Split the text into token IDs."
 msgstr "Découper le texte en identifiants de tokens."
 
+#: src/components/NextTokenPredictionDemo.tsx:224
+msgid "Spreads probabilities more evenly."
+msgstr "Répartit les probabilités plus uniformément."
+
 #: src/components/NextTokenPredictionDemo.tsx:308
 #~ msgid "Start a phrase, then choose its next token from the list. Each choice opens up new possibilities."
 #~ msgstr "Commencez une phrase, puis choisissez son prochain token dans la liste. Chaque choix ouvre de nouvelles possibilités."
 
-#: src/components/NextTokenPredictionDemo.tsx:308
+#: src/components/NextTokenPredictionDemo.tsx:314
 msgid "Start a phrase, then choose its next token on the wheel. Each choice opens up new possibilities."
-msgstr ""
+msgstr "Commencez une phrase, puis choisissez son prochain token sur la roue. Chaque choix ouvre de nouvelles possibilités."
 
 #: src/components/AttentionMechanismExplorer.tsx:1275
 #~ msgid "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
 #~ msgstr "Commencez par une phrase fixe, choisissez un motif, puis sélectionnez le token qui regarde."
 
-#: src/components/NextTokenPredictionDemo.tsx:316
+#: src/components/NextTokenPredictionDemo.tsx:322
 msgid "Starter phrases"
 msgstr "Phrases de départ"
 
@@ -742,7 +754,7 @@ msgstr "Phrases de départ"
 msgid "Teaching example"
 msgstr "Exemple pédagogique"
 
-#: src/components/NextTokenPredictionDemo.tsx:350
+#: src/components/NextTokenPredictionDemo.tsx:357
 msgid "Temperature"
 msgstr "Température"
 
@@ -784,11 +796,11 @@ msgstr "Le modèle d'embedding n'a pas pu être chargé."
 #~ msgstr "Les scénarios fixes sont conçus pour être évidents. Une tête de modèle réel est plus confuse : la couche actuelle peut montrer un lien utile, une habitude positionnelle ou quelque chose de difficile à nommer."
 
 #: src/components/AttentionMechanismExplorer.tsx:1206
-#: src/components/NextTokenPredictionDemo.tsx:234
+#: src/components/NextTokenPredictionDemo.tsx:240
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "Le modèle n'a pas pu être chargé. Vérifiez la connexion réseau puis réessayez."
 
-#: src/components/NextTokenPredictionDemo.tsx:236
+#: src/components/NextTokenPredictionDemo.tsx:242
 msgid "The model could not produce probabilities for that prompt."
 msgstr "Le modèle n'a pas pu produire de probabilités pour ce prompt."
 
@@ -1040,7 +1052,7 @@ msgstr "Mots ou expressions courtes"
 #~ msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
 #~ msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
 
-#: src/components/NextTokenPredictionDemo.tsx:335
+#: src/components/NextTokenPredictionDemo.tsx:341
 msgid "Your phrase"
 msgstr "Votre phrase"
 

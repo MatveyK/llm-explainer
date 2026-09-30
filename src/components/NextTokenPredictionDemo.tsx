@@ -217,6 +217,12 @@ export function NextTokenPredictionDemo() {
   const [error, setError] = useState<PredictionError>('')
   const [lastAddedToken, setLastAddedToken] = useState('')
   const isBusy = status === 'loading' || status === 'predicting'
+  const temperatureExplanation =
+    temperature < 1
+      ? t`Favors the most likely tokens.`
+      : temperature > 1
+        ? t`Spreads probabilities more evenly.`
+        : t`Keeps the model's original probabilities.`
   const statusMessage =
     status === 'loading'
       ? t`Loading Qwen in your browser. The first prediction may take a moment.`
@@ -317,13 +323,13 @@ export function NextTokenPredictionDemo() {
           {starterPhrases.map((phrase, index) => (
             <button
               aria-pressed={realPrompt === phrase}
-              className={phrase.includes('\n') ? 'next-token-starter-multiline' : undefined}
               disabled={isBusy}
               key={index}
               onClick={() => {
                 setRealPrompt(phrase)
                 clearPredictions()
               }}
+              title={phrase}
               type="button"
             >
               {phrase}<span aria-hidden="true">…</span>
@@ -345,24 +351,30 @@ export function NextTokenPredictionDemo() {
         </label>
 
         <div className="next-token-controls">
-          <label className="next-token-field next-token-temperature">
-            <span>
-              <Trans>Temperature</Trans>
-              <output>{temperature.toFixed(1)}</output>
-            </span>
-            <input
-              disabled={isBusy}
-              max="1.8"
-              min="0.2"
-              onChange={(event) => {
-                setTemperature(Number(event.currentTarget.value))
-                clearPredictions()
-              }}
-              step="0.1"
-              type="range"
-              value={temperature}
-            />
-          </label>
+          <div className="next-token-temperature">
+            <label className="next-token-field">
+              <span>
+                <Trans>Temperature</Trans>
+                <output>{temperature.toFixed(1)}</output>
+              </span>
+              <input
+                aria-describedby="next-token-temperature-help"
+                disabled={isBusy}
+                max="1.8"
+                min="0.2"
+                onChange={(event) => {
+                  setTemperature(Number(event.currentTarget.value))
+                  clearPredictions()
+                }}
+                step="0.1"
+                type="range"
+                value={temperature}
+              />
+            </label>
+            <p className="next-token-temperature-help" id="next-token-temperature-help">
+              {temperatureExplanation}
+            </p>
+          </div>
           <button
             className="next-token-predict"
             disabled={isBusy}

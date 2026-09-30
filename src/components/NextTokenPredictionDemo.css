@@ -90,6 +90,7 @@
 }
 
 .next-token-starters button {
+  max-width: min(100%, 28ch);
   min-height: 2.5rem;
   border-color: #ded7cc;
   border-radius: 999px;
@@ -98,7 +99,10 @@
   color: #596066;
   font-size: 0.8rem;
   font-weight: 500;
+  overflow: hidden;
   text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .next-token-starters button:hover:not(:disabled),
@@ -110,12 +114,6 @@
 
 .next-token-starters button span {
   padding-left: 0.15em;
-}
-
-.next-token-starters .next-token-starter-multiline {
-  max-width: 100%;
-  border-radius: 8px;
-  white-space: pre-line;
 }
 
 .next-token-field {
@@ -151,16 +149,19 @@
 
 .next-token-controls {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem;
 }
 
 .next-token-temperature {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
   width: min(100%, 280px);
 }
 
-.next-token-temperature > span {
+.next-token-temperature .next-token-field > span {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -177,6 +178,12 @@
   margin: 0;
   accent-color: #b94432;
   cursor: pointer;
+}
+
+.next-token-temperature-help {
+  color: #596066;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 .next-token-demo .next-token-predict {
