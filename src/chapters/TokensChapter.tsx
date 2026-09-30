@@ -1,13 +1,9 @@
-import { useState } from 'react'
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import { DemoPanel } from '../components/DemoPanel'
-
-const tokenParts = ['Language', ' models', ' do', ' not', ' read', ' words.']
+import { TokenizationDemo } from '../components/TokenizationDemo'
 
 export function TokensChapter() {
-  const [visibleTokens, setVisibleTokens] = useState(3)
-
   return (
     <ChapterFrame
       eyebrow={<Trans>Chapter 4</Trans>}
@@ -44,37 +40,14 @@ export function TokensChapter() {
       </p>
 
       <DemoPanel
-        title={<Trans>Token reveal</Trans>}
+        title={<Trans>Explore tokenization</Trans>}
         caption={
           <Trans>
-            Move the slider to reveal how a sentence becomes a sequence of
-            reusable pieces.
+            A phrase, split into tokens and their numeric IDs.
           </Trans>
         }
       >
-        <div className="token-demo">
-          <div className="token-row" aria-label="Tokenized sentence">
-            {tokenParts.slice(0, visibleTokens).map((token) => (
-              <span className="token-chip" key={token}>
-                {token}
-              </span>
-            ))}
-          </div>
-          <label className="demo-control">
-            <span>
-              <Trans>Visible tokens</Trans>
-            </span>
-            <input
-              max={tokenParts.length}
-              min="1"
-              onChange={(event) =>
-                setVisibleTokens(Number(event.currentTarget.value))
-              }
-              type="range"
-              value={visibleTokens}
-            />
-          </label>
-        </div>
+        <TokenizationDemo />
       </DemoPanel>
     </ChapterFrame>
   )

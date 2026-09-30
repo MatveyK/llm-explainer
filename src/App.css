@@ -324,31 +324,12 @@ p {
   line-height: 1.2;
 }
 
-.token-demo,
 .generation-demo,
 .attention-demo {
   display: grid;
   gap: 1.5rem;
   min-height: 15rem;
   align-content: center;
-}
-
-.token-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  min-height: 5.5rem;
-  align-content: center;
-}
-
-.token-chip {
-  border: 1px solid #bdc7b2;
-  border-radius: 6px;
-  padding: 0.7rem 0.8rem;
-  background: #f0f6eb;
-  color: #263820;
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 0.96rem;
 }
 
 .demo-control {

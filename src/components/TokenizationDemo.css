@@ -1,0 +1,133 @@
+.tokenization-demo {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tokenization-demo p {
+  margin: 0;
+  color: #596066;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tokenization-field {
+  display: grid;
+  gap: 0.5rem;
+  color: #1f2428;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tokenization-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+  border: 1px solid #cfc7ba;
+  border-radius: 7px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  color: #1f2428;
+  font: 400 1rem / 1.6 "SFMono-Regular", Consolas, monospace;
+}
+
+.tokenization-controls {
+  display: flex;
+  align-items: center;
+}
+
+.tokenization-controls button {
+  border: 1px solid #1f2428;
+  border-radius: 7px;
+  padding: 0.65rem 1rem;
+  min-height: 2.75rem;
+  background: #1f2428;
+  color: #fffdfa;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tokenization-controls button:hover:not(:disabled) {
+  background: #343b40;
+}
+
+.tokenization-controls button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.tokenization-demo button:focus-visible,
+.tokenization-demo textarea:focus-visible {
+  outline: 3px solid #1d5f8f;
+  outline-offset: 3px;
+}
+
+.tokenization-results {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  border: 1px solid #e3ddd3;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fbfaf7;
+}
+
+.tokenization-demo .tokenization-count {
+  color: #1f2428;
+  font-weight: 750;
+}
+
+.tokenization-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tokenization-chip {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 100%;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.tokenization-chip--0 { border-color: #bdc7b2; background: #edf3e7; color: #324727; }
+.tokenization-chip--1 { border-color: #b9cddd; background: #e9f1f7; color: #244e70; }
+.tokenization-chip--2 { border-color: #dfc98c; background: #fbf2d5; color: #69501d; }
+.tokenization-chip--3 { border-color: #d8b7ae; background: #f6e8e2; color: #793f30; }
+.tokenization-chip--4 { border-color: #cbbddd; background: #eee8f5; color: #5c447a; }
+
+.tokenization-piece {
+  font-size: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tokenization-id {
+  border-top: 1px solid currentColor;
+  padding-top: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.tokenization-partial {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7rem;
+}
+
+.tokenization-demo .tokenization-legend,
+.tokenization-demo .tokenization-note {
+  font-size: 0.8rem;
+}
+
+.tokenization-demo .tokenization-error {
+  color: #943c2c;
+}

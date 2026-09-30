@@ -13,6 +13,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/components/TokenizationDemo.tsx:142
+msgid "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
+msgstr "· = espace · ⇥ = tabulation · ↵ = nouvelle ligne · ␍ = retour chariot"
+
+#. placeholder {0}: visibleTokens.length
+#: src/components/TokenizationDemo.tsx:107
+msgid "{0, plural, one {# token} other {# tokens}}"
+msgstr "{0, plural, one {# token} other {# tokens}}"
+
 #. placeholder {0}: token.label
 #: src/components/AttentionMechanismExplorer.tsx:1464
 msgid "{0} is masked for this query"
@@ -38,7 +47,7 @@ msgstr "{token} : {probability}. Autres tokens possibles, regroupés."
 msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 msgstr "Les <0>réglages d'échantillonnage</0> changent l'intensité avec laquelle le modèle favorise son option la plus probable. Une <1>température</1> basse est plus stable. Une température haute laisse entrer davantage de continuations improbables dans la course."
 
-#: src/chapters/TokensChapter.tsx:33
+#: src/chapters/TokensChapter.tsx:29
 msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 msgstr "La <0>tokenisation</0> est le premier compromis. Elle permet à un <1>vocabulaire fini</1> de couvrir presque n'importe quel texte, mais elle signifie aussi que le modèle voit le langage à travers des pièces qui ne correspondent pas toujours aux découpages humains des mots."
 
@@ -70,9 +79,13 @@ msgstr "Un parcours"
 msgid "A Machine Made of Small Steps"
 msgstr "Une machine faite de petites étapes"
 
-#: src/chapters/TokensChapter.tsx:18
+#: src/chapters/TokensChapter.tsx:14
 msgid "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
 msgstr "Un modèle ne reçoit pas un paragraphe comme une pensée complète. Le texte est découpé en <0>tokens</0> : mots fréquents, <1>fragments de mots</1>, ponctuation, et parfois espaces isolés qui portent leur propre sens."
+
+#: src/chapters/TokensChapter.tsx:45
+msgid "A phrase, split into tokens and their numeric IDs."
+msgstr "Une phrase découpée en tokens et leurs identifiants numériques."
 
 #: src/chapters/ConclusionChapter.tsx:22
 msgid "A real model combines these operations in many layers. This simplified decoder-only transformer shows where the ideas from the lesson fit during generation."
@@ -231,7 +244,7 @@ msgstr "Chapitre 2"
 msgid "Chapter 3"
 msgstr "Chapitre 3"
 
-#: src/chapters/TokensChapter.tsx:13
+#: src/chapters/TokensChapter.tsx:9
 msgid "Chapter 4"
 msgstr "Chapitre 4"
 
@@ -291,6 +304,10 @@ msgstr "Conclusion"
 #~ msgid "Each block represents a transformation the model applies before it can produce a continuation."
 #~ msgstr "Chaque bloc représente une transformation que le modèle applique avant de pouvoir produire une continuation."
 
+#: src/components/TokenizationDemo.tsx:155
+msgid "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
+msgstr "Chaque nombre est l’identifiant d’un token dans le vocabulaire du modèle. Un token peut être un mot, un fragment de mot ou un signe de ponctuation. D’autres modèles peuvent découper la même phrase différemment."
+
 #: src/components/AttentionMechanismExplorer.tsx:1510
 msgid "EARLIER TOKENS + ITSELF"
 msgstr "TOKENS PRÉCÉDENTS + LUI-MÊME"
@@ -338,6 +355,10 @@ msgstr "Phrase d’exemple"
 #: src/components/EmbeddingExplorer.tsx:289
 msgid "Explore embeddings"
 msgstr "Explorer les embeddings"
+
+#: src/chapters/TokensChapter.tsx:43
+msgid "Explore tokenization"
+msgstr "Explorer la tokenisation"
 
 #: src/components/NextTokenPredictionDemo.tsx:222
 msgid "Favors the most likely tokens."
@@ -469,6 +490,11 @@ msgstr "Chargement du modèle d'embedding..."
 msgid "Loading the model. The first run can take a moment."
 msgstr "Chargement du modèle. La première analyse peut prendre un moment."
 
+#: src/components/TokenizationDemo.tsx:75
+#: src/components/TokenizationDemo.tsx:102
+msgid "Loading tokenizer..."
+msgstr "Chargement du tokenizer..."
+
 #: src/components/AttentionMechanismExplorer.tsx:1008
 #~ msgid "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
 #~ msgstr "Les entrées longues sont limitées pour que les lignes restent lisibles. Les tokens masqués restent dans la zone de texte, mais cette vue ne dessine que le premier ensemble."
@@ -510,8 +536,8 @@ msgid "Most attention goes to the first token. Try another layer or head using t
 msgstr "Le premier token reçoit presque toute l’attention. Essayez une autre couche ou tête avec les commandes ci-dessus."
 
 #: src/chapters/TokensChapter.tsx:49
-msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
-msgstr "Déplacez le curseur pour révéler comment une phrase devient une séquence de fragments réutilisables."
+#~ msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
+#~ msgstr "Déplacez le curseur pour révéler comment une phrase devient une séquence de fragments réutilisables."
 
 #: src/components/AttentionMechanismExplorer.tsx:1114
 msgid "Names and objects receive more attention than connecting words."
@@ -573,6 +599,10 @@ msgstr "Autres tokens"
 #: src/chapters/ConclusionChapter.tsx:68
 msgid "Output scores become next-token probabilities."
 msgstr "Les scores de sortie deviennent des probabilités pour le token suivant."
+
+#: src/components/TokenizationDemo.tsx:134
+msgid "Partial character"
+msgstr "Caractère partiel"
 
 #: src/components/AttentionMechanismExplorer.tsx:1567
 #: src/components/AttentionMechanismExplorer.tsx:1570
@@ -646,6 +676,10 @@ msgstr "Répétition"
 #: src/components/AttentionMechanismExplorer.tsx:1119
 msgid "Repeated name"
 msgstr "Nom répété"
+
+#: src/components/TokenizationDemo.tsx:76
+msgid "Retry"
+msgstr "Réessayer"
 
 #: src/components/AttentionMechanismExplorer.tsx:1608
 #~ msgid "Return to scenarios"
@@ -722,6 +756,10 @@ msgstr "{0} tokens affichés sur {sourceTokenCount}. Raccourcissez la phrase pou
 #~ msgid "Showing {0} tokens."
 #~ msgstr "{0} tokens affichés."
 
+#: src/components/TokenizationDemo.tsx:146
+msgid "Some characters, including emoji, span several tokens. Chips marked “Partial character” show the raw vocabulary entry for that piece."
+msgstr "Certains caractères, dont les émojis, occupent plusieurs tokens. Les blocs marqués « Caractère partiel » affichent l’entrée brute du vocabulaire pour ce fragment."
+
 #: src/chapters/ConclusionChapter.tsx:56
 msgid "Split the text into token IDs."
 msgstr "Découper le texte en identifiants de tokens."
@@ -737,6 +775,10 @@ msgstr "Répartit les probabilités plus uniformément."
 #: src/components/NextTokenPredictionDemo.tsx:314
 msgid "Start a phrase, then choose its next token on the wheel. Each choice opens up new possibilities."
 msgstr "Commencez une phrase, puis choisissez son prochain token sur la roue. Chaque choix ouvre de nouvelles possibilités."
+
+#: src/components/TokenizationDemo.tsx:77
+msgid "Start demo"
+msgstr "Démarrer la démo"
 
 #: src/components/AttentionMechanismExplorer.tsx:1275
 #~ msgid "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
@@ -832,6 +874,10 @@ msgstr "Les réponses du modèle demandent toujours du contexte, une évaluation
 #~ msgid "The pattern is useful for showing that repeated tokens can create a visible bridge across the phrase."
 #~ msgstr "Ce motif sert à montrer que des tokens répétés peuvent créer un pont visible à travers la phrase."
 
+#: src/components/TokenizationDemo.tsx:116
+msgid "The phrase could not be tokenized. Try editing it."
+msgstr "La phrase n’a pas pu être découpée en tokens. Essayez de la modifier."
+
 #: src/components/EmbeddingExplorer.tsx:238
 msgid "The previous map is still shown."
 msgstr "La carte précédente reste affichée."
@@ -859,6 +905,10 @@ msgstr "Le token sélectionné regarde surtout son voisin de gauche."
 #: src/components/AttentionMechanismExplorer.tsx:1132
 #~ msgid "The thickest line points back to the object, which is a simplified version of reference tracking."
 #~ msgstr "La ligne la plus épaisse revient vers l'objet, une version simplifiée du suivi de référence."
+
+#: src/components/TokenizationDemo.tsx:112
+msgid "The tokenizer could not be loaded. Check your connection and press Retry."
+msgstr "Le tokenizer n’a pas pu être chargé. Vérifiez votre connexion et cliquez sur Réessayer."
 
 #: src/chapters/ConclusionChapter.tsx:100
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
@@ -949,9 +999,14 @@ msgstr "token"
 msgid "Token generation"
 msgstr "Génération de tokens"
 
+#. placeholder {0}: token.id
+#: src/components/TokenizationDemo.tsx:130
+msgid "Token ID: {0}"
+msgstr "Identifiant du token : {0}"
+
 #: src/chapters/TokensChapter.tsx:47
-msgid "Token reveal"
-msgstr "Révélation des tokens"
+#~ msgid "Token reveal"
+#~ msgstr "Révélation des tokens"
 
 #: src/chapters/ConclusionChapter.tsx:60
 msgid "Token vectors with position information."
@@ -962,11 +1017,23 @@ msgstr "Des vecteurs de tokens avec une information de position."
 msgid "Tokenization"
 msgstr "Tokenisation"
 
+#: src/components/TokenizationDemo.tsx:11
+msgid "Tokenization is surprisingly useful!"
+msgstr "La tokenisation est étonnamment utile !"
+
+#: src/components/TokenizationDemo.tsx:103
+msgid "Tokenizer unavailable"
+msgstr "Tokenizer indisponible"
+
 #: src/App.tsx:41
 #~ msgid "Tokens"
 #~ msgstr "Tokens"
 
-#: src/chapters/TokensChapter.tsx:15
+#: src/components/TokenizationDemo.tsx:123
+msgid "Tokens and vocabulary IDs"
+msgstr "Tokens et identifiants du vocabulaire"
+
+#: src/chapters/TokensChapter.tsx:11
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Les tokens sont l'alphabet du modèle"
 
@@ -1003,13 +1070,25 @@ msgstr "Réessayer"
 msgid "Two-dimensional projection of word embeddings"
 msgstr "Projection bidimensionnelle d'embeddings de mots"
 
+#: src/components/TokenizationDemo.tsx:119
+msgid "Type a phrase to see how it splits into tokens."
+msgstr "Saisissez une phrase pour voir comment elle se découpe en tokens."
+
+#: src/components/TokenizationDemo.tsx:105
+msgid "Unable to tokenize this phrase."
+msgstr "Impossible de découper cette phrase en tokens."
+
+#: src/components/TokenizationDemo.tsx:106
+msgid "Updating tokens..."
+msgstr "Mise à jour des tokens..."
+
 #: src/components/EmbeddingExplorer.tsx:392
 msgid "Vector preview"
 msgstr "Aperçu du vecteur"
 
 #: src/chapters/TokensChapter.tsx:65
-msgid "Visible tokens"
-msgstr "Tokens visibles"
+#~ msgid "Visible tokens"
+#~ msgstr "Tokens visibles"
 
 #: src/chapters/ConclusionChapter.tsx:13
 msgid "We began with the next-token prediction. Tokenization breaks the context into pieces, embeddings turn those pieces into vectors, and attention lets each position draw on the context available to it. Together with other learned transformations, these mechanisms produce the probabilities used to choose the next token."
@@ -1053,9 +1132,14 @@ msgstr "Mots ou expressions courtes"
 #~ msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
 
 #: src/components/NextTokenPredictionDemo.tsx:341
+#: src/components/TokenizationDemo.tsx:83
 msgid "Your phrase"
 msgstr "Votre phrase"
 
 #: src/components/AttentionMechanismExplorer.tsx:1291
 msgid "Your sentence"
 msgstr "Votre phrase"
+
+#: src/components/TokenizationDemo.tsx:104
+msgid "Your tokens will appear here."
+msgstr "Vos tokens apparaîtront ici."
