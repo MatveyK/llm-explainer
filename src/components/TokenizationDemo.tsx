@@ -17,9 +17,9 @@ export function TokenizationDemo() {
   const loadingRef = useRef(false)
   const mountedRef = useRef(false)
   const currentInputRef = useRef(input)
-  const hasCurrentTokens = status === 'ready' && processedInput === input
-  const visibleTokens = hasCurrentTokens ? tokens : []
-  const isUpdating = status === 'ready' && !hasCurrentTokens && !tokenizationFailed
+  const isUpdating = status === 'ready' && processedInput !== input && !tokenizationFailed
+  // Keep the last result visible while the next phrase is being tokenized.
+  const visibleTokens = status === 'ready' && !tokenizationFailed ? tokens : []
   const hasPartialCharacters = visibleTokens.some((token) => token.isPartialCharacter)
 
   useEffect(() => {
@@ -97,14 +97,13 @@ export function TokenizationDemo() {
         />
       </label>
 
-      <div className="tokenization-results">
+      <div className="tokenization-results" aria-busy={isUpdating}>
         <p className="tokenization-count" role="status" aria-atomic="true">
           {status === 'loading' ? <Trans>Loading tokenizer...</Trans>
             : status === 'failed' ? <Trans>Tokenizer unavailable</Trans>
               : status === 'idle' ? <Trans>Your tokens will appear here.</Trans>
                 : tokenizationFailed ? <Trans>Unable to tokenize this phrase.</Trans>
-                  : isUpdating ? <Trans>Updating tokens...</Trans>
-                    : <Plural value={visibleTokens.length} one="# token" other="# tokens" />}
+                  : <Plural value={visibleTokens.length} one="# token" other="# tokens" />}
         </p>
 
         {status === 'failed' ? (
