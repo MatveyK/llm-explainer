@@ -13,12 +13,12 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/TokenizationDemo.tsx:142
+#: src/components/TokenizationDemo.tsx:141
 msgid "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
 msgstr "· = espace · ⇥ = tabulation · ↵ = nouvelle ligne · ␍ = retour chariot"
 
 #. placeholder {0}: visibleTokens.length
-#: src/components/TokenizationDemo.tsx:107
+#: src/components/TokenizationDemo.tsx:106
 msgid "{0, plural, one {# token} other {# tokens}}"
 msgstr "{0, plural, one {# token} other {# tokens}}"
 
@@ -43,6 +43,10 @@ msgstr "{0} : {1} d'attention"
 msgid "{token}: {probability}. Other possible tokens, grouped together."
 msgstr "{token} : {probability}. Autres tokens possibles, regroupés."
 
+#: src/components/IdealEmbeddingExplorer.tsx:316
+msgid "+ C · Add"
+msgstr "+ C · Ajouter"
+
 #: src/chapters/GenerationChapter.tsx:38
 msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 msgstr "Les <0>réglages d'échantillonnage</0> changent l'intensité avec laquelle le modèle favorise son option la plus probable. Une <1>température</1> basse est plus stable. Une température haute laisse entrer davantage de continuations improbables dans la course."
@@ -50,6 +54,18 @@ msgstr "Les <0>réglages d'échantillonnage</0> changent l'intensité avec laque
 #: src/chapters/TokensChapter.tsx:29
 msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 msgstr "La <0>tokenisation</0> est le premier compromis. Elle permet à un <1>vocabulaire fini</1> de couvrir presque n'importe quel texte, mais elle signifie aussi que le modèle voit le langage à travers des pièces qui ne correspondent pas toujours aux découpages humains des mots."
+
+#: src/components/IdealEmbeddingExplorer.tsx:316
+msgid "− B · Subtract"
+msgstr "− B · Soustraire"
+
+#: src/components/IdealEmbeddingExplorer.tsx:316
+msgid "A · Start with"
+msgstr "A · Partir de"
+
+#: src/components/IdealEmbeddingExplorer.tsx:275
+msgid "A · starting vector"
+msgstr "A · vecteur de départ"
 
 #: src/chapters/Chapter0Introduction.tsx:13
 #~ msgid "A <0>large language model (LLM)</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
@@ -62,6 +78,14 @@ msgstr "Un <0>grand modèle de langage (LLM)</0> peut rédiger un texte fluide, 
 #: src/chapters/GenerationChapter.tsx:13
 msgid "A <0>token</0> is a piece of text: a word, part of a word, or punctuation. Given the text so far, the model assigns a <1>probability</1> to each possible next token. A token is selected, added to the context, and the model predicts again. Repeating this loop produces a full answer."
 msgstr "Un <0>token</0> est un morceau de texte : un mot, une partie de mot ou un signe de ponctuation. À partir du texte déjà présent, le modèle attribue une <1>probabilité</1> à chaque token susceptible de suivre. Un token est choisi, ajouté au contexte, puis le modèle prédit à nouveau. La répétition de cette boucle produit une réponse complète."
+
+#: src/components/IdealEmbeddingExplorer.tsx:277
+msgid "A − B + C · result"
+msgstr "A − B + C · résultat"
+
+#: src/components/IdealEmbeddingExplorer.tsx:299
+msgid "A − B + C is also A + (C − B). Find the direction from B to C, then take the same step from A."
+msgstr "A − B + C s’écrit aussi A + (C − B). Trouvez la direction de B vers C, puis effectuez le même déplacement à partir de A."
 
 #: src/chapters/ConclusionChapter.tsx:122
 msgid "A compact set of questions to keep beside any model response."
@@ -100,6 +124,10 @@ msgstr "Un modèle réel combine ces opérations dans de nombreuses couches. Ce 
 msgid "Add {token}, {probability}"
 msgstr "Ajouter {token}, {probability}"
 
+#: src/components/IdealEmbeddingExplorer.tsx:337
+msgid "Add that direction to A:"
+msgstr "Ajouter ce déplacement à A :"
+
 #: src/components/NextTokenPredictionDemo.tsx:394
 msgid "Added {lastAddedToken} to your phrase."
 msgstr "{lastAddedToken} ajouté à votre phrase."
@@ -111,6 +139,14 @@ msgstr "Après la tokenisation, chaque token devient un <0>vecteur</0>. On peut 
 #: src/chapters/Chapter0Introduction.tsx:48
 #~ msgid "An <0>LLM</0> can seem complex at a first glance, but each individual component is not that hard. An <1>LLM</1> is just a culmination of years of research and data accumulation."
 #~ msgstr "Un <0>LLM</0> peut sembler complexe au premier regard, mais chaque composant individuel n'est pas si difficile. Un <1>LLM</1> est simplement l'aboutissement d'années de recherche et d'accumulation de données."
+
+#: src/components/IdealEmbeddingExplorer.tsx:116
+msgid "An ideal embedding space"
+msgstr "Un espace d’embeddings idéal"
+
+#: src/components/IdealEmbeddingExplorer.tsx:151
+msgid "An invented meaning space with two labeled axes"
+msgstr "Un espace de sens inventé avec deux axes nommés"
 
 #: src/components/AttentionMechanismExplorer.tsx:1218
 msgid "Analysis failed. Try again or return to the example."
@@ -135,6 +171,10 @@ msgstr "Analyse..."
 #: src/chapters/ConclusionChapter.tsx:76
 msgid "Append the token to the context and predict again."
 msgstr "Ajouter le token au contexte et prédire à nouveau."
+
+#: src/components/IdealEmbeddingExplorer.tsx:274
+msgid "Arrow legend"
+msgstr "Légende des flèches"
 
 #: src/components/AttentionMechanismExplorer.tsx:1519
 msgid "attends to"
@@ -212,6 +252,18 @@ msgstr "Éventail d'attention bidirectionnelle"
 msgid "bidirectional encoder"
 msgstr "encodeur bidirectionnel"
 
+#: src/components/IdealEmbeddingExplorer.tsx:265
+msgid "big"
+msgstr "grand"
+
+#: src/components/IdealEmbeddingExplorer.tsx:47
+msgid "big man"
+msgstr "grand homme"
+
+#: src/components/IdealEmbeddingExplorer.tsx:49
+msgid "big woman"
+msgstr "grande femme"
+
 #: src/components/AttentionMechanismExplorer.tsx:751
 #~ msgid "Broad"
 #~ msgstr "Large"
@@ -219,6 +271,10 @@ msgstr "encodeur bidirectionnel"
 #: src/components/AttentionMechanismExplorer.tsx:1127
 msgid "Broad context"
 msgstr "Contexte large"
+
+#: src/components/IdealEmbeddingExplorer.tsx:276
+msgid "C − B · direction to add"
+msgstr "C − B · déplacement à ajouter"
 
 #: src/components/NextTokenPredictionDemo.tsx:230
 msgid "Calculating the next-token distribution..."
@@ -268,6 +324,10 @@ msgstr "chat, chien, pizza, reine"
 #~ msgid "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
 #~ msgstr "Choisissez un scénario d'attention fixe, inspectez le token de requête sélectionné, puis comparez avec une exécution d'un modèle réel."
 
+#: src/components/IdealEmbeddingExplorer.tsx:126
+msgid "Choose a meaning space"
+msgstr "Choisir un espace de sens"
+
 #: src/components/NextTokenPredictionDemo.tsx:235
 msgid "Choose a phrase, then click Predict to begin."
 msgstr "Choisissez une phrase, puis cliquez sur Prédire pour commencer."
@@ -296,6 +356,10 @@ msgstr "Conclusion"
 #~ msgid "Content"
 #~ msgstr "Contenu"
 
+#: src/components/IdealEmbeddingExplorer.tsx:336
+msgid "Direction from B to C:"
+msgstr "Direction de B vers C :"
+
 #: src/components/AttentionMechanismExplorer.tsx:1322
 #~ msgid "Downloads once. Runs in your browser."
 #~ msgstr "Téléchargé une fois. Exécuté dans votre navigateur."
@@ -304,7 +368,7 @@ msgstr "Conclusion"
 #~ msgid "Each block represents a transformation the model applies before it can produce a continuation."
 #~ msgstr "Chaque bloc représente une transformation que le modèle applique avant de pouvoir produire une continuation."
 
-#: src/components/TokenizationDemo.tsx:155
+#: src/components/TokenizationDemo.tsx:154
 msgid "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
 msgstr "Chaque nombre est l’identifiant d’un token dans le vocabulaire du modèle. Un token peut être un mot, un fragment de mot ou un signe de ponctuation. D’autres modèles peuvent découper la même phrase différemment."
 
@@ -392,6 +456,10 @@ msgstr "Token futur : masqué"
 msgid "Generation Is a Chain of Choices"
 msgstr "La génération est une chaîne de choix"
 
+#: src/components/IdealEmbeddingExplorer.tsx:300
+msgid "Guided equations"
+msgstr "Exemples de calcul"
+
 #: src/components/AttentionMechanismExplorer.tsx:1330
 msgid "Head"
 msgstr "Tête"
@@ -399,6 +467,22 @@ msgstr "Tête"
 #: src/components/AttentionMechanismExplorer.tsx:965
 #~ msgid "Head:"
 #~ msgstr "Tête :"
+
+#: src/components/IdealEmbeddingExplorer.tsx:118
+msgid "Here, we choose just two features and give every word a position by hand. Each number describes one feature, so the relationships work exactly. These are teaching examples, not vectors from a trained model."
+msgstr "Ici, nous choisissons seulement deux caractéristiques et plaçons chaque mot à la main. Chaque nombre décrit une caractéristique : les relations fonctionnent donc exactement. Ce sont des exemples pédagogiques, pas des vecteurs issus d’un modèle entraîné."
+
+#: src/components/IdealEmbeddingExplorer.tsx:293
+msgid "Hide vector arithmetic"
+msgstr "Masquer les calculs vectoriels"
+
+#: src/components/IdealEmbeddingExplorer.tsx:139
+msgid "Horizontal: man (−1) to woman (+1). Vertical: non-royal (0) to royal (1). Here, “man” and “woman” are the non-royal reference words."
+msgstr "À l’horizontale : homme (−1) à femme (+1). À la verticale : sans statut royal (0) à royal (1). Ici, « homme » et « femme » sont les mots de référence sans statut royal."
+
+#: src/components/IdealEmbeddingExplorer.tsx:137
+msgid "Horizontal: man (−1) to woman (+1). Vertical: small (−1) to big (+1)."
+msgstr "À l’horizontale : homme (−1) à femme (+1). À la verticale : petit (−1) à grand (+1)."
 
 #: src/chapters/ConclusionChapter.tsx:10
 msgid "How It All Fits in a Real Model"
@@ -420,6 +504,10 @@ msgstr "Imaginez commencer un texte dans le style de Montesquieu et demander à 
 #~ msgid "Imagine you have to write a text for tomorrow. Not a simple text, but a text in the style of Montesquieu. How would you go about that ? You can copy-paste the whole existing text, of course. But that's just blatantly copying an already existing work. What if you could just give a first phrase and let a machine keep going for you ?"
 #~ msgstr "Imaginez que vous deviez écrire un texte pour demain. Pas un simple texte, mais un texte dans le style de Montesquieu. Comment vous y prendriez-vous ? Vous pouvez bien sûr copier-coller tout le texte existant. Mais ce serait simplement copier sans détour une œuvre déjà existante. Et si vous pouviez seulement donner une première phrase et laisser une machine continuer pour vous ?"
 
+#: src/components/IdealEmbeddingExplorer.tsx:341
+msgid "In this invented space, the same step changes the same feature wherever you start."
+msgstr "Dans cet espace inventé, un même déplacement modifie la même caractéristique, quel que soit le point de départ."
+
 #: src/components/AttentionMechanismExplorer.tsx:1522
 #~ msgid "Inspecting"
 #~ msgstr "Inspection"
@@ -432,6 +520,10 @@ msgstr "Éventail d'attention interactif"
 msgid "Introduction"
 msgstr "Introduction"
 
+#: src/components/IdealEmbeddingExplorer.tsx:115
+msgid "Invented coordinates"
+msgstr "Coordonnées inventées"
+
 #: src/components/AttentionMechanismExplorer.tsx:1117
 #~ msgid "It helps show the causal mask: the query can read itself and earlier tokens, but not future tokens."
 #~ msgstr "Cela aide à montrer le masque causal : la requête peut lire son propre token et les tokens précédents, mais pas les tokens futurs."
@@ -443,6 +535,10 @@ msgstr "Conserve les probabilités du modèle."
 #: src/components/AttentionMechanismExplorer.tsx:1402
 #~ msgid "KEYS / VALUES"
 #~ msgstr "CLÉS / VALEURS"
+
+#: src/components/IdealEmbeddingExplorer.tsx:52
+msgid "king"
+msgstr "roi"
 
 #: src/components/LanguageSwitcher.tsx:17
 msgid "Language"
@@ -507,6 +603,14 @@ msgstr "Chargement du tokenizer..."
 msgid "Make this sentence your own, then analyze its attention."
 msgstr "Personnalisez cette phrase, puis analysez son attention."
 
+#: src/components/IdealEmbeddingExplorer.tsx:50
+msgid "man"
+msgstr "homme"
+
+#: src/components/IdealEmbeddingExplorer.tsx:55
+msgid "man ← x → woman"
+msgstr "homme ← x → femme"
+
 #: src/components/AttentionMechanismExplorer.tsx:1527
 #~ msgid "masked: future token"
 #~ msgstr "masqué : token futur"
@@ -535,6 +639,10 @@ msgstr "Détails du modèle"
 msgid "Most attention goes to the first token. Try another layer or head using the controls above."
 msgstr "Le premier token reçoit presque toute l’attention. Essayez une autre couche ou tête avec les commandes ci-dessus."
 
+#: src/components/IdealEmbeddingExplorer.tsx:298
+msgid "Move a meaning in the same direction"
+msgstr "Déplacer le sens dans une même direction"
+
 #: src/chapters/TokensChapter.tsx:49
 #~ msgid "Move the slider to reveal how a sentence becomes a sequence of reusable pieces."
 #~ msgstr "Déplacez le curseur pour révéler comment une phrase devient une séquence de fragments réutilisables."
@@ -560,6 +668,26 @@ msgstr "Choix du prochain token"
 msgid "Next-token prediction wheel"
 msgstr "Roue de prédiction du prochain token"
 
+#: src/components/IdealEmbeddingExplorer.tsx:339
+msgid "No change: B and C are the same word, so the direction is [0, 0]. The result stays at A."
+msgstr "Aucun changement : B et C sont le même mot, le déplacement est donc [0, 0]. Le résultat reste en A."
+
+#: src/components/IdealEmbeddingExplorer.tsx:60
+#~ msgid "No exact word"
+#~ msgstr "Aucun mot exact"
+
+#: src/components/IdealEmbeddingExplorer.tsx:340
+msgid "No supplied word occupies this position. The result stays at its actual coordinates."
+msgstr "Aucun des mots proposés n’occupe cette position. Le résultat conserve ses coordonnées réelles."
+
+#: src/components/IdealEmbeddingExplorer.tsx:266
+msgid "non-royal"
+msgstr "sans statut royal"
+
+#: src/components/IdealEmbeddingExplorer.tsx:56
+msgid "non-royal ← y → royal"
+msgstr "sans statut royal ← y → royal"
+
 #: src/components/EmbeddingExplorer.tsx:388
 msgid "None"
 msgstr "Aucun"
@@ -571,6 +699,10 @@ msgstr "Aucun"
 #: src/components/AttentionMechanismExplorer.tsx:1115
 msgid "Nouns and names"
 msgstr "Noms communs et noms propres"
+
+#: src/chapters/EmbeddingsChapter.tsx:45
+msgid "Now try a real model. Its vectors have hundreds of learned dimensions, rather than the two features we chose above. Projecting them onto a flat map can distort which words appear close together. The nearest-word scores below compare the original vectors, not their positions on the map."
+msgstr "Essayez maintenant un vrai modèle. Ses vecteurs ont des centaines de dimensions apprises, au lieu des deux caractéristiques choisies ci-dessus. Leur projection sur une carte plane peut donner une image déformée de la proximité des mots. Les scores des mots les plus proches ci-dessous comparent les vecteurs d’origine, pas leurs positions sur la carte."
 
 #: src/components/AttentionMechanismExplorer.tsx:1525
 msgid "of the selected token’s attention"
@@ -600,7 +732,7 @@ msgstr "Autres tokens"
 msgid "Output scores become next-token probabilities."
 msgstr "Les scores de sortie deviennent des probabilités pour le token suivant."
 
-#: src/components/TokenizationDemo.tsx:134
+#: src/components/TokenizationDemo.tsx:133
 msgid "Partial character"
 msgstr "Caractère partiel"
 
@@ -634,9 +766,17 @@ msgstr "{projectedCount} entrées projetées avec {MODEL_ID}."
 msgid "Pronoun link"
 msgstr "Lien de pronom"
 
+#: src/components/IdealEmbeddingExplorer.tsx:53
+msgid "queen"
+msgstr "reine"
+
 #: src/components/AttentionMechanismExplorer.tsx:1398
 #~ msgid "QUERY"
 #~ msgstr "REQUÊTE"
+
+#: src/components/IdealEmbeddingExplorer.tsx:240
+msgid "Read the arrows: start at A, then add the direction from B to C. The result is A − B + C."
+msgstr "Suivez les flèches : partez de A, puis ajoutez le déplacement de B vers C. Le résultat est A − B + C."
 
 #: src/chapters/ConclusionChapter.tsx:32
 msgid "Read the steps in order, then follow the loop back with the new token added to the context."
@@ -677,6 +817,10 @@ msgstr "Répétition"
 msgid "Repeated name"
 msgstr "Nom répété"
 
+#: src/components/IdealEmbeddingExplorer.tsx:184
+msgid "Result"
+msgstr "Résultat"
+
 #: src/components/TokenizationDemo.tsx:76
 msgid "Retry"
 msgstr "Réessayer"
@@ -684,6 +828,14 @@ msgstr "Réessayer"
 #: src/components/AttentionMechanismExplorer.tsx:1608
 #~ msgid "Return to scenarios"
 #~ msgstr "Retour aux scénarios"
+
+#: src/components/IdealEmbeddingExplorer.tsx:266
+msgid "royal"
+msgstr "royal"
+
+#: src/components/IdealEmbeddingExplorer.tsx:131
+msgid "Royalty"
+msgstr "Royauté"
 
 #: src/components/AttentionMechanismExplorer.tsx:918
 #~ msgid "Run model"
@@ -725,11 +877,20 @@ msgstr "Sélectionner {0}"
 msgid "Select {0}, attention {1}"
 msgstr "Sélectionner {0}, attention {1}"
 
+#: src/components/IdealEmbeddingExplorer.tsx:208
+msgid "Select {label}, coordinates {coordinates}"
+msgstr "Sélectionner {label}, coordonnées {coordinates}"
+
+#: src/components/IdealEmbeddingExplorer.tsx:242
+msgid "Select a word to see its vector from the origin. The dotted guides show its two coordinates."
+msgstr "Sélectionnez un mot pour voir son vecteur depuis l’origine. Les pointillés indiquent ses deux coordonnées."
+
 #: src/components/AttentionMechanismExplorer.tsx:1388
 msgid "SELECTED TOKEN"
 msgstr "TOKEN SÉLECTIONNÉ"
 
 #: src/components/EmbeddingExplorer.tsx:385
+#: src/components/IdealEmbeddingExplorer.tsx:248
 msgid "Selected word"
 msgstr "Mot sélectionné"
 
@@ -756,7 +917,27 @@ msgstr "{0} tokens affichés sur {sourceTokenCount}. Raccourcissez la phrase pou
 #~ msgid "Showing {0} tokens."
 #~ msgstr "{0} tokens affichés."
 
-#: src/components/TokenizationDemo.tsx:146
+#: src/components/IdealEmbeddingExplorer.tsx:128
+msgid "Size"
+msgstr "Taille"
+
+#: src/components/IdealEmbeddingExplorer.tsx:265
+msgid "small"
+msgstr "petit"
+
+#: src/components/IdealEmbeddingExplorer.tsx:56
+msgid "small ← y → big"
+msgstr "petit ← y → grand"
+
+#: src/components/IdealEmbeddingExplorer.tsx:46
+msgid "small man"
+msgstr "petit homme"
+
+#: src/components/IdealEmbeddingExplorer.tsx:48
+msgid "small woman"
+msgstr "petite femme"
+
+#: src/components/TokenizationDemo.tsx:145
 msgid "Some characters, including emoji, span several tokens. Chips marked “Partial character” show the raw vocabulary entry for that piece."
 msgstr "Certains caractères, dont les émojis, occupent plusieurs tokens. Les blocs marqués « Caractère partiel » affichent l’entrée brute du vocabulaire pour ce fragment."
 
@@ -775,6 +956,10 @@ msgstr "Répartit les probabilités plus uniformément."
 #: src/components/NextTokenPredictionDemo.tsx:314
 msgid "Start a phrase, then choose its next token on the wheel. Each choice opens up new possibilities."
 msgstr "Commencez une phrase, puis choisissez son prochain token sur la roue. Chaque choix ouvre de nouvelles possibilités."
+
+#: src/components/IdealEmbeddingExplorer.tsx:335
+msgid "Start at A:"
+msgstr "Partir de A :"
 
 #: src/components/TokenizationDemo.tsx:77
 msgid "Start demo"
@@ -808,6 +993,10 @@ msgstr "Texte"
 #: src/components/AttentionMechanismExplorer.tsx:886
 #~ msgid "Text to inspect"
 #~ msgstr "Texte à inspecter"
+
+#: src/components/IdealEmbeddingExplorer.tsx:271
+msgid "The arrow and the point describe the same vector: start at [0, 0] and move by these two numbers."
+msgstr "La flèche et le point décrivent le même vecteur : partez de [0, 0] et déplacez-vous selon ces deux nombres."
 
 #: src/components/NextTokenPredictionDemo.tsx:209
 #~ msgid "The capital of France is"
@@ -874,7 +1063,7 @@ msgstr "Les réponses du modèle demandent toujours du contexte, une évaluation
 #~ msgid "The pattern is useful for showing that repeated tokens can create a visible bridge across the phrase."
 #~ msgstr "Ce motif sert à montrer que des tokens répétés peuvent créer un pont visible à travers la phrase."
 
-#: src/components/TokenizationDemo.tsx:116
+#: src/components/TokenizationDemo.tsx:115
 msgid "The phrase could not be tokenized. Try editing it."
 msgstr "La phrase n’a pas pu être découpée en tokens. Essayez de la modifier."
 
@@ -906,7 +1095,7 @@ msgstr "Le token sélectionné regarde surtout son voisin de gauche."
 #~ msgid "The thickest line points back to the object, which is a simplified version of reference tracking."
 #~ msgstr "La ligne la plus épaisse revient vers l'objet, une version simplifiée du suivi de référence."
 
-#: src/components/TokenizationDemo.tsx:112
+#: src/components/TokenizationDemo.tsx:111
 msgid "The tokenizer could not be loaded. Check your connection and press Retry."
 msgstr "Le tokenizer n’a pas pu être chargé. Vérifiez votre connexion et cliquez sur Réessayer."
 
@@ -1000,7 +1189,7 @@ msgid "Token generation"
 msgstr "Génération de tokens"
 
 #. placeholder {0}: token.id
-#: src/components/TokenizationDemo.tsx:130
+#: src/components/TokenizationDemo.tsx:129
 msgid "Token ID: {0}"
 msgstr "Identifiant du token : {0}"
 
@@ -1029,7 +1218,7 @@ msgstr "Tokenizer indisponible"
 #~ msgid "Tokens"
 #~ msgstr "Tokens"
 
-#: src/components/TokenizationDemo.tsx:123
+#: src/components/TokenizationDemo.tsx:122
 msgid "Tokens and vocabulary IDs"
 msgstr "Tokens et identifiants du vocabulaire"
 
@@ -1066,11 +1255,15 @@ msgstr "Essayer un modèle réel"
 msgid "Try again"
 msgstr "Réessayer"
 
+#: src/components/IdealEmbeddingExplorer.tsx:293
+msgid "Try vector arithmetic"
+msgstr "Essayer les calculs vectoriels"
+
 #: src/components/EmbeddingExplorer.tsx:317
 msgid "Two-dimensional projection of word embeddings"
 msgstr "Projection bidimensionnelle d'embeddings de mots"
 
-#: src/components/TokenizationDemo.tsx:119
+#: src/components/TokenizationDemo.tsx:118
 msgid "Type a phrase to see how it splits into tokens."
 msgstr "Saisissez une phrase pour voir comment elle se découpe en tokens."
 
@@ -1079,8 +1272,8 @@ msgid "Unable to tokenize this phrase."
 msgstr "Impossible de découper cette phrase en tokens."
 
 #: src/components/TokenizationDemo.tsx:106
-msgid "Updating tokens..."
-msgstr "Mise à jour des tokens..."
+#~ msgid "Updating tokens..."
+#~ msgstr "Mise à jour des tokens..."
 
 #: src/components/EmbeddingExplorer.tsx:392
 msgid "Vector preview"
@@ -1114,6 +1307,14 @@ msgstr "Qu'est-ce qui changerait si le prompt changeait légèrement ?"
 msgid "Which part depends on hidden context?"
 msgstr "Quelle partie dépend d'un contexte caché ?"
 
+#: src/components/IdealEmbeddingExplorer.tsx:51
+msgid "woman"
+msgstr "femme"
+
+#: src/components/IdealEmbeddingExplorer.tsx:247
+msgid "Word coordinates"
+msgstr "Coordonnées du mot"
+
 #: src/App.tsx:51
 msgid "Word embeddings"
 msgstr "Plongements de mots"
@@ -1130,6 +1331,18 @@ msgstr "Mots ou expressions courtes"
 #: src/chapters/Chapter3Attention.tsx:45
 #~ msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
 #~ msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
+
+#: src/components/IdealEmbeddingExplorer.tsx:258
+msgid "x · man / woman"
+msgstr "x · homme / femme"
+
+#: src/components/IdealEmbeddingExplorer.tsx:262
+msgid "y · royal status"
+msgstr "y · statut royal"
+
+#: src/components/IdealEmbeddingExplorer.tsx:262
+msgid "y · size"
+msgstr "y · taille"
 
 #: src/components/NextTokenPredictionDemo.tsx:341
 #: src/components/TokenizationDemo.tsx:83

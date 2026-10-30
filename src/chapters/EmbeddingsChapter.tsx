@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import EmbeddingExplorer from '../components/EmbeddingExplorer'
-
+import IdealEmbeddingExplorer from '../components/IdealEmbeddingExplorer'
 
 export function EmbeddingsChapter() {
   return (
@@ -39,8 +39,18 @@ export function EmbeddingsChapter() {
         </Trans>
       </p>
 
-      <EmbeddingExplorer />
+      <IdealEmbeddingExplorer />
 
+      <p>
+        <Trans>
+          Now try a real model. Its vectors have hundreds of learned dimensions,
+          rather than the two features we chose above. Projecting them onto a flat
+          map can distort which words appear close together. The nearest-word
+          scores below compare the original vectors, not their positions on the map.
+        </Trans>
+      </p>
+
+      <EmbeddingExplorer />
     </ChapterFrame>
   )
 }
