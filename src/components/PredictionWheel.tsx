@@ -128,11 +128,12 @@ function layoutChoices(angles: number[], width: number) {
 type PredictionWheelProps = {
   busy: boolean
   disabled: boolean
+  onPredict: () => void
   onSelect: (option: PredictionOption) => void
   options: PredictionOption[]
 }
 
-export function PredictionWheel({ busy, disabled, onSelect, options }: PredictionWheelProps) {
+export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }: PredictionWheelProps) {
   const { t } = useLingui()
   const containerRef = useRef<HTMLDivElement>(null)
   const restoreFocusRef = useRef<'wheel' | 'list' | null>(null)
@@ -155,6 +156,7 @@ export function PredictionWheel({ busy, disabled, onSelect, options }: Predictio
     })
   }, [options, otherLabel, empty])
   const layout = useMemo(() => layoutChoices(empty ? [] : slices.map((slice) => slice.angle), width), [slices, width, empty])
+  const predictButtonSize = Math.max(88, layout.wheelSize * 100 / WHEEL_SIZE)
 
   useEffect(() => {
     const container = containerRef.current
@@ -195,6 +197,21 @@ export function PredictionWheel({ busy, disabled, onSelect, options }: Predictio
         }
       }}
     >
+      <button
+        aria-busy={busy}
+        className="next-token-wheel__predict"
+        disabled={busy}
+        onClick={onPredict}
+        style={{
+          width: predictButtonSize,
+          height: predictButtonSize,
+          left: layout.wheelX + layout.wheelSize / 2,
+          top: layout.wheelY + layout.wheelSize / 2,
+        }}
+        type="button"
+      >
+        {busy ? t`Predicting...` : t`Predict`}
+      </button>
       {!empty && (
         <svg
           aria-hidden="true"
@@ -273,15 +290,6 @@ export function PredictionWheel({ busy, disabled, onSelect, options }: Predictio
             </g>
           )
         })}
-        <g aria-hidden="true" className="next-token-wheel__center">
-          <circle className="next-token-wheel__hub" cx={WHEEL_CENTER} cy={WHEEL_CENTER} r="40" />
-          <text className="next-token-wheel__hub-text" textAnchor="middle" x={WHEEL_CENTER} y={WHEEL_CENTER - 3}>
-            {empty ? t`Predict` : t`next`}
-          </text>
-          <text className="next-token-wheel__hub-subtext" textAnchor="middle" x={WHEEL_CENTER} y={WHEEL_CENTER + 14}>
-            {empty ? t`to begin` : t`token`}
-          </text>
-        </g>
       </svg>
       {!empty && (
         <ul aria-label={t`Next-token choices`} className="next-token-options">

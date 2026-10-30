@@ -82,6 +82,13 @@
   outline-offset: 3px;
 }
 
+.next-token-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .next-token-starters {
   display: flex;
   align-items: center;
@@ -147,13 +154,6 @@
   -webkit-text-fill-color: #1f2428;
 }
 
-.next-token-controls {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
 .next-token-temperature {
   display: grid;
   gap: 0.5rem;
@@ -184,20 +184,6 @@
   color: #596066;
   font-size: 0.8rem;
   line-height: 1.5;
-}
-
-.next-token-demo .next-token-predict {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  min-width: 9rem;
-  min-height: 2.8rem;
-}
-
-.next-token-predict > span {
-  font-size: 1.15rem;
 }
 
 .next-token-stage {
@@ -307,30 +293,19 @@
   opacity: 1;
 }
 
-.next-token-wheel__center {
-  pointer-events: none;
-}
-
-.next-token-wheel__hub {
-  fill: #fffdfa;
-  stroke: #fffdfa;
-  stroke-width: 5;
-  filter: drop-shadow(0 2px 5px #29231a1a);
-}
-
-.next-token-wheel__hub-text,
-.next-token-wheel__hub-subtext {
-  fill: #343b40;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-}
-
-.next-token-wheel__hub-text {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.next-token-wheel__hub-subtext {
-  font-size: 11px;
+.next-token-demo .next-token-wheel__predict {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border: 5px solid #fffdfa;
+  border-radius: 50%;
+  padding: 0.25rem;
+  box-shadow: 0 2px 5px #29231a1a;
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .next-token-options {
@@ -413,6 +388,17 @@
   border: 0;
 }
 
+@media (max-width: 700px) {
+  .next-token-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .next-token-temperature {
+    width: 100%;
+  }
+}
+
 @media (max-width: 520px) {
   .next-token-demo {
     width: calc(100vw - 1.25rem);
@@ -428,16 +414,6 @@
 
   .next-token-composer {
     padding: 0.25rem 1rem 1.2rem;
-  }
-
-  .next-token-controls {
-    gap: 1rem;
-  }
-
-  .next-token-demo .next-token-predict {
-    min-width: 7rem;
-    gap: 0.6rem;
-    padding-inline: 0.65rem;
   }
 
   .next-token-stage {

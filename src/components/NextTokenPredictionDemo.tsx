@@ -255,38 +255,24 @@ export function NextTokenPredictionDemo() {
       </div>
 
       <div className="next-token-composer">
-        <div aria-label={t`Starter phrases`} className="next-token-starters" role="group">
-          {starterPhrases.map((phrase, index) => (
-            <button
-              aria-pressed={realPrompt === phrase}
-              disabled={isBusy}
-              key={index}
-              onClick={() => {
-                setRealPrompt(phrase)
-                clearPredictions()
-              }}
-              title={phrase}
-              type="button"
-            >
-              {phrase}<span aria-hidden="true">…</span>
-            </button>
-          ))}
-        </div>
-
-        <label className="next-token-field">
-          <span><Trans>Your phrase</Trans></span>
-          <textarea
-            disabled={isBusy}
-            onChange={(event) => {
-              setRealPrompt(event.currentTarget.value)
-              clearPredictions()
-            }}
-            rows={Math.max(2, Math.min(6, realPrompt.split('\n').length))}
-            value={realPrompt}
-          />
-        </label>
-
-        <div className="next-token-controls">
+        <div className="next-token-toolbar">
+          <div aria-label={t`Starter phrases`} className="next-token-starters" role="group">
+            {starterPhrases.map((phrase, index) => (
+              <button
+                aria-pressed={realPrompt === phrase}
+                disabled={isBusy}
+                key={index}
+                onClick={() => {
+                  setRealPrompt(phrase)
+                  clearPredictions()
+                }}
+                title={phrase}
+                type="button"
+              >
+                {phrase}<span aria-hidden="true">…</span>
+              </button>
+            ))}
+          </div>
           <div className="next-token-temperature">
             <label className="next-token-field">
               <span>
@@ -311,16 +297,20 @@ export function NextTokenPredictionDemo() {
               {temperatureExplanation}
             </p>
           </div>
-          <button
-            className="next-token-predict"
-            disabled={isBusy}
-            onClick={() => { void predictRealTokens() }}
-            type="button"
-          >
-            {isBusy ? <Trans>Predicting...</Trans> : <Trans>Predict</Trans>}
-            <span aria-hidden="true">→</span>
-          </button>
         </div>
+
+        <label className="next-token-field">
+          <span><Trans>Your phrase</Trans></span>
+          <textarea
+            disabled={isBusy}
+            onChange={(event) => {
+              setRealPrompt(event.currentTarget.value)
+              clearPredictions()
+            }}
+            rows={Math.max(2, Math.min(6, realPrompt.split('\n').length))}
+            value={realPrompt}
+          />
+        </label>
       </div>
 
       <div className="next-token-stage">
@@ -337,6 +327,7 @@ export function NextTokenPredictionDemo() {
         <PredictionWheel
           busy={isBusy}
           disabled={status !== 'ready'}
+          onPredict={() => { void predictRealTokens() }}
           onSelect={appendRealToken}
           options={realOptions}
         />
