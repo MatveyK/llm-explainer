@@ -2,48 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
 import type { PredictionOption } from './PredictionWheel'
+import { predictionResource } from '../lib/predictionModel'
+import type { ModelResources, TensorLike } from '../lib/predictionModel'
+import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './NextTokenPredictionDemo.css'
-
-type TensorLike = {
-  data: ArrayLike<number | bigint>
-  dims: number[]
-  tolist: () => unknown
-}
-
-type TokenizerLike = {
-  decode: (
-    tokenIds: number[] | bigint[] | TensorLike,
-    options?: {
-      clean_up_tokenization_spaces?: boolean
-      skip_special_tokens?: boolean
-    },
-  ) => string
-  _call: (
-    text: string,
-    options?: {
-      add_special_tokens?: boolean
-      max_length?: number
-      truncation?: boolean
-    },
-  ) => Record<string, TensorLike>
-}
-
-type CausalModelLike = {
-  forward: (inputs: Record<string, unknown>) => Promise<Record<string, unknown>>
-}
-
-type ModelResources = {
-  model: CausalModelLike
-  tokenizer: TokenizerLike
-}
 
 type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
-
-const MODEL = {
-  id: 'onnx-community/Qwen2.5-0.5B',
-  dtype: 'q4',
-} as const
 
 const COLORS = [
   '#b94432',
@@ -58,35 +23,6 @@ const COLORS = [
 const MAX_PROMPT_TOKENS = 96
 const TOP_K = 7
 const MIN_VISIBLE_PROBABILITY = 0.0025
-let modelResources: Promise<ModelResources> | undefined
-
-function getModelResources() {
-  if (modelResources) {
-    return modelResources
-  }
-
-  modelResources = import('@huggingface/transformers')
-    .then(async ({ AutoModelForCausalLM, AutoTokenizer }) => {
-      const [tokenizer, model] = await Promise.all([
-        AutoTokenizer.from_pretrained(MODEL.id),
-        AutoModelForCausalLM.from_pretrained(MODEL.id, {
-          dtype: MODEL.dtype,
-        }),
-      ])
-
-      return {
-        model: model as CausalModelLike,
-        tokenizer: tokenizer as TokenizerLike,
-      }
-    })
-    .catch((error: unknown) => {
-      modelResources = undefined
-      throw error
-    })
-
-  return modelResources
-}
-
 function clampTemperature(value: number) {
   return Math.max(0.2, Math.min(1.8, value))
 }
@@ -267,10 +203,10 @@ export function NextTokenPredictionDemo() {
     const nextRequestId = ++requestIdRef.current
     let failureStage: PredictionError = 'load-failed'
     busyRef.current = true
-    setStatus(modelResources ? 'predicting' : 'loading')
+    setStatus(predictionResource.getStatus() === 'ready' ? 'predicting' : 'loading')
 
     try {
-      const resources = await getModelResources()
+      const resources = await predictionResource.load()
       if (requestIdRef.current !== nextRequestId) return
 
       failureStage = 'predict-failed'
@@ -388,6 +324,7 @@ export function NextTokenPredictionDemo() {
       </div>
 
       <div className="next-token-stage">
+        {!isBusy && status !== 'failed' ? <ModelLoadingStatus resource={predictionResource} /> : null}
         <p className="next-token-status" role="status" aria-atomic="true">
           {lastAddedToken && status === 'ready' ? (
             <span className="next-token-sr-only">

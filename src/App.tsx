@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Trans } from '@lingui/react/macro'
 import { AttentionChapter } from './chapters/AttentionChapter'
 import { ConclusionChapter } from './chapters/ConclusionChapter'
@@ -11,10 +11,15 @@ import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { PageTitle } from './components/PageTitle'
 import { activateLocale, getInitialLocale } from './i18n'
 import type { AppLocale } from './i18n'
+import { preloadModels } from './lib/preloadModels'
 import './App.css'
 
 export function App() {
   const [locale, setLocale] = useState<AppLocale>(() => getInitialLocale())
+
+  useEffect(() => {
+    void preloadModels(locale)
+  }, [locale])
 
   async function changeLocale(nextLocale: AppLocale) {
     if (nextLocale === locale) {

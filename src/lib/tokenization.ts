@@ -1,4 +1,5 @@
 import type { PreTrainedTokenizer } from '@huggingface/transformers'
+import { qwenTokenizerResource } from './predictionModel'
 
 export type DemoTokenizer = Pick<PreTrainedTokenizer, 'encode' | 'decode' | 'tokenize'>
 
@@ -8,20 +9,10 @@ export type DisplayToken = {
   isPartialCharacter: boolean
 }
 
-const TOKENIZER_ID = 'onnx-community/Qwen2.5-0.5B'
 const ENCODE_OPTIONS = { add_special_tokens: false }
-let tokenizerPromise: Promise<DemoTokenizer> | undefined
 
-// This function is only called by the demo's Start/Retry button.
 export function loadDemoTokenizer(): Promise<DemoTokenizer> {
-  tokenizerPromise ??= import('@huggingface/transformers')
-    .then(({ AutoTokenizer }) => AutoTokenizer.from_pretrained(TOKENIZER_ID))
-    .catch((error: unknown) => {
-      tokenizerPromise = undefined
-      throw error
-    })
-
-  return tokenizerPromise
+  return qwenTokenizerResource.load()
 }
 
 export function tokenizeForDisplay(text: string, tokenizer: DemoTokenizer): DisplayToken[] {

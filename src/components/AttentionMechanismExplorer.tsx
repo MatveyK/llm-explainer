@@ -2,6 +2,12 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import type { AppLocale } from '../i18n'
+import { getAttentionResource, REAL_MODEL_CONFIGS } from '../lib/attentionModel'
+import type {
+  AttentionArchitecture, RealAttentionModelConfig, RealAttentionResources,
+  TensorLike, TensorConstructor, TokenizerLike, TokenizerCallOptions, TokenizerOutput,
+} from '../lib/attentionModel'
+import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './AttentionMechanismExplorer.css'
 
 type AttentionScenarioId =
@@ -12,7 +18,6 @@ type AttentionScenarioId =
   | 'broad-context'
 
 type AttentionViewMode = 'teaching' | 'real'
-type AttentionArchitecture = 'causal-decoder' | 'bidirectional-encoder'
 
 type AttentionTokenKind = 'content' | 'function' | 'number' | 'punctuation'
 
@@ -31,62 +36,6 @@ type AttentionWeight = {
 type AttentionMechanismExplorerProps = {
   initialText?: string
   maxTokens?: number
-}
-
-type TensorLike = {
-  data: ArrayLike<number | bigint>
-  dims: number[]
-  tolist: () => unknown[]
-}
-
-type TokenizerCallOptions = {
-  add_special_tokens?: boolean
-  max_length?: number
-  truncation?: boolean
-}
-
-type TokenizerOutput = Record<string, TensorLike>
-
-type TokenizerLike = {
-  decode: (
-    tokenIds: number[] | bigint[],
-    options?: {
-      clean_up_tokenization_spaces?: boolean
-      skip_special_tokens?: boolean
-    },
-  ) => string
-  encode: (
-    text: string,
-    options?: {
-      add_special_tokens?: boolean
-    },
-  ) => number[]
-  tokenize: (
-    text: string,
-    options?: {
-      add_special_tokens?: boolean
-    },
-  ) => string[]
-  _call?: (
-    text: string,
-    options?: TokenizerCallOptions,
-  ) => Promise<TokenizerOutput> | TokenizerOutput
-}
-
-type ModelLike = {
-  forward: (inputs: Record<string, unknown>) => Promise<Record<string, unknown>>
-}
-
-type TensorConstructor = new (
-  type: 'int64',
-  data: BigInt64Array,
-  dims: number[],
-) => TensorLike
-
-type RealAttentionResources = {
-  model: ModelLike
-  Tensor: TensorConstructor
-  tokenizer: TokenizerLike
 }
 
 type RealAttentionLayer = {
@@ -129,21 +78,6 @@ type TeachingScenarioPattern = {
 type TeachingScenarioCopy = {
   description: string
   label: string
-}
-
-type RealAttentionModelConfig = {
-  addSpecialTokens?: boolean
-  architecture: AttentionArchitecture
-  configModelId?: string
-  dtype: string
-  label: string
-  modelFileName?: string
-  modelId: string
-  requiresAttentionMask?: boolean
-  requiresPositionIds?: boolean
-  requiresTokenTypeIds?: boolean
-  subfolder?: string
-  tokenizerModelId?: string
 }
 
 const DEFAULT_MAX_TOKENS = 24
@@ -244,29 +178,6 @@ const SCENARIO_PATTERNS: Record<
   },
 }
 
-const REAL_MODEL_CONFIGS: Record<AppLocale, RealAttentionModelConfig> = {
-  en: {
-    architecture: 'causal-decoder',
-    dtype: 'fp32',
-    label: 'DistilGPT-2',
-    modelFileName: 'model',
-    modelId: 'dbernsohn/distilgpt2-onnx',
-    requiresPositionIds: true,
-  },
-  fr: {
-    addSpecialTokens: true,
-    architecture: 'bidirectional-encoder',
-    dtype: 'q8',
-    configModelId: 'Xenova/paraphrase-multilingual-MiniLM-L12-v2',
-    label: 'Multilingual MiniLM',
-    modelFileName: 'model',
-    modelId: 'naranor/SetFit-Multilingual-ONNX-Router-V1',
-    requiresTokenTypeIds: true,
-    subfolder: '',
-    tokenizerModelId: 'Xenova/paraphrase-multilingual-MiniLM-L12-v2',
-  },
-}
-
 const FUNCTION_WORDS = new Set([
   'a',
   'again',
@@ -310,73 +221,6 @@ const FUNCTION_WORDS = new Set([
   'une',
   'with',
 ])
-
-const realAttentionResourcesPromises = new Map<
-  string,
-  Promise<RealAttentionResources>
->()
-
-function getRealModelCacheKey(config: RealAttentionModelConfig) {
-  return [
-    config.modelId,
-    config.tokenizerModelId ?? config.modelId,
-    config.configModelId ?? 'default-config',
-    config.dtype,
-    config.modelFileName ?? 'default-model',
-    config.subfolder ?? 'onnx',
-  ].join(':')
-}
-
-function getRealAttentionResources(config: RealAttentionModelConfig) {
-  const cacheKey = getRealModelCacheKey(config)
-  const cachedResources = realAttentionResourcesPromises.get(cacheKey)
-
-  if (cachedResources) {
-    return cachedResources
-  }
-
-  const resourcesPromise = import('@huggingface/transformers')
-    .then(async ({ AutoConfig, AutoModel, AutoTokenizer, Tensor }) => {
-      const modelOptions: Record<string, unknown> = {
-        dtype: config.dtype,
-      }
-      const tokenizerModelId = config.tokenizerModelId ?? config.modelId
-      const resolvedConfig = config.configModelId
-        ? await AutoConfig.from_pretrained(config.configModelId)
-        : null
-
-      if (config.modelFileName) {
-        modelOptions.model_file_name = config.modelFileName
-      }
-
-      if (config.subfolder !== undefined) {
-        modelOptions.subfolder = config.subfolder
-      }
-
-      if (resolvedConfig) {
-        modelOptions.config = resolvedConfig
-      }
-
-      const [tokenizer, model] = await Promise.all([
-        AutoTokenizer.from_pretrained(tokenizerModelId),
-        AutoModel.from_pretrained(config.modelId, modelOptions),
-      ])
-
-      return {
-        model: model as ModelLike,
-        Tensor: Tensor as TensorConstructor,
-        tokenizer: tokenizer as TokenizerLike,
-      }
-    })
-    .catch((error) => {
-      realAttentionResourcesPromises.delete(cacheKey)
-      throw error
-    })
-
-  realAttentionResourcesPromises.set(cacheKey, resourcesPromise)
-
-  return resourcesPromise
-}
 
 function normalizeToken(token: string) {
   return token
@@ -899,15 +743,8 @@ async function runRealAttention(
   sourceText: string,
   maxTokens: number,
   config: RealAttentionModelConfig,
+  resources: RealAttentionResources,
 ) {
-  let resources: RealAttentionResources
-
-  try {
-    resources = await getRealAttentionResources(config)
-  } catch (error) {
-    throw new RealAttentionRunError('load-failed', String(error))
-  }
-
   const { model, Tensor, tokenizer } = resources
   const addSpecialTokens = config.addSpecialTokens ?? false
   const modelInputs = await tokenizeRealText(tokenizer, sourceText, {
@@ -1026,6 +863,7 @@ export function AttentionMechanismExplorer({
   const tokenLimit = Math.max(1, Math.floor(maxTokens))
   const teachingPhrase = TEACHING_PHRASES[activeLocale]
   const realModelConfig = REAL_MODEL_CONFIGS[activeLocale]
+  const attentionResource = getAttentionResource(activeLocale)
   const teachingTokens = useMemo(
     () => parseTokens(teachingPhrase).slice(0, tokenLimit),
     [teachingPhrase, tokenLimit],
@@ -1251,16 +1089,24 @@ export function AttentionMechanismExplorer({
 
     setRealError('')
     setRealStatus(
-      realAttentionResourcesPromises.has(getRealModelCacheKey(realModelConfig))
-        ? 'running'
-        : 'loading',
+      attentionResource.getStatus() === 'ready' ? 'running' : 'loading',
     )
 
     try {
+      let resources: RealAttentionResources
+      try {
+        resources = await attentionResource.load()
+      } catch (error) {
+        throw new RealAttentionRunError('load-failed', String(error))
+      }
+      if (currentRequest !== requestId.current) return
+      setRealStatus('running')
+
       const result = await runRealAttention(
         textToAnalyze,
         tokenLimit,
         realModelConfig,
+        resources,
       )
 
       if (currentRequest !== requestId.current) return
@@ -1560,6 +1406,8 @@ export function AttentionMechanismExplorer({
           ) : null}
         </div>
       )}
+
+      {!isBusy && !realError ? <ModelLoadingStatus resource={attentionResource} /> : null}
 
       {!isRealMode ? (
         <div className="attention-real-actions attention-real-entry">

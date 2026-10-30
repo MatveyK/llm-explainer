@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PCA } from 'ml-pca'
+import { embeddingResource, EMBEDDING_MODEL_ID as MODEL_ID } from '../lib/embeddingModel'
+import type { TensorLike } from '../lib/embeddingModel'
+import { ModelLoadingStatus } from './ModelLoadingStatus'
 
 type WordPoint = {
   color: string
@@ -15,35 +18,14 @@ type Neighbor = WordPoint & {
   similarity: number
 }
 
-type TensorLike = {
-  tolist: () => unknown
-}
-
-type FeatureExtractor = (
-  texts: string | string[],
-  options?: { normalize?: boolean; pooling?: 'mean' },
-) => Promise<TensorLike>
-
 type ExplorerStatus = 'idle' | 'loading-model' | 'projecting' | 'complete' | 'failed'
 
 type ExplorerError = 'too-few' | 'model-failed' | ''
 
-const MODEL_ID = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2'
 const MAX_WORDS = 30
 const PLOT_PADDING = 10
 
 const dynamicColors = ['#16a36a', '#7856e8', '#e59a16', '#168dad']
-
-let extractorPromise: Promise<FeatureExtractor> | null = null
-
-function getExtractor() {
-  extractorPromise ??= import('@huggingface/transformers').then(
-    ({ pipeline }) =>
-      pipeline('feature-extraction', MODEL_ID) as Promise<FeatureExtractor>,
-  )
-
-  return extractorPromise
-}
 
 function parseWords(input: string) {
   const seen = new Set<string>()
@@ -255,10 +237,10 @@ export default function EmbeddingExplorer() {
     }
 
     setIsLoading(true)
-    setStatus('loading-model')
+    setStatus(embeddingResource.getStatus() === 'ready' ? 'projecting' : 'loading-model')
 
     try {
-      const extractor = await getExtractor()
+      const extractor = await embeddingResource.load()
 
       setStatus('projecting')
 
@@ -294,6 +276,8 @@ export default function EmbeddingExplorer() {
           {isLoading ? <Trans>Embedding...</Trans> : <Trans>Embed</Trans>}
         </button>
       </div>
+
+      {!isLoading && status !== 'failed' ? <ModelLoadingStatus resource={embeddingResource} /> : null}
 
       <label className="embedding-input">
         <span>
