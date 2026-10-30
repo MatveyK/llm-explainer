@@ -1,31 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useLingui } from '@lingui/react/macro'
-
-export type PredictionOption = {
-  color: string
-  id: string
-  isOther?: boolean
-  probability: number
-  token: string
-}
+import { getWheelOptions } from '../lib/predictionOptions'
+import type { PredictionOption } from '../lib/predictionOptions'
 
 const WHEEL_SIZE = 360
 const WHEEL_CENTER = WHEEL_SIZE / 2
 const WHEEL_RADIUS = 154
-const LABEL_HEIGHT = 44
-const LABEL_STEP = 52
-const EMPTY_OPTIONS: PredictionOption[] = [
+const COLORS = ['#b94432', '#1d5f8f', '#2f6f66', '#e2b84f', '#7b5fb2']
+const EMPTY_OPTIONS = [
   { id: 'empty-1', color: '#e4c5b9', probability: 0.34, token: '' },
   { id: 'empty-2', color: '#c2d7e5', probability: 0.24, token: '' },
   { id: 'empty-3', color: '#c6dad2', probability: 0.18, token: '' },
   { id: 'empty-4', color: '#eadcb0', probability: 0.14, token: '' },
   { id: 'empty-5', color: '#d6cbe6', probability: 0.1, token: '' },
-]
-
-function formatProbability(value: number) {
-  return value >= 0.1 ? `${Math.round(value * 100)}%` : `${(value * 100).toFixed(1)}%`
-}
+].map((option) => ({ ...option, wheelProbability: option.probability, wheelPercentage: option.probability * 100 }))
 
 function displayToken(token: string) {
   return token
@@ -44,85 +33,13 @@ function point(angle: number, radius: number) {
 }
 
 function slicePath(startAngle: number, endAngle: number) {
-  const radius = WHEEL_RADIUS
-  const center = WHEEL_CENTER
   // A single SVG arc cannot draw a complete circle.
   if (endAngle - startAngle >= 359.9999) {
-    return `M ${center} ${center - radius} A ${radius} ${radius} 0 1 1 ${center} ${center + radius} A ${radius} ${radius} 0 1 1 ${center} ${center - radius} Z`
+    return `M ${WHEEL_CENTER} ${WHEEL_CENTER - WHEEL_RADIUS} A ${WHEEL_RADIUS} ${WHEEL_RADIUS} 0 1 1 ${WHEEL_CENTER} ${WHEEL_CENTER + WHEEL_RADIUS} A ${WHEEL_RADIUS} ${WHEEL_RADIUS} 0 1 1 ${WHEEL_CENTER} ${WHEEL_CENTER - WHEEL_RADIUS} Z`
   }
-  const start = point(startAngle, radius)
-  const end = point(endAngle, radius)
-  return `M ${center} ${center} L ${start.x} ${start.y} A ${radius} ${radius} 0 ${endAngle - startAngle > 180 ? 1 : 0} 1 ${end.x} ${end.y} Z`
-}
-
-function layoutChoices(angles: number[], width: number) {
-  const compact = width < 640
-  const labelWidth = compact ? width - 48 : width < 760 ? 132 : 156
-  const wheelSize = compact ? Math.min(width, 360) : Math.min(440, width - 2 * (labelWidth + 24))
-  const wheelScale = wheelSize / WHEEL_SIZE
-  const height = compact
-    ? wheelSize + (angles.length ? 24 + angles.length * LABEL_STEP + 8 : 16)
-    : Math.max(460, angles.length * LABEL_STEP + 32)
-  const wheelX = (width - wheelSize) / 2
-  const wheelY = compact ? 0 : (height - wheelSize) / 2
-  const labels = angles.map((angle, index) => {
-    const anchor = point(angle, WHEEL_RADIUS + 3)
-    const elbow = point(angle, WHEEL_RADIUS + 14)
-    return {
-      index,
-      left: anchor.x < WHEEL_CENTER,
-      x: compact ? 24 : anchor.x < WHEEL_CENTER ? 0 : width - labelWidth,
-      y: compact ? wheelSize + 24 + index * LABEL_STEP + LABEL_HEIGHT / 2 : wheelY + anchor.y * wheelScale,
-      anchor: { x: wheelX + anchor.x * wheelScale, y: wheelY + anchor.y * wheelScale },
-      elbow: { x: wheelX + elbow.x * wheelScale, y: wheelY + elbow.y * wheelScale },
-      path: '',
-    }
-  })
-
-  for (const left of [true, false]) {
-    const group = labels.filter((label) => label.left === left)
-    if (!compact) {
-      group.sort((a, b) => a.anchor.y - b.anchor.y)
-      let previous = 24 - LABEL_STEP
-      for (const label of group) {
-        label.y = Math.max(24, previous + LABEL_STEP, label.y)
-        previous = label.y
-      }
-      let next = height - 24 + LABEL_STEP
-      for (const label of [...group].reverse()) {
-        label.y = Math.min(label.y, next - LABEL_STEP, height - 24)
-        next = label.y
-      }
-    }
-    group.forEach((label, index) => {
-      const endX = compact
-        ? left ? label.x : label.x + labelWidth
-        : left ? label.x + labelWidth : label.x
-      const dx = endX - label.elbow.x
-      const dy = label.y - label.elbow.y
-      const cx = width / 2
-      const cy = wheelY + wheelSize / 2
-      const projection = Math.max(0, Math.min(1,
-        ((cx - label.elbow.x) * dx + (cy - label.elbow.y) * dy) / (dx * dx + dy * dy || 1),
-      ))
-      const crossesWheel = Math.hypot(
-        label.elbow.x + projection * dx - cx,
-        label.elbow.y + projection * dy - cy,
-      ) < (WHEEL_RADIUS + 6) * wheelScale
-      // Route around the wheel when labels spread far from a crowded cluster.
-      // On phones, these lanes also connect the list beneath the wheel.
-      const gutterX = compact
-        ? left ? 6 + index * 2 : width - 6 - index * 2
-        : left ? wheelX - 8 - index * 2 : wheelX + wheelSize + 8 + index * 2
-      label.path = [
-        `M ${label.anchor.x} ${label.anchor.y}`,
-        `L ${label.elbow.x} ${label.elbow.y}`,
-        ...(compact || crossesWheel ? [`L ${gutterX} ${label.elbow.y}`, `L ${gutterX} ${label.y}`] : []),
-        `L ${endX} ${label.y}`,
-      ].join(' ')
-    })
-  }
-  return { labels, labelWidth, wheelSize, wheelX, wheelY, height }
+  const start = point(startAngle, WHEEL_RADIUS)
+  const end = point(endAngle, WHEEL_RADIUS)
+  return `M ${WHEEL_CENTER} ${WHEEL_CENTER} L ${start.x} ${start.y} A ${WHEEL_RADIUS} ${WHEEL_RADIUS} 0 ${endAngle - startAngle > 180 ? 1 : 0} 1 ${end.x} ${end.y} Z`
 }
 
 type PredictionWheelProps = {
@@ -134,62 +51,71 @@ type PredictionWheelProps = {
 }
 
 export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }: PredictionWheelProps) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const containerRef = useRef<HTMLDivElement>(null)
-  const restoreFocusRef = useRef<'wheel' | 'list' | null>(null)
-  const [width, setWidth] = useState(820)
+  const listRef = useRef<HTMLUListElement>(null)
+  const restoreFocusRef = useRef<'wheel' | 'list' | 'predict' | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
-  const otherLabel = t`Other tokens`
   const empty = options.length === 0
+  const unavailable = busy || disabled
+  const listFormat = useMemo(() => new Intl.NumberFormat(i18n.locale, {
+    style: 'percent', maximumFractionDigits: 2,
+  }), [i18n.locale])
+  const wheelFormat = useMemo(() => new Intl.NumberFormat(i18n.locale, {
+    style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1,
+  }), [i18n.locale])
+  const sortedOptions = useMemo(() => [...options].sort((a, b) => b.probability - a.probability), [options])
+  const wheelOptions = useMemo(() => getWheelOptions(sortedOptions).map((option, index) => ({
+    ...option, color: COLORS[index],
+  })), [sortedOptions])
+  const wheelColors = useMemo(() => new Map(wheelOptions.map((option) => [option.id, option.color])), [wheelOptions])
   const slices = useMemo(() => {
     let cursor = 0
-    return (empty ? EMPTY_OPTIONS : options).map((option) => {
+    const visible = empty ? EMPTY_OPTIONS : wheelOptions
+    return visible.map((option, index) => {
       const startAngle = cursor
-      cursor += option.probability * 360
+      cursor = index === visible.length - 1 ? 360 : cursor + option.wheelProbability * 360
+      const angle = (startAngle + cursor) / 2
       return {
         ...option,
-        angle: (startAngle + cursor) / 2,
-        label: point((startAngle + cursor) / 2, 105),
+        label: point(angle, 110),
+        // Narrow wedges need radial labels; keep the text upright on either side.
+        rotation: option.wheelProbability < 0.14 ? angle > 180 ? angle - 270 : angle - 90 : 0,
         path: slicePath(startAngle, cursor),
-        displayToken: option.isOther ? otherLabel : displayToken(option.token),
       }
     })
-  }, [options, otherLabel, empty])
-  const layout = useMemo(() => layoutChoices(empty ? [] : slices.map((slice) => slice.angle), width), [slices, width, empty])
-  const predictButtonSize = Math.max(88, layout.wheelSize * 100 / WHEEL_SIZE)
-
-  useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
-    const resize = () => setWidth(Math.max(240, container.getBoundingClientRect().width))
-    resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(container)
-    return () => observer.disconnect()
-  }, [])
+  }, [wheelOptions, empty])
 
   useEffect(() => {
     setActiveId(null)
-    if (!disabled && restoreFocusRef.current) {
-      const selector = restoreFocusRef.current === 'list'
-        ? '.next-token-options button:not(:disabled)'
-        : '.next-token-wheel [role="button"]'
+    if (listRef.current) listRef.current.scrollTop = 0
+  }, [options])
+
+  useEffect(() => {
+    if (!busy && restoreFocusRef.current) {
+      const selector = unavailable || restoreFocusRef.current === 'predict'
+        ? '.next-token-wheel__predict'
+        : restoreFocusRef.current === 'list'
+          ? '.next-token-options button:not(:disabled)'
+          : '.next-token-wheel [role="button"]'
       restoreFocusRef.current = null
-      containerRef.current?.querySelector<HTMLElement | SVGGElement>(selector)?.focus({ preventScroll: true })
+      const target = containerRef.current?.querySelector<HTMLElement | SVGGElement>(selector)
+        ?? containerRef.current?.querySelector<HTMLButtonElement>('.next-token-wheel__predict')
+      target?.focus({ preventScroll: true })
     }
-  }, [options, disabled])
+  }, [options, unavailable, busy])
 
   function selectOption(option: PredictionOption, focusTarget: 'wheel' | 'list' | null) {
-    if (option.isOther || disabled || empty) return
+    if (unavailable || empty) return
     restoreFocusRef.current = focusTarget
     onSelect(option)
   }
 
   return (
     <div
-      className="next-token-wheel-wrap"
+      className="next-token-results"
+      data-empty={empty}
       ref={containerRef}
-      style={{ height: layout.height }}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           restoreFocusRef.current = null
@@ -197,138 +123,113 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
         }
       }}
     >
-      <button
-        aria-busy={busy}
-        className="next-token-wheel__predict"
-        disabled={busy}
-        onClick={onPredict}
-        style={{
-          width: predictButtonSize,
-          height: predictButtonSize,
-          left: layout.wheelX + layout.wheelSize / 2,
-          top: layout.wheelY + layout.wheelSize / 2,
-        }}
-        type="button"
-      >
-        {busy ? t`Predicting...` : t`Predict`}
-      </button>
-      {!empty && (
-        <svg
-          aria-hidden="true"
-          className="next-token-connections"
-          data-disabled={disabled}
-          viewBox={`0 0 ${width} ${layout.height}`}
+      <div className="next-token-wheel-wrap">
+        <button
+          aria-busy={busy}
+          className="next-token-wheel__predict"
+          disabled={busy}
+          onClick={(event) => {
+            restoreFocusRef.current = event.detail === 0 ? 'predict' : null
+            onPredict()
+          }}
+          type="button"
         >
-          {slices.map((slice, index) => (
-            <path
-              className="next-token-wheel__leader"
-              d={layout.labels[index].path}
-              data-active={slice.id === activeId}
-              key={slice.id}
-              style={{ '--slice-color': slice.color } as CSSProperties}
-            />
-          ))}
-        </svg>
-      )}
-      <svg
-        aria-busy={busy}
-        aria-label={t`Next-token choices`}
-        className="next-token-wheel"
-        data-disabled={disabled && !empty}
-        data-empty={empty}
-        role="group"
-        style={{ width: layout.wheelSize, height: layout.wheelSize, left: layout.wheelX, top: layout.wheelY }}
-        viewBox={`0 0 ${WHEEL_SIZE} ${WHEEL_SIZE}`}
-      >
-        <circle className="next-token-wheel__rim" cx={WHEEL_CENTER} cy={WHEEL_CENTER} r={WHEEL_RADIUS + 5} />
-        {slices.map((slice) => {
-          const canSelect = !empty && !slice.isOther
-          const token = slice.displayToken
-          const probability = formatProbability(slice.probability)
-          const accessibleLabel = slice.isOther
-            ? t`${token}: ${probability}. Other possible tokens, grouped together.`
-            : t`Add ${token}, ${probability}`
+          {busy ? t`Predicting...` : t`Predict`}
+        </button>
+        <svg
+          aria-busy={busy}
+          aria-label={t`Next-token choices, rescaled to 100%`}
+          className="next-token-wheel"
+          data-disabled={unavailable && !empty}
+          data-empty={empty}
+          role="group"
+          viewBox={`0 0 ${WHEEL_SIZE} ${WHEEL_SIZE}`}
+        >
+          <circle className="next-token-wheel__rim" cx={WHEEL_CENTER} cy={WHEEL_CENTER} r={WHEEL_RADIUS + 5} />
+          {slices.map((slice) => {
+            const token = displayToken(slice.token)
+            const probability = wheelFormat.format(slice.wheelPercentage / 100)
+            const accessibleLabel = t`Add ${token}, ${probability} of the displayed wheel`
 
-          return (
-            <g
-              aria-disabled={canSelect ? disabled : undefined}
-              aria-hidden={empty || undefined}
-              aria-label={empty ? undefined : accessibleLabel}
-              className="next-token-wheel__option"
-              data-active={slice.id === activeId}
-              key={slice.id}
-              onClick={(event) => selectOption(slice, event.detail === 0 ? 'wheel' : null)}
-              onFocus={() => setActiveId(slice.id)}
-              onKeyDown={(event) => {
-                if (canSelect && !disabled && !event.repeat && (event.key === 'Enter' || event.key === ' ')) {
-                  event.preventDefault()
-                  selectOption(slice, 'wheel')
-                }
-              }}
-              onPointerEnter={() => { if (!empty && !disabled) setActiveId(slice.id) }}
-              onPointerLeave={(event) => {
-                if (!event.currentTarget.contains(document.activeElement)) setActiveId(null)
-              }}
-              role={canSelect ? 'button' : empty ? undefined : 'img'}
-              style={{ '--slice-ink': slice.isOther || slice.color === '#e2b84f' ? '#302a1d' : '#fffdfa' } as CSSProperties}
-              tabIndex={canSelect && !disabled ? 0 : undefined}
-            >
-              {!empty && <title>{accessibleLabel}</title>}
-              <path className="next-token-wheel__slice" d={slice.path} fill={slice.color} />
-              {!empty && slice.probability >= 0.07 && (
-                <text
-                  aria-hidden="true"
-                  className="next-token-wheel__label"
-                  dominantBaseline="middle"
-                  textAnchor="middle"
-                  x={slice.label.x}
-                  y={slice.label.y}
-                >
-                  {probability}
-                </text>
-              )}
-            </g>
-          )
-        })}
-      </svg>
-      {!empty && (
-        <ul aria-label={t`Next-token choices`} className="next-token-options">
-          {slices.map((option, index) => {
-            const token = option.displayToken
-            const probability = formatProbability(option.probability)
             return (
-              <li
-                key={option.id}
-                style={{
-                  left: layout.labels[index].x,
-                  top: layout.labels[index].y - LABEL_HEIGHT / 2,
-                  width: layout.labelWidth,
+              <g
+                aria-disabled={empty ? undefined : unavailable}
+                aria-hidden={empty || undefined}
+                aria-label={empty ? undefined : accessibleLabel}
+                className="next-token-wheel__option"
+                data-active={!unavailable && slice.id === activeId}
+                key={slice.id}
+                onClick={(event) => selectOption(slice, event.detail === 0 ? 'wheel' : null)}
+                onFocus={() => setActiveId(slice.id)}
+                onKeyDown={(event) => {
+                  if (!empty && !unavailable && !event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+                    event.preventDefault()
+                    selectOption(slice, 'wheel')
+                  }
                 }}
+                onPointerEnter={() => { if (!empty && !unavailable) setActiveId(slice.id) }}
+                onPointerLeave={(event) => {
+                  if (!event.currentTarget.contains(document.activeElement)) setActiveId(null)
+                }}
+                role={empty ? undefined : 'button'}
+                style={{ '--slice-ink': slice.color === '#e2b84f' ? '#302a1d' : '#fffdfa' } as CSSProperties}
+                tabIndex={!empty && !unavailable ? 0 : undefined}
               >
-                <button
-                  aria-label={option.isOther
-                    ? t`${token}: ${probability}. Other possible tokens, grouped together.`
-                    : t`Add ${token}, ${probability}`}
-                  data-active={option.id === activeId}
-                  disabled={disabled || option.isOther}
-                  onClick={(event) => selectOption(option, event.detail === 0 ? 'list' : null)}
-                  onFocus={() => setActiveId(option.id)}
-                  onPointerEnter={() => { if (!disabled) setActiveId(option.id) }}
-                  onPointerLeave={(event) => {
-                    if (document.activeElement !== event.currentTarget) setActiveId(null)
-                  }}
-                  style={{ '--option-color': option.color } as CSSProperties}
-                  title={token}
-                  type="button"
-                >
-                  <span aria-hidden="true" className="next-token-swatch" />
-                  <span className="next-token-option-text">{token}</span>
-                  <strong>{probability}</strong>
-                </button>
-              </li>
+                {!empty && <title>{accessibleLabel}</title>}
+                <path className="next-token-wheel__slice" d={slice.path} fill={slice.color} />
+                {!empty && (
+                  <foreignObject
+                    aria-hidden="true"
+                    className="next-token-wheel__label"
+                    height="32"
+                    width="72"
+                    x={slice.label.x - 36}
+                    y={slice.label.y - 16}
+                    transform={`rotate(${slice.rotation} ${slice.label.x} ${slice.label.y})`}
+                  >
+                    <div className="next-token-wheel__label-content">
+                      <span className="next-token-wheel__token">{token}</span>
+                      <span className="next-token-wheel__probability">{probability}</span>
+                    </div>
+                  </foreignObject>
+                )}
+              </g>
             )
           })}
-        </ul>
+        </svg>
+      </div>
+      {!empty && (
+        <div className="next-token-list">
+          <p className="next-token-list__heading">{t`Tokens · original probabilities`}</p>
+          <ul aria-label={t`Tokens with at least 0.25% probability`} className="next-token-options" ref={listRef}>
+            {sortedOptions.map((option) => {
+              const token = displayToken(option.token)
+              const probability = listFormat.format(option.probability)
+              return (
+                <li key={option.id}>
+                  <button
+                    aria-label={t`Add ${token}, ${probability}`}
+                    data-active={!unavailable && option.id === activeId}
+                    disabled={unavailable}
+                    onClick={(event) => selectOption(option, event.detail === 0 ? 'list' : null)}
+                    onFocus={() => setActiveId(option.id)}
+                    onPointerEnter={() => { if (!unavailable) setActiveId(option.id) }}
+                    onPointerLeave={(event) => {
+                      if (document.activeElement !== event.currentTarget) setActiveId(null)
+                    }}
+                    style={{ '--option-color': wheelColors.get(option.id) ?? '#b4ada3' } as CSSProperties}
+                    title={token}
+                    type="button"
+                  >
+                    <span aria-hidden="true" className="next-token-swatch" />
+                    <span className="next-token-option-text">{token}</span>
+                    <strong>{probability}</strong>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       )}
     </div>
   )

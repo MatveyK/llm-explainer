@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
-import type { PredictionOption } from './PredictionWheel'
+import { getPredictionCandidates } from '../lib/predictionOptions'
+import type { PredictionOption } from '../lib/predictionOptions'
 import { predictionResource } from '../lib/predictionModel'
 import type { ModelResources, TensorLike } from '../lib/predictionModel'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
@@ -10,19 +11,7 @@ import './NextTokenPredictionDemo.css'
 type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
 
-const COLORS = [
-  '#b94432',
-  '#1d5f8f',
-  '#2f6f66',
-  '#e2b84f',
-  '#7b5fb2',
-  '#c7633f',
-  '#4e7f45',
-  '#5a6872',
-]
 const MAX_PROMPT_TOKENS = 96
-const TOP_K = 7
-const MIN_VISIBLE_PROBABILITY = 0.0025
 function clampTemperature(value: number) {
   return Math.max(0.2, Math.min(1.8, value))
 }
@@ -60,19 +49,6 @@ function softmaxFromLogits(logits: number[], temperature: number) {
   return exps.map((value) => (total === 0 ? 0 : value / total))
 }
 
-function normalizeOptions(options: PredictionOption[]) {
-  const total = options.reduce((sum, option) => sum + option.probability, 0)
-
-  if (total === 0) {
-    return options
-  }
-
-  return options.map((option) => ({
-    ...option,
-    probability: option.probability / total,
-  }))
-}
-
 async function getRealPredictions(
   prompt: string,
   temperature: number,
@@ -102,17 +78,7 @@ async function getRealPredictions(
 
   const nextLogits = getNextLogits(logits, sequenceLength)
   const probabilities = softmaxFromLogits(nextLogits, temperature)
-  const topPredictions = probabilities
-    .map((probability, tokenId) => ({ probability, tokenId }))
-    .sort((a, b) => b.probability - a.probability)
-    .slice(0, TOP_K)
-    .filter(({ probability }) => probability >= MIN_VISIBLE_PROBABILITY)
-  const visibleMass = topPredictions.reduce(
-    (sum, prediction) => sum + prediction.probability,
-    0,
-  )
-  const decoded = topPredictions.map(({ probability, tokenId }, index) => ({
-    color: COLORS[index % COLORS.length],
+  return getPredictionCandidates(probabilities).map(({ probability, tokenId }) => ({
     id: `${tokenId}`,
     probability,
     token: tokenizer.decode([tokenId], {
@@ -120,21 +86,6 @@ async function getRealPredictions(
       skip_special_tokens: false,
     }),
   }))
-
-  return normalizeOptions(
-    visibleMass < 0.995
-      ? [
-          ...decoded,
-          {
-            color: '#d8d1c6',
-            id: 'other',
-            isOther: true,
-            probability: Math.max(0, 1 - visibleMass),
-            token: '',
-          },
-        ]
-      : decoded,
-  )
 }
 
 export function NextTokenPredictionDemo() {
@@ -165,7 +116,9 @@ export function NextTokenPredictionDemo() {
       : status === 'predicting'
         ? t`Calculating the next-token distribution...`
         : status === 'ready'
-          ? t`Choose a token on the wheel to continue.`
+          ? realOptions.length
+            ? t`Choose a token from the wheel or list to continue.`
+            : t`No tokens have at least 0.25% probability. Try another phrase or a lower temperature.`
           : status === 'failed'
             ? t`Click Predict to try again.`
             : t`Choose a phrase, then click Predict to begin.`
@@ -231,7 +184,7 @@ export function NextTokenPredictionDemo() {
   }
 
   function appendRealToken(option: PredictionOption) {
-    if (option.isOther || busyRef.current || status !== 'ready') return
+    if (busyRef.current || status !== 'ready') return
 
     const nextPrompt = `${realPrompt}${option.token}`
     setRealPrompt(nextPrompt)
@@ -248,7 +201,7 @@ export function NextTokenPredictionDemo() {
         </h3>
         <p>
           <Trans>
-            Start a phrase, then choose its next token on the wheel. Each choice
+            Start a phrase, then choose its next token from the wheel or list. Each choice
             opens up new possibilities.
           </Trans>
         </p>
@@ -333,8 +286,9 @@ export function NextTokenPredictionDemo() {
         />
         <p className="next-token-caption">
           <Trans>
-            Larger slices mean more likely tokens. A token can be a word, part of
-            a word, or punctuation.
+            The wheel shows up to five tokens, rescaled to total 100%. Tiny slices
+            are omitted for readability. The list shows every token with at least
+            0.25% probability and its original probability at this temperature.
           </Trans>
         </p>
       </div>
