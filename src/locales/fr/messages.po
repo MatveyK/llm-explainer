@@ -140,7 +140,7 @@ msgstr "Ajouter le token au contexte et prédire à nouveau."
 msgid "attends to"
 msgstr "porte son attention sur"
 
-#: src/App.tsx:59
+#: src/App.tsx:61
 msgid "Attention"
 msgstr "Attention"
 
@@ -288,7 +288,7 @@ msgstr "Cliquez sur Prédire pour réessayer."
 #~ msgid "Compare the teaching pattern with one real layer."
 #~ msgstr "Comparer le motif pédagogique avec une vraie couche."
 
-#: src/App.tsx:62
+#: src/App.tsx:64
 msgid "Conclusion"
 msgstr "Conclusion"
 
@@ -428,7 +428,7 @@ msgstr "Imaginez commencer un texte dans le style de Montesquieu et demander à 
 msgid "Interactive attention fan"
 msgstr "Éventail d'attention interactif"
 
-#: src/App.tsx:44
+#: src/App.tsx:46
 msgid "Introduction"
 msgstr "Introduction"
 
@@ -462,7 +462,7 @@ msgstr "Couche"
 #~ msgid "Layer {0}, head {1}"
 #~ msgstr "Couche {0}, tête {1}"
 
-#: src/App.tsx:40
+#: src/App.tsx:42
 msgid "LLM Explainer"
 msgstr "Explorateur de LLM"
 
@@ -477,6 +477,10 @@ msgstr "Explorateur de LLM"
 #: src/components/AttentionMechanismExplorer.tsx:1161
 msgid "Loading model..."
 msgstr "Chargement du modèle..."
+
+#: src/components/GlobalModelLoadingIndicator.tsx:25
+msgid "Loading models..."
+msgstr "Chargement des modèles..."
 
 #: src/components/NextTokenPredictionDemo.tsx:164
 msgid "Loading Qwen in your browser. The first prediction may take a moment."
@@ -1011,7 +1015,7 @@ msgstr "pour commencer"
 msgid "token"
 msgstr "token"
 
-#: src/App.tsx:47
+#: src/App.tsx:49
 msgid "Token generation"
 msgstr "Génération de tokens"
 
@@ -1028,7 +1032,7 @@ msgstr "Identifiant du token : {0}"
 msgid "Token vectors with position information."
 msgstr "Des vecteurs de tokens avec une information de position."
 
-#: src/App.tsx:53
+#: src/App.tsx:55
 #: src/chapters/ConclusionChapter.tsx:55
 msgid "Tokenization"
 msgstr "Tokenisation"
@@ -1057,7 +1061,7 @@ msgstr "Les tokens sont l'alphabet du modèle"
 msgid "Top attention tokens"
 msgstr "Tokens les plus regardés"
 
-#: src/App.tsx:50
+#: src/App.tsx:52
 #: src/chapters/TrainingChapter.tsx:9
 msgid "Training"
 msgstr "Entraînement"
@@ -1130,7 +1134,7 @@ msgstr "Qu'est-ce qui changerait si le prompt changeait légèrement ?"
 msgid "Which part depends on hidden context?"
 msgstr "Quelle partie dépend d'un contexte caché ?"
 
-#: src/App.tsx:56
+#: src/App.tsx:58
 msgid "Word embeddings"
 msgstr "Plongements de mots"
 

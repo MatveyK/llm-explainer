@@ -1,0 +1,42 @@
+.global-model-loading {
+  position: fixed;
+  z-index: 20;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e4dfd6;
+  border-radius: 50%;
+  background: rgba(251, 250, 247, 0.94);
+  box-shadow: 0 2px 8px rgba(31, 36, 40, 0.05);
+}
+
+.global-model-loading__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ded9d0;
+  border-top-color: #717973;
+  border-radius: 50%;
+  animation: model-loading-spin 1s linear infinite;
+}
+
+.global-model-loading__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes model-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-model-loading__spinner {
+    animation: none;
+  }
+}

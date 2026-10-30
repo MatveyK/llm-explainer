@@ -8,6 +8,7 @@ import { IntroductionChapter } from './chapters/IntroductionChapter'
 import { TokensChapter } from './chapters/TokensChapter'
 import { TrainingChapter } from './chapters/TrainingChapter'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
+import { GlobalModelLoadingIndicator } from './components/GlobalModelLoadingIndicator'
 import { PageTitle } from './components/PageTitle'
 import { activateLocale, getInitialLocale } from './i18n'
 import type { AppLocale } from './i18n'
@@ -33,6 +34,7 @@ export function App() {
   return (
     <main className="app">
       <LanguageSwitcher locale={locale} onLocaleChange={changeLocale} />
+      <GlobalModelLoadingIndicator locale={locale} />
 
       <article className="article-shell" aria-labelledby="app-title">
         <header className="site-header" aria-label="Site">
