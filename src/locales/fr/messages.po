@@ -38,6 +38,10 @@ msgstr "{0} est masqué pour cette requête"
 msgid "{0}: {1} attention"
 msgstr "{0} : {1} d'attention"
 
+#: src/components/AuthorStyleDemo.tsx:116
+msgid "{author}'s imagined reply"
+msgstr "Réponse imaginaire de {author}"
+
 #: src/components/PredictionWheel.tsx:232
 #: src/components/PredictionWheel.tsx:302
 #~ msgid "{token}: {probability}. Other possible tokens, grouped together."
@@ -67,6 +71,10 @@ msgstr "Un <0>token</0> est un morceau de texte : un mot, une partie de mot ou u
 msgid "A compact set of questions to keep beside any model response."
 msgstr "Une courte liste de questions à garder près de toute réponse du modèle."
 
+#: src/components/AuthorStyleDemo.tsx:97
+msgid "A few examples set the scene. Your question becomes the next line of the dialogue."
+msgstr "Quelques exemples plantent le décor. Votre question devient la prochaine réplique du dialogue."
+
 #: src/components/AttentionMechanismExplorer.tsx:1137
 #~ msgid "A head does not have to be a pointer. Sometimes it blends a wider slice of context."
 #~ msgstr "Une tête n'a pas besoin d'être un pointeur. Parfois, elle mélange une portion plus large du contexte."
@@ -87,25 +95,49 @@ msgstr "Un modèle ne reçoit pas un paragraphe comme une pensée complète. Le 
 msgid "A phrase, split into tokens and their numeric IDs."
 msgstr "Une phrase découpée en tokens et leurs identifiants numériques."
 
+#: src/components/TrainingSimulation.tsx:55
+msgid "A prediction, then a correction"
+msgstr "Une prédiction, puis une correction"
+
 #: src/chapters/ConclusionChapter.tsx:22
 msgid "A real model combines these operations in many layers. This simplified decoder-only transformer shows where the ideas from the lesson fit during generation."
 msgstr "Un modèle réel combine ces opérations dans de nombreuses couches. Ce transformeur simplifié, composé uniquement d'un décodeur, montre où interviennent les idées de la leçon pendant la génération."
+
+#: src/components/AuthorStyleDemo.tsx:96
+msgid "A reply inspired by {author}"
+msgstr "Une réponse à la manière de {author}"
 
 #: src/chapters/LimitsChapter.tsx:27
 #~ msgid "A useful explainer should keep both sides visible: the machinery is genuinely powerful, and the outputs still need <0>context</0>, <1>evaluation</1>, and careful use."
 #~ msgstr "Un bon outil d'explication doit garder les deux aspects visibles : la mécanique est réellement puissante, et les sorties ont encore besoin de <0>contexte</0>, d'<1>évaluation</1> et d'un usage attentif."
 
-#: src/components/PredictionWheel.tsx:211
+#: src/components/TrainingSimulation.tsx:100
+msgid "Actual next token: <0>Paris</0>"
+msgstr "Token suivant dans le texte : <0>Paris</0>"
+
+#: src/components/PredictionWheel.tsx:214
 msgid "Add {token}, {probability}"
 msgstr "Ajouter {token}, {probability}"
 
-#: src/components/PredictionWheel.tsx:152
+#: src/components/PredictionWheel.tsx:155
 msgid "Add {token}, {probability} of the displayed wheel"
 msgstr "Ajouter {token}, {probability} de la roue affichée"
 
-#: src/components/NextTokenPredictionDemo.tsx:296
+#: src/components/NextTokenPredictionDemo.tsx:299
 msgid "Added {lastAddedToken} to your phrase."
 msgstr "{lastAddedToken} ajouté à votre phrase."
+
+#: src/components/TrainingSimulation.tsx:61
+msgid "Adjust"
+msgstr "Ajuster"
+
+#: src/components/TrainingSimulation.tsx:35
+msgid "Adjust parameters"
+msgstr "Ajuster les paramètres"
+
+#: src/components/TrainingSimulation.tsx:30
+msgid "After three illustrative updates, Paris is more likely and the prediction error is smaller. Real training repeats this process across many different texts."
+msgstr "Après trois ajustements illustratifs, Paris est plus probable et l’erreur de prédiction diminue. Un véritable entraînement répète ce processus sur de nombreux textes différents."
 
 #: src/chapters/EmbeddingsChapter.tsx:14
 msgid "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
@@ -138,6 +170,10 @@ msgstr "Analyse..."
 #: src/chapters/ConclusionChapter.tsx:76
 msgid "Append the token to the context and predict again."
 msgstr "Ajouter le token au contexte et prédire à nouveau."
+
+#: src/components/AuthorStyleDemo.tsx:83
+msgid "Ask a question to hear a different voice."
+msgstr "Posez une question pour découvrir une autre voix."
 
 #: src/components/AttentionMechanismExplorer.tsx:1365
 msgid "attends to"
@@ -243,7 +279,7 @@ msgstr "Chapitre 1"
 msgid "Chapter 2"
 msgstr "Chapitre 2"
 
-#: src/chapters/TrainingChapter.tsx:7
+#: src/chapters/TrainingChapter.tsx:9
 msgid "Chapter 3"
 msgstr "Chapitre 3"
 
@@ -291,9 +327,17 @@ msgstr "Choisissez un token dans la roue ou la liste pour continuer."
 msgid "Click Predict to try again."
 msgstr "Cliquez sur Prédire pour réessayer."
 
+#: src/components/TrainingSimulation.tsx:61
+msgid "Compare"
+msgstr "Comparer"
+
 #: src/components/AttentionMechanismExplorer.tsx:1553
 #~ msgid "Compare the teaching pattern with one real layer."
 #~ msgstr "Comparer le motif pédagogique avec une vraie couche."
+
+#: src/components/TrainingSimulation.tsx:99
+msgid "Compare with the training text"
+msgstr "Comparer avec le texte d’entraînement"
 
 #: src/App.tsx:64
 msgid "Conclusion"
@@ -302,6 +346,10 @@ msgstr "Conclusion"
 #: src/components/AttentionMechanismExplorer.tsx:747
 #~ msgid "Content"
 #~ msgstr "Contenu"
+
+#: src/components/TrainingSimulation.tsx:69
+msgid "Context"
+msgstr "Contexte"
 
 #: src/components/AttentionMechanismExplorer.tsx:1322
 #~ msgid "Downloads once. Runs in your browser."
@@ -343,6 +391,10 @@ msgstr "Plongements"
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Entrez un prompt avant de demander au modèle le prochain token."
 
+#: src/components/AuthorStyleDemo.tsx:74
+msgid "Enter a question before generating a reply."
+msgstr "Saisissez une question avant de générer une réponse."
+
 #: src/components/AttentionMechanismExplorer.tsx:1052
 msgid "Enter at least one token before running the model."
 msgstr "Entrez au moins un token avant de lancer le modèle."
@@ -379,6 +431,10 @@ msgstr "Favorise les tokens les plus probables."
 msgid "Fluency Is Not Understanding"
 msgstr "La fluidité n'est pas la compréhension"
 
+#: src/components/TrainingSimulation.tsx:56
+msgid "Follow one training example through the loop, one step at a time."
+msgstr "Suivez un exemple d’entraînement dans la boucle, étape par étape."
+
 #: src/chapters/ConclusionChapter.tsx:30
 msgid "From context to the next token"
 msgstr "Du contexte au token suivant"
@@ -391,6 +447,14 @@ msgstr "Du contexte au token suivant"
 msgid "Future token: masked"
 msgstr "Token futur : masqué"
 
+#: src/components/AuthorStyleDemo.tsx:108
+msgid "Generate"
+msgstr "Générer"
+
+#: src/components/AuthorStyleDemo.tsx:89
+msgid "Generate again to retry."
+msgstr "Cliquez à nouveau sur Générer pour réessayer."
+
 #: src/App.tsx:50
 #~ msgid "Generation"
 #~ msgstr "Génération"
@@ -399,6 +463,14 @@ msgstr "Token futur : masqué"
 msgid "Generation Is a Chain of Choices"
 msgstr "La génération est une chaîne de choix"
 
+#: src/components/AuthorStyleDemo.tsx:88
+msgid "Generation stopped. You can generate a new reply."
+msgstr "Génération arrêtée. Vous pouvez générer une nouvelle réponse."
+
+#: src/components/AuthorStyleDemo.tsx:16
+msgid "Give me advice for studying."
+msgstr "Donne-moi un conseil pour étudier."
+
 #: src/components/AttentionMechanismExplorer.tsx:1176
 msgid "Head"
 msgstr "Tête"
@@ -406,6 +478,14 @@ msgstr "Tête"
 #: src/components/AttentionMechanismExplorer.tsx:965
 #~ msgid "Head:"
 #~ msgstr "Tête :"
+
+#: src/components/TrainingSimulation.tsx:70
+msgid "Hidden next token"
+msgstr "Token suivant masqué"
+
+#: src/components/AuthorStyleDemo.tsx:16
+msgid "How can I politely decline an invitation?"
+msgstr "Comment refuser poliment une invitation ?"
 
 #: src/chapters/ConclusionChapter.tsx:10
 msgid "How It All Fits in a Real Model"
@@ -419,6 +499,14 @@ msgstr "Comment fonctionnent les grands modèles de langage"
 msgid "If you remember one thing: all these mechanisms produce probabilities for the next token. Fluent output does not guarantee truth."
 msgstr "S'il ne fallait retenir qu'une chose : tous ces mécanismes produisent des probabilités pour le token suivant. La fluidité d'une réponse ne garantit pas sa véracité."
 
+#: src/components/TrainingSimulation.tsx:84
+msgid "Illustrative probabilities"
+msgstr "Probabilités illustratives"
+
+#: src/components/TrainingSimulation.tsx:111
+msgid "Illustrative probabilities and parameters, not a real training run. These controls do not change the live model. Words stand in for tokens in this simplified example."
+msgstr "Les probabilités et les paramètres sont illustratifs : il ne s’agit pas d’un véritable entraînement. Ces commandes ne modifient pas le modèle utilisé plus bas. Dans cet exemple simplifié, les mots représentent des tokens."
+
 #: src/chapters/IntroductionChapter.tsx:30
 msgid "Imagine starting a text in the style of Montesquieu and asking a machine to continue it. The machine builds its answer one piece at a time. Each new piece becomes part of the context for the next prediction."
 msgstr "Imaginez commencer un texte dans le style de Montesquieu et demander à une machine de le poursuivre. La machine construit sa réponse morceau par morceau. Chaque nouveau morceau rejoint le contexte de la prédiction suivante."
@@ -430,6 +518,10 @@ msgstr "Imaginez commencer un texte dans le style de Montesquieu et demander à 
 #: src/components/AttentionMechanismExplorer.tsx:1522
 #~ msgid "Inspecting"
 #~ msgstr "Inspection"
+
+#: src/components/TrainingSimulation.tsx:112
+msgid "Inspired by LLM for Dummies."
+msgstr "Inspiré de LLM for Dummies."
 
 #: src/chapters/AttentionChapter.tsx:43
 msgid "Interactive attention fan"
@@ -472,6 +564,14 @@ msgstr "Couche"
 #: src/components/AttentionMechanismExplorer.tsx:1316
 #~ msgid "Layer {0}, head {1}"
 #~ msgstr "Couche {0}, tête {1}"
+
+#: src/components/TrainingSimulation.tsx:54
+msgid "Learn from the next token"
+msgstr "Apprendre grâce au token suivant"
+
+#: src/chapters/TrainingChapter.tsx:33
+msgid "Learning a style, or giving it context?"
+msgstr "Apprendre un style ou le suggérer par le contexte ?"
 
 #: src/App.tsx:42
 msgid "LLM Explainer"
@@ -518,6 +618,10 @@ msgstr "Chargement du tokenizer en arrière-plan..."
 msgid "Loading tokenizer..."
 msgstr "Chargement du tokenizer..."
 
+#: src/components/TrainingSimulation.tsx:21
+msgid "London"
+msgstr "Londres"
+
 #: src/components/AttentionMechanismExplorer.tsx:1008
 #~ msgid "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
 #~ msgstr "Les entrées longues sont limitées pour que les lignes restent lisibles. Les tokens masqués restent dans la zone de texte, mais cette vue ne dessine que le premier ensemble."
@@ -550,6 +654,10 @@ msgstr "Masqué : ce token vient après."
 msgid "Model details"
 msgstr "Détails du modèle"
 
+#: src/components/TrainingSimulation.tsx:75
+msgid "Model parameters"
+msgstr "Paramètres du modèle"
+
 #: src/components/AttentionMechanismExplorer.tsx:1615
 #~ msgid "Model:"
 #~ msgstr "Modèle :"
@@ -579,13 +687,17 @@ msgstr "Mots les plus proches"
 #~ msgid "Next-token choices"
 #~ msgstr "Choix du prochain token"
 
-#: src/components/PredictionWheel.tsx:141
+#: src/components/PredictionWheel.tsx:144
 msgid "Next-token choices, rescaled to 100%"
 msgstr "Choix du prochain token, ramenés à 100 %"
 
-#: src/components/NextTokenPredictionDemo.tsx:222
+#: src/components/NextTokenPredictionDemo.tsx:225
 msgid "Next-token prediction wheel"
 msgstr "Roue de prédiction du prochain token"
+
+#: src/components/TrainingSimulation.tsx:83
+msgid "Next-token probabilities"
+msgstr "Probabilités du token suivant"
 
 #: src/components/NextTokenPredictionDemo.tsx:131
 msgid "No tokens have at least 0.25% probability. Try another phrase or a lower temperature."
@@ -619,17 +731,25 @@ msgstr "Une fois les tokens positionnés, le <0>transformer</0> demande sans ces
 msgid "One head shows where it reads information, which may not match an obvious word relationship."
 msgstr "Une tête montre où elle lit l’information, sans forcément révéler un lien évident entre les mots."
 
-#: src/components/NextTokenPredictionDemo.tsx:220
+#: src/components/NextTokenPredictionDemo.tsx:223
 msgid "One token at a time"
 msgstr "Un token à la fois"
 
-#: src/components/PredictionWheel.tsx:141
-#~ msgid "Other tokens"
-#~ msgstr "Autres tokens"
+#: src/components/TrainingSimulation.tsx:21
+msgid "Other tokens"
+msgstr "Autres tokens"
 
 #: src/chapters/ConclusionChapter.tsx:68
 msgid "Output scores become next-token probabilities."
 msgstr "Les scores de sortie deviennent des probabilités pour le token suivant."
+
+#: src/components/TrainingSimulation.tsx:79
+msgid "Parameter set {parameterVersion}"
+msgstr "Paramètres, version {parameterVersion}"
+
+#: src/components/TrainingSimulation.tsx:21
+msgid "Paris"
+msgstr "Paris"
 
 #: src/components/TokenizationDemo.tsx:137
 msgid "Partial character"
@@ -640,13 +760,28 @@ msgstr "Caractère partiel"
 #~ msgid "Phrase to analyze"
 #~ msgstr "Phrase à analyser"
 
-#: src/components/PredictionWheel.tsx:137
+#: src/components/PredictionWheel.tsx:131
+#: src/components/PredictionWheel.tsx:140
+#: src/components/TrainingSimulation.tsx:33
+#: src/components/TrainingSimulation.tsx:61
 msgid "Predict"
 msgstr "Prédire"
 
-#: src/components/PredictionWheel.tsx:137
+#: src/components/TrainingSimulation.tsx:36
+msgid "Predict again"
+msgstr "Prédire à nouveau"
+
+#: src/components/PredictionWheel.tsx:131
 msgid "Predicting..."
 msgstr "Prédiction..."
+
+#: src/components/TrainingSimulation.tsx:102
+msgid "Prediction error (loss)"
+msgstr "Erreur de prédiction (perte)"
+
+#: src/components/AuthorStyleDemo.tsx:84
+msgid "Preparing the shared Qwen model…"
+msgstr "Préparation du modèle Qwen partagé…"
 
 #: src/components/AttentionMechanismExplorer.tsx:949
 msgid "Previous token"
@@ -700,12 +835,21 @@ msgstr "Les véritables vecteurs d'embedding comportent généralement des centa
 #~ msgstr "Le mode réel télécharge le modèle sélectionné dans votre navigateur et exécute l'inférence localement. Les exports standards omettent souvent les tenseurs d'attention, donc cette démo a besoin de modèles ONNX exportant l'attention."
 
 #: src/chapters/ConclusionChapter.tsx:75
+#: src/components/TrainingSimulation.tsx:61
 msgid "Repeat"
 msgstr "Répétition"
 
 #: src/components/AttentionMechanismExplorer.tsx:957
 msgid "Repeated name"
 msgstr "Nom répété"
+
+#: src/components/AuthorStyleDemo.tsx:87
+msgid "Reply complete. Try another question."
+msgstr "Réponse terminée. Essayez une autre question."
+
+#: src/components/TrainingSimulation.tsx:107
+msgid "Reset"
+msgstr "Réinitialiser"
 
 #: src/components/TokenizationDemo.tsx:78
 msgid "Retry"
@@ -714,6 +858,14 @@ msgstr "Réessayer"
 #: src/components/AttentionMechanismExplorer.tsx:1608
 #~ msgid "Return to scenarios"
 #~ msgstr "Retour aux scénarios"
+
+#: src/components/TrainingSimulation.tsx:34
+msgid "Reveal the target"
+msgstr "Révéler la cible"
+
+#: src/components/TrainingSimulation.tsx:21
+msgid "Rome"
+msgstr "Rome"
 
 #: src/components/AttentionMechanismExplorer.tsx:918
 #~ msgid "Run model"
@@ -727,6 +879,10 @@ msgstr "Réessayer"
 #~ msgid "Running..."
 #~ msgstr "Exécution..."
 
+#: src/components/AuthorStyleDemo.tsx:95
+msgid "Same model, a different voice"
+msgstr "Même modèle, autre voix"
+
 #: src/chapters/ConclusionChapter.tsx:72
 msgid "Sample a token or apply a deterministic rule."
 msgstr "Tirer un token au sort ou appliquer une règle déterministe."
@@ -739,6 +895,10 @@ msgstr "L'échantillonnage tire un token au sort selon ces probabilités : une m
 #: src/components/AttentionMechanismExplorer.tsx:1345
 #~ msgid "Scenario: {0}"
 #~ msgstr "Scénario : {0}"
+
+#: src/components/AuthorStyleDemo.tsx:120
+msgid "See the context"
+msgstr "Voir le contexte"
 
 #: src/chapters/AttentionChapter.tsx:45
 msgid "See which tokens receive the most attention."
@@ -802,7 +962,7 @@ msgstr "Répartit les probabilités plus uniformément."
 #~ msgid "Start a phrase, then choose its next token from the list. Each choice opens up new possibilities."
 #~ msgstr "Commencez une phrase, puis choisissez son prochain token dans la liste. Chaque choix ouvre de nouvelles possibilités."
 
-#: src/components/NextTokenPredictionDemo.tsx:225
+#: src/components/NextTokenPredictionDemo.tsx:228
 msgid "Start a phrase, then choose its next token from the wheel or list. Each choice opens up new possibilities."
 msgstr "Commencez une phrase, puis choisissez son prochain token dans la roue ou la liste. Chaque choix ouvre de nouvelles possibilités."
 
@@ -818,9 +978,21 @@ msgstr "Démarrer la démo"
 #~ msgid "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
 #~ msgstr "Commencez par une phrase fixe, choisissez un motif, puis sélectionnez le token qui regarde."
 
-#: src/components/NextTokenPredictionDemo.tsx:234
+#: src/components/TrainingSimulation.tsx:26
+msgid "Start with a model that has not learned this example yet. The next token is hidden from its context."
+msgstr "Partons d’un modèle qui n’a pas encore appris cet exemple. Le token suivant est masqué dans son contexte."
+
+#: src/components/NextTokenPredictionDemo.tsx:237
 msgid "Starter phrases"
 msgstr "Phrases de départ"
+
+#: src/components/AuthorStyleDemo.tsx:100
+msgid "Starter questions"
+msgstr "Exemples de questions"
+
+#: src/components/AuthorStyleDemo.tsx:109
+msgid "Stop"
+msgstr "Arrêter"
 
 #: src/components/AttentionMechanismExplorer.tsx:1534
 #~ msgid "Strongest keys"
@@ -830,7 +1002,7 @@ msgstr "Phrases de départ"
 msgid "Teaching example"
 msgstr "Exemple pédagogique"
 
-#: src/components/NextTokenPredictionDemo.tsx:254
+#: src/components/NextTokenPredictionDemo.tsx:257
 msgid "Temperature"
 msgstr "Température"
 
@@ -844,6 +1016,7 @@ msgstr "Texte"
 #~ msgstr "Texte à inspecter"
 
 #: src/components/NextTokenPredictionDemo.tsx:100
+#: src/components/TrainingSimulation.tsx:70
 msgid "The capital of France is"
 msgstr "La capitale de la France est"
 
@@ -877,7 +1050,12 @@ msgstr "Le modèle d'embedding n'a pas pu être chargé."
 #~ msgid "The fixed scenarios are designed to be obvious. A real model head is messier: the current layer may show a useful link, a positional habit, or something that is hard to name."
 #~ msgstr "Les scénarios fixes sont conçus pour être évidents. Une tête de modèle réel est plus confuse : la couche actuelle peut montrer un lien utile, une habitude positionnelle ou quelque chose de difficile à nommer."
 
+#: src/components/TrainingSimulation.tsx:71
+msgid "The model cannot see the target."
+msgstr "Le modèle ne voit pas la cible."
+
 #: src/components/AttentionMechanismExplorer.tsx:1044
+#: src/components/AuthorStyleDemo.tsx:78
 #: src/components/NextTokenPredictionDemo.tsx:139
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "Le modèle n'a pas pu être chargé. Vérifiez la connexion réseau puis réessayez."
@@ -889,6 +1067,14 @@ msgstr "Le modèle n’a pas pu être chargé. Utilisez le bouton de la démo po
 #: src/components/NextTokenPredictionDemo.tsx:141
 msgid "The model could not produce probabilities for that prompt."
 msgstr "Le modèle n'a pas pu produire de probabilités pour ce prompt."
+
+#: src/components/AuthorStyleDemo.tsx:80
+msgid "The model ended without a reply. Try another question or generate again."
+msgstr "Le modèle s’est arrêté sans répondre. Essayez une autre question ou relancez la génération."
+
+#: src/components/TrainingSimulation.tsx:27
+msgid "The model gives each continuation a probability. Now compare its prediction with the next token in the training text."
+msgstr "Le modèle attribue une probabilité à chaque suite. Comparez maintenant sa prédiction avec le token suivant dans le texte d’entraînement."
 
 #: src/components/AttentionMechanismExplorer.tsx:986
 #~ msgid "The model is loaded. Run it to replace the toy tokens with tokenizer tokens and real attention values."
@@ -914,6 +1100,10 @@ msgstr "Le modèle ne stocke jamais une définition de dictionnaire pour chaque 
 msgid "The model's outputs still need context, evaluation, and careful use. These questions can help you assess a response."
 msgstr "Les réponses du modèle demandent toujours du contexte, une évaluation et un usage attentif. Ces questions peuvent vous aider à juger une réponse."
 
+#: src/components/TrainingSimulation.tsx:29
+msgid "The parameters have changed. The bars still show the previous prediction; run the same context through the model again."
+msgstr "Les paramètres ont changé. Les barres montrent encore la prédiction précédente : faites passer le même contexte dans le modèle à nouveau."
+
 #: src/components/AttentionMechanismExplorer.tsx:1127
 #~ msgid "The pattern is useful for showing that repeated tokens can create a visible bridge across the phrase."
 #~ msgstr "Ce motif sert à montrer que des tokens répétés peuvent créer un pont visible à travers la phrase."
@@ -934,6 +1124,10 @@ msgstr "La consigne et les tokens déjà générés."
 msgid "The pronoun looks back to the object it refers to."
 msgstr "Le pronom regarde l’objet auquel il fait référence."
 
+#: src/components/AuthorStyleDemo.tsx:81
+msgid "The reply could not be generated. Try again."
+msgstr "La réponse n’a pas pu être générée. Réessayez."
+
 #: src/components/AttentionMechanismExplorer.tsx:956
 msgid "The second mention of a name looks back to the first."
 msgstr "La seconde mention d’un nom regarde la première."
@@ -942,9 +1136,21 @@ msgstr "La seconde mention d’un nom regarde la première."
 msgid "The selected token looks mostly at its neighbor on the left."
 msgstr "Le token sélectionné regarde surtout son voisin de gauche."
 
+#: src/components/AuthorStyleDemo.tsx:117
+msgid "The stage is yours. The reply will appear here."
+msgstr "À vous de jouer. La réponse apparaîtra ici."
+
 #: src/chapters/LimitsChapter.tsx:64
 #~ msgid "The structure is ready for deeper chapters, richer simulations, and model-backed examples as the explainer grows."
 #~ msgstr "La structure est prête pour des chapitres plus profonds, des simulations plus riches et des exemples appuyés par un modèle à mesure que l'explication grandit."
+
+#: src/components/TrainingSimulation.tsx:100
+msgid "The target will be revealed after the prediction."
+msgstr "La cible sera révélée après la prédiction."
+
+#: src/components/TrainingSimulation.tsx:28
+msgid "The text continues with Paris. Giving this target a low probability means a larger prediction error."
+msgstr "Le texte se poursuit par Paris. Attribuer une faible probabilité à cette cible produit une erreur de prédiction plus grande."
 
 #: src/components/AttentionMechanismExplorer.tsx:1132
 #~ msgid "The thickest line points back to the object, which is a simplified version of reference tracking."
@@ -958,7 +1164,11 @@ msgstr "Le tokenizer n’a pas pu être chargé. Vérifiez votre connexion et cl
 msgid "The tokenizer could not be loaded. Use the demo button to try again."
 msgstr "Le tokenizer n’a pas pu être chargé. Utilisez le bouton de la démo pour réessayer."
 
-#: src/components/NextTokenPredictionDemo.tsx:310
+#: src/chapters/TrainingChapter.tsx:24
+msgid "The training algorithm adjusts the parameters to reduce this error. Repeating this process across many texts teaches the model patterns of language, facts, and styles. During generation, those learned parameters stay fixed: the context changes with each new token, and the model calculates new probabilities from it."
+msgstr "L’algorithme d’entraînement ajuste les paramètres pour réduire cette erreur. En répétant ce processus sur de nombreux textes, le modèle apprend des régularités de la langue, des faits et des styles. Pendant la génération, ces paramètres restent fixes : le contexte change à chaque nouveau token, et le modèle en déduit de nouvelles probabilités."
+
+#: src/components/NextTokenPredictionDemo.tsx:313
 msgid "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
 msgstr "La roue affiche jusqu’à cinq tokens, dont les probabilités sont ramenées à un total de 100 %. Les parts trop petites sont omises pour rester lisibles. La liste affiche tous les tokens ayant au moins 0,25 % de probabilité, avec leur probabilité d’origine à cette température."
 
@@ -995,6 +1205,10 @@ msgstr "Cette tête lit le token sélectionné et les précédents. Les suivants
 #~ msgid "This head spreads attention across many earlier tokens instead of locking onto one."
 #~ msgstr "Cette tête répartit l'attention sur de nombreux tokens précédents au lieu de se fixer sur un seul."
 
+#: src/components/AuthorStyleDemo.tsx:121
+msgid "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
+msgstr "Voici l’introduction exacte et les trois exemples originaux envoyés avant votre question. Ce sont des réponses imaginées, pas des citations."
+
 #: src/components/AttentionMechanismExplorer.tsx:1048
 msgid "This model did not return attention weights. Try again or return to the example."
 msgstr "Ce modèle n’a pas renvoyé de poids d’attention. Réessayez ou revenez à l’exemple."
@@ -1014,6 +1228,10 @@ msgstr "Ce modèle n’a pas renvoyé de poids d’attention. Réessayez ou reve
 #: src/components/AttentionMechanismExplorer.tsx:1332
 #~ msgid "This model uses causal attention: the selected token can attend to itself and earlier tokens. Later tokens are masked, as in the teaching scenarios."
 #~ msgstr "Ce modèle utilise une attention causale : le token sélectionné peut porter son attention sur lui-même et sur les tokens précédents. Les tokens suivants sont masqués, comme dans les scénarios pédagogiques."
+
+#: src/components/AuthorStyleDemo.tsx:76
+msgid "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
+msgstr "Cette question et les exemples dépassent 1 024 tokens. Raccourcissez votre question et réessayez."
 
 #: src/components/AttentionMechanismExplorer.tsx:1362
 #~ msgid "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
@@ -1038,6 +1256,10 @@ msgstr "Ce modèle n’a pas renvoyé de poids d’attention. Réessayez ou reve
 #: src/components/AttentionMechanismExplorer.tsx:1135
 #~ msgid "This scenario spreads attention across several useful earlier tokens instead of choosing one dominant source."
 #~ msgstr "Ce scénario répartit l'attention sur plusieurs tokens précédents utiles au lieu de choisir une source dominante."
+
+#: src/components/AuthorStyleDemo.tsx:125
+msgid "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
+msgstr "Cette démonstration utilise le même modèle Qwen que la roue de prédiction. Les exemples guident la suite du texte ; les paramètres restent fixes. L’imitation d’un petit modèle peut être inégale."
 
 #: src/components/PredictionWheel.tsx:282
 #~ msgid "to begin"
@@ -1081,7 +1303,7 @@ msgstr "Tokenizer indisponible"
 #~ msgid "Tokens"
 #~ msgstr "Tokens"
 
-#: src/components/PredictionWheel.tsx:203
+#: src/components/PredictionWheel.tsx:206
 msgid "Tokens · original probabilities"
 msgstr "Tokens · probabilités d’origine"
 
@@ -1093,7 +1315,7 @@ msgstr "Tokens et identifiants du vocabulaire"
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Les tokens sont l'alphabet du modèle"
 
-#: src/components/PredictionWheel.tsx:204
+#: src/components/PredictionWheel.tsx:207
 msgid "Tokens with at least 0.25% probability"
 msgstr "Tokens ayant au moins 0,25 % de probabilité"
 
@@ -1102,13 +1324,21 @@ msgid "Top attention tokens"
 msgstr "Tokens les plus regardés"
 
 #: src/App.tsx:52
-#: src/chapters/TrainingChapter.tsx:9
+#: src/chapters/TrainingChapter.tsx:11
 msgid "Training"
 msgstr "Entraînement"
 
 #: src/chapters/ConclusionChapter.tsx:41
 msgid "Training adjusts the model's parameters using examples. During generation, the model uses those learned parameters to process the context; it does not retrain them for each new token."
 msgstr "L'entraînement ajuste les paramètres du modèle à partir d'exemples. Pendant la génération, le modèle utilise ces paramètres appris pour traiter le contexte ; il ne les réentraîne pas à chaque nouveau token."
+
+#: src/chapters/TrainingChapter.tsx:35
+msgid "Training also exposes a model to different ways of writing. Further training on examples of a particular style can adjust its parameters so that this style becomes more natural to it. This is called<0> fine-tuning</0>."
+msgstr "L’entraînement expose aussi le modèle à différentes façons d’écrire. Un entraînement supplémentaire sur des exemples d’un style particulier peut ajuster ses paramètres pour rendre ce style plus naturel. C’est ce qu’on appelle l’<0>ajustement fin (fine-tuning)</0>."
+
+#: src/components/TrainingSimulation.tsx:60
+msgid "Training steps"
+msgstr "Étapes de l’entraînement"
 
 #: src/chapters/ConclusionChapter.tsx:63
 msgid "Transformer blocks"
@@ -1150,9 +1380,21 @@ msgstr "Aperçu du vecteur"
 #~ msgid "Visible tokens"
 #~ msgstr "Tokens visibles"
 
+#: src/components/AuthorStyleDemo.tsx:85
+msgid "Waiting for the other demo to finish using the model…"
+msgstr "En attente de la fin de l’autre démonstration utilisant le modèle…"
+
+#: src/components/TrainingSimulation.tsx:37
+msgid "Walkthrough complete"
+msgstr "Parcours terminé"
+
 #: src/chapters/ConclusionChapter.tsx:13
 msgid "We began with the next-token prediction. Tokenization breaks the context into pieces, embeddings turn those pieces into vectors, and attention lets each position draw on the context available to it. Together with other learned transformations, these mechanisms produce the probabilities used to choose the next token."
 msgstr "Nous avons commencé par la prédiction du token suivant. La tokenisation découpe le contexte en morceaux, les plongements les transforment en vecteurs, et l'attention permet à chaque position de s'appuyer sur le contexte auquel elle a accès. Avec d'autres transformations apprises, ces mécanismes produisent les probabilités qui servent à choisir le token suivant."
+
+#: src/chapters/TrainingChapter.tsx:43
+msgid "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
+msgstr "On peut aussi fournir à un modèle existant quelques exemples dans son <0>contexte</0>. Il poursuit alors le motif en s’appuyant sur ce qu’il a déjà appris. Essayez ci-dessous : l’auteur change avec la langue, mais les paramètres du modèle restent les mêmes. Ces exemples guident cette réponse ; ils n’apprennent pas durablement un nouveau style au modèle."
 
 #: src/chapters/IntroductionChapter.tsx:38
 msgid "We will start by exploring those predictions. From there, the lesson moves through training, tokenization, word embeddings, and attention, before bringing the pieces together in a real model. Keep one idea in mind throughout: all these mechanisms help the model assign probabilities to the next token."
@@ -1162,6 +1404,10 @@ msgstr "Nous commencerons par explorer ces prédictions. Le parcours passera ens
 msgid "What evidence would confirm this answer?"
 msgstr "Quelles preuves confirmeraient cette réponse ?"
 
+#: src/components/AuthorStyleDemo.tsx:16
+msgid "What is a telephone?"
+msgstr "Qu’est-ce qu’un téléphone ?"
+
 #: src/components/AttentionMechanismExplorer.tsx:1312
 #~ msgid "What to notice"
 #~ msgstr "À observer"
@@ -1169,6 +1415,10 @@ msgstr "Quelles preuves confirmeraient cette réponse ?"
 #: src/chapters/ConclusionChapter.tsx:130
 msgid "What would change if the prompt changed slightly?"
 msgstr "Qu'est-ce qui changerait si le prompt changeait légèrement ?"
+
+#: src/chapters/TrainingChapter.tsx:14
+msgid "Where do the probabilities in the previous chapter come from? A model contains <0>parameters</0>: numbers that shape how it processes text. During <1>training</1>, it predicts the next token in a text, then compares its probabilities with the token that actually follows. Giving that token a low probability produces a larger prediction error, called the loss."
+msgstr "D’où viennent les probabilités du chapitre précédent ? Un modèle contient des <0>paramètres</0> : des nombres qui déterminent sa façon de traiter le texte. Pendant l’<1>entraînement</1>, il prédit le token suivant d’un texte, puis compare ses probabilités avec le token qui suit réellement. Attribuer une faible probabilité à ce token produit une erreur de prédiction plus grande, appelée la perte."
 
 #: src/chapters/ConclusionChapter.tsx:129
 msgid "Which part depends on hidden context?"
@@ -1191,10 +1441,22 @@ msgstr "Mots ou expressions courtes"
 #~ msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
 #~ msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
 
-#: src/components/NextTokenPredictionDemo.tsx:278
+#: src/components/AuthorStyleDemo.tsx:86
+msgid "Writing the reply, one token at a time…"
+msgstr "Rédaction de la réponse, un token à la fois…"
+
+#: src/components/NextTokenPredictionDemo.tsx:281
 #: src/components/TokenizationDemo.tsx:87
 msgid "Your phrase"
 msgstr "Votre phrase"
+
+#: src/components/AuthorStyleDemo.tsx:104
+msgid "Your question"
+msgstr "Votre question"
+
+#: src/components/AuthorStyleDemo.tsx:123
+msgid "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
+msgstr "Votre question est ajoutée ensuite, suivie du nom de l’auteur. Chaque nouvelle réponse repart de ce même contexte, sans les échanges précédents."
 
 #: src/components/AttentionMechanismExplorer.tsx:1137
 msgid "Your sentence"

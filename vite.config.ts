@@ -9,5 +9,10 @@ export default defineConfig({
   ],
   build: {
     chunkSizeWarningLimit: 600,
+    // ONNX's proxy worker imports its own bundle. Keep shared bundler helpers
+    // out of the app entry, so loading them cannot start React in the worker.
+    rolldownOptions: {
+      preserveEntrySignatures: 'strict',
+    },
   },
 })

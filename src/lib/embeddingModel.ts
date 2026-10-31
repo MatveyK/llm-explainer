@@ -1,4 +1,5 @@
 import { createModelResource } from './modelResource'
+import { loadTransformers } from './transformersRuntime'
 
 export type TensorLike = {
   tolist: () => unknown
@@ -12,6 +13,6 @@ export type FeatureExtractor = (
 export const EMBEDDING_MODEL_ID = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2'
 
 export const embeddingResource = createModelResource(async () => {
-  const { pipeline } = await import('@huggingface/transformers')
+  const { pipeline } = await loadTransformers()
   return pipeline('feature-extraction', EMBEDDING_MODEL_ID) as Promise<FeatureExtractor>
 })

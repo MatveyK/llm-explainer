@@ -1,4 +1,7 @@
 import { createModelResource } from './modelResource'
+import { createInferenceQueue } from './inferenceQueue'
+import { loadTransformers } from './transformersRuntime'
+import type { PreTrainedModel } from '@huggingface/transformers'
 
 export type TensorLike = {
   data: ArrayLike<number | bigint>
@@ -8,7 +11,7 @@ export type TensorLike = {
 
 export type TokenizerLike = {
   decode: (
-    tokenIds: number[] | bigint[] | TensorLike,
+    tokenIds: number[] | bigint[],
     options?: {
       clean_up_tokenization_spaces?: boolean
       skip_special_tokens?: boolean
@@ -26,6 +29,7 @@ export type TokenizerLike = {
 
 export type CausalModelLike = {
   forward: (inputs: Record<string, unknown>) => Promise<Record<string, unknown>>
+  generate: (options: Parameters<PreTrainedModel['generate']>[0]) => Promise<unknown>
 }
 
 export type ModelResources = {
@@ -38,14 +42,16 @@ const MODEL = {
   dtype: 'q4',
 } as const
 
+export const runPredictionInference = createInferenceQueue()
+
 export const qwenTokenizerResource = createModelResource(async () => {
-  const { AutoTokenizer } = await import('@huggingface/transformers')
+  const { AutoTokenizer } = await loadTransformers()
   return AutoTokenizer.from_pretrained(MODEL.id)
 })
 
 // Cache the weights separately: a tokenizer failure must not reload a ready model.
 const qwenModelResource = createModelResource(async () => {
-  const { AutoModelForCausalLM } = await import('@huggingface/transformers')
+  const { AutoModelForCausalLM } = await loadTransformers()
   return AutoModelForCausalLM.from_pretrained(MODEL.id, { dtype: MODEL.dtype })
 })
 

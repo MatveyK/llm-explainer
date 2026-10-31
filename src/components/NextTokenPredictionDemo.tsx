@@ -3,7 +3,7 @@ import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
 import { getPredictionCandidates } from '../lib/predictionOptions'
 import type { PredictionOption } from '../lib/predictionOptions'
-import { predictionResource } from '../lib/predictionModel'
+import { predictionResource, runPredictionInference } from '../lib/predictionModel'
 import type { ModelResources, TensorLike } from '../lib/predictionModel'
 import { createPredictionPrompt, getPredictionInput, predictionPromptReducer } from '../lib/predictionPrompt'
 import type { PredictionPreset, PredictionPrompt } from '../lib/predictionPrompt'
@@ -184,7 +184,10 @@ export function NextTokenPredictionDemo() {
 
       failureStage = 'predict-failed'
       setStatus('predicting')
-      const predictions = await getRealPredictions(prompt, temperature, resources)
+      const predictions = await runPredictionInference(async () => {
+        if (!isCurrentRequest()) return []
+        return getRealPredictions(prompt, temperature, resources)
+      })
       if (!isCurrentRequest()) return
 
       setRealOptions(predictions)

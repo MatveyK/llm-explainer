@@ -1,5 +1,6 @@
 import type { AppLocale } from '../i18n'
 import { createModelResource } from './modelResource'
+import { loadTransformers } from './transformersRuntime'
 
 export type AttentionArchitecture = 'causal-decoder' | 'bidirectional-encoder'
 
@@ -99,11 +100,11 @@ export const REAL_MODEL_CONFIGS: Record<AppLocale, RealAttentionModelConfig> = {
 
 function createAttentionResource(config: RealAttentionModelConfig) {
   const tokenizerResource = createModelResource(async () => {
-    const { AutoTokenizer } = await import('@huggingface/transformers')
+    const { AutoTokenizer } = await loadTransformers()
     return AutoTokenizer.from_pretrained(config.tokenizerModelId ?? config.modelId)
   })
   const modelResource = createModelResource(async () => {
-    const { AutoConfig, AutoModel, Tensor } = await import('@huggingface/transformers')
+    const { AutoConfig, AutoModel, Tensor } = await loadTransformers()
     const modelOptions: Record<string, unknown> = { dtype: config.dtype }
 
     if (config.modelFileName) modelOptions.model_file_name = config.modelFileName
