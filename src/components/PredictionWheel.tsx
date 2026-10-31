@@ -58,6 +58,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
   const [activeId, setActiveId] = useState<string | null>(null)
   const empty = options.length === 0
   const unavailable = busy || disabled
+  const predictDisabled = busy || (!disabled && !empty)
   const listFormat = useMemo(() => new Intl.NumberFormat(i18n.locale, {
     style: 'percent', maximumFractionDigits: 2,
   }), [i18n.locale])
@@ -93,17 +94,18 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
 
   useEffect(() => {
     if (!busy && restoreFocusRef.current) {
-      const selector = unavailable || restoreFocusRef.current === 'predict'
-        ? '.next-token-wheel__predict'
+      // Successful predictions move keyboard focus to a token; Predict is now disabled.
+      const selector = unavailable || empty
+        ? '.next-token-wheel__predict:not(:disabled)'
         : restoreFocusRef.current === 'list'
           ? '.next-token-options button:not(:disabled)'
           : '.next-token-wheel [role="button"]'
       restoreFocusRef.current = null
       const target = containerRef.current?.querySelector<HTMLElement | SVGGElement>(selector)
-        ?? containerRef.current?.querySelector<HTMLButtonElement>('.next-token-wheel__predict')
+        ?? containerRef.current?.querySelector<HTMLButtonElement>('.next-token-wheel__predict:not(:disabled)')
       target?.focus({ preventScroll: true })
     }
-  }, [options, unavailable, busy])
+  }, [options, unavailable, busy, empty])
 
   function selectOption(option: PredictionOption, focusTarget: 'wheel' | 'list' | null) {
     if (unavailable || empty) return
@@ -126,15 +128,16 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
       <div className="next-token-wheel-wrap">
         <button
           aria-busy={busy}
+          aria-label={busy ? t`Predicting...` : t`Predict`}
           className="next-token-wheel__predict"
-          disabled={busy}
+          disabled={predictDisabled}
           onClick={(event) => {
             restoreFocusRef.current = event.detail === 0 ? 'predict' : null
             onPredict()
           }}
           type="button"
         >
-          {busy ? t`Predicting...` : t`Predict`}
+          {!predictDisabled ? t`Predict` : null}
         </button>
         <svg
           aria-busy={busy}

@@ -315,6 +315,11 @@
   line-height: 1.3;
 }
 
+.next-token-demo .next-token-wheel__predict:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
 .next-token-list {
   grid-area: list;
   min-width: 0;
