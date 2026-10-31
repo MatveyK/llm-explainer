@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
 import { getPredictionCandidates } from '../lib/predictionOptions'
 import type { PredictionOption } from '../lib/predictionOptions'
 import { predictionResource } from '../lib/predictionModel'
 import type { ModelResources, TensorLike } from '../lib/predictionModel'
+import { createPredictionPrompt, getPredictionInput, predictionPromptReducer } from '../lib/predictionPrompt'
+import type { PredictionPreset, PredictionPrompt } from '../lib/predictionPrompt'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './NextTokenPredictionDemo.css'
 
@@ -50,12 +52,12 @@ function softmaxFromLogits(logits: number[], temperature: number) {
 }
 
 async function getRealPredictions(
-  prompt: string,
+  prompt: PredictionPrompt,
   temperature: number,
   resources: ModelResources,
 ) {
   const { model, tokenizer } = resources
-  const inputs = tokenizer._call(prompt, {
+  const inputs = tokenizer._call(getPredictionInput(prompt), {
     add_special_tokens: false,
     max_length: MAX_PROMPT_TOKENS,
     truncation: true,
@@ -89,15 +91,23 @@ async function getRealPredictions(
 }
 
 export function NextTokenPredictionDemo() {
-  const { t } = useLingui()
-  const starterPhrases = [
-    t`The cat sleeps on`,
-    t`Once upon a`,
-    t`The capital of Italy is Rome.\nThe capital of Germany is Berlin.\nThe capital of France is`,
-  ]
+  const { t, i18n } = useLingui()
+  const starterPhrases = useMemo<PredictionPreset[]>(() => [
+    { id: 'cat', phrase: t`The cat sleeps on` },
+    { id: 'quote', phrase: t`It was the best of times, it was the worst of` },
+    {
+      id: 'capital',
+      phrase: t`The capital of France is`,
+      context: t`The capital of Italy is Rome.\nThe capital of Germany is Berlin.`,
+    },
+  ], [t])
   const requestIdRef = useRef(0)
   const busyRef = useRef(false)
-  const [realPrompt, setRealPrompt] = useState(() => starterPhrases[0])
+  const [realPrompt, dispatchPrompt] = useReducer(
+    predictionPromptReducer,
+    undefined,
+    () => createPredictionPrompt(starterPhrases[0], i18n.locale),
+  )
   const [temperature, setTemperature] = useState(0.8)
   const [realOptions, setRealOptions] = useState<PredictionOption[]>([])
   const [status, setStatus] = useState<PredictionStatus>('idle')
@@ -135,42 +145,52 @@ export function NextTokenPredictionDemo() {
     requestIdRef.current += 1
   }, [])
 
+  useEffect(() => {
+    if (realPrompt.locale === i18n.locale) return
+
+    dispatchPrompt({ type: 'localize', presets: starterPhrases, locale: i18n.locale })
+    clearPredictions()
+  }, [i18n.locale, realPrompt.locale, starterPhrases])
+
   function clearPredictions() {
     requestIdRef.current += 1
     setRealOptions([])
-    setStatus('idle')
+    // A language change can invalidate a request while the model is still running.
+    setStatus(busyRef.current ? 'predicting' : 'idle')
     setError('')
     setLastAddedToken('')
   }
 
   async function predictRealTokens(prompt = realPrompt) {
     // React state updates are batched; the ref also guards rapid input events.
-    if (busyRef.current) return
+    if (busyRef.current || prompt.locale !== i18n.locale) return
     setError('')
 
-    if (!prompt.trim()) {
+    if (!prompt.phrase.trim()) {
       setError('empty-prompt')
       return
     }
 
     const nextRequestId = ++requestIdRef.current
+    const isCurrentRequest = () =>
+      requestIdRef.current === nextRequestId && prompt.locale === i18n.locale
     let failureStage: PredictionError = 'load-failed'
     busyRef.current = true
     setStatus(predictionResource.getStatus() === 'ready' ? 'predicting' : 'loading')
 
     try {
       const resources = await predictionResource.load()
-      if (requestIdRef.current !== nextRequestId) return
+      if (!isCurrentRequest()) return
 
       failureStage = 'predict-failed'
       setStatus('predicting')
       const predictions = await getRealPredictions(prompt, temperature, resources)
-      if (requestIdRef.current !== nextRequestId) return
+      if (!isCurrentRequest()) return
 
       setRealOptions(predictions)
       setStatus('ready')
     } catch (caughtError) {
-      if (requestIdRef.current !== nextRequestId) return
+      if (!isCurrentRequest()) return
 
       setError(
         caughtError instanceof Error && caughtError.message === 'empty-prompt'
@@ -180,14 +200,16 @@ export function NextTokenPredictionDemo() {
       setStatus('failed')
     } finally {
       busyRef.current = false
+      if (!isCurrentRequest()) setStatus('idle')
     }
   }
 
   function appendRealToken(option: PredictionOption) {
     if (busyRef.current || status !== 'ready') return
 
-    const nextPrompt = `${realPrompt}${option.token}`
-    setRealPrompt(nextPrompt)
+    const action = { type: 'append', token: option.token } as const
+    const nextPrompt = predictionPromptReducer(realPrompt, action)
+    dispatchPrompt(action)
     setLastAddedToken(option.token)
     void predictRealTokens(nextPrompt)
   }
@@ -210,19 +232,19 @@ export function NextTokenPredictionDemo() {
       <div className="next-token-composer">
         <div className="next-token-toolbar">
           <div aria-label={t`Starter phrases`} className="next-token-starters" role="group">
-            {starterPhrases.map((phrase, index) => (
+            {starterPhrases.map((preset) => (
               <button
-                aria-pressed={realPrompt === phrase}
+                aria-pressed={realPrompt.presetId === preset.id}
                 disabled={isBusy}
-                key={index}
+                key={preset.id}
                 onClick={() => {
-                  setRealPrompt(phrase)
+                  dispatchPrompt({ type: 'select', preset, locale: i18n.locale })
                   clearPredictions()
                 }}
-                title={phrase}
+                title={preset.phrase}
                 type="button"
               >
-                {phrase}<span aria-hidden="true">…</span>
+                {preset.phrase}<span aria-hidden="true">…</span>
               </button>
             ))}
           </div>
@@ -257,11 +279,11 @@ export function NextTokenPredictionDemo() {
           <textarea
             disabled={isBusy}
             onChange={(event) => {
-              setRealPrompt(event.currentTarget.value)
+              dispatchPrompt({ type: 'edit', phrase: event.currentTarget.value })
               clearPredictions()
             }}
-            rows={Math.max(2, Math.min(6, realPrompt.split('\n').length))}
-            value={realPrompt}
+            rows={Math.max(2, Math.min(6, realPrompt.phrase.split('\n').length))}
+            value={realPrompt.phrase}
           />
         </label>
       </div>

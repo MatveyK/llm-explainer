@@ -103,7 +103,7 @@ msgstr "Ajouter {token}, {probability}"
 msgid "Add {token}, {probability} of the displayed wheel"
 msgstr "Ajouter {token}, {probability} de la roue affichée"
 
-#: src/components/NextTokenPredictionDemo.tsx:274
+#: src/components/NextTokenPredictionDemo.tsx:296
 msgid "Added {lastAddedToken} to your phrase."
 msgstr "{lastAddedToken} ajouté à votre phrase."
 
@@ -223,7 +223,7 @@ msgstr "encodeur bidirectionnel"
 msgid "Broad context"
 msgstr "Contexte large"
 
-#: src/components/NextTokenPredictionDemo.tsx:117
+#: src/components/NextTokenPredictionDemo.tsx:127
 msgid "Calculating the next-token distribution..."
 msgstr "Calcul de la distribution du prochain token..."
 
@@ -271,7 +271,7 @@ msgstr "chat, chien, pizza, reine"
 #~ msgid "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
 #~ msgstr "Choisissez un scénario d'attention fixe, inspectez le token de requête sélectionné, puis comparez avec une exécution d'un modèle réel."
 
-#: src/components/NextTokenPredictionDemo.tsx:124
+#: src/components/NextTokenPredictionDemo.tsx:134
 msgid "Choose a phrase, then click Predict to begin."
 msgstr "Choisissez une phrase, puis cliquez sur Prédire pour commencer."
 
@@ -279,7 +279,7 @@ msgstr "Choisissez une phrase, puis cliquez sur Prédire pour commencer."
 #~ msgid "Choose a token from the list to continue."
 #~ msgstr "Choisissez un token dans la liste pour continuer."
 
-#: src/components/NextTokenPredictionDemo.tsx:120
+#: src/components/NextTokenPredictionDemo.tsx:130
 msgid "Choose a token from the wheel or list to continue."
 msgstr "Choisissez un token dans la roue ou la liste pour continuer."
 
@@ -287,7 +287,7 @@ msgstr "Choisissez un token dans la roue ou la liste pour continuer."
 #~ msgid "Choose a token on the wheel to continue."
 #~ msgstr "Choisissez un token sur la roue pour continuer."
 
-#: src/components/NextTokenPredictionDemo.tsx:123
+#: src/components/NextTokenPredictionDemo.tsx:133
 msgid "Click Predict to try again."
 msgstr "Cliquez sur Prédire pour réessayer."
 
@@ -339,7 +339,7 @@ msgstr "Projection..."
 msgid "Embeddings"
 msgstr "Plongements"
 
-#: src/components/NextTokenPredictionDemo.tsx:127
+#: src/components/NextTokenPredictionDemo.tsx:137
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Entrez un prompt avant de demander au modèle le prochain token."
 
@@ -367,7 +367,7 @@ msgstr "Explorer les embeddings"
 msgid "Explore tokenization"
 msgstr "Explorer la tokenisation"
 
-#: src/components/NextTokenPredictionDemo.tsx:109
+#: src/components/NextTokenPredictionDemo.tsx:119
 msgid "Favors the most likely tokens."
 msgstr "Favorise les tokens les plus probables."
 
@@ -443,7 +443,11 @@ msgstr "Introduction"
 #~ msgid "It helps show the causal mask: the query can read itself and earlier tokens, but not future tokens."
 #~ msgstr "Cela aide à montrer le masque causal : la requête peut lire son propre token et les tokens précédents, mais pas les tokens futurs."
 
-#: src/components/NextTokenPredictionDemo.tsx:112
+#: src/components/NextTokenPredictionDemo.tsx:97
+msgid "It was the best of times, it was the worst of"
+msgstr "Longtemps, je me suis couché de bonne"
+
+#: src/components/NextTokenPredictionDemo.tsx:122
 msgid "Keeps the model's original probabilities."
 msgstr "Conserve les probabilités du modèle."
 
@@ -489,7 +493,7 @@ msgstr "Chargement du modèle..."
 msgid "Loading models..."
 msgstr "Chargement des modèles..."
 
-#: src/components/NextTokenPredictionDemo.tsx:115
+#: src/components/NextTokenPredictionDemo.tsx:125
 msgid "Loading Qwen in your browser. The first prediction may take a moment."
 msgstr "Chargement de Qwen dans votre navigateur. La première prédiction peut prendre un moment."
 
@@ -579,11 +583,11 @@ msgstr "Mots les plus proches"
 msgid "Next-token choices, rescaled to 100%"
 msgstr "Choix du prochain token, ramenés à 100 %"
 
-#: src/components/NextTokenPredictionDemo.tsx:200
+#: src/components/NextTokenPredictionDemo.tsx:222
 msgid "Next-token prediction wheel"
 msgstr "Roue de prédiction du prochain token"
 
-#: src/components/NextTokenPredictionDemo.tsx:121
+#: src/components/NextTokenPredictionDemo.tsx:131
 msgid "No tokens have at least 0.25% probability. Try another phrase or a lower temperature."
 msgstr "Aucun token n’atteint 0,25 % de probabilité. Essayez une autre phrase ou une température plus basse."
 
@@ -608,14 +612,14 @@ msgid "Once tokens have positions, the <0>transformer</0> repeatedly asks each t
 msgstr "Une fois les tokens positionnés, le <0>transformer</0> demande sans cesse à chaque token quels tokens précédents comptent pour le prochain calcul. C'est le <1>mécanisme d'attention</1> : une façon apprise d'acheminer le contexte."
 
 #: src/components/NextTokenPredictionDemo.tsx:95
-msgid "Once upon a"
-msgstr "Il était une"
+#~ msgid "Once upon a"
+#~ msgstr "Il était une"
 
 #: src/components/AttentionMechanismExplorer.tsx:1230
 msgid "One head shows where it reads information, which may not match an obvious word relationship."
 msgstr "Une tête montre où elle lit l’information, sans forcément révéler un lien évident entre les mots."
 
-#: src/components/NextTokenPredictionDemo.tsx:198
+#: src/components/NextTokenPredictionDemo.tsx:220
 msgid "One token at a time"
 msgstr "Un token à la fois"
 
@@ -790,7 +794,7 @@ msgstr "Certains caractères, dont les émojis, occupent plusieurs tokens. Les b
 msgid "Split the text into token IDs."
 msgstr "Découper le texte en identifiants de tokens."
 
-#: src/components/NextTokenPredictionDemo.tsx:111
+#: src/components/NextTokenPredictionDemo.tsx:121
 msgid "Spreads probabilities more evenly."
 msgstr "Répartit les probabilités plus uniformément."
 
@@ -798,7 +802,7 @@ msgstr "Répartit les probabilités plus uniformément."
 #~ msgid "Start a phrase, then choose its next token from the list. Each choice opens up new possibilities."
 #~ msgstr "Commencez une phrase, puis choisissez son prochain token dans la liste. Chaque choix ouvre de nouvelles possibilités."
 
-#: src/components/NextTokenPredictionDemo.tsx:203
+#: src/components/NextTokenPredictionDemo.tsx:225
 msgid "Start a phrase, then choose its next token from the wheel or list. Each choice opens up new possibilities."
 msgstr "Commencez une phrase, puis choisissez son prochain token dans la roue ou la liste. Chaque choix ouvre de nouvelles possibilités."
 
@@ -814,7 +818,7 @@ msgstr "Démarrer la démo"
 #~ msgid "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
 #~ msgstr "Commencez par une phrase fixe, choisissez un motif, puis sélectionnez le token qui regarde."
 
-#: src/components/NextTokenPredictionDemo.tsx:212
+#: src/components/NextTokenPredictionDemo.tsx:234
 msgid "Starter phrases"
 msgstr "Phrases de départ"
 
@@ -826,7 +830,7 @@ msgstr "Phrases de départ"
 msgid "Teaching example"
 msgstr "Exemple pédagogique"
 
-#: src/components/NextTokenPredictionDemo.tsx:232
+#: src/components/NextTokenPredictionDemo.tsx:254
 msgid "Temperature"
 msgstr "Température"
 
@@ -839,19 +843,25 @@ msgstr "Texte"
 #~ msgid "Text to inspect"
 #~ msgstr "Texte à inspecter"
 
-#: src/components/NextTokenPredictionDemo.tsx:209
-#~ msgid "The capital of France is"
-#~ msgstr "La capitale de la France est"
+#: src/components/NextTokenPredictionDemo.tsx:100
+msgid "The capital of France is"
+msgstr "La capitale de la France est"
+
+#: src/components/NextTokenPredictionDemo.tsx:101
+msgid "The capital of Italy is Rome.\n"
+"The capital of Germany is Berlin."
+msgstr "La capitale de l’Italie est Rome.\n"
+"La capitale de l’Allemagne est Berlin."
 
 #: src/components/NextTokenPredictionDemo.tsx:96
-msgid "The capital of Italy is Rome.\n"
-"The capital of Germany is Berlin.\n"
-"The capital of France is"
-msgstr "La capitale de l’Italie est Rome.\n"
-"La capitale de l’Allemagne est Berlin.\n"
-"La capitale de la France est"
+#~ msgid "The capital of Italy is Rome.\n"
+#~ "The capital of Germany is Berlin.\n"
+#~ "The capital of France is"
+#~ msgstr "La capitale de l’Italie est Rome.\n"
+#~ "La capitale de l’Allemagne est Berlin.\n"
+#~ "La capitale de la France est"
 
-#: src/components/NextTokenPredictionDemo.tsx:94
+#: src/components/NextTokenPredictionDemo.tsx:96
 msgid "The cat sleeps on"
 msgstr "Le chat dort sur"
 
@@ -868,7 +878,7 @@ msgstr "Le modèle d'embedding n'a pas pu être chargé."
 #~ msgstr "Les scénarios fixes sont conçus pour être évidents. Une tête de modèle réel est plus confuse : la couche actuelle peut montrer un lien utile, une habitude positionnelle ou quelque chose de difficile à nommer."
 
 #: src/components/AttentionMechanismExplorer.tsx:1044
-#: src/components/NextTokenPredictionDemo.tsx:129
+#: src/components/NextTokenPredictionDemo.tsx:139
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "Le modèle n'a pas pu être chargé. Vérifiez la connexion réseau puis réessayez."
 
@@ -876,7 +886,7 @@ msgstr "Le modèle n'a pas pu être chargé. Vérifiez la connexion réseau puis
 msgid "The model could not be loaded. Use the demo button to try again."
 msgstr "Le modèle n’a pas pu être chargé. Utilisez le bouton de la démo pour réessayer."
 
-#: src/components/NextTokenPredictionDemo.tsx:131
+#: src/components/NextTokenPredictionDemo.tsx:141
 msgid "The model could not produce probabilities for that prompt."
 msgstr "Le modèle n'a pas pu produire de probabilités pour ce prompt."
 
@@ -948,7 +958,7 @@ msgstr "Le tokenizer n’a pas pu être chargé. Vérifiez votre connexion et cl
 msgid "The tokenizer could not be loaded. Use the demo button to try again."
 msgstr "Le tokenizer n’a pas pu être chargé. Utilisez le bouton de la démo pour réessayer."
 
-#: src/components/NextTokenPredictionDemo.tsx:288
+#: src/components/NextTokenPredictionDemo.tsx:310
 msgid "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
 msgstr "La roue affiche jusqu’à cinq tokens, dont les probabilités sont ramenées à un total de 100 %. Les parts trop petites sont omises pour rester lisibles. La liste affiche tous les tokens ayant au moins 0,25 % de probabilité, avec leur probabilité d’origine à cette température."
 
@@ -1181,7 +1191,7 @@ msgstr "Mots ou expressions courtes"
 #~ msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
 #~ msgstr "Écrivez n'importe quel texte, choisissez une tête d'attention, puis inspectez quels tokens précédents le token de requête sélectionné peut lire."
 
-#: src/components/NextTokenPredictionDemo.tsx:256
+#: src/components/NextTokenPredictionDemo.tsx:278
 #: src/components/TokenizationDemo.tsx:87
 msgid "Your phrase"
 msgstr "Votre phrase"
