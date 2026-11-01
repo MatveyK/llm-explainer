@@ -1088,6 +1088,10 @@ msgstr "Le modèle ne stocke jamais une définition de dictionnaire pour chaque 
 #~ msgid "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
 #~ msgstr "Le modèle produit du texte en <0>prédisant un token</0>, en l'ajoutant au contexte, puis en prédisant à nouveau. Une réponse complète est la trace laissée par des milliers de petites <1>décisions probabilistes</1>."
 
+#: src/components/AuthorStyleDemo.tsx:123
+msgid "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
+msgstr "Le modèle reçoit ces consignes et ces exemples sous forme de conversation, puis répond à votre question. Chaque nouvelle réponse repart de ce même contexte, sans les échanges précédents."
+
 #: src/components/AttentionMechanismExplorer.tsx:1198
 #~ msgid "The model run failed. The fixed scenarios are still available."
 #~ msgstr "L'exécution du modèle a échoué. Les scénarios fixes restent disponibles."
@@ -1172,6 +1176,10 @@ msgstr "L’algorithme d’entraînement ajuste les paramètres pour réduire ce
 msgid "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
 msgstr "La roue affiche jusqu’à cinq tokens, dont les probabilités sont ramenées à un total de 100 %. Les parts trop petites sont omises pour rester lisibles. La liste affiche tous les tokens ayant au moins 0,25 % de probabilité, avec leur probabilité d’origine à cette température."
 
+#: src/components/AuthorStyleDemo.tsx:121
+msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
+msgstr "Voici les consignes et les trois exemples originaux envoyés avant votre question. Ces répliques sont imaginées, ce ne sont pas des citations."
+
 #: src/chapters/ConclusionChapter.tsx:100
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
 msgstr "Ces mécanismes expliquent pourquoi un modèle peut sembler cohérent, mais ils révèlent aussi ses faiblesses. Le modèle optimise une <0>continuation</0>, il ne vérifie pas directement la <1>vérité</1>, l'intention ou les conséquences."
@@ -1206,8 +1214,8 @@ msgstr "Cette tête lit le token sélectionné et les précédents. Les suivants
 #~ msgstr "Cette tête répartit l'attention sur de nombreux tokens précédents au lieu de se fixer sur un seul."
 
 #: src/components/AuthorStyleDemo.tsx:121
-msgid "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
-msgstr "Voici l’introduction exacte et les trois exemples originaux envoyés avant votre question. Ce sont des réponses imaginées, pas des citations."
+#~ msgid "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
+#~ msgstr "Voici l’introduction exacte et les trois exemples originaux envoyés avant votre question. Ce sont des réponses imaginées, pas des citations."
 
 #: src/components/AttentionMechanismExplorer.tsx:1048
 msgid "This model did not return attention weights. Try again or return to the example."
@@ -1258,8 +1266,16 @@ msgstr "Cette question et les exemples dépassent 1 024 tokens. Raccourcissez vo
 #~ msgstr "Ce scénario répartit l'attention sur plusieurs tokens précédents utiles au lieu de choisir une source dominante."
 
 #: src/components/AuthorStyleDemo.tsx:125
-msgid "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
-msgstr "Cette démonstration utilise le même modèle Qwen que la roue de prédiction. Les exemples guident la suite du texte ; les paramètres restent fixes. L’imitation d’un petit modèle peut être inégale."
+#~ msgid "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgstr "Cette démonstration utilise le même modèle Qwen que la roue de prédiction. Les exemples guident la suite du texte ; les paramètres restent fixes. L’imitation d’un petit modèle peut être inégale."
+
+#: src/components/AuthorStyleDemo.tsx:125
+#~ msgid "This uses the same Qwen2.5-1.5B-Instruct model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgstr "Cette démonstration utilise le même modèle Qwen2.5-1.5B-Instruct que la roue de prédiction. Les consignes et les exemples guident sa réponse ; ses paramètres restent fixes. L’imitation d’un petit modèle peut être inégale."
+
+#: src/components/AuthorStyleDemo.tsx:125
+msgid "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+msgstr "Cette démonstration utilise le même modèle Qwen3-1.7B que la roue de prédiction. Les consignes et les exemples guident sa réponse ; ses paramètres restent fixes. L’imitation d’un petit modèle peut être inégale."
 
 #: src/components/PredictionWheel.tsx:282
 #~ msgid "to begin"
@@ -1455,8 +1471,8 @@ msgid "Your question"
 msgstr "Votre question"
 
 #: src/components/AuthorStyleDemo.tsx:123
-msgid "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
-msgstr "Votre question est ajoutée ensuite, suivie du nom de l’auteur. Chaque nouvelle réponse repart de ce même contexte, sans les échanges précédents."
+#~ msgid "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
+#~ msgstr "Votre question est ajoutée ensuite, suivie du nom de l’auteur. Chaque nouvelle réponse repart de ce même contexte, sans les échanges précédents."
 
 #: src/components/AttentionMechanismExplorer.tsx:1137
 msgid "Your sentence"

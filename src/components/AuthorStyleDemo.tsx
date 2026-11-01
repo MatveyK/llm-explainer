@@ -118,11 +118,11 @@ export function AuthorStyleDemo() {
       </div>
       <details className="author-context">
         <summary><Trans>See the context</Trans></summary>
-        <p><Trans>This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations.</Trans></p>
+        <p><Trans>These are the instructions and three original examples sent before your question. They are imagined replies, not quotations.</Trans></p>
         <pre>{getAuthorContext(locale)}</pre>
-        <p><Trans>Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges.</Trans></p>
+        <p><Trans>The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges.</Trans></p>
       </details>
-      <footer className="training-demo__footnote"><Trans>This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven.</Trans></footer>
+      <footer className="training-demo__footnote"><Trans>This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven.</Trans></footer>
     </section>
   )
 }

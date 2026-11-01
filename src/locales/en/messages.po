@@ -1092,6 +1092,10 @@ msgstr "The model never stores a dictionary definition for each point. Instead, 
 #~ msgid "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
 #~ msgstr "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
 
+#: src/components/AuthorStyleDemo.tsx:123
+msgid "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
+msgstr "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
+
 #: src/components/AttentionMechanismExplorer.tsx:1198
 #~ msgid "The model run failed. The fixed scenarios are still available."
 #~ msgstr "The model run failed. The fixed scenarios are still available."
@@ -1176,6 +1180,10 @@ msgstr "The training algorithm adjusts the parameters to reduce this error. Repe
 msgid "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
 msgstr "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
 
+#: src/components/AuthorStyleDemo.tsx:121
+msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
+msgstr "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
+
 #: src/chapters/ConclusionChapter.tsx:100
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
 msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
@@ -1210,8 +1218,8 @@ msgstr "This head reads the selected token and earlier tokens. Later tokens are 
 #~ msgstr "This head spreads attention across many earlier tokens instead of locking onto one."
 
 #: src/components/AuthorStyleDemo.tsx:121
-msgid "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
-msgstr "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
+#~ msgid "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
+#~ msgstr "This is the exact introduction and the three original examples sent before your question. They are imagined replies, not quotations."
 
 #: src/components/AttentionMechanismExplorer.tsx:1048
 msgid "This model did not return attention weights. Try again or return to the example."
@@ -1262,8 +1270,16 @@ msgstr "This question and the examples exceed 1,024 tokens. Shorten your questio
 #~ msgstr "This scenario spreads attention across several useful earlier tokens instead of choosing one dominant source."
 
 #: src/components/AuthorStyleDemo.tsx:125
-msgid "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
-msgstr "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgid "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgstr "This uses the same Qwen model as the prediction wheel. The examples guide its continuation; its parameters stay fixed. A small model's imitation can be uneven."
+
+#: src/components/AuthorStyleDemo.tsx:125
+#~ msgid "This uses the same Qwen2.5-1.5B-Instruct model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgstr "This uses the same Qwen2.5-1.5B-Instruct model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+
+#: src/components/AuthorStyleDemo.tsx:125
+msgid "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+msgstr "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
 
 #: src/components/PredictionWheel.tsx:282
 #~ msgid "to begin"
@@ -1459,8 +1475,8 @@ msgid "Your question"
 msgstr "Your question"
 
 #: src/components/AuthorStyleDemo.tsx:123
-msgid "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
-msgstr "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
+#~ msgid "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
+#~ msgstr "Your question is appended next, followed by the author's name. Each new reply starts with this same context, without previous exchanges."
 
 #: src/components/AttentionMechanismExplorer.tsx:1137
 msgid "Your sentence"

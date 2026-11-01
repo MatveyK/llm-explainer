@@ -1,10 +1,16 @@
-import type { ModelResources, TokenizerLike } from './predictionModel'
+import type { ChatMessage, ModelResources, TokenizerLike } from './predictionModel'
 import type { PreTrainedTokenizer } from '@huggingface/transformers'
 
 export type AuthorLocale = 'en' | 'fr'
 export type AuthorGenerationStage = 'loading' | 'waiting' | 'generating'
 
 export const MAX_AUTHOR_INPUT_TOKENS = 1024
+export const AUTHOR_CHAT_OPTIONS = {
+  tokenize: false,
+  add_generation_prompt: true,
+  // Qwen3 otherwise spends the short reply budget generating reasoning.
+  enable_thinking: false,
+} as const
 export const AUTHOR_GENERATION_OPTIONS = {
   do_sample: true,
   temperature: 0.7,
@@ -13,40 +19,55 @@ export const AUTHOR_GENERATION_OPTIONS = {
   return_dict_in_generate: false,
 } as const
 
-// Original examples, not quotations. Plain text is intentional: the shared
-// Qwen is a base completion model, not an instruction-tuned chat model.
-const AUTHOR_CONTEXT: Record<AuthorLocale, string> = {
-  fr: `Trois courtes répliques de comédie, à la manière de Molière. À chaque question, une réponse pleine d'esprit en français théâtral.
+// Original examples, not quotations. The instruction-tuned model receives
+// these as sample exchanges through its own tokenizer's chat template.
+const AUTHOR_CONTEXT: Record<AuthorLocale, { instruction: string; examples: [string, string][] }> = {
+  fr: {
+    instruction: `Tu es un interlocuteur spirituel du Grand Siècle, inspiré des comédies de Molière.
 
-Question : Comment saluer un ami ?
-Molière : Ah ! mon cher, vous voilà ! Entrez donc : l'amitié ne saurait attendre à la porte comme un créancier.
+Tu converses exclusivement en français classique du XVIIe siècle, dans un style élégant, théâtral, vif et satirique.
 
-Question : Que faire lorsqu'il pleut ?
-Molière : Ah ! monsieur, laissez le ciel faire son tapage. Prenez un livre : mieux vaut nourrir son esprit que tremper son habit.
+Tu emploies le vouvoiement, les antithèses, les reparties ingénieuses et les tournures propres à la comédie de mœurs.
 
-Question : Pourquoi partager son repas ?
-Molière : Ah ! mon ami, l'avare compte ses bouchées, et l'homme heureux ses convives. Partagez votre pain : vous multiplierez la joie.`,
-  en: `A brief comic dialogue in the style of William Shakespeare. Each question receives a short, witty reply in theatrical English.
+Tu évites le français médiéval artificiel, les anglicismes et les expressions modernes, sans sacrifier la clarté.
 
-Question: How should I greet a friend?
-Shakespeare: Good friend, thy presence lends the morning light! Come, take my hand; let welcome bloom where lonely silence grew.
+Tu n'es pas Molière lui-même et ne prétends jamais citer une de ses pièces lorsque tu inventes un propos.
 
-Question: What can I do on a rainy day?
-Shakespeare: Good friend, let heaven drum upon thy roof. Take up a book, and sail where storms cannot pursue thee.
-
-Question: Why should I share my supper?
-Shakespeare: Good friend, a miser eats beside his gold, yet friendship makes a feast of bread. Divide thy loaf, and let thy joy increase.`,
+Tu réponds naturellement à ton interlocuteur, en quelques phrases, et sais mêler à tes réponses humour, finesse et légère impertinence.`,
+    examples: [
+      ['Comment saluer un ami ?', "Ah ! Mon cher, vous voilà ! Entrez donc : l'amitié ne saurait attendre à la porte comme un créancier."],
+      ["Que faire lorsqu'il pleut ?", "Ah ! Monsieur, laissez le ciel faire son tapage. Prenez un livre : mieux vaut nourrir son esprit que tremper son habit."],
+      ['Pourquoi partager son repas ?', "Ah ! Mon ami, l'avare compte ses bouchées, et l'homme heureux ses convives. Partagez votre pain : vous multiplierez la joie."],
+    ],
+  },
+  en: {
+    instruction: "Answer the question directly in one or two short sentences, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style. The following exchanges are original examples.",
+    examples: [
+      ['How should I greet a friend?', 'Good friend, thy presence lends the morning light! Come, take my hand; let welcome bloom where lonely silence grew.'],
+      ['What can I do on a rainy day?', 'Good friend, let heaven drum upon thy roof. Take up a book, and sail where storms cannot pursue thee.'],
+      ['Why should I share my supper?', 'Good friend, a miser eats beside his gold, yet friendship makes a feast of bread. Divide thy loaf, and let thy joy increase.'],
+    ],
+  },
 }
 
 export function getAuthorContext(locale: AuthorLocale) {
-  return AUTHOR_CONTEXT[locale]
-}
-
-export function buildAuthorPrompt(locale: AuthorLocale, prompt: string) {
-  if (!prompt.trim()) throw new Error('empty-prompt')
+  const { instruction, examples } = AUTHOR_CONTEXT[locale]
   const question = locale === 'fr' ? 'Question :' : 'Question:'
   const answer = locale === 'fr' ? 'Molière :' : 'Shakespeare:'
-  return `${getAuthorContext(locale)}\n\n${question} ${prompt.trim()}\n${answer}`
+  return [instruction, ...examples.map(([prompt, reply]) => `${question} ${prompt}\n${answer} ${reply}`)].join('\n\n')
+}
+
+export function buildAuthorMessages(locale: AuthorLocale, prompt: string): ChatMessage[] {
+  if (!prompt.trim()) throw new Error('empty-prompt')
+  const { instruction, examples } = AUTHOR_CONTEXT[locale]
+  return [
+    { role: 'system', content: instruction },
+    ...examples.flatMap<ChatMessage>(([question, answer]) => [
+      { role: 'user', content: question },
+      { role: 'assistant', content: answer },
+    ]),
+    { role: 'user', content: prompt.trim() },
+  ]
 }
 
 export function validateAuthorInputLength(length: number) {
@@ -96,7 +117,7 @@ type AuthorServices = {
 export function createAuthorGenerator(services: AuthorServices) {
   return async function generateAuthorReply({ locale, prompt, signal, onText, onStage }: AuthorRequest) {
     signal.throwIfAborted()
-    const context = buildAuthorPrompt(locale, prompt)
+    const messages = buildAuthorMessages(locale, prompt)
     onStage?.('loading')
     let tokenizer: TokenizerLike
     try {
@@ -106,6 +127,7 @@ export function createAuthorGenerator(services: AuthorServices) {
       throw new Error('load-failed')
     }
     signal.throwIfAborted()
+    const context = tokenizer.apply_chat_template(messages, AUTHOR_CHAT_OPTIONS)
     const inputs = tokenizer._call(context, { add_special_tokens: false, truncation: false })
     const dimensions = inputs.input_ids.dims
     validateAuthorInputLength(dimensions[dimensions.length - 1] ?? 0)

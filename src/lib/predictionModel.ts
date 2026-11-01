@@ -10,6 +10,10 @@ export type TensorLike = {
 }
 
 export type TokenizerLike = {
+  apply_chat_template: (
+    messages: ChatMessage[],
+    options: { tokenize: false; add_generation_prompt: true; enable_thinking: false },
+  ) => string
   decode: (
     tokenIds: number[] | bigint[],
     options?: {
@@ -27,6 +31,11 @@ export type TokenizerLike = {
   ) => Record<string, TensorLike>
 }
 
+export type ChatMessage = {
+  role: 'system' | 'user' | 'assistant'
+  content: string
+}
+
 export type CausalModelLike = {
   forward: (inputs: Record<string, unknown>) => Promise<Record<string, unknown>>
   generate: (options: Parameters<PreTrainedModel['generate']>[0]) => Promise<unknown>
@@ -38,8 +47,9 @@ export type ModelResources = {
 }
 
 const MODEL = {
-  id: 'onnx-community/Qwen2.5-0.5B',
-  dtype: 'q4',
+  id: 'onnx-community/Qwen3-1.7B-ONNX',
+  // Keep CPU weight storage quantized to fit the browser's memory budget.
+  dtype: 'q8',
 } as const
 
 export const runPredictionInference = createInferenceQueue()
@@ -52,7 +62,15 @@ export const qwenTokenizerResource = createModelResource(async () => {
 // Cache the weights separately: a tokenizer failure must not reload a ready model.
 const qwenModelResource = createModelResource(async () => {
   const { AutoModelForCausalLM } = await loadTransformers()
-  return AutoModelForCausalLM.from_pretrained(MODEL.id, { dtype: MODEL.dtype })
+  return AutoModelForCausalLM.from_pretrained(MODEL.id, {
+    dtype: MODEL.dtype,
+    // The default weight optimizations exceed the WASM memory budget for this
+    // model. Disable them so it can load alongside the other chapter models.
+    session_options: {
+      graphOptimizationLevel: 'disabled',
+      extra: { session: { disable_prepacking: '1' } },
+    },
+  })
 })
 
 export const predictionResource = createModelResource<ModelResources>(async () => {

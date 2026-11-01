@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   AUTHOR_GENERATION_OPTIONS,
-  buildAuthorPrompt,
+  buildAuthorMessages,
   createAuthorGenerator,
   filterAuthorReply,
   getAuthorContext,
@@ -18,8 +18,13 @@ function fixture({ length = 300, generate, loadTokenizer } = {}) {
   const calls = { tokenizer: 0, model: 0, generation: 0, input: '' }
   const tokenizer = {
     all_special_ids: [],
+    apply_chat_template(messages, options) {
+      assert.deepEqual(options, { tokenize: false, add_generation_prompt: true, enable_thinking: false })
+      return messages.map(({ role, content }) => `<|im_start|>${role}\n${content}<|im_end|>\n`).join('') + '<|im_start|>assistant\n<think>\n\n</think>\n\n'
+    },
     _call(text, options) {
       calls.input = text
+      assert.equal(options.add_special_tokens, false)
       assert.equal(options.truncation, false)
       return { input_ids: { dims: [1, length] } }
     },
@@ -52,18 +57,23 @@ function request(overrides = {}) {
 }
 
 for (const locale of ['fr', 'en']) {
-  test(`${locale}: visible context matches the prefix and each prompt starts a fresh dialogue`, () => {
+  test(`${locale}: visible context matches the instruction and examples in a fresh chat`, () => {
     const question = 'A new question?'
-    const prompt = buildAuthorPrompt(locale, `  ${question}  `)
-    assert.ok(prompt.startsWith(`${getAuthorContext(locale)}\n\n`))
-    assert.equal((prompt.match(/\nQuestion\s*:/g) ?? []).length, 4)
-    assert.ok(prompt.endsWith(locale === 'fr' ? `Question : ${question}\nMolière :` : `Question: ${question}\nShakespeare:`))
-    assert.equal(prompt.includes(locale === 'fr' ? 'Shakespeare' : 'Molière'), false)
-    assert.equal(buildAuthorPrompt(locale, 'Another question').includes(question), false)
+    const messages = buildAuthorMessages(locale, `  ${question}  `)
+    assert.deepEqual(messages.map(({ role }) => role), ['system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user'])
+    assert.deepEqual(messages.at(-1), { role: 'user', content: question })
+    const context = getAuthorContext(locale)
+    assert.ok(context.startsWith(messages[0].content))
+    for (const message of messages.slice(0, -1)) assert.ok(context.includes(message.content))
+    assert.equal(context.includes(question), false)
+    assert.equal(context.includes(locale === 'fr' ? 'Shakespeare' : 'Molière'), false)
+    assert.equal(buildAuthorMessages(locale, 'Another question').some(({ content }) => content.includes(question)), false)
+    messages[0].content = 'Changed by a caller'
+    assert.ok(getAuthorContext(locale).startsWith(buildAuthorMessages(locale, 'Fresh')[0].content))
   })
 }
 
-test('input budget includes examples and question; oversized and empty requests never reach inference', async () => {
+test('input budget includes the non-thinking prefix, examples and question; oversized and empty requests never reach inference', async () => {
   assert.doesNotThrow(() => validateAuthorInputLength(1024))
   assert.throws(() => validateAuthorInputLength(1025), /prompt-too-long/)
   const empty = fixture()
@@ -73,7 +83,9 @@ test('input budget includes examples and question; oversized and empty requests 
   await assert.rejects(large.generate(request()), /prompt-too-long/)
   assert.equal(large.calls.model, 0)
   assert.equal(large.calls.generation, 0)
-  assert.ok(large.calls.input.includes(getAuthorContext('fr')))
+  for (const message of buildAuthorMessages('fr', request().prompt)) assert.ok(large.calls.input.includes(message.content))
+  assert.ok(large.calls.input.startsWith('<|im_start|>system\n'))
+  assert.ok(large.calls.input.endsWith('<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'))
 })
 
 test('dialogue markers split at every character boundary are withheld and terminate the answer', () => {
