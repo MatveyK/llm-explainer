@@ -1,3 +1,7 @@
+import type { Tensor } from '@huggingface/transformers'
+import type { ModelResources } from './predictionModel'
+
+
 export type PredictionOption = {
   id: string
   // The model's probability after temperature is applied, before wheel rescaling.
@@ -51,4 +55,36 @@ export function getWheelOptions(options: readonly PredictionOption[]): WheelOpti
     wheelProbability: shares[index],
     wheelPercentage: units[index] / 10,
   }))
+}
+
+export async function getRealPredictions(prompt: string, temperature: number, { model, tokenizer }: ModelResources) {
+  const inputs = tokenizer._call(prompt, { add_special_tokens: false, max_length: 96, truncation: true })
+  const inputIds = inputs.input_ids
+  if (!inputIds || !(inputIds.dims[inputIds.dims.length - 1] > 0)) throw new Error('empty-prompt')
+  const output = await model.forward(inputs)
+  try {
+    const logits = output.logits as Tensor | undefined
+    if (!logits) throw new Error('predict-failed')
+    // GPU q4f16 returns half-precision logits. Convert numerically, rather than
+    // interpreting their Uint16 storage as scores. Some exports return only
+    // the final position, so select it from the output's own dimensions.
+    const last = logits.slice(null, -1, null).to('float32')
+    const safeTemperature = Math.max(0.2, Math.min(1.8, temperature))
+    const scaled = Array.from(last.data, (value) => Number(value) / safeTemperature)
+    const max = scaled.reduce((a, b) => Math.max(a, b), Number.NEGATIVE_INFINITY)
+    if (!Number.isFinite(max)) throw new Error('predict-failed')
+    const exps = scaled.map((value) => Math.exp(value - max))
+    const total = exps.reduce((sum, value) => sum + value, 0)
+    return getPredictionCandidates(exps.map((value) => value / total)).map(({ probability, tokenId }) => ({
+      id: String(tokenId), probability,
+      token: tokenizer.decode([tokenId], { clean_up_tokenization_spaces: false, skip_special_tokens: false }),
+    }))
+  } finally {
+    // Unlike generate(), a bare forward() does not release its KV outputs.
+    // The wheel starts a fresh inference each time and must not retain them.
+    for (const value of Object.values(output)) {
+      const tensor = value as Tensor
+      if (tensor?.location === 'gpu-buffer') tensor.dispose()
+    }
+  }
 }

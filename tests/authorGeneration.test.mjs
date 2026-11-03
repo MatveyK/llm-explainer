@@ -191,3 +191,21 @@ test('download failure and empty generation remain retryable', async () => {
   assert.equal(f.calls.generation, 1)
   assert.equal(await f.services.runExclusive(async () => 'prediction'), 'prediction')
 })
+
+test('generation metrics count new tokens and separate first-token delay from decoding', async () => {
+  let metrics
+  const f = fixture({ async generate({ streamer }) {
+    streamer.put([[9999n]])
+    await new Promise(resolve => setTimeout(resolve, 5))
+    send(streamer, 'A')
+    await new Promise(resolve => setTimeout(resolve, 5))
+    send(streamer, 'B')
+    streamer.end()
+  } })
+  assert.equal(await f.generate(request({ onMetrics: value => { metrics = value } })), 'AB')
+  assert.equal(metrics.inputTokens, 300)
+  assert.equal(metrics.generatedTokens, 2)
+  assert.ok(metrics.firstTokenMs > 0)
+  assert.ok(metrics.totalMs > metrics.firstTokenMs)
+  assert.ok(metrics.tokensPerSecond > 0)
+})

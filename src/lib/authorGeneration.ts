@@ -97,12 +97,21 @@ export function filterAuthorReply(decoded: string, final = false) {
   return { text: source.slice(0, source.length - held).replace(/\uFFFD+$/u, '').trim(), done: false }
 }
 
+export type GenerationMetrics = {
+  inputTokens: number
+  generatedTokens: number
+  firstTokenMs: number
+  totalMs: number
+  tokensPerSecond: number | null
+}
+
 export type AuthorRequest = {
   locale: AuthorLocale
   prompt: string
   signal: AbortSignal
   onText: (text: string) => void
   onStage?: (stage: AuthorGenerationStage) => void
+  onMetrics?: (metrics: GenerationMetrics) => void
 }
 
 type AuthorServices = {
@@ -115,7 +124,7 @@ type AuthorServices = {
 // Dependencies let us exercise cancellation and queue behavior without loading
 // weights in tests. The app supplies the already-cached Qwen resources.
 export function createAuthorGenerator(services: AuthorServices) {
-  return async function generateAuthorReply({ locale, prompt, signal, onText, onStage }: AuthorRequest) {
+  return async function generateAuthorReply({ locale, prompt, signal, onText, onStage, onMetrics }: AuthorRequest) {
     signal.throwIfAborted()
     const messages = buildAuthorMessages(locale, prompt)
     onStage?.('loading')
@@ -152,6 +161,9 @@ export function createAuthorGenerator(services: AuthorServices) {
       signal.addEventListener('abort', interrupt, { once: true })
       let decoded = ''
       let reply = ''
+      let started = 0
+      let firstTokenAt = 0
+      let lastTokenAt = 0
 
       const publish = (final = false) => {
         if (signal.aborted) return
@@ -171,6 +183,8 @@ export function createAuthorGenerator(services: AuthorServices) {
           // incomplete UTF-8 tokens stay hidden until their boundary is known.
           token_callback_function: (chunk) => {
             if (signal.aborted) return
+            lastTokenAt = performance.now()
+            if (!tokens.length) firstTokenAt = lastTokenAt
             tokens.push(...chunk)
             decoded = tokenizer.decode(tokens, { skip_special_tokens: true, clean_up_tokenization_spaces: false })
             publish()
@@ -178,6 +192,7 @@ export function createAuthorGenerator(services: AuthorServices) {
           callback_function: () => {},
         })
         onStage?.('generating')
+        started = performance.now()
         await resources.model.generate({
           ...inputs,
           ...AUTHOR_GENERATION_OPTIONS,
@@ -187,6 +202,14 @@ export function createAuthorGenerator(services: AuthorServices) {
         signal.throwIfAborted()
         publish(true)
         if (!reply) throw new Error('empty-reply')
+        onMetrics?.({
+          inputTokens: dimensions[dimensions.length - 1] ?? 0,
+          generatedTokens: tokens.length,
+          firstTokenMs: firstTokenAt - started,
+          totalMs: performance.now() - started,
+          tokensPerSecond: tokens.length > 1 && lastTokenAt > firstTokenAt
+            ? (tokens.length - 1) * 1000 / (lastTokenAt - firstTokenAt) : null,
+        })
         return reply
       } finally {
         signal.removeEventListener('abort', interrupt)

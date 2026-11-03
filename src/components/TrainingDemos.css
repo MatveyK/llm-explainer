@@ -69,6 +69,7 @@
 .author-reply { min-height: 10rem; padding: 1.25rem 1.75rem 1.5rem; border-block: 1px solid #e5dfd5; background: radial-gradient(ellipse at 50% 45%, #fffdfa 25%, #f6f2eb 100%); }
 .author-demo .author-reply__text { margin-top: 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; line-height: 1.65; }
 .author-demo .author-reply__placeholder { margin-top: 1rem; color: #68625b; font-style: italic; }
+.author-demo .author-performance { margin-top: 1rem; color: #596066; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 .author-context { padding: 1rem 1.75rem; }
 .author-context summary { width: fit-content; cursor: pointer; font-weight: 600; color: #785343; }
 .author-context p { margin-top: 0.8rem; color: #596066; font-size: 0.82rem; }

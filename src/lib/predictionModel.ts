@@ -1,5 +1,6 @@
 import { createModelResource } from './modelResource'
-import { createInferenceQueue } from './inferenceQueue'
+import { createQwenWorkerClient } from './qwenWorkerClient'
+import { QWEN_MODEL_ID } from './qwenBackend'
 import { loadTransformers } from './transformersRuntime'
 import type { PreTrainedModel } from '@huggingface/transformers'
 
@@ -46,37 +47,20 @@ export type ModelResources = {
   tokenizer: TokenizerLike
 }
 
-const MODEL = {
-  id: 'onnx-community/Qwen3-1.7B-ONNX',
-  // Keep CPU weight storage quantized to fit the browser's memory budget.
-  dtype: 'q8',
-} as const
+export const qwenWorker = createQwenWorkerClient(() => new Worker(
+  new URL('./qwen.worker.ts', import.meta.url), { type: 'module' },
+))
 
-export const runPredictionInference = createInferenceQueue()
+// Model/tokenizer caching and the shared inference queue live in the worker.
+// This resource exposes its loading state to both demos and the global spinner.
+export const predictionResource = createModelResource(qwenWorker.load)
+export const predictNextTokens = qwenWorker.predict
 
+// The lightweight tokenization-only demo stays independent of model loading.
+// Its tokenizer files share the browser's download cache with the worker.
 export const qwenTokenizerResource = createModelResource(async () => {
   const { AutoTokenizer } = await loadTransformers()
-  return AutoTokenizer.from_pretrained(MODEL.id)
+  return AutoTokenizer.from_pretrained(QWEN_MODEL_ID)
 })
 
-// Cache the weights separately: a tokenizer failure must not reload a ready model.
-const qwenModelResource = createModelResource(async () => {
-  const { AutoModelForCausalLM } = await loadTransformers()
-  return AutoModelForCausalLM.from_pretrained(MODEL.id, {
-    dtype: MODEL.dtype,
-    // The default weight optimizations exceed the WASM memory budget for this
-    // model. Disable them so it can load alongside the other chapter models.
-    session_options: {
-      graphOptimizationLevel: 'disabled',
-      extra: { session: { disable_prepacking: '1' } },
-    },
-  })
-})
-
-export const predictionResource = createModelResource<ModelResources>(async () => {
-  const [tokenizer, model] = await Promise.all([
-    qwenTokenizerResource.load(),
-    qwenModelResource.load(),
-  ])
-  return { model: model as CausalModelLike, tokenizer: tokenizer as TokenizerLike }
-})
+if (import.meta.hot) import.meta.hot.dispose(() => qwenWorker.dispose())

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { getRealPredictions } from '../src/lib/predictionOptions.ts'
 import { test } from 'node:test'
 import { getPredictionCandidates, getWheelOptions } from '../src/lib/predictionOptions.ts'
 
@@ -72,4 +73,29 @@ test('empty and unusable distributions produce no selectable options', () => {
   assert.deepEqual(getPredictionCandidates([0, 0.001, 0.00249]), [])
   assert.deepEqual(getWheelOptions([]), [])
   assert.deepEqual(getWheelOptions(optionsFrom([0, NaN, Infinity, -1])), [])
+})
+test('GPU prediction converts the final logits to float32 and releases every GPU output', async () => {
+  const disposed = []
+  const output = {
+    logits: {
+      dims: [1, 1, 3], location: 'cpu',
+      slice(...indices) {
+        assert.deepEqual(indices, [null, -1, null])
+        return { to(dtype) { assert.equal(dtype, 'float32'); return { data: Float32Array.from([1, 3, -2]) } } }
+      },
+    },
+    'present.0.key': { location: 'gpu-buffer', dispose() { disposed.push('key') } },
+    'present.0.value': { location: 'gpu-buffer', dispose() { disposed.push('value') } },
+  }
+  const tokenizer = {
+    _call: () => ({ input_ids: { dims: [1, 5] } }),
+    decode: ([id]) => ['London', 'Paris', 'Rome'][id],
+  }
+  const result = await getRealPredictions('The capital of France is', 1, { model: { forward: async () => output }, tokenizer })
+  assert.equal(result[0].token, 'Paris')
+  assert.ok(Math.abs(result.reduce((sum, value) => sum + value.probability, 0) - 1) < 1e-6)
+  assert.deepEqual(disposed, ['key', 'value'])
+  output.logits.slice = () => { throw Error('conversion failed') }
+  await assert.rejects(getRealPredictions('Paris', 1, { model: { forward: async () => output }, tokenizer }), /conversion failed/)
+  assert.deepEqual(disposed, ['key', 'value', 'key', 'value'])
 })

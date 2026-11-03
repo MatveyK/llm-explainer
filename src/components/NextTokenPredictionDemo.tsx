@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
-import { getPredictionCandidates } from '../lib/predictionOptions'
 import type { PredictionOption } from '../lib/predictionOptions'
-import { predictionResource, runPredictionInference } from '../lib/predictionModel'
-import type { ModelResources, TensorLike } from '../lib/predictionModel'
+import { predictionResource, predictNextTokens } from '../lib/predictionModel'
 import { createPredictionPrompt, getPredictionInput, predictionPromptReducer } from '../lib/predictionPrompt'
 import type { PredictionPreset, PredictionPrompt } from '../lib/predictionPrompt'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
@@ -12,83 +10,6 @@ import './NextTokenPredictionDemo.css'
 
 type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
-
-const MAX_PROMPT_TOKENS = 96
-function clampTemperature(value: number) {
-  return Math.max(0.2, Math.min(1.8, value))
-}
-
-function getTokenIds(inputIds: TensorLike) {
-  const values = inputIds.tolist()
-
-  if (!Array.isArray(values)) {
-    return []
-  }
-
-  const row = Array.isArray(values[0]) ? values[0] : values
-
-  return row.map((value) => Number(value))
-}
-
-function getNextLogits(logits: TensorLike, sequenceLength: number) {
-  const vocabularySize = logits.dims[logits.dims.length - 1] ?? 0
-  const finalTokenIndex = Math.max(0, sequenceLength - 1)
-  const offset = finalTokenIndex * vocabularySize
-
-  return Array.from({ length: vocabularySize }, (_, index) =>
-    Number(logits.data[offset + index] ?? Number.NEGATIVE_INFINITY),
-  )
-}
-
-function softmaxFromLogits(logits: number[], temperature: number) {
-  const safeTemperature = clampTemperature(temperature)
-  const scaled = logits.map((value) => value / safeTemperature)
-  // Qwen's vocabulary exceeds the argument limit of Math.max(...values).
-  const maxLogit = scaled.reduce((max, value) => Math.max(max, value), Number.NEGATIVE_INFINITY)
-  const exps = scaled.map((value) => Math.exp(value - maxLogit))
-  const total = exps.reduce((sum, value) => sum + value, 0)
-
-  return exps.map((value) => (total === 0 ? 0 : value / total))
-}
-
-async function getRealPredictions(
-  prompt: PredictionPrompt,
-  temperature: number,
-  resources: ModelResources,
-) {
-  const { model, tokenizer } = resources
-  const inputs = tokenizer._call(getPredictionInput(prompt), {
-    add_special_tokens: false,
-    max_length: MAX_PROMPT_TOKENS,
-    truncation: true,
-  })
-  const inputIds = inputs.input_ids
-  const tokenIds = inputIds ? getTokenIds(inputIds) : []
-  const sequenceLength =
-    inputIds?.dims[inputIds.dims.length - 1] ?? tokenIds.length
-
-  if (!inputIds || sequenceLength < 1) {
-    throw new Error('empty-prompt')
-  }
-
-  const output = await model.forward(inputs)
-  const logits = output.logits as TensorLike | undefined
-
-  if (!logits) {
-    throw new Error('predict-failed')
-  }
-
-  const nextLogits = getNextLogits(logits, sequenceLength)
-  const probabilities = softmaxFromLogits(nextLogits, temperature)
-  return getPredictionCandidates(probabilities).map(({ probability, tokenId }) => ({
-    id: `${tokenId}`,
-    probability,
-    token: tokenizer.decode([tokenId], {
-      clean_up_tokenization_spaces: false,
-      skip_special_tokens: false,
-    }),
-  }))
-}
 
 export function NextTokenPredictionDemo() {
   const { t, i18n } = useLingui()
@@ -103,6 +24,7 @@ export function NextTokenPredictionDemo() {
   ], [t])
   const requestIdRef = useRef(0)
   const busyRef = useRef(false)
+  const abortRef = useRef<AbortController | null>(null)
   const [realPrompt, dispatchPrompt] = useReducer(
     predictionPromptReducer,
     undefined,
@@ -142,6 +64,7 @@ export function NextTokenPredictionDemo() {
           : ''
 
   useEffect(() => () => {
+    abortRef.current?.abort()
     requestIdRef.current += 1
   }, [])
 
@@ -153,6 +76,7 @@ export function NextTokenPredictionDemo() {
   }, [i18n.locale, realPrompt.locale, starterPhrases])
 
   function clearPredictions() {
+    abortRef.current?.abort()
     requestIdRef.current += 1
     setRealOptions([])
     // A language change can invalidate a request while the model is still running.
@@ -171,6 +95,8 @@ export function NextTokenPredictionDemo() {
       return
     }
 
+    const controller = new AbortController()
+    abortRef.current = controller
     const nextRequestId = ++requestIdRef.current
     const isCurrentRequest = () =>
       requestIdRef.current === nextRequestId && prompt.locale === i18n.locale
@@ -179,15 +105,12 @@ export function NextTokenPredictionDemo() {
     setStatus(predictionResource.getStatus() === 'ready' ? 'predicting' : 'loading')
 
     try {
-      const resources = await predictionResource.load()
+      await predictionResource.load()
       if (!isCurrentRequest()) return
 
       failureStage = 'predict-failed'
       setStatus('predicting')
-      const predictions = await runPredictionInference(async () => {
-        if (!isCurrentRequest()) return []
-        return getRealPredictions(prompt, temperature, resources)
-      })
+      const predictions = await predictNextTokens(getPredictionInput(prompt), temperature, controller.signal)
       if (!isCurrentRequest()) return
 
       setRealOptions(predictions)

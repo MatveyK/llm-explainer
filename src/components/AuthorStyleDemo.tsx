@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { generateAuthorReply } from '../lib/authorModel'
 import { getAuthorContext } from '../lib/authorGeneration'
-import type { AuthorGenerationStage, AuthorLocale } from '../lib/authorGeneration'
+import type { AuthorGenerationStage, AuthorLocale, GenerationMetrics } from '../lib/authorGeneration'
+import type { QwenBackend } from '../lib/qwenWorkerProtocol'
 import { predictionResource } from '../lib/predictionModel'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './TrainingDemos.css'
@@ -21,6 +22,7 @@ export function AuthorStyleDemo() {
   const [result, setResult] = useState({ locale, text: '' })
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+  const [performanceResult, setPerformanceResult] = useState<{ locale: AuthorLocale; metrics: GenerationMetrics; backend: QwenBackend } | null>(null)
   const busy = status === 'loading' || status === 'waiting' || status === 'generating'
   const reply = result.locale === locale ? result.text : ''
 
@@ -30,10 +32,12 @@ export function AuthorStyleDemo() {
     setResult({ locale, text: '' })
     setStatus('idle')
     setError('')
+    setPerformanceResult(null)
     return () => { requestRef.current?.abort(); requestRef.current = null }
   }, [locale])
 
   function clearReply() {
+    setPerformanceResult(null)
     setResult({ locale, text: '' })
     setStatus('idle')
     setError('')
@@ -59,6 +63,7 @@ export function AuthorStyleDemo() {
         signal: controller.signal,
         onStage: (stage) => { if (current()) setStatus(stage) },
         onText: (text) => { if (current()) setResult({ locale, text }) },
+        onPerformance: (metrics, backend) => { if (current()) setPerformanceResult({ locale, metrics, backend }) },
       })
       if (current()) setStatus('ready')
     } catch (caught) {
@@ -88,6 +93,9 @@ export function AuthorStyleDemo() {
     stopped: t`Generation stopped. You can generate a new reply.`,
     failed: t`Generate again to retry.`,
   }[status]
+  const metrics = status === 'ready' && performanceResult?.locale === locale ? performanceResult.metrics : null
+  const firstTokenSeconds = metrics ? (metrics.firstTokenMs / 1000).toLocaleString(locale, { maximumFractionDigits: 1 }) : ''
+  const tokensPerSecond = metrics?.tokensPerSecond?.toLocaleString(locale, { maximumFractionDigits: 1 })
 
   return (
     <section className="training-demo author-demo" aria-labelledby="author-demo-title">
@@ -115,6 +123,11 @@ export function AuthorStyleDemo() {
       <div className="author-reply" aria-labelledby="author-reply-label" aria-busy={busy}>
         <span id="author-reply-label" className="training-card-label"><Trans>{author}'s imagined reply</Trans></span>
         {reply ? <p className="author-reply__text">{reply}</p> : <p className="author-reply__placeholder"><Trans>The stage is yours. The reply will appear here.</Trans></p>}
+        {metrics && <p className="author-performance" title={t`Timing excludes model loading and waiting for other requests.`}>
+          <Trans>First token: {firstTokenSeconds} s</Trans>
+          {tokensPerSecond && <> · <Trans>{tokensPerSecond} tokens/s</Trans></>}
+          {' · '}{performanceResult?.backend.device === 'webgpu' ? t`GPU acceleration` : t`CPU`}
+        </p>}
       </div>
       <details className="author-context">
         <summary><Trans>See the context</Trans></summary>
