@@ -78,7 +78,7 @@ export function AuthorStyleDemo() {
   const errorMessage = error === 'empty-prompt'
     ? t`Enter a question before generating a reply.`
     : error === 'prompt-too-long'
-      ? t`This question and the examples exceed 1,024 tokens. Shorten your question and try again.`
+      ? t`This question and the instructions exceed 1,024 tokens. Shorten your question and try again.`
       : error === 'load-failed'
         ? t`The model could not be loaded. Check the network connection and try again.`
         : error === 'empty-reply'
@@ -102,7 +102,7 @@ export function AuthorStyleDemo() {
       <header className="training-demo__header">
         <span className="training-demo__eyebrow"><Trans>Same model, a different voice</Trans></span>
         <h3 id="author-demo-title"><Trans>A reply inspired by {author}</Trans></h3>
-        <p><Trans>A few examples set the scene. Your question becomes the next line of the dialogue.</Trans></p>
+        <p><Trans>The instructions set the style. The model then replies to your question.</Trans></p>
       </header>
       <form className="author-composer" onSubmit={(event) => { event.preventDefault(); void generate() }}>
         <div className="author-starters" role="group" aria-label={t`Starter questions`}>
@@ -131,11 +131,10 @@ export function AuthorStyleDemo() {
       </div>
       <details className="author-context">
         <summary><Trans>See the context</Trans></summary>
-        <p><Trans>These are the instructions and three original examples sent before your question. They are imagined replies, not quotations.</Trans></p>
+        <p><Trans>These are the instructions sent before your question.</Trans></p>
         <pre>{getAuthorContext(locale)}</pre>
-        <p><Trans>The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges.</Trans></p>
+        <p><Trans>The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges.</Trans></p>
       </details>
-      <footer className="training-demo__footnote"><Trans>This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven.</Trans></footer>
     </section>
   )
 }

@@ -76,8 +76,8 @@ msgid "A compact set of questions to keep beside any model response."
 msgstr "A compact set of questions to keep beside any model response."
 
 #: src/components/AuthorStyleDemo.tsx:105
-msgid "A few examples set the scene. Your question becomes the next line of the dialogue."
-msgstr "A few examples set the scene. Your question becomes the next line of the dialogue."
+#~ msgid "A few examples set the scene. Your question becomes the next line of the dialogue."
+#~ msgstr "A few examples set the scene. Your question becomes the next line of the dialogue."
 
 #: src/components/AttentionMechanismExplorer.tsx:1137
 #~ msgid "A head does not have to be a pointer. Sometimes it blends a wider slice of context."
@@ -1070,6 +1070,10 @@ msgstr "The embedding model could not be loaded."
 #~ msgid "The fixed scenarios are designed to be obvious. A real model head is messier: the current layer may show a useful link, a positional habit, or something that is hard to name."
 #~ msgstr "The fixed scenarios are designed to be obvious. A real model head is messier: the current layer may show a useful link, a positional habit, or something that is hard to name."
 
+#: src/components/AuthorStyleDemo.tsx:105
+msgid "The instructions set the style. The model then replies to your question."
+msgstr "The instructions set the style. The model then replies to your question."
+
 #: src/components/TrainingSimulation.tsx:71
 msgid "The model cannot see the target."
 msgstr "The model cannot see the target."
@@ -1109,8 +1113,12 @@ msgstr "The model never stores a dictionary definition for each point. Instead, 
 #~ msgstr "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
 
 #: src/components/AuthorStyleDemo.tsx:136
-msgid "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
-msgstr "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
+#~ msgid "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
+#~ msgstr "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
+
+#: src/components/AuthorStyleDemo.tsx:136
+msgid "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
+msgstr "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
 
 #: src/components/AttentionMechanismExplorer.tsx:1198
 #~ msgid "The model run failed. The fixed scenarios are still available."
@@ -1197,8 +1205,12 @@ msgid "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices ar
 msgstr "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
 
 #: src/components/AuthorStyleDemo.tsx:134
-msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
-msgstr "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
+#~ msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
+#~ msgstr "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
+
+#: src/components/AuthorStyleDemo.tsx:134
+msgid "These are the instructions sent before your question."
+msgstr "These are the instructions sent before your question."
 
 #: src/chapters/ConclusionChapter.tsx:100
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
@@ -1258,8 +1270,12 @@ msgstr "This model did not return attention weights. Try again or return to the 
 #~ msgstr "This model uses causal attention: the selected token can attend to itself and earlier tokens. Later tokens are masked, as in the teaching scenarios."
 
 #: src/components/AuthorStyleDemo.tsx:81
-msgid "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
-msgstr "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
+#~ msgid "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
+#~ msgstr "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
+
+#: src/components/AuthorStyleDemo.tsx:81
+msgid "This question and the instructions exceed 1,024 tokens. Shorten your question and try again."
+msgstr "This question and the instructions exceed 1,024 tokens. Shorten your question and try again."
 
 #: src/components/AttentionMechanismExplorer.tsx:1362
 #~ msgid "This real head is mostly using the first token as an attention sink. Try another layer or head to inspect a more local pattern."
@@ -1294,8 +1310,12 @@ msgstr "This question and the examples exceed 1,024 tokens. Shorten your questio
 #~ msgstr "This uses the same Qwen2.5-1.5B-Instruct model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
 
 #: src/components/AuthorStyleDemo.tsx:138
-msgid "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
-msgstr "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgid "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgstr "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions and examples guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+
+#: src/components/AuthorStyleDemo.tsx:138
+#~ msgid "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
+#~ msgstr "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
 
 #: src/components/AuthorStyleDemo.tsx:126
 msgid "Timing excludes model loading and waiting for other requests."
@@ -1433,8 +1453,12 @@ msgid "We began with the next-token prediction. Tokenization breaks the context 
 msgstr "We began with the next-token prediction. Tokenization breaks the context into pieces, embeddings turn those pieces into vectors, and attention lets each position draw on the context available to it. Together with other learned transformations, these mechanisms produce the probabilities used to choose the next token."
 
 #: src/chapters/TrainingChapter.tsx:43
-msgid "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
-msgstr "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
+msgid "We can also describe the desired style in an existing model's<0> context</0>. It follows these instructions using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These instructions guide this reply; they do not permanently teach the model a new style."
+msgstr "We can also describe the desired style in an existing model's<0> context</0>. It follows these instructions using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These instructions guide this reply; they do not permanently teach the model a new style."
+
+#: src/chapters/TrainingChapter.tsx:43
+#~ msgid "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
+#~ msgstr "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
 
 #: src/chapters/IntroductionChapter.tsx:38
 msgid "We will start by exploring those predictions. From there, the lesson moves through training, tokenization, word embeddings, and attention, before bringing the pieces together in a real model. Keep one idea in mind throughout: all these mechanisms help the model assign probabilities to the next token."

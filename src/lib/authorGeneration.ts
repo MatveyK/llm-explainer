@@ -19,11 +19,8 @@ export const AUTHOR_GENERATION_OPTIONS = {
   return_dict_in_generate: false,
 } as const
 
-// Original examples, not quotations. The instruction-tuned model receives
-// these as sample exchanges through its own tokenizer's chat template.
-const AUTHOR_CONTEXT: Record<AuthorLocale, { instruction: string; examples: [string, string][] }> = {
-  fr: {
-    instruction: `Tu es un interlocuteur spirituel du Grand Siècle, inspiré des comédies de Molière.
+const AUTHOR_CONTEXT: Record<AuthorLocale, string> = {
+  fr: `Tu es un interlocuteur spirituel du Grand Siècle, inspiré des comédies de Molière.
 
 Tu converses exclusivement en français classique du XVIIe siècle, dans un style élégant, théâtral, vif et satirique.
 
@@ -33,39 +30,20 @@ Tu évites le français médiéval artificiel, les anglicismes et les expression
 
 Tu n'es pas Molière lui-même et ne prétends jamais citer une de ses pièces lorsque tu inventes un propos.
 
-Tu réponds naturellement à ton interlocuteur, en quelques phrases, et sais mêler à tes réponses humour, finesse et légère impertinence.`,
-    examples: [
-      ['Comment saluer un ami ?', "Ah ! Mon cher, vous voilà ! Entrez donc : l'amitié ne saurait attendre à la porte comme un créancier."],
-      ["Que faire lorsqu'il pleut ?", "Ah ! Monsieur, laissez le ciel faire son tapage. Prenez un livre : mieux vaut nourrir son esprit que tremper son habit."],
-      ['Pourquoi partager son repas ?', "Ah ! Mon ami, l'avare compte ses bouchées, et l'homme heureux ses convives. Partagez votre pain : vous multiplierez la joie."],
-    ],
-  },
-  en: {
-    instruction: "Answer the question directly in one or two short sentences, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style. The following exchanges are original examples.",
-    examples: [
-      ['How should I greet a friend?', 'Good friend, thy presence lends the morning light! Come, take my hand; let welcome bloom where lonely silence grew.'],
-      ['What can I do on a rainy day?', 'Good friend, let heaven drum upon thy roof. Take up a book, and sail where storms cannot pursue thee.'],
-      ['Why should I share my supper?', 'Good friend, a miser eats beside his gold, yet friendship makes a feast of bread. Divide thy loaf, and let thy joy increase.'],
-    ],
-  },
+Tu varies le vocabulaire et les tournures, sans répéter les mêmes expressions ni reformuler une idée déjà exprimée. Chaque phrase apporte un élément nouveau.
+
+Tu limites chaque réponse à deux ou trois phrases courtes. Tu réponds naturellement à ton interlocuteur et sais mêler à tes réponses humour, finesse et légère impertinence.`,
+  en: 'Limit each reply to two or three short sentences. Answer the question directly, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style.',
 }
 
 export function getAuthorContext(locale: AuthorLocale) {
-  const { instruction, examples } = AUTHOR_CONTEXT[locale]
-  const question = locale === 'fr' ? 'Question :' : 'Question:'
-  const answer = locale === 'fr' ? 'Molière :' : 'Shakespeare:'
-  return [instruction, ...examples.map(([prompt, reply]) => `${question} ${prompt}\n${answer} ${reply}`)].join('\n\n')
+  return AUTHOR_CONTEXT[locale]
 }
 
 export function buildAuthorMessages(locale: AuthorLocale, prompt: string): ChatMessage[] {
   if (!prompt.trim()) throw new Error('empty-prompt')
-  const { instruction, examples } = AUTHOR_CONTEXT[locale]
   return [
-    { role: 'system', content: instruction },
-    ...examples.flatMap<ChatMessage>(([question, answer]) => [
-      { role: 'user', content: question },
-      { role: 'assistant', content: answer },
-    ]),
+    { role: 'system', content: getAuthorContext(locale) },
     { role: 'user', content: prompt.trim() },
   ]
 }

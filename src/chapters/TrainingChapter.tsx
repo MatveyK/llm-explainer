@@ -41,11 +41,11 @@ export function TrainingChapter() {
       </p>
       <p>
         <Trans>
-          We can also give an existing model a few examples in its
+          We can also describe the desired style in an existing model's
           <mark className="keyword-highlight keyword-highlight-red"> context</mark>.
-          It continues the pattern using what it has already learned. Try this
+          It follows these instructions using what it has already learned. Try this
           below: the author changes with the language, but the model's
-          parameters do not change. These examples guide this reply; they
+          parameters do not change. These instructions guide this reply; they
           do not permanently teach the model a new style.
         </Trans>
       </p>

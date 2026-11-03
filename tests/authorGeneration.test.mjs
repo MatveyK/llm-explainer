@@ -57,23 +57,22 @@ function request(overrides = {}) {
 }
 
 for (const locale of ['fr', 'en']) {
-  test(`${locale}: visible context matches the instruction and examples in a fresh chat`, () => {
+  test(`${locale}: fresh chat contains only the visible instructions and the current question`, () => {
     const question = 'A new question?'
     const messages = buildAuthorMessages(locale, `  ${question}  `)
-    assert.deepEqual(messages.map(({ role }) => role), ['system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user'])
+    assert.deepEqual(messages.map(({ role }) => role), ['system', 'user'])
     assert.deepEqual(messages.at(-1), { role: 'user', content: question })
     const context = getAuthorContext(locale)
-    assert.ok(context.startsWith(messages[0].content))
-    for (const message of messages.slice(0, -1)) assert.ok(context.includes(message.content))
+    assert.equal(context, messages[0].content)
     assert.equal(context.includes(question), false)
     assert.equal(context.includes(locale === 'fr' ? 'Shakespeare' : 'Molière'), false)
     assert.equal(buildAuthorMessages(locale, 'Another question').some(({ content }) => content.includes(question)), false)
     messages[0].content = 'Changed by a caller'
-    assert.ok(getAuthorContext(locale).startsWith(buildAuthorMessages(locale, 'Fresh')[0].content))
+    assert.equal(getAuthorContext(locale), buildAuthorMessages(locale, 'Fresh')[0].content)
   })
 }
 
-test('input budget includes the non-thinking prefix, examples and question; oversized and empty requests never reach inference', async () => {
+test('input budget includes the non-thinking prefix, instructions and question; oversized and empty requests never reach inference', async () => {
   assert.doesNotThrow(() => validateAuthorInputLength(1024))
   assert.throws(() => validateAuthorInputLength(1025), /prompt-too-long/)
   const empty = fixture()
