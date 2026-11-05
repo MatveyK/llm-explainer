@@ -11,7 +11,7 @@ const SNAPSHOTS = [
 type Step = 'ready' | 'predicted' | 'revealed' | 'updated' | 'complete'
 
 export function TrainingSimulation() {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const [step, setStep] = useState<Step>('ready')
   const [version, setVersion] = useState(0)
   const displayedVersion = step === 'updated' ? version - 1 : version
@@ -19,14 +19,12 @@ export function TrainingSimulation() {
   const hasPrediction = step !== 'ready'
   const showTarget = step === 'revealed' || step === 'updated' || step === 'complete'
   const candidates = [t`Paris`, t`London`, t`Rome`, t`Other tokens`]
-  const parameterVersion = version + 1
-  const loss = new Intl.NumberFormat(i18n.locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 })
-    .format(-Math.log(probabilities[0] / 100))
+  const concepts = [t`Capital city`, t`France`, t`Animals`, t`Colors`]
   const explanation = {
-    ready: t`Start with a model that has not learned this example yet. The next token is hidden from its context.`,
-    predicted: t`The model gives each continuation a probability. Now compare its prediction with the next token in the training text.`,
+    ready: t`Predict to see which concept neurons activate for this context. The next token stays hidden.`,
+    predicted: t`The “capital city” and “France” neurons activate for this context. Their connections influence the next-token probabilities. Now reveal the target to compare.`,
     revealed: t`The text continues with Paris. Giving this target a low probability means a larger prediction error.`,
-    updated: t`The parameters have changed. The bars still show the previous prediction; run the same context through the model again.`,
+    updated: t`The connections from the active neurons now favor Paris more strongly. The bars still show the previous prediction; predict again to see the effect.`,
     complete: t`After three illustrative updates, Paris is more likely and the prediction error is smaller. Real training repeats this process across many different texts.`,
   }[step]
   const nextLabel = {
@@ -67,18 +65,41 @@ export function TrainingSimulation() {
         <div className="training-flow">
           <div className="training-context">
             <span className="training-card-label"><Trans>Context</Trans></span>
-            <p><Trans>The capital of France is</Trans> <span className="training-blank" aria-label={t`Hidden next token`}>…</span></p>
+            <p><Trans>The <span className="training-context-cue" data-active={hasPrediction}>capital</span> of <span className="training-context-cue" data-active={hasPrediction}>France</span> is</Trans> <span className="training-blank" aria-label={t`Hidden next token`}>…</span></p>
             <span className="training-card-note"><Trans>The model cannot see the target.</Trans></span>
           </div>
-          <span className="training-arrow" aria-hidden="true">→</span>
-          <div className="training-parameters" data-updated={step === 'updated'}>
-            <span className="training-card-label"><Trans>Model parameters</Trans></span>
-            <div className="training-parameter-grid" aria-hidden="true">
-              {Array.from({ length: 12 }, (_, index) => <i key={index} style={{ opacity: 0.25 + ((index * 3 + version * 2) % 8) / 11 }} />)}
-            </div>
-            <span className="training-card-note"><Trans>Parameter set {parameterVersion}</Trans></span>
+          <div className="training-connections training-connections--context" aria-hidden="true">
+            <svg viewBox="0 0 100 208" preserveAspectRatio="none">
+              {concepts.map((_, index) => <path key={index} d={`M 0 104 C 40 104, 60 ${26 + index * 52}, 100 ${26 + index * 52}`} data-active={hasPrediction && index < 2} strokeWidth={hasPrediction && index < 2 ? 2 : 1} vectorEffect="non-scaling-stroke" />)}
+            </svg>
+            <span>↓</span>
           </div>
-          <span className="training-arrow" aria-hidden="true">→</span>
+          <div className="training-neurons" data-updated={step === 'updated'}>
+            <span className="training-card-label"><Trans>Concept neurons</Trans></span>
+            <ul aria-label={t`Illustrative concept neurons`}>
+              {concepts.map((concept, index) => {
+                const active = hasPrediction && index < 2
+                return <li key={index} data-active={active}>
+                  <span className="training-neuron-dot" aria-hidden="true" />
+                  <span><strong>{concept}</strong><small>{!hasPrediction ? t`Awaiting prediction` : active ? t`Active` : t`Inactive`}</small></span>
+                </li>
+              })}
+            </ul>
+            <span className="training-card-note"><Trans>Training updates: {version} / 3</Trans></span>
+          </div>
+          <div className="training-connections training-connections--output" aria-hidden="true">
+            <svg viewBox="0 0 100 208" preserveAspectRatio="none">
+              {[0, 1].flatMap((neuron) => candidates.map((_, candidate) => <path
+                key={`${neuron}-${candidate}`}
+                d={`M 0 ${26 + neuron * 52} C 40 ${26 + neuron * 52}, 60 ${26 + candidate * 52}, 100 ${26 + candidate * 52}`}
+                data-active={hasPrediction}
+                data-target={showTarget && candidate === 0}
+                strokeWidth={hasPrediction ? 0.6 + SNAPSHOTS[version][candidate] / 100 * 5 : 1}
+                vectorEffect="non-scaling-stroke"
+              />))}
+            </svg>
+            <span>↓</span>
+          </div>
           <div className="training-probabilities">
             <span className="training-card-label"><Trans>Next-token probabilities</Trans></span>
             <ul aria-label={t`Illustrative probabilities`}>
@@ -90,17 +111,10 @@ export function TrainingSimulation() {
                 </li>
               ))}
             </ul>
+            <span className="training-card-note"><Trans>Thicker connections have more influence on the next prediction.</Trans></span>
           </div>
         </div>
 
-        <div className="training-feedback" data-visible={showTarget}>
-          <span className="training-feedback-arrow" aria-hidden="true">↶</span>
-          <div>
-            <span className="training-card-label"><Trans>Compare with the training text</Trans></span>
-            <p>{showTarget ? <Trans>Actual next token: <strong>Paris</strong></Trans> : <Trans>The target will be revealed after the prediction.</Trans>}</p>
-          </div>
-          {showTarget && <div className="training-loss"><span><Trans>Prediction error (loss)</Trans></span><strong>{loss}</strong></div>}
-        </div>
         <p className="training-explanation" role="status" aria-atomic="true">{explanation}</p>
         <div className="training-actions">
           <button type="button" onClick={advance} disabled={step === 'complete'}>{nextLabel}<span aria-hidden="true"> →</span></button>
@@ -108,7 +122,7 @@ export function TrainingSimulation() {
         </div>
       </div>
       <footer className="training-demo__footnote">
-        <Trans>Illustrative probabilities and parameters, not a real training run. These controls do not change the live model. Words stand in for tokens in this simplified example.</Trans>{' '}
+        <Trans>Illustrative neurons, connections, and probabilities, not a real training run. The concept labels are a simplification: real concepts can involve many neurons. These controls do not change the live model. Words stand in for tokens here.</Trans>{' '}
         <a href="https://ronreiter.github.io/llm-for-dummies/" target="_blank" rel="noreferrer"><Trans>Inspired by LLM for Dummies.</Trans></a>
       </footer>
     </section>
