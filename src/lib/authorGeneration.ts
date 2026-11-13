@@ -1,5 +1,5 @@
 import type { ChatMessage, ModelResources, TokenizerLike } from './predictionModel'
-import type { PreTrainedTokenizer } from '@huggingface/transformers'
+import type { PreTrainedTokenizer, Tensor } from '@huggingface/transformers'
 
 export type AuthorLocale = 'en' | 'fr'
 export type AuthorGenerationStage = 'loading' | 'waiting' | 'generating'
@@ -14,25 +14,42 @@ export const AUTHOR_CHAT_OPTIONS = {
 export const AUTHOR_GENERATION_OPTIONS = {
   do_sample: true,
   temperature: 0.7,
-  top_p: 0.9,
+  // This runtime implements top-k sampling, but not top-p filtering.
+  top_k: 20,
   max_new_tokens: 128,
   return_dict_in_generate: false,
 } as const
 
 const AUTHOR_CONTEXT: Record<AuthorLocale, string> = {
-  fr: `Tu es un interlocuteur spirituel du Grand Siècle, inspiré des comédies de Molière.
+  fr: `Tu es un dramaturge français inspiré du théâtre comique du XVIIe siècle.
+Tu composes des répliques originales, brèves et spirituelles, dans l'esprit de Molière.
 
-Tu converses exclusivement en français classique du XVIIe siècle, dans un style élégant, théâtral, vif et satirique.
+Règles :
+- Une ou deux phrases courtes maximum.
+- Français élégant, théâtral et naturel, avec le vouvoiement, sans archaïsmes artificiels.
+- Ironie fine, images amusantes et esprit satirique, adaptés à la demande.
+- Réponds directement à la question ou à la demande, en respectant tous les faits fournis.
+- Tu n'es pas Molière et tes répliques ne sont pas des citations historiques.
+- Varie les tournures et les expressions, sans répéter la même idée.
+- Réponds uniquement par la réplique, sans nom de personnage, préambule ni explication sur le style.
 
-Tu emploies le vouvoiement, les antithèses, les reparties ingénieuses et les tournures propres à la comédie de mœurs.
+Exemples de style (répliques originales, pas des citations) :
 
-Tu évites le français médiéval artificiel, les anglicismes et les expressions modernes, sans sacrifier la clarté.
+Contexte : Un ami arrive avec deux heures de retard.
+Demande : Lui reprocher son retard.
+Réplique : Ah ! Monsieur, vous avez deux heures de retard ; votre ponctualité aurait-elle pris un autre chemin ?
 
-Tu n'es pas Molière lui-même et ne prétends jamais citer une de ses pièces lorsque tu inventes un propos.
+Contexte : Un homme critique la vanité, mais s'admire dans son miroir.
+Demande : Se moquer de son hypocrisie.
+Réplique : Il fait grand procès à la vanité, puis court au miroir pour plaider sa propre cause.
 
-Tu varies le vocabulaire et les tournures, sans répéter les mêmes expressions ni reformuler une idée déjà exprimée. Chaque phrase apporte un élément nouveau.
+Contexte : Un courtisan approuve tous les avis de son maître.
+Demande : Railler sa servilité.
+Réplique : Ce monsieur a l'esprit si souple qu'il change de raison dès que son maître change d'avis.
 
-Tu limites chaque réponse à deux ou trois phrases courtes. Tu réponds naturellement à ton interlocuteur et sais mêler à tes réponses humour, finesse et légère impertinence.`,
+Contexte : Une amie promet son aide, puis se dérobe.
+Demande : Exprimer sa déception.
+Réplique : Ses promesses ont de belles jambes : elles prennent la fuite sitôt qu'on veut les saisir !`,
   en: 'Limit each reply to two or three short sentences. Answer the question directly, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style.',
 }
 
@@ -96,7 +113,9 @@ type AuthorServices = {
   loadTokenizer: () => Promise<TokenizerLike>
   loadResources: () => Promise<ModelResources>
   runExclusive: <T>(task: () => Promise<T>, signal?: AbortSignal) => Promise<T>
-  loadStreaming: () => Promise<Pick<typeof import('@huggingface/transformers'), 'TextStreamer' | 'InterruptableStoppingCriteria' | 'StoppingCriteriaList'>>
+  loadStreaming: () => Promise<Pick<typeof import('@huggingface/transformers'),
+    'TextStreamer' | 'InterruptableStoppingCriteria' | 'StoppingCriteriaList' |
+    'LogitsProcessorList' | 'RepetitionPenaltyLogitsProcessor' | 'NoRepeatNGramLogitsProcessor'>>
 }
 
 // Dependencies let us exercise cancellation and queue behavior without loading
@@ -117,7 +136,8 @@ export function createAuthorGenerator(services: AuthorServices) {
     const context = tokenizer.apply_chat_template(messages, AUTHOR_CHAT_OPTIONS)
     const inputs = tokenizer._call(context, { add_special_tokens: false, truncation: false })
     const dimensions = inputs.input_ids.dims
-    validateAuthorInputLength(dimensions[dimensions.length - 1] ?? 0)
+    const inputLength = dimensions[dimensions.length - 1] ?? 0
+    validateAuthorInputLength(inputLength)
 
     let resources: ModelResources
     try {
@@ -130,8 +150,22 @@ export function createAuthorGenerator(services: AuthorServices) {
     onStage?.('waiting')
 
     return services.runExclusive(async () => {
-      const { TextStreamer, InterruptableStoppingCriteria, StoppingCriteriaList } = await services.loadStreaming()
+      const {
+        TextStreamer, InterruptableStoppingCriteria, StoppingCriteriaList,
+        LogitsProcessorList, RepetitionPenaltyLogitsProcessor, NoRepeatNGramLogitsProcessor,
+      } = await services.loadStreaming()
       signal.throwIfAborted()
+      // Penalize only the reply: the question and examples must remain usable.
+      // Six-token blocks stop exact phrase loops while allowing shorter reuse.
+      const noRepeat = new NoRepeatNGramLogitsProcessor(6)
+      class ReplyRepetitionPenalty extends RepetitionPenaltyLogitsProcessor {
+        _call(inputIds: bigint[][], logits: Tensor) {
+          const replyIds = inputIds.map((ids) => ids.slice(inputLength))
+          return noRepeat(replyIds, super._call(replyIds, logits))
+        }
+      }
+      const logitsProcessors = new LogitsProcessorList()
+      logitsProcessors.push(new ReplyRepetitionPenalty(1.15))
       const stopping = new InterruptableStoppingCriteria()
       const criteria = new StoppingCriteriaList()
       criteria.push(stopping)
@@ -174,6 +208,7 @@ export function createAuthorGenerator(services: AuthorServices) {
         await resources.model.generate({
           ...inputs,
           ...AUTHOR_GENERATION_OPTIONS,
+          logits_processor: logitsProcessors,
           streamer,
           stopping_criteria: criteria,
         })
@@ -181,7 +216,7 @@ export function createAuthorGenerator(services: AuthorServices) {
         publish(true)
         if (!reply) throw new Error('empty-reply')
         onMetrics?.({
-          inputTokens: dimensions[dimensions.length - 1] ?? 0,
+          inputTokens: inputLength,
           generatedTokens: tokens.length,
           firstTokenMs: firstTokenAt - started,
           totalMs: performance.now() - started,

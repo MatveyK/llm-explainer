@@ -9,10 +9,17 @@ import {
   validateAuthorInputLength,
 } from '../src/lib/authorGeneration.ts'
 import { createInferenceQueue } from '../src/lib/inferenceQueue.ts'
-// Exercise the real streaming classes without importing ONNX's native Node
-// backend; this app and its model run in the browser.
-import { TextStreamer } from '../node_modules/@huggingface/transformers/src/generation/streamers.js'
-import { InterruptableStoppingCriteria, StoppingCriteriaList } from '../node_modules/@huggingface/transformers/src/generation/stopping_criteria.js'
+// Exercise the browser's real streaming and logits processors without loading
+// ONNX's native Node backend or downloading model weights.
+const nodeProcess = globalThis.process
+let runtime
+try {
+  globalThis.process = undefined
+  runtime = await import('../node_modules/@huggingface/transformers/dist/transformers.web.js')
+} finally {
+  globalThis.process = nodeProcess
+}
+const { Tensor } = runtime
 
 function fixture({ length = 300, generate, loadTokenizer } = {}) {
   const calls = { tokenizer: 0, model: 0, generation: 0, input: '' }
@@ -34,7 +41,7 @@ function fixture({ length = 300, generate, loadTokenizer } = {}) {
     async generate(options) {
       calls.generation += 1
       assert.equal(options.temperature, 0.7)
-      assert.equal(options.top_p, 0.9)
+      assert.equal(options.top_k, 20)
       assert.equal(options.max_new_tokens, 128)
       await generate?.(options)
     },
@@ -43,7 +50,7 @@ function fixture({ length = 300, generate, loadTokenizer } = {}) {
     loadTokenizer: async () => { calls.tokenizer += 1; return loadTokenizer ? loadTokenizer(tokenizer) : tokenizer },
     loadResources: async () => { calls.model += 1; return { tokenizer, model } },
     runExclusive: createInferenceQueue(),
-    loadStreaming: async () => ({ TextStreamer, InterruptableStoppingCriteria, StoppingCriteriaList }),
+    loadStreaming: async () => runtime,
   }
   return { calls, services, generate: createAuthorGenerator(services) }
 }
@@ -115,7 +122,38 @@ test('streaming omits the input, stops at the next dialogue, and returns only th
   assert.ok(updates.length > 1)
   assert.ok(updates.every((text) => !text.includes('Question') && !text.includes(String.fromCodePoint(9999))))
   assert.deepEqual(stages, ['loading', 'waiting', 'generating'])
-  assert.deepEqual(AUTHOR_GENERATION_OPTIONS, { do_sample: true, temperature: 0.7, top_p: 0.9, max_new_tokens: 128, return_dict_in_generate: false })
+  assert.deepEqual(AUTHOR_GENERATION_OPTIONS, { do_sample: true, temperature: 0.7, top_k: 20, max_new_tokens: 128, return_dict_in_generate: false })
+})
+
+test('repetition controls preserve prompt vocabulary and discourage only tokens already in the reply', async () => {
+  const promptIds = [1n, 2n, 3n, 4n, 5n, 6n]
+  const rawScores = [0, 10, -2, 3, 4, 5, 6, 7]
+  const f = fixture({ length: promptIds.length, generate({ logits_processor, streamer }) {
+    const scores = (replyIds) => Array.from(logits_processor(
+      [[...promptIds, ...replyIds]],
+      new Tensor('float32', Float32Array.from(rawScores), [1, rawScores.length]),
+    ).data)
+    assert.deepEqual(scores([]), rawScores)
+    const afterReply = scores([1n, 2n])
+    assert.ok(afterReply[1] < rawScores[1])
+    assert.ok(afterReply[2] < rawScores[2])
+    assert.deepEqual(afterReply.slice(3), rawScores.slice(3))
+    assert.deepEqual(scores([1n, 2n, 1n, 2n]), afterReply)
+    // A phrase present only in the prompt is still available in the reply.
+    assert.equal(scores([1n, 2n, 3n, 4n, 5n])[6], rawScores[6])
+    // Reusing shorter expressions stays possible; completing a second identical
+    // six-token phrase is blocked, and unrelated continuations remain available.
+    const loop = scores([1n, 2n, 3n, 4n, 5n, 6n, 1n, 2n, 3n, 4n, 5n])
+    assert.equal(loop[6], -Infinity)
+    assert.ok(Number.isFinite(loop[1]))
+    assert.equal(loop[7], rawScores[7])
+    streamer.put([[9999n]])
+    send(streamer, 'Bonjour !')
+    streamer.end()
+  } })
+  assert.equal(await f.generate(request()), 'Bonjour !')
+  // The next request starts from the same unpenalized vocabulary.
+  assert.equal(await f.generate(request({ locale: 'en', prompt: 'Greet me' })), 'Bonjour !')
 })
 
 test('cancellation during shared loading prevents all later model use and callbacks', async () => {
