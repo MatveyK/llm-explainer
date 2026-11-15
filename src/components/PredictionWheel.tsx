@@ -7,14 +7,26 @@ import type { PredictionOption } from '../lib/predictionOptions'
 const WHEEL_SIZE = 360
 const WHEEL_CENTER = WHEEL_SIZE / 2
 const WHEEL_RADIUS = 154
-const COLORS = ['#b94432', '#1d5f8f', '#2f6f66', '#e2b84f', '#7b5fb2']
+// Match the token chips in TokenizationDemo.css, including their text and borders.
+const COLORS = [
+  { fill: '#edf3e7', ink: '#324727', border: '#bdc7b2' },
+  { fill: '#e9f1f7', ink: '#244e70', border: '#b9cddd' },
+  { fill: '#fbf2d5', ink: '#69501d', border: '#dfc98c' },
+  { fill: '#f6e8e2', ink: '#793f30', border: '#d8b7ae' },
+  { fill: '#eee8f5', ink: '#5c447a', border: '#cbbddd' },
+]
 const EMPTY_OPTIONS = [
-  { id: 'empty-1', color: '#e4c5b9', probability: 0.34, token: '' },
-  { id: 'empty-2', color: '#c2d7e5', probability: 0.24, token: '' },
-  { id: 'empty-3', color: '#c6dad2', probability: 0.18, token: '' },
-  { id: 'empty-4', color: '#eadcb0', probability: 0.14, token: '' },
-  { id: 'empty-5', color: '#d6cbe6', probability: 0.1, token: '' },
-].map((option) => ({ ...option, wheelProbability: option.probability, wheelPercentage: option.probability * 100 }))
+  { id: 'empty-1', probability: 0.34, token: '' },
+  { id: 'empty-2', probability: 0.24, token: '' },
+  { id: 'empty-3', probability: 0.18, token: '' },
+  { id: 'empty-4', probability: 0.14, token: '' },
+  { id: 'empty-5', probability: 0.1, token: '' },
+].map((option, index) => ({
+  ...option,
+  colors: COLORS[index],
+  wheelProbability: option.probability,
+  wheelPercentage: option.probability * 100,
+}))
 
 function displayToken(token: string) {
   return token
@@ -67,9 +79,9 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
   }), [i18n.locale])
   const sortedOptions = useMemo(() => [...options].sort((a, b) => b.probability - a.probability), [options])
   const wheelOptions = useMemo(() => getWheelOptions(sortedOptions).map((option, index) => ({
-    ...option, color: COLORS[index],
+    ...option, colors: COLORS[index],
   })), [sortedOptions])
-  const wheelColors = useMemo(() => new Map(wheelOptions.map((option) => [option.id, option.color])), [wheelOptions])
+  const wheelColors = useMemo(() => new Map(wheelOptions.map((option) => [option.id, option.colors])), [wheelOptions])
   const slices = useMemo(() => {
     let cursor = 0
     const visible = empty ? EMPTY_OPTIONS : wheelOptions
@@ -175,11 +187,14 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
                   if (!event.currentTarget.contains(document.activeElement)) setActiveId(null)
                 }}
                 role={empty ? undefined : 'button'}
-                style={{ '--slice-ink': slice.color === '#e2b84f' ? '#302a1d' : '#fffdfa' } as CSSProperties}
+                style={{
+                  '--slice-ink': slice.colors.ink,
+                  '--slice-border': slice.colors.border,
+                } as CSSProperties}
                 tabIndex={!empty && !unavailable ? 0 : undefined}
               >
                 {!empty && <title>{accessibleLabel}</title>}
-                <path className="next-token-wheel__slice" d={slice.path} fill={slice.color} />
+                <path className="next-token-wheel__slice" d={slice.path} fill={slice.colors.fill} />
                 {!empty && (
                   <foreignObject
                     aria-hidden="true"
@@ -208,6 +223,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
             {sortedOptions.map((option) => {
               const token = displayToken(option.token)
               const probability = listFormat.format(option.probability)
+              const colors = wheelColors.get(option.id)
               return (
                 <li key={option.id}>
                   <button
@@ -220,7 +236,12 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
                     onPointerLeave={(event) => {
                       if (document.activeElement !== event.currentTarget) setActiveId(null)
                     }}
-                    style={{ '--option-color': wheelColors.get(option.id) ?? '#b4ada3' } as CSSProperties}
+                    style={{
+                      '--option-color': colors?.fill ?? '#b4ada3',
+                      '--option-background': colors?.fill ?? '#f5eee4',
+                      '--option-ink': colors?.ink ?? '#273039',
+                      '--option-border': colors?.border ?? '#b4ada3',
+                    } as CSSProperties}
                     title={token}
                     type="button"
                   >
