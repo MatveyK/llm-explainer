@@ -1,30 +1,30 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  AUTHOR_GENERATION_OPTIONS,
-  buildAuthorMessages,
-  createAuthorGenerator,
-  filterAuthorReply,
-  getAuthorContext,
-  validateAuthorInputLength,
+  AUTHOR_GENERATION_OPTIONS, buildAuthorMessages, createAuthorGenerator,
+  filterAuthorReply, getAuthorContext, validateAuthorInputLength,
 } from '../src/lib/authorGeneration.ts'
+import { authorRuntimeError, createAuthorBackend } from '../src/lib/authorBackend.ts'
 import { createInferenceQueue } from '../src/lib/inferenceQueue.ts'
-// Exercise the browser's real streaming and logits processors without loading
-// ONNX's native Node backend or downloading model weights.
-const nodeProcess = globalThis.process
-let runtime
-try {
-  globalThis.process = undefined
-  runtime = await import('../node_modules/@huggingface/transformers/dist/transformers.web.js')
-} finally {
-  globalThis.process = nodeProcess
-}
-const { Tensor } = runtime
 
-function fixture({ length = 300, generate, loadTokenizer } = {}) {
-  const calls = { tokenizer: 0, model: 0, generation: 0, input: '' }
+const tick = () => new Promise(resolve => setImmediate(resolve))
+const cpu = { runtime: 'wllama', modelId: 'test', quantization: 'Q4_K_M', device: 'wasm', threads: 1 }
+const gpu = { ...cpu, device: 'webgpu' }
+const abortError = () => new DOMException('Aborted', 'AbortError')
+
+function send(options, text) {
+  options.onData({ choices: [{ delta: { content: text } }] })
+}
+function finish(options, tokens = 4) {
+  options.onData({ choices: [], usage: { prompt_tokens: 300, completion_tokens: tokens, total_tokens: 300 + tokens },
+    timings: { predicted_n: tokens, predicted_per_second: 12.5 } })
+}
+function request(overrides = {}) {
+  return { locale: 'fr', prompt: 'Pourquoi apprendre ?', signal: new AbortController().signal, onText() {}, ...overrides }
+}
+function fixture({ length = 300, generate, loadTokenizer, loadEngine } = {}) {
+  const calls = { tokenizer: 0, engines: 0, generation: 0, disposed: 0, input: '', devices: [] }
   const tokenizer = {
-    all_special_ids: [],
     apply_chat_template(messages, options) {
       assert.deepEqual(options, { tokenize: false, add_generation_prompt: true, enable_thinking: false })
       return messages.map(({ role, content }) => `<|im_start|>${role}\n${content}<|im_end|>\n`).join('') + '<|im_start|>assistant\n<think>\n\n</think>\n\n'
@@ -35,51 +35,54 @@ function fixture({ length = 300, generate, loadTokenizer } = {}) {
       assert.equal(options.truncation, false)
       return { input_ids: { dims: [1, length] } }
     },
-    decode(tokens) { return tokens.map((token) => String.fromCodePoint(Number(token))).join('') },
   }
-  const model = {
-    async generate(options) {
-      calls.generation += 1
-      assert.equal(options.temperature, 0.7)
-      assert.equal(options.top_k, 20)
-      assert.equal(options.max_new_tokens, 128)
-      await generate?.(options)
-    },
-  }
+  const backend = createAuthorBackend(async () => {
+    calls.engines += 1
+    let device
+    return {
+      async load(forceCpu) {
+        device = forceCpu ? cpu : gpu
+        calls.devices.push(device.device)
+        await loadEngine?.(forceCpu)
+        return device
+      },
+      async complete(options) {
+        calls.generation += 1
+        assert.equal(options.temperature, 0.7)
+        assert.equal(options.top_k, 20)
+        assert.equal(options.max_tokens, 128)
+        assert.equal(options.repeat_penalty, 1.15)
+        assert.deepEqual(options.chat_template_kwargs, { enable_thinking: false })
+        assert.deepEqual(options.messages.map(m => m.role), ['system', 'user'])
+        if (generate) await generate(options, calls)
+        else { send(options, 'Bonjour !'); finish(options) }
+      },
+      async dispose() { calls.disposed += 1 },
+    }
+  })
   const services = {
     loadTokenizer: async () => { calls.tokenizer += 1; return loadTokenizer ? loadTokenizer(tokenizer) : tokenizer },
-    loadResources: async () => { calls.model += 1; return { tokenizer, model } },
+    loadResources: backend.resource.load,
+    recover: backend.recover,
     runExclusive: createInferenceQueue(),
-    loadStreaming: async () => runtime,
   }
-  return { calls, services, generate: createAuthorGenerator(services) }
-}
-
-function send(streamer, text) {
-  for (const character of text) streamer.put([[BigInt(character.codePointAt(0))]])
-}
-
-function request(overrides = {}) {
-  return { locale: 'fr', prompt: 'Pourquoi apprendre ?', signal: new AbortController().signal, onText() {}, ...overrides }
+  return { calls, services, backend, generate: createAuthorGenerator(services) }
 }
 
 for (const locale of ['fr', 'en']) {
-  test(`${locale}: fresh chat contains only the visible instructions and the current question`, () => {
-    const question = 'A new question?'
-    const messages = buildAuthorMessages(locale, `  ${question}  `)
+  test(`${locale}: fresh chat contains only the visible instructions and current question`, () => {
+    const messages = buildAuthorMessages(locale, '  A new question?  ')
     assert.deepEqual(messages.map(({ role }) => role), ['system', 'user'])
-    assert.deepEqual(messages.at(-1), { role: 'user', content: question })
-    const context = getAuthorContext(locale)
-    assert.equal(context, messages[0].content)
-    assert.equal(context.includes(question), false)
-    assert.equal(context.includes(locale === 'fr' ? 'Shakespeare' : 'Molière'), false)
-    assert.equal(buildAuthorMessages(locale, 'Another question').some(({ content }) => content.includes(question)), false)
-    messages[0].content = 'Changed by a caller'
+    assert.deepEqual(messages.at(-1), { role: 'user', content: 'A new question?' })
+    assert.equal(getAuthorContext(locale), messages[0].content)
+    assert.equal(messages[0].content.includes(locale === 'fr' ? 'Shakespeare' : 'Molière'), false)
+    assert.equal(buildAuthorMessages(locale, 'Another question').some(({ content }) => content.includes('A new question?')), false)
+    messages[0].content = 'Changed'
     assert.equal(getAuthorContext(locale), buildAuthorMessages(locale, 'Fresh')[0].content)
   })
 }
 
-test('input budget includes the non-thinking prefix, instructions and question; oversized and empty requests never reach inference', async () => {
+test('input budget includes instructions and non-thinking prefix; invalid input never reaches inference', async () => {
   assert.doesNotThrow(() => validateAuthorInputLength(1024))
   assert.throws(() => validateAuthorInputLength(1025), /prompt-too-long/)
   const empty = fixture()
@@ -87,15 +90,14 @@ test('input budget includes the non-thinking prefix, instructions and question; 
   assert.equal(empty.calls.tokenizer, 0)
   const large = fixture({ length: 1025 })
   await assert.rejects(large.generate(request()), /prompt-too-long/)
-  assert.equal(large.calls.model, 0)
+  assert.equal(large.calls.engines, 0)
   assert.equal(large.calls.generation, 0)
   for (const message of buildAuthorMessages('fr', request().prompt)) assert.ok(large.calls.input.includes(message.content))
-  assert.ok(large.calls.input.startsWith('<|im_start|>system\n'))
-  assert.ok(large.calls.input.endsWith('<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'))
+  assert.ok(large.calls.input.endsWith('<|im_start|>assistant\n<think>\n\n</think>\n\n'))
 })
 
-test('dialogue markers split at every character boundary are withheld and terminate the answer', () => {
-  for (const marker of ['\nQuestion :', '\nQuestion:', '\nMolière :', '\nShakespeare:']) {
+test('dialogue and special markers split at each boundary stay hidden', () => {
+  for (const marker of ['\nQuestion :', '\nQuestion:', '\nMolière :', '\nShakespeare:', '<|im_end|>']) {
     for (let i = 1; i < marker.length; i += 1) {
       assert.deepEqual(filterAuthorReply(`Bonjour !${marker.slice(0, i)}`), { text: 'Bonjour !', done: false })
     }
@@ -105,144 +107,157 @@ test('dialogue markers split at every character boundary are withheld and termin
   assert.equal(filterAuthorReply('Thy friend\nReturns.').text, 'Thy friend\nReturns.')
   assert.equal(filterAuthorReply('Thy friend\nQ', true).text, 'Thy friend\nQ')
   assert.equal(filterAuthorReply('Bon\uFFFD').text, 'Bon')
+  const reasoning = '<think>Private reasoning.</think>Bonjour !'
+  for (let i = 1; i <= reasoning.length; i += 1) {
+    const text = filterAuthorReply(reasoning.slice(0, i)).text
+    assert.ok(!text.includes('Private') && !text.includes('<') && !text.includes('think'))
+  }
+  assert.equal(filterAuthorReply(reasoning, true).text, 'Bonjour !')
 })
 
-test('streaming omits the input, stops at the next dialogue, and returns only the reply', async () => {
-  const updates = []
-  const stages = []
-  const f = fixture({ generate({ streamer, stopping_criteria }) {
-    streamer.put([[9999n]]) // prompt batch must not be decoded
-    send(streamer, 'Parbleu ! Lisez donc.\nQuestion :')
-    assert.equal(stopping_criteria([[1n]])[0], true)
-    streamer.end()
+test('streaming stops at the next dialogue without treating its internal abort as a user stop', async () => {
+  const updates = [], stages = []
+  const f = fixture({ generate(options) {
+    for (const character of 'Parbleu ! Lisez donc.\nQuestion :') send(options, character)
+    assert.equal(options.abortSignal.aborted, true)
+    send(options, 'stale continuation')
+    throw abortError()
   } })
-  const result = await f.generate(request({ onText: (text) => updates.push(text), onStage: (stage) => stages.push(stage) }))
-  assert.equal(result, 'Parbleu ! Lisez donc.')
-  assert.equal(updates.at(-1), result)
+  assert.equal(await f.generate(request({ onText: text => updates.push(text), onStage: stage => stages.push(stage) })), 'Parbleu ! Lisez donc.')
+  assert.equal(updates.at(-1), 'Parbleu ! Lisez donc.')
   assert.ok(updates.length > 1)
-  assert.ok(updates.every((text) => !text.includes('Question') && !text.includes(String.fromCodePoint(9999))))
+  assert.ok(updates.every(text => !text.includes('Question') && !text.includes('stale')))
   assert.deepEqual(stages, ['loading', 'waiting', 'generating'])
-  assert.deepEqual(AUTHOR_GENERATION_OPTIONS, { do_sample: true, temperature: 0.7, top_k: 20, max_new_tokens: 128, return_dict_in_generate: false })
+  assert.equal(f.calls.engines, 1)
+  assert.equal(AUTHOR_GENERATION_OPTIONS.top_p, 1)
 })
 
-test('repetition controls preserve prompt vocabulary and discourage only tokens already in the reply', async () => {
-  const promptIds = [1n, 2n, 3n, 4n, 5n, 6n]
-  const rawScores = [0, 10, -2, 3, 4, 5, 6, 7]
-  const f = fixture({ length: promptIds.length, generate({ logits_processor, streamer }) {
-    const scores = (replyIds) => Array.from(logits_processor(
-      [[...promptIds, ...replyIds]],
-      new Tensor('float32', Float32Array.from(rawScores), [1, rawScores.length]),
-    ).data)
-    assert.deepEqual(scores([]), rawScores)
-    const afterReply = scores([1n, 2n])
-    assert.ok(afterReply[1] < rawScores[1])
-    assert.ok(afterReply[2] < rawScores[2])
-    assert.deepEqual(afterReply.slice(3), rawScores.slice(3))
-    assert.deepEqual(scores([1n, 2n, 1n, 2n]), afterReply)
-    // A phrase present only in the prompt is still available in the reply.
-    assert.equal(scores([1n, 2n, 3n, 4n, 5n])[6], rawScores[6])
-    // Reusing shorter expressions stays possible; completing a second identical
-    // six-token phrase is blocked, and unrelated continuations remain available.
-    const loop = scores([1n, 2n, 3n, 4n, 5n, 6n, 1n, 2n, 3n, 4n, 5n])
-    assert.equal(loop[6], -Infinity)
-    assert.ok(Number.isFinite(loop[1]))
-    assert.equal(loop[7], rawScores[7])
-    streamer.put([[9999n]])
-    send(streamer, 'Bonjour !')
-    streamer.end()
-  } })
-  assert.equal(await f.generate(request()), 'Bonjour !')
-  // The next request starts from the same unpenalized vocabulary.
-  assert.equal(await f.generate(request({ locale: 'en', prompt: 'Greet me' })), 'Bonjour !')
-})
-
-test('cancellation during shared loading prevents all later model use and callbacks', async () => {
-  const gate = Promise.withResolvers()
-  const controller = new AbortController()
-  const f = fixture({ async loadTokenizer(tokenizer) { await gate.promise; return tokenizer } })
-  const pending = f.generate(request({ signal: controller.signal, onText() { assert.fail('stale text') } }))
-  const cancelled = assert.rejects(pending, { name: 'AbortError' })
-  controller.abort()
-  gate.resolve()
-  await cancelled
-  assert.equal(f.calls.model, 0)
-  assert.equal(f.calls.generation, 0)
-})
-
-test('a cancelled queued generation is skipped, allowing the next prediction to run', async () => {
+test('preloading and multiple requests reuse one initialized engine with fresh messages', async () => {
   const f = fixture()
-  const gate = Promise.withResolvers()
+  const preload = f.backend.resource.load()
+  assert.equal(preload, f.backend.resource.load())
+  const first = f.generate(request())
+  const second = f.generate(request({ locale: 'en', prompt: 'Greet me' }))
+  await preload
+  assert.equal(await first, 'Bonjour !')
+  assert.equal(await second, 'Bonjour !')
+  assert.equal(f.calls.engines, 1)
+  assert.equal(f.backend.resource.getStatus(), 'ready')
+})
+
+test('cancellation while loading rejects immediately and lets the shared preload finish', async () => {
+  const gate = Promise.withResolvers(), controller = new AbortController()
+  const f = fixture({ loadEngine: () => gate.promise })
+  const preload = f.backend.resource.load()
+  const pending = f.generate(request({ signal: controller.signal, onText() { assert.fail('stale text') } }))
+  await tick()
+  controller.abort()
+  await assert.rejects(pending, { name: 'AbortError' })
+  assert.equal(f.backend.resource.getStatus(), 'loading')
+  gate.resolve()
+  await preload
+  assert.equal(f.calls.generation, 0)
+  assert.equal(await f.generate(request()), 'Bonjour !')
+  assert.equal(f.calls.engines, 1)
+})
+
+test('a cancelled queued request is skipped without poisoning the queue', async () => {
+  const f = fixture(), gate = Promise.withResolvers(), waiting = Promise.withResolvers()
   const active = f.services.runExclusive(() => gate.promise)
   const controller = new AbortController()
-  const waiting = Promise.withResolvers()
   const pending = f.generate(request({ signal: controller.signal, onStage(stage) { if (stage === 'waiting') waiting.resolve() } }))
-  const cancelled = assert.rejects(pending, { name: 'AbortError' })
   await waiting.promise
   controller.abort()
+  await assert.rejects(pending, { name: 'AbortError' })
   gate.resolve()
   await active
-  await cancelled
-  assert.equal(f.calls.generation, 0)
-  assert.equal(await f.services.runExclusive(async () => 'prediction'), 'prediction')
+  assert.equal(await f.generate(request()), 'Bonjour !')
+  assert.equal(f.calls.generation, 1)
 })
 
-test('stopping an active request suppresses stale tokens and completion after a new request starts', async () => {
-  const entered = Promise.withResolvers()
-  const finish = Promise.withResolvers()
-  const controller = new AbortController()
-  const oldUpdates = []
-  const newUpdates = []
-  let generation = 0
-  const f = fixture({ async generate({ streamer, stopping_criteria }) {
-    generation += 1
-    streamer.put([[9999n]])
-    if (generation === 1) {
-      send(streamer, 'Bonjour')
+test('Stop suppresses old tokens and metrics; the next locale waits for stream cleanup', async () => {
+  const entered = Promise.withResolvers(), finishOld = Promise.withResolvers(), controller = new AbortController()
+  const oldUpdates = [], newUpdates = []
+  const f = fixture({ async generate(options, calls) {
+    if (calls.generation === 1) {
+      send(options, 'Bonjour')
       entered.resolve()
-      await finish.promise
-      assert.equal(stopping_criteria([[1n]])[0], true)
-      send(streamer, ' stale reply')
-    } else send(streamer, 'Good morrow!')
-    streamer.end()
+      await finishOld.promise
+      assert.equal(options.abortSignal.aborted, true)
+      send(options, ' stale reply')
+      finish(options)
+      throw abortError()
+    }
+    assert.equal(options.messages[1].content, 'Greet me')
+    send(options, 'Good morrow!')
+    finish(options)
   } })
-  const old = f.generate(request({ signal: controller.signal, onText: (text) => oldUpdates.push(text) }))
-  const cancelled = assert.rejects(old, { name: 'AbortError' })
+  const old = f.generate(request({ signal: controller.signal, onText: text => oldUpdates.push(text), onMetrics() { assert.fail('stale metrics') } }))
   await entered.promise
   controller.abort()
-  const current = f.generate(request({ locale: 'en', prompt: 'Greet me', onText: (text) => newUpdates.push(text) }))
-  finish.resolve()
-  await cancelled
+  await assert.rejects(old, { name: 'AbortError' })
+  const current = f.generate(request({ locale: 'en', prompt: 'Greet me', onText: text => newUpdates.push(text) }))
+  await tick()
+  assert.equal(f.calls.generation, 1)
+  finishOld.resolve()
   assert.equal(await current, 'Good morrow!')
   assert.equal(oldUpdates.at(-1), 'Bonjour')
   assert.equal(newUpdates.at(-1), 'Good morrow!')
+  assert.equal(f.calls.engines, 1)
 })
 
-test('download failure and empty generation remain retryable', async () => {
-  let attempts = 0
-  const f = fixture({
-    loadTokenizer(tokenizer) { if (++attempts === 1) throw new Error('offline'); return tokenizer },
-    generate({ streamer }) { streamer.put([[1n]]); streamer.end() },
-  })
-  await assert.rejects(f.generate(request()), /load-failed/)
-  await assert.rejects(f.generate(request()), /empty-reply/)
-  assert.equal(f.calls.generation, 1)
-  assert.equal(await f.services.runExclusive(async () => 'prediction'), 'prediction')
-})
-
-test('generation metrics count new tokens and separate first-token delay from decoding', async () => {
-  let metrics
-  const f = fixture({ async generate({ streamer }) {
-    streamer.put([[9999n]])
-    await new Promise(resolve => setTimeout(resolve, 5))
-    send(streamer, 'A')
-    await new Promise(resolve => setTimeout(resolve, 5))
-    send(streamer, 'B')
-    streamer.end()
+test('a GPU inference failure clears partial text, retries once on CPU and updates waiting requests', async () => {
+  const updates = [], devices = []
+  const f = fixture({ generate(options, calls) {
+    if (calls.generation === 1) {
+      send(options, 'Partial GPU answer')
+      throw authorRuntimeError(new Error('GPU lost'), true)
+    }
+    send(options, 'CPU answer'); finish(options)
   } })
-  assert.equal(await f.generate(request({ onMetrics: value => { metrics = value } })), 'AB')
+  const first = f.generate(request({ onText: text => updates.push(text), onPerformance: (_, backend) => devices.push(backend.device) }))
+  const second = f.generate(request({ locale: 'en' }))
+  assert.equal(await first, 'CPU answer')
+  assert.equal(await second, 'CPU answer')
+  assert.deepEqual(updates, ['Partial GPU answer', '', 'CPU answer'])
+  assert.deepEqual(devices, ['wasm'])
+  assert.deepEqual(f.calls.devices, ['webgpu', 'wasm'])
+  assert.equal(f.calls.disposed, 1)
+})
+
+test('download and empty-reply failures remain retryable without GPU fallback', async () => {
+  let attempts = 0
+  const f = fixture({ loadEngine() { if (++attempts === 1) throw new Error('offline') }, generate() {} })
+  await assert.rejects(f.generate(request()), /load-failed/)
+  assert.equal(f.backend.resource.getStatus(), 'failed')
+  await assert.rejects(f.generate(request()), /empty-reply/)
+  assert.deepEqual(f.calls.devices, ['webgpu', 'webgpu'])
+  assert.equal(f.calls.generation, 1)
+})
+
+test('native prompt counts enforce the budget too, without GPU fallback', async () => {
+  const f = fixture({ generate(options) { options.onData({ choices: [], prompt_progress: { total: 1025 } }) } })
+  await assert.rejects(f.generate(request()), /prompt-too-long/)
+  assert.equal(f.calls.engines, 1)
+})
+
+test('metrics use native token counts and timings, ignoring metadata and reasoning chunks', async () => {
+  let metrics
+  const f = fixture({ async generate(options) {
+    options.onData({ choices: [{ delta: { reasoning_content: 'hidden' } }] })
+    await new Promise(resolve => setTimeout(resolve, 5))
+    send(options, 'Many words in one chunk.')
+    finish(options, 17)
+  } })
+  assert.equal(await f.generate(request({ onMetrics: value => { metrics = value } })), 'Many words in one chunk.')
   assert.equal(metrics.inputTokens, 300)
-  assert.equal(metrics.generatedTokens, 2)
+  assert.equal(metrics.generatedTokens, 17)
   assert.ok(metrics.firstTokenMs > 0)
-  assert.ok(metrics.totalMs > metrics.firstTokenMs)
-  assert.ok(metrics.tokensPerSecond > 0)
+  assert.ok(metrics.totalMs >= metrics.firstTokenMs)
+  assert.equal(metrics.tokensPerSecond, 12.5)
+})
+
+test('missing native metrics never become invented token counts', async () => {
+  const f = fixture({ generate(options) { send(options, 'Bonjour !') } })
+  assert.equal(await f.generate(request({ onMetrics() { assert.fail('invented metrics') } })), 'Bonjour !')
 })

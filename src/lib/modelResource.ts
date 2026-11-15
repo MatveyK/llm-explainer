@@ -7,9 +7,10 @@ export type ModelResource<T> = {
 }
 
 // Keep resources outside React so remounts and simultaneous consumers share work.
-export function createModelResource<T>(loader: () => Promise<T>): ModelResource<T> {
+export function createModelResource<T>(loader: () => Promise<T>): ModelResource<T> & { invalidate: () => void } {
   let promise: Promise<T> | undefined
   let status: ModelLoadState = 'idle'
+  let version = 0
   const listeners = new Set<() => void>()
 
   function setStatus(nextStatus: ModelLoadState) {
@@ -19,22 +20,30 @@ export function createModelResource<T>(loader: () => Promise<T>): ModelResource<
 
   return {
     getStatus: () => status,
+    invalidate() {
+      version += 1
+      promise = undefined
+      setStatus('idle')
+    },
     subscribe(listener) {
       listeners.add(listener)
       return () => { listeners.delete(listener) }
     },
     load() {
       if (promise) return promise
+      const attemptVersion = version
 
       // Assign before notifying subscribers, and catch synchronous loader errors too.
       promise = Promise.resolve().then(loader).then(
         (value) => {
-          setStatus('ready')
+          if (attemptVersion === version) setStatus('ready')
           return value
         },
         (error: unknown) => {
-          promise = undefined
-          setStatus('failed')
+          if (attemptVersion === version) {
+            promise = undefined
+            setStatus('failed')
+          }
           throw error
         },
       )

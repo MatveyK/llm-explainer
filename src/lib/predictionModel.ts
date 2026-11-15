@@ -51,8 +51,8 @@ export const qwenWorker = createQwenWorkerClient(() => new Worker(
   new URL('./qwen.worker.ts', import.meta.url), { type: 'module' },
 ))
 
-// Model/tokenizer caching and the shared inference queue live in the worker.
-// This resource exposes its loading state to both demos and the global spinner.
+// Model/tokenizer caching and the prediction queue live in the worker.
+// This resource exposes its loading state to the demo and the global spinner.
 export const predictionResource = createModelResource(qwenWorker.load)
 export const predictNextTokens = qwenWorker.predict
 

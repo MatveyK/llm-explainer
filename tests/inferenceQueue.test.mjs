@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createInferenceQueue } from '../src/lib/inferenceQueue.ts'
 
-test('prediction and generation share one queue, including after an inference failure', async () => {
+test('requests sharing a model run sequentially, including after an inference failure', async () => {
   const run = createInferenceQueue()
   const gate = Promise.withResolvers()
   const events = []

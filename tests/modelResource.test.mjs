@@ -90,3 +90,23 @@ test('retrying a tokenizer failure reuses model weights still loading in paralle
   assert.equal(modelLoads, 1)
   assert.equal(tokenizerLoads, 2)
 })
+
+
+test('invalidating a disposed model prevents an old load from overwriting its replacement', async () => {
+  const old = Promise.withResolvers(), next = Promise.withResolvers()
+  let calls = 0
+  const resource = createModelResource(() => ++calls === 1 ? old.promise : next.promise)
+  const stale = resource.load()
+  const failure = assert.rejects(stale, /disposed/)
+  await Promise.resolve()
+  resource.invalidate()
+  const fresh = resource.load()
+  await Promise.resolve()
+  old.reject(new Error('disposed'))
+  await failure
+  assert.equal(resource.getStatus(), 'loading')
+  assert.equal(resource.load(), fresh)
+  next.resolve('replacement')
+  assert.equal(await fresh, 'replacement')
+  assert.equal(resource.getStatus(), 'ready')
+})

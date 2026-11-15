@@ -3,6 +3,7 @@ import { useLingui } from '@lingui/react/macro'
 import type { AppLocale } from '../i18n'
 import { getAttentionResource } from '../lib/attentionModel'
 import { embeddingResource } from '../lib/embeddingModel'
+import { authorResource } from '../lib/authorModel'
 import type { ModelResource } from '../lib/modelResource'
 import { predictionResource, qwenTokenizerResource } from '../lib/predictionModel'
 import './GlobalModelLoadingIndicator.css'
@@ -14,11 +15,12 @@ function useIsLoading(resource: ModelResource<unknown>) {
 export function GlobalModelLoadingIndicator({ locale }: { locale: AppLocale }) {
   const { t } = useLingui()
   const predictionLoading = useIsLoading(predictionResource)
+  const authorLoading = useIsLoading(authorResource)
   const tokenizerLoading = useIsLoading(qwenTokenizerResource)
   const embeddingLoading = useIsLoading(embeddingResource)
   const attentionLoading = useIsLoading(getAttentionResource(locale))
 
-  if (!predictionLoading && !tokenizerLoading && !embeddingLoading && !attentionLoading) {
+  if (!predictionLoading && !authorLoading && !tokenizerLoading && !embeddingLoading && !attentionLoading) {
     return null
   }
 

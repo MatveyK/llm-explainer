@@ -38,7 +38,7 @@ msgstr "{0} is masked for this query"
 msgid "{0}: {1} attention"
 msgstr "{0}: {1} attention"
 
-#: src/components/AuthorStyleDemo.tsx:124
+#: src/components/AuthorStyleDemo.tsx:123
 msgid "{author}'s imagined reply"
 msgstr "{author}'s imagined reply"
 
@@ -47,7 +47,7 @@ msgstr "{author}'s imagined reply"
 #~ msgid "{token}: {probability}. Other possible tokens, grouped together."
 #~ msgstr "{token}: {probability}. Other possible tokens, grouped together."
 
-#: src/components/AuthorStyleDemo.tsx:128
+#: src/components/AuthorStyleDemo.tsx:127
 msgid "{tokensPerSecond} tokens/s"
 msgstr "{tokensPerSecond} tokens/s"
 
@@ -74,6 +74,10 @@ msgstr "A <0>token</0> is a piece of text: a word, part of a word, or punctuatio
 #: src/chapters/ConclusionChapter.tsx:122
 msgid "A compact set of questions to keep beside any model response."
 msgstr "A compact set of questions to keep beside any model response."
+
+#: src/components/AuthorStyleDemo.tsx:102
+msgid "A different voice through context"
+msgstr "A different voice through context"
 
 #: src/components/AuthorStyleDemo.tsx:105
 #~ msgid "A few examples set the scene. Your question becomes the next line of the dialogue."
@@ -107,7 +111,7 @@ msgstr "A prediction, then a correction"
 msgid "A real model combines these operations in many layers. This simplified decoder-only transformer shows where the ideas from the lesson fit during generation."
 msgstr "A real model combines these operations in many layers. This simplified decoder-only transformer shows where the ideas from the lesson fit during generation."
 
-#: src/components/AuthorStyleDemo.tsx:104
+#: src/components/AuthorStyleDemo.tsx:103
 msgid "A reply inspired by {author}"
 msgstr "A reply inspired by {author}"
 
@@ -183,7 +187,7 @@ msgstr "Animals"
 msgid "Append the token to the context and predict again."
 msgstr "Append the token to the context and predict again."
 
-#: src/components/AuthorStyleDemo.tsx:88
+#: src/components/AuthorStyleDemo.tsx:87
 msgid "Ask a question to hear a different voice."
 msgstr "Ask a question to hear a different voice."
 
@@ -383,7 +387,7 @@ msgstr "Conclusion"
 msgid "Context"
 msgstr "Context"
 
-#: src/components/AuthorStyleDemo.tsx:129
+#: src/components/AuthorStyleDemo.tsx:128
 msgid "CPU"
 msgstr "CPU"
 
@@ -427,7 +431,7 @@ msgstr "Embeddings"
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Enter a prompt before asking the model for the next token."
 
-#: src/components/AuthorStyleDemo.tsx:79
+#: src/components/AuthorStyleDemo.tsx:78
 msgid "Enter a question before generating a reply."
 msgstr "Enter a question before generating a reply."
 
@@ -459,7 +463,7 @@ msgstr "Explore tokenization"
 msgid "Favors the most likely tokens."
 msgstr "Favors the most likely tokens."
 
-#: src/components/AuthorStyleDemo.tsx:127
+#: src/components/AuthorStyleDemo.tsx:126
 msgid "First token: {firstTokenSeconds} s"
 msgstr "First token: {firstTokenSeconds} s"
 
@@ -491,11 +495,11 @@ msgstr "From context to the next token"
 msgid "Future token: masked"
 msgstr "Future token: masked"
 
-#: src/components/AuthorStyleDemo.tsx:116
+#: src/components/AuthorStyleDemo.tsx:115
 msgid "Generate"
 msgstr "Generate"
 
-#: src/components/AuthorStyleDemo.tsx:94
+#: src/components/AuthorStyleDemo.tsx:93
 msgid "Generate again to retry."
 msgstr "Generate again to retry."
 
@@ -507,15 +511,15 @@ msgstr "Generate again to retry."
 msgid "Generation Is a Chain of Choices"
 msgstr "Generation Is a Chain of Choices"
 
-#: src/components/AuthorStyleDemo.tsx:93
+#: src/components/AuthorStyleDemo.tsx:92
 msgid "Generation stopped. You can generate a new reply."
 msgstr "Generation stopped. You can generate a new reply."
 
-#: src/components/AuthorStyleDemo.tsx:17
+#: src/components/AuthorStyleDemo.tsx:16
 msgid "Give me advice for studying."
 msgstr "Give me advice for studying."
 
-#: src/components/AuthorStyleDemo.tsx:129
+#: src/components/AuthorStyleDemo.tsx:128
 msgid "GPU acceleration"
 msgstr "GPU acceleration"
 
@@ -531,7 +535,7 @@ msgstr "Head"
 msgid "Hidden next token"
 msgstr "Hidden next token"
 
-#: src/components/AuthorStyleDemo.tsx:17
+#: src/components/AuthorStyleDemo.tsx:16
 msgid "How can I politely decline an invitation?"
 msgstr "How can I politely decline an invitation?"
 
@@ -649,7 +653,7 @@ msgstr "LLM Explainer"
 msgid "Loading model..."
 msgstr "Loading model..."
 
-#: src/components/GlobalModelLoadingIndicator.tsx:25
+#: src/components/GlobalModelLoadingIndicator.tsx:27
 msgid "Loading models..."
 msgstr "Loading models..."
 
@@ -843,9 +847,13 @@ msgstr "Predicting..."
 #~ msgid "Prediction error (loss)"
 #~ msgstr "Prediction error (loss)"
 
+#: src/components/AuthorStyleDemo.tsx:88
+msgid "Preparing Qwen3.5 for the author's reply…"
+msgstr "Preparing Qwen3.5 for the author's reply…"
+
 #: src/components/AuthorStyleDemo.tsx:89
-msgid "Preparing the shared Qwen model…"
-msgstr "Preparing the shared Qwen model…"
+#~ msgid "Preparing the shared Qwen model…"
+#~ msgstr "Preparing the shared Qwen model…"
 
 #: src/components/AttentionMechanismExplorer.tsx:949
 msgid "Previous token"
@@ -907,7 +915,7 @@ msgstr "Repeat"
 msgid "Repeated name"
 msgstr "Repeated name"
 
-#: src/components/AuthorStyleDemo.tsx:92
+#: src/components/AuthorStyleDemo.tsx:91
 msgid "Reply complete. Try another question."
 msgstr "Reply complete. Try another question."
 
@@ -944,8 +952,8 @@ msgstr "Rome"
 #~ msgstr "Running..."
 
 #: src/components/AuthorStyleDemo.tsx:103
-msgid "Same model, a different voice"
-msgstr "Same model, a different voice"
+#~ msgid "Same model, a different voice"
+#~ msgstr "Same model, a different voice"
 
 #: src/chapters/ConclusionChapter.tsx:72
 msgid "Sample a token or apply a deterministic rule."
@@ -1050,11 +1058,11 @@ msgstr "Start demo"
 msgid "Starter phrases"
 msgstr "Starter phrases"
 
-#: src/components/AuthorStyleDemo.tsx:108
+#: src/components/AuthorStyleDemo.tsx:107
 msgid "Starter questions"
 msgstr "Starter questions"
 
-#: src/components/AuthorStyleDemo.tsx:117
+#: src/components/AuthorStyleDemo.tsx:116
 msgid "Stop"
 msgstr "Stop"
 
@@ -1125,7 +1133,7 @@ msgstr "The embedding model could not be loaded."
 #~ msgid "The fixed scenarios are designed to be obvious. A real model head is messier: the current layer may show a useful link, a positional habit, or something that is hard to name."
 #~ msgstr "The fixed scenarios are designed to be obvious. A real model head is messier: the current layer may show a useful link, a positional habit, or something that is hard to name."
 
-#: src/components/AuthorStyleDemo.tsx:105
+#: src/components/AuthorStyleDemo.tsx:104
 msgid "The instructions set the style. The model then replies to your question."
 msgstr "The instructions set the style. The model then replies to your question."
 
@@ -1134,7 +1142,7 @@ msgid "The model cannot see the target."
 msgstr "The model cannot see the target."
 
 #: src/components/AttentionMechanismExplorer.tsx:1044
-#: src/components/AuthorStyleDemo.tsx:83
+#: src/components/AuthorStyleDemo.tsx:82
 #: src/components/NextTokenPredictionDemo.tsx:61
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "The model could not be loaded. Check the network connection and try again."
@@ -1147,7 +1155,7 @@ msgstr "The model could not be loaded. Use the demo button to try again."
 msgid "The model could not produce probabilities for that prompt."
 msgstr "The model could not produce probabilities for that prompt."
 
-#: src/components/AuthorStyleDemo.tsx:85
+#: src/components/AuthorStyleDemo.tsx:84
 msgid "The model ended without a reply. Try another question or generate again."
 msgstr "The model ended without a reply. Try another question or generate again."
 
@@ -1211,7 +1219,7 @@ msgstr "The prompt and tokens generated so far."
 msgid "The pronoun looks back to the object it refers to."
 msgstr "The pronoun looks back to the object it refers to."
 
-#: src/components/AuthorStyleDemo.tsx:86
+#: src/components/AuthorStyleDemo.tsx:85
 msgid "The reply could not be generated. Try again."
 msgstr "The reply could not be generated. Try again."
 
@@ -1223,7 +1231,7 @@ msgstr "The second mention of a name looks back to the first."
 msgid "The selected token looks mostly at its neighbor on the left."
 msgstr "The selected token looks mostly at its neighbor on the left."
 
-#: src/components/AuthorStyleDemo.tsx:125
+#: src/components/AuthorStyleDemo.tsx:124
 msgid "The stage is yours. The reply will appear here."
 msgstr "The stage is yours. The reply will appear here."
 
@@ -1332,7 +1340,7 @@ msgstr "This model did not return attention weights. Try again or return to the 
 #~ msgid "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
 #~ msgstr "This question and the examples exceed 1,024 tokens. Shorten your question and try again."
 
-#: src/components/AuthorStyleDemo.tsx:81
+#: src/components/AuthorStyleDemo.tsx:80
 msgid "This question and the instructions exceed 1,024 tokens. Shorten your question and try again."
 msgstr "This question and the instructions exceed 1,024 tokens. Shorten your question and try again."
 
@@ -1376,7 +1384,7 @@ msgstr "This question and the instructions exceed 1,024 tokens. Shorten your que
 #~ msgid "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
 #~ msgstr "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
 
-#: src/components/AuthorStyleDemo.tsx:126
+#: src/components/AuthorStyleDemo.tsx:125
 msgid "Timing excludes model loading and waiting for other requests."
 msgstr "Timing excludes model loading and waiting for other requests."
 
@@ -1504,8 +1512,12 @@ msgstr "Vector preview"
 #~ msgstr "Visible tokens"
 
 #: src/components/AuthorStyleDemo.tsx:90
-msgid "Waiting for the other demo to finish using the model…"
-msgstr "Waiting for the other demo to finish using the model…"
+#~ msgid "Waiting for the other demo to finish using the model…"
+#~ msgstr "Waiting for the other demo to finish using the model…"
+
+#: src/components/AuthorStyleDemo.tsx:89
+msgid "Waiting for the previous reply to finish…"
+msgstr "Waiting for the previous reply to finish…"
 
 #: src/components/TrainingSimulation.tsx:35
 msgid "Walkthrough complete"
@@ -1531,7 +1543,7 @@ msgstr "We will start by exploring those predictions. From there, the lesson mov
 msgid "What evidence would confirm this answer?"
 msgstr "What evidence would confirm this answer?"
 
-#: src/components/AuthorStyleDemo.tsx:17
+#: src/components/AuthorStyleDemo.tsx:16
 msgid "What is a telephone?"
 msgstr "What is a telephone?"
 
@@ -1568,7 +1580,7 @@ msgstr "Words or short phrases"
 #~ msgid "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
 #~ msgstr "Write any text, choose an attention head, and inspect which earlier tokens the selected query token can read."
 
-#: src/components/AuthorStyleDemo.tsx:91
+#: src/components/AuthorStyleDemo.tsx:90
 msgid "Writing the reply, one token at a time…"
 msgstr "Writing the reply, one token at a time…"
 
@@ -1577,7 +1589,7 @@ msgstr "Writing the reply, one token at a time…"
 msgid "Your phrase"
 msgstr "Your phrase"
 
-#: src/components/AuthorStyleDemo.tsx:112
+#: src/components/AuthorStyleDemo.tsx:111
 msgid "Your question"
 msgstr "Your question"
 

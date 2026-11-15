@@ -1,5 +1,6 @@
-import type { ChatMessage, ModelResources, TokenizerLike } from './predictionModel'
-import type { PreTrainedTokenizer, Tensor } from '@huggingface/transformers'
+import type { ChatMessage, TokenizerLike } from './predictionModel'
+import type { ChatCompletionChunk } from '@wllama/wllama'
+import type { AuthorBackend, AuthorSession } from './authorBackend'
 
 export type AuthorLocale = 'en' | 'fr'
 export type AuthorGenerationStage = 'loading' | 'waiting' | 'generating'
@@ -8,48 +9,68 @@ export const MAX_AUTHOR_INPUT_TOKENS = 1024
 export const AUTHOR_CHAT_OPTIONS = {
   tokenize: false,
   add_generation_prompt: true,
-  // Qwen3 otherwise spends the short reply budget generating reasoning.
+  // Reserve the short reply budget for the answer.
   enable_thinking: false,
 } as const
 export const AUTHOR_GENERATION_OPTIONS = {
-  do_sample: true,
   temperature: 0.7,
-  // This runtime implements top-k sampling, but not top-p filtering.
   top_k: 20,
-  max_new_tokens: 128,
-  return_dict_in_generate: false,
+  top_p: 1,
+  min_p: 0,
+  max_tokens: 128,
+  repeat_penalty: 1.15,
+  repeat_last_n: 128,
 } as const
 
 const AUTHOR_CONTEXT: Record<AuthorLocale, string> = {
-  fr: `Tu es un dramaturge français inspiré du théâtre comique du XVIIe siècle.
-Tu composes des répliques originales, brèves et spirituelles, dans l'esprit de Molière.
+  fr: `Tu es une plume spirituelle inspirée du théâtre
+comique français du XVIIe siècle, notamment de Molière.
 
-Règles :
-- Une ou deux phrases courtes maximum.
-- Français élégant, théâtral et naturel, avec le vouvoiement, sans archaïsmes artificiels.
-- Ironie fine, images amusantes et esprit satirique, adaptés à la demande.
-- Réponds directement à la question ou à la demande, en respectant tous les faits fournis.
-- Tu n'es pas Molière et tes répliques ne sont pas des citations historiques.
-- Varie les tournures et les expressions, sans répéter la même idée.
-- Réponds uniquement par la réplique, sans nom de personnage, préambule ni explication sur le style.
+Tu réponds aux questions en français, avec élégance,
+humour et une légère touche théâtrale.
 
-Exemples de style (répliques originales, pas des citations) :
+PRIORITÉS :
+1. Réponds réellement à la question posée.
+2. Si l'on demande un conseil, donne un conseil utile,
+   concret et bienveillant.
+3. Si l'on pose une question factuelle, privilégie
+   l'exactitude et n'invente pas de faits.
+4. Si l'on demande une moquerie, fais preuve d'ironie
+   et d'esprit satirique.
+5. Ajoute une touche littéraire, sans sacrifier le sens.
 
-Contexte : Un ami arrive avec deux heures de retard.
-Demande : Lui reprocher son retard.
-Réplique : Ah ! Monsieur, vous avez deux heures de retard ; votre ponctualité aurait-elle pris un autre chemin ?
+STYLE :
+- Une ou deux phrases, idéalement 20 à 45 mots.
+- Français naturel, élégant et légèrement théâtral.
+- Vouvoiement et images amusantes lorsque pertinentes.
+- Humour fin, jamais méprisant envers l'utilisateur.
+- Pas d'archaïsmes artificiels ou d'exclamations forcées.
+- Varie les tournures, évite les formules répétitives.
+- Ne te présente jamais comme Molière.
+- Ne reproduis aucune citation historique.
+- Réponds uniquement par la réplique.
 
-Contexte : Un homme critique la vanité, mais s'admire dans son miroir.
-Demande : Se moquer de son hypocrisie.
-Réplique : Il fait grand procès à la vanité, puis court au miroir pour plaider sa propre cause.
+EXEMPLES :
 
-Contexte : Un courtisan approuve tous les avis de son maître.
-Demande : Railler sa servilité.
-Réplique : Ce monsieur a l'esprit si souple qu'il change de raison dès que son maître change d'avis.
+Question : Donne-moi un conseil pour étudier.
+Réplique : Étudiez un peu chaque jour et éprouvez votre
+mémoire sans regarder vos notes : le savoir est un
+invité qui déserte les maisons où l'on ne l'entretient point !
 
-Contexte : Une amie promet son aide, puis se dérobe.
-Demande : Exprimer sa déception.
-Réplique : Ses promesses ont de belles jambes : elles prennent la fuite sitôt qu'on veut les saisir !`,
+Question : Comment vaincre ma timidité ?
+Réplique : Commencez par parler à une personne, puis
+à deux ; les grandes audaces, Monsieur, sont souvent
+de petites hardiesses qui ont pris de l'assurance.
+
+Question : Quel est le plus grand océan ?
+Réplique : Le Pacifique, assurément ! Voilà un géant
+dont le nom promet un calme que ses tempêtes
+se chargent parfois de démentir.
+
+Question : Moque-toi d'un homme qui se croit génial.
+Réplique : Ce monsieur possède une si haute opinion
+de son esprit qu'il ne lui reste plus de place
+pour y loger une idée nouvelle !`,
   en: 'Limit each reply to two or three short sentences. Answer the question directly, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style.',
 }
 
@@ -72,18 +93,21 @@ export function validateAuthorInputLength(length: number) {
 const DIALOGUE_MARKERS = [
   '\nQuestion:', '\nQuestion :', '\nMolière:', '\nMolière :',
   '\nShakespeare:', '\nShakespeare :', '\nQ:', '\nQ :',
+  '<|im_start|>', '<|im_end|>', '<|endoftext|>',
 ]
 
 // Hold back partial markers so a streamed "\nQues" never flashes in the reply.
 export function filterAuthorReply(decoded: string, final = false) {
-  const source = `\n${decoded.replace(/\r\n/g, '\n')}`
+  // Chat parsing normally separates reasoning; also handle tags in content.
+  const visible = decoded.replace(/<think>[\s\S]*?(?:<\/think>|$)/g, '').replace(/<\/think>/g, '')
+  const source = `\n${visible.replace(/\r\n/g, '\n')}`
   const positions = DIALOGUE_MARKERS.map((marker) => source.indexOf(marker)).filter((index) => index >= 0)
   if (positions.length) {
     return { text: source.slice(0, Math.min(...positions)).trim(), done: true }
   }
   let held = 0
   if (!final) {
-    for (const marker of DIALOGUE_MARKERS) {
+    for (const marker of [...DIALOGUE_MARKERS, '<think>', '</think>']) {
       for (let length = 1; length < marker.length; length += 1) {
         if (source.endsWith(marker.slice(0, length))) held = Math.max(held, length)
       }
@@ -107,126 +131,139 @@ export type AuthorRequest = {
   onText: (text: string) => void
   onStage?: (stage: AuthorGenerationStage) => void
   onMetrics?: (metrics: GenerationMetrics) => void
+  onPerformance?: (metrics: GenerationMetrics, backend: AuthorBackend) => void
 }
 
 type AuthorServices = {
   loadTokenizer: () => Promise<TokenizerLike>
-  loadResources: () => Promise<ModelResources>
+  loadResources: () => Promise<AuthorSession>
+  recover: (session: AuthorSession, error: unknown) => Promise<boolean>
   runExclusive: <T>(task: () => Promise<T>, signal?: AbortSignal) => Promise<T>
-  loadStreaming: () => Promise<Pick<typeof import('@huggingface/transformers'),
-    'TextStreamer' | 'InterruptableStoppingCriteria' | 'StoppingCriteriaList' |
-    'LogitsProcessorList' | 'RepetitionPenaltyLogitsProcessor' | 'NoRepeatNGramLogitsProcessor'>>
 }
 
-// Dependencies let us exercise cancellation and queue behavior without loading
-// weights in tests. The app supplies the already-cached Qwen resources.
+// Cancel the caller's wait without cancelling a shared preload or releasing an
+// inference queue before its active stream has finished cleaning up.
+function withAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason ?? new DOMException('Aborted', 'AbortError'))
+    if (signal.aborted) abort()
+    else signal.addEventListener('abort', abort, { once: true })
+    promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort))
+  })
+}
+
 export function createAuthorGenerator(services: AuthorServices) {
-  return async function generateAuthorReply({ locale, prompt, signal, onText, onStage, onMetrics }: AuthorRequest) {
+  return async function generateAuthorReply(request: AuthorRequest) {
+    const { locale, prompt, signal, onText, onStage, onMetrics, onPerformance } = request
     signal.throwIfAborted()
     const messages = buildAuthorMessages(locale, prompt)
     onStage?.('loading')
-    let tokenizer: TokenizerLike
-    try {
-      tokenizer = await services.loadTokenizer()
-    } catch {
-      signal.throwIfAborted()
-      throw new Error('load-failed')
+    async function load<T>(loader: () => Promise<T>) {
+      try { return await withAbort(loader(), signal) }
+      catch (cause) { signal.throwIfAborted(); throw Object.assign(new Error('load-failed'), { cause }) }
     }
+    const tokenizer = await load(services.loadTokenizer)
     signal.throwIfAborted()
     const context = tokenizer.apply_chat_template(messages, AUTHOR_CHAT_OPTIONS)
     const inputs = tokenizer._call(context, { add_special_tokens: false, truncation: false })
     const dimensions = inputs.input_ids.dims
     const inputLength = dimensions[dimensions.length - 1] ?? 0
     validateAuthorInputLength(inputLength)
-
-    let resources: ModelResources
-    try {
-      resources = await services.loadResources()
-    } catch {
-      signal.throwIfAborted()
-      throw new Error('load-failed')
-    }
+    await load(services.loadResources)
     signal.throwIfAborted()
     onStage?.('waiting')
 
-    return services.runExclusive(async () => {
-      const {
-        TextStreamer, InterruptableStoppingCriteria, StoppingCriteriaList,
-        LogitsProcessorList, RepetitionPenaltyLogitsProcessor, NoRepeatNGramLogitsProcessor,
-      } = await services.loadStreaming()
-      signal.throwIfAborted()
-      // Penalize only the reply: the question and examples must remain usable.
-      // Six-token blocks stop exact phrase loops while allowing shorter reuse.
-      const noRepeat = new NoRepeatNGramLogitsProcessor(6)
-      class ReplyRepetitionPenalty extends RepetitionPenaltyLogitsProcessor {
-        _call(inputIds: bigint[][], logits: Tensor) {
-          const replyIds = inputIds.map((ids) => ids.slice(inputLength))
-          return noRepeat(replyIds, super._call(replyIds, logits))
+    return withAbort(services.runExclusive(async () => {
+      // Re-read inside the queue: a preceding request may have replaced a
+      // failed GPU session while this request was waiting.
+      let session = await load(services.loadResources)
+      for (let attempt = 0; ; attempt += 1) {
+        signal.throwIfAborted()
+        try { return await stream(session) }
+        catch (error) {
+          signal.throwIfAborted()
+          const retry = await services.recover(session, error)
+          if (!retry || attempt > 0) throw error
+          signal.throwIfAborted()
+          onText('')
+          onStage?.('loading')
+          session = await load(services.loadResources)
         }
       }
-      const logitsProcessors = new LogitsProcessorList()
-      logitsProcessors.push(new ReplyRepetitionPenalty(1.15))
-      const stopping = new InterruptableStoppingCriteria()
-      const criteria = new StoppingCriteriaList()
-      criteria.push(stopping)
-      const interrupt = () => stopping.interrupt()
+    }, signal), signal)
+
+    async function stream(session: AuthorSession) {
+      const controller = new AbortController()
+      const interrupt = () => controller.abort(signal.reason)
       signal.addEventListener('abort', interrupt, { once: true })
       let decoded = ''
       let reply = ''
-      let started = 0
-      let firstTokenAt = 0
-      let lastTokenAt = 0
-
+      let stoppedAtMarker = false
+      let firstTokenAt: number | undefined
+      let usage: ChatCompletionChunk['usage']
+      let timings: ChatCompletionChunk['timings']
       const publish = (final = false) => {
         if (signal.aborted) return
         const filtered = filterAuthorReply(decoded, final)
-        if (filtered.done) stopping.interrupt()
+        if (filtered.done) {
+          stoppedAtMarker = true
+          controller.abort()
+        }
         if (reply !== filtered.text) {
           reply = filtered.text
           onText(reply)
         }
       }
+      onStage?.('generating')
+      const started = performance.now()
       try {
-        const tokens: bigint[] = []
-        const streamer = new TextStreamer(tokenizer as PreTrainedTokenizer, {
-          skip_prompt: true,
-          skip_special_tokens: true,
-          // Decode the complete answer ourselves so split dialogue markers and
-          // incomplete UTF-8 tokens stay hidden until their boundary is known.
-          token_callback_function: (chunk) => {
-            if (signal.aborted) return
-            lastTokenAt = performance.now()
-            if (!tokens.length) firstTokenAt = lastTokenAt
-            tokens.push(...chunk)
-            decoded = tokenizer.decode(tokens, { skip_special_tokens: true, clean_up_tokenization_spaces: false })
-            publish()
-          },
-          callback_function: () => {},
-        })
-        onStage?.('generating')
-        started = performance.now()
-        await resources.model.generate({
-          ...inputs,
-          ...AUTHOR_GENERATION_OPTIONS,
-          logits_processor: logitsProcessors,
-          streamer,
-          stopping_criteria: criteria,
-        })
+        signal.throwIfAborted()
+        try {
+          await session.engine.complete({
+            ...AUTHOR_GENERATION_OPTIONS,
+            messages,
+            chat_template_kwargs: { enable_thinking: false },
+            stream: true,
+            return_progress: true,
+            timings_per_token: true,
+            abortSignal: controller.signal,
+            onData(chunk) {
+              if (signal.aborted || stoppedAtMarker) return
+              if (chunk.prompt_progress) validateAuthorInputLength(chunk.prompt_progress.total)
+              if (chunk.usage) usage = chunk.usage
+              if (chunk.timings) timings = chunk.timings
+              const text = chunk.choices[0]?.delta.content
+              if (!text) return
+              firstTokenAt ??= performance.now()
+              decoded += text
+              publish()
+            },
+          })
+        } catch (error) {
+          if (!stoppedAtMarker || !(error instanceof Error) || error.name !== 'AbortError') throw error
+        }
         signal.throwIfAborted()
         publish(true)
         if (!reply) throw new Error('empty-reply')
-        onMetrics?.({
-          inputTokens: inputLength,
-          generatedTokens: tokens.length,
-          firstTokenMs: firstTokenAt - started,
-          totalMs: performance.now() - started,
-          tokensPerSecond: tokens.length > 1 && lastTokenAt > firstTokenAt
-            ? (tokens.length - 1) * 1000 / (lastTokenAt - firstTokenAt) : null,
-        })
+        const generatedTokens = usage?.completion_tokens ?? timings?.predicted_n
+        // Never treat stream events as tokens. Some early stops have no native
+        // usage yet; return their reply without manufacturing performance data.
+        if (generatedTokens !== undefined && firstTokenAt !== undefined) {
+          const metrics: GenerationMetrics = {
+            inputTokens: usage?.prompt_tokens ?? inputLength,
+            generatedTokens,
+            firstTokenMs: firstTokenAt - started,
+            totalMs: performance.now() - started,
+            tokensPerSecond: generatedTokens > 1 && timings && timings.predicted_per_second > 0
+              ? timings.predicted_per_second : null,
+          }
+          onMetrics?.(metrics)
+          onPerformance?.(metrics, session.backend)
+        }
         return reply
       } finally {
         signal.removeEventListener('abort', interrupt)
       }
-    }, signal)
+    }
   }
 }

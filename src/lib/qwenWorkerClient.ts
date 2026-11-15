@@ -1,4 +1,3 @@
-import type { AuthorRequest, GenerationMetrics } from './authorGeneration'
 import type { PredictionOption } from './predictionOptions'
 import type { QwenBackend, WorkerCommand, WorkerEvent, WorkerRequest, WorkerResult } from './qwenWorkerProtocol'
 
@@ -9,18 +8,14 @@ type WorkerPort = {
   onerror: ((event: ErrorEvent) => void) | null
   onmessageerror: ((event: MessageEvent) => void) | null
 }
-type Callbacks = Pick<AuthorRequest, 'onText' | 'onStage'> & {
-  onMetrics?: (metrics: GenerationMetrics, backend: QwenBackend) => void
-}
 type Pending = {
   resolve: (value: WorkerResult) => void
   reject: (error: Error) => void
   cleanup: () => void
-  callbacks?: Callbacks
 }
 
 // Only plain data crosses this boundary. Model weights, GPU tensors and the
-// shared inference queue stay in one worker for both demos.
+// prediction queue stay in one worker.
 export function createQwenWorkerClient(createWorker: () => WorkerPort) {
   let worker: WorkerPort | undefined
   let ready: Promise<QwenBackend> | undefined
@@ -47,15 +42,10 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
       if (worker !== instance) return
       const request = pending.get(data.id)
       if (!request) return // Cancelled requests cannot publish stale output.
-      if (data.type === 'text') request.callbacks?.onText(data.text)
-      else if (data.type === 'stage') request.callbacks?.onStage?.(data.stage)
-      else if (data.type === 'metrics') request.callbacks?.onMetrics?.(data.metrics, data.backend)
-      else {
-        pending.delete(data.id)
-        request.cleanup()
-        if (data.type === 'result') request.resolve(data.value)
-        else request.reject(Object.assign(new Error(data.message), { name: data.name, retryOnCpu: data.retryOnCpu }))
-      }
+      pending.delete(data.id)
+      request.cleanup()
+      if (data.type === 'result') request.resolve(data.value)
+      else request.reject(Object.assign(new Error(data.message), { name: data.name, retryOnCpu: data.retryOnCpu }))
     }
     instance.onerror = (event) => {
       event.preventDefault()
@@ -67,7 +57,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
     return instance
   }
 
-  function send<T extends WorkerResult>(command: WorkerCommand, signal?: AbortSignal, callbacks?: Callbacks): Promise<T> {
+  function send<T extends WorkerResult>(command: WorkerCommand, signal?: AbortSignal): Promise<T> {
     signal?.throwIfAborted()
     const instance = getWorker()
     const id = ++nextId
@@ -78,7 +68,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
         instance.postMessage({ type: 'cancel', id })
         reject(new DOMException('Aborted', 'AbortError'))
       }
-      pending.set(id, { resolve, reject, callbacks, cleanup: () => signal?.removeEventListener('abort', abort) })
+      pending.set(id, { resolve, reject, cleanup: () => signal?.removeEventListener('abort', abort) })
       signal?.addEventListener('abort', abort, { once: true })
       try { instance.postMessage({ ...command, id }) }
       catch (error) { reset(error instanceof Error ? error : new Error(String(error))) }
@@ -112,30 +102,24 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
     return attempt
   }
 
-  async function run<T extends WorkerResult>(command: WorkerCommand, signal?: AbortSignal, callbacks?: Callbacks): Promise<T> {
+  async function run<T extends WorkerResult>(command: WorkerCommand, signal?: AbortSignal): Promise<T> {
     signal?.throwIfAborted()
     await load()
     signal?.throwIfAborted()
-    try { return await send<T>(command, signal, callbacks) }
+    try { return await send<T>(command, signal) }
     catch (error) {
       signal?.throwIfAborted()
       if (!canRetry(error)) throw error
       fallBack(error)
-      callbacks?.onText('')
-      callbacks?.onStage?.('loading')
       await load()
       signal?.throwIfAborted()
-      return send<T>(command, signal, callbacks)
+      return send<T>(command, signal)
     }
   }
 
   return {
     load,
     predict: (prompt: string, temperature: number, signal?: AbortSignal) => run<PredictionOption[]>({ type: 'predict', prompt, temperature }, signal),
-    generate: (request: AuthorRequest, onMetrics?: Callbacks['onMetrics']) => run<string>(
-      { type: 'generate', locale: request.locale, prompt: request.prompt }, request.signal,
-      { onText: request.onText, onStage: request.onStage, onMetrics },
-    ),
     dispose: () => reset(new DOMException('Aborted', 'AbortError')),
   }
 }

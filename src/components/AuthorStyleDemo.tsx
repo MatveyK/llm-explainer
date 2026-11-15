@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { generateAuthorReply } from '../lib/authorModel'
+import { authorResource, generateAuthorReply } from '../lib/authorModel'
 import { getAuthorContext } from '../lib/authorGeneration'
 import type { AuthorGenerationStage, AuthorLocale, GenerationMetrics } from '../lib/authorGeneration'
-import type { QwenBackend } from '../lib/qwenWorkerProtocol'
-import { predictionResource } from '../lib/predictionModel'
+import type { AuthorBackend } from '../lib/authorBackend'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './TrainingDemos.css'
 
@@ -22,7 +21,7 @@ export function AuthorStyleDemo() {
   const [result, setResult] = useState({ locale, text: '' })
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
-  const [performanceResult, setPerformanceResult] = useState<{ locale: AuthorLocale; metrics: GenerationMetrics; backend: QwenBackend } | null>(null)
+  const [performanceResult, setPerformanceResult] = useState<{ locale: AuthorLocale; metrics: GenerationMetrics; backend: AuthorBackend } | null>(null)
   const busy = status === 'loading' || status === 'waiting' || status === 'generating'
   const reply = result.locale === locale ? result.text : ''
 
@@ -86,8 +85,8 @@ export function AuthorStyleDemo() {
           : error ? t`The reply could not be generated. Try again.` : ''
   const statusMessage = {
     idle: t`Ask a question to hear a different voice.`,
-    loading: t`Preparing the shared Qwen model…`,
-    waiting: t`Waiting for the other demo to finish using the model…`,
+    loading: t`Preparing Qwen3.5 for the author's reply…`,
+    waiting: t`Waiting for the previous reply to finish…`,
     generating: t`Writing the reply, one token at a time…`,
     ready: t`Reply complete. Try another question.`,
     stopped: t`Generation stopped. You can generate a new reply.`,
@@ -100,7 +99,7 @@ export function AuthorStyleDemo() {
   return (
     <section className="training-demo author-demo" aria-labelledby="author-demo-title">
       <header className="training-demo__header">
-        <span className="training-demo__eyebrow"><Trans>Same model, a different voice</Trans></span>
+        <span className="training-demo__eyebrow"><Trans>A different voice through context</Trans></span>
         <h3 id="author-demo-title"><Trans>A reply inspired by {author}</Trans></h3>
         <p><Trans>The instructions set the style. The model then replies to your question.</Trans></p>
       </header>
@@ -116,7 +115,7 @@ export function AuthorStyleDemo() {
           <button type="submit" disabled={busy}><Trans>Generate</Trans><span aria-hidden="true"> →</span></button>
           {busy && <button type="button" className="training-secondary" onClick={stop}><Trans>Stop</Trans></button>}
         </div>
-        {!busy && <ModelLoadingStatus resource={predictionResource} />}
+        {!busy && <ModelLoadingStatus resource={authorResource} />}
         <p className="author-status" role="status" aria-atomic="true">{statusMessage}</p>
         {errorMessage && <p className="training-error" role="alert">{errorMessage}</p>}
       </form>
@@ -127,6 +126,7 @@ export function AuthorStyleDemo() {
           <Trans>First token: {firstTokenSeconds} s</Trans>
           {tokensPerSecond && <> · <Trans>{tokensPerSecond} tokens/s</Trans></>}
           {' · '}{performanceResult?.backend.device === 'webgpu' ? t`GPU acceleration` : t`CPU`}
+          {' · Qwen3.5-2B · wllama'}
         </p>}
       </div>
       <details className="author-context">

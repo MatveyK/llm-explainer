@@ -1,4 +1,4 @@
-// A single ONNX model is shared by the prediction and author demos.
+// Each model owns a queue so its requests cannot overlap during cancellation.
 export function createInferenceQueue() {
   let tail: Promise<unknown> = Promise.resolve()
 

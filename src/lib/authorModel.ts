@@ -1,18 +1,10 @@
-import type { AuthorRequest, GenerationMetrics } from './authorGeneration'
-import type { QwenBackend } from './qwenWorkerProtocol'
-import { predictionResource, qwenWorker } from './predictionModel'
+import { createAuthorWorkerClient } from './authorWorkerClient'
 
-export async function generateAuthorReply(request: AuthorRequest & {
-  onPerformance?: (metrics: GenerationMetrics, backend: QwenBackend) => void
-}) {
-  request.signal.throwIfAborted()
-  if (!request.prompt.trim()) throw new Error('empty-prompt')
-  request.onStage?.('loading')
-  try { await predictionResource.load() }
-  catch { request.signal.throwIfAborted(); throw new Error('load-failed') }
-  request.signal.throwIfAborted()
-  return qwenWorker.generate(request, (metrics, backend) => {
-    request.onMetrics?.(metrics)
-    request.onPerformance?.(metrics, backend)
-  })
-}
+const authorWorker = createAuthorWorkerClient(() => new Worker(
+  new URL('./author.worker.ts', import.meta.url), { type: 'module' },
+))
+
+export const authorResource = authorWorker.resource
+export const generateAuthorReply = authorWorker.generate
+
+if (import.meta.hot) import.meta.hot.dispose(() => authorWorker.dispose())

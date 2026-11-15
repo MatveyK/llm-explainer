@@ -20,6 +20,8 @@
     "@huggingface/transformers": "^4.3.2",
     "@lingui/core": "^6.5.0",
     "@lingui/react": "^6.11.0",
+    "@wllama/wllama": "3.13.0",
+    "@wllama/wllama-compat": "3.13.0",
     "ml-pca": "^4.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

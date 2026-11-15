@@ -46,26 +46,21 @@ async function loaded(backend = gpu) {
   return f
 }
 
-test('preloading, prediction and generation share one worker and one initialization', async () => {
+test('preloading and concurrent predictions share one worker and initialization', async () => {
   const { client, workers } = fixture()
   const ready = client.load()
   assert.equal(client.load(), ready)
-  const prediction = client.predict('Bonjour', 0.8)
-  const updates = []
-  const generation = client.generate({ locale: 'fr', prompt: 'Pourquoi ?', signal: new AbortController().signal, onText: text => updates.push(text) })
+  const first = client.predict('Bonjour', 0.8)
+  const second = client.predict('Hello', 1)
   const worker = workers[0]
   assert.equal(worker.messages.length, 1)
   worker.result(worker.messages[0], gpu)
   await tick()
-  const [, predict, generate] = worker.messages
-  assert.equal(predict.type, 'predict')
-  assert.equal(generate.type, 'generate')
-  worker.emit({ id: generate.id, type: 'text', text: 'Parbleu !' })
-  worker.result(generate, 'Parbleu !')
-  worker.result(predict, [{ id: '1', token: 'Paris', probability: 1 }])
-  assert.equal((await prediction)[0].token, 'Paris')
-  assert.equal(await generation, 'Parbleu !')
-  assert.deepEqual(updates, ['Parbleu !'])
+  assert.deepEqual(worker.messages.slice(1).map(message => message.type), ['predict', 'predict'])
+  worker.result(worker.messages[1], [{ id: '1', token: 'Paris', probability: 1 }])
+  worker.result(worker.messages[2], [])
+  assert.equal((await first)[0].token, 'Paris')
+  assert.deepEqual(await second, [])
   assert.equal(workers.length, 1)
   assert.deepEqual(await ready, gpu)
 })
@@ -83,49 +78,41 @@ test('GPU load failure terminates its worker before loading CPU weights and cach
   assert.equal(workers.length, 2)
 })
 
-test('a GPU inference failure restarts concurrent requests on a single CPU worker and clears partial text', async () => {
+test('a GPU inference failure restarts concurrent predictions on a single CPU worker', async () => {
   const { client, workers } = await loaded()
-  const updates = []
-  const generation = client.generate({ locale: 'fr', prompt: 'Bonjour', signal: new AbortController().signal, onText: text => updates.push(text) })
-  const prediction = client.predict('Bonjour', 0.8)
+  const first = client.predict('Hello', 1)
+  const second = client.predict('Bonjour', 0.8)
   await tick()
   const old = workers[0]
-  const generate = old.messages.find(message => message.type === 'generate')
-  old.emit({ id: generate.id, type: 'text', text: 'Incomplete GPU output' })
-  old.fail(generate)
+  old.fail(old.messages[1])
   await tick()
   const fallback = workers[1]
   assert.equal(old.terminated, true)
   assert.equal(fallback.messages.length, 1)
   fallback.result(fallback.messages[0], cpu)
   await tick()
-  for (const message of fallback.messages.slice(1)) fallback.result(message, message.type === 'generate' ? 'CPU reply' : [])
-  assert.equal(await generation, 'CPU reply')
-  assert.deepEqual(await prediction, [])
-  assert.deepEqual(updates, ['Incomplete GPU output', ''])
+  for (const message of fallback.messages.slice(1)) fallback.result(message, [])
+  assert.deepEqual(await first, [])
+  assert.deepEqual(await second, [])
   assert.equal(workers.length, 2)
 })
 
-test('Stop immediately rejects, sends cancellation and discards old text, metrics and completion', async () => {
+test('cancellation rejects immediately, discards old completion and leaves the worker usable', async () => {
   const { client, workers } = await loaded()
   const worker = workers[0]
   const controller = new AbortController()
-  const updates = []
-  const old = client.generate({ locale: 'fr', prompt: 'Bonjour', signal: controller.signal, onText: text => updates.push(text) }, () => assert.fail('stale metrics'))
+  const old = client.predict('Bonjour', 1, controller.signal)
   const rejected = assert.rejects(old, { name: 'AbortError' })
   await tick()
   const request = worker.messages[1]
   controller.abort()
   await rejected
   assert.deepEqual(worker.messages[2], { type: 'cancel', id: request.id })
-  worker.emit({ id: request.id, type: 'text', text: 'stale' })
-  worker.emit({ id: request.id, type: 'metrics', metrics: {}, backend: gpu })
-  worker.result(request, 'stale')
+  worker.result(request, [{ token: 'stale' }])
   const next = client.predict('Paris', 0.8)
   await tick()
   worker.result(worker.messages[3], [])
   assert.deepEqual(await next, [])
-  assert.deepEqual(updates, [])
   assert.equal(workers.length, 1)
 })
 
