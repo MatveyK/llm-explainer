@@ -1,6 +1,8 @@
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import EmbeddingExplorer from '../components/EmbeddingExplorer'
+import { MeaningMap } from '../components/MeaningMap'
+import { VectorExplanation } from '../components/VectorExplanation'
 
 
 export function EmbeddingsChapter() {
@@ -36,6 +38,21 @@ export function EmbeddingsChapter() {
             statistical company
           </mark>{' '}
           each token keeps across training examples.
+        </Trans>
+      </p>
+
+      <VectorExplanation />
+
+      <MeaningMap />
+
+      <p>
+        <Trans>
+          Now try a real embedding model. It learns many coordinates whose
+          individual meanings are usually not neatly labeled. The explorer below
+          computes vectors for your text and compresses them into two dimensions.
+          This loses information: nearby points on the map are not always close
+          in the original space, and the axes do not stand for singular, plural,
+          or animal size.
         </Trans>
       </p>
 

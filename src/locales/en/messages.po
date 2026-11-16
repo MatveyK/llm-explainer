@@ -1578,3 +1578,338 @@ msgstr "Tokens for {text}"
 #: src/components/TokenWordExplanation.tsx:26
 msgid "Why one word can become several tokens"
 msgstr "Why one word can become several tokens"
+
+#: src/components/MeaningMap.tsx:131
+msgid "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
+msgstr "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
+
+#: src/components/MeaningMap.tsx:135
+msgid "1. Explore the map"
+msgstr "1. Explore the map"
+
+#: src/components/MeaningMap.tsx:135
+msgid "2. Place a new word"
+msgstr "2. Place a new word"
+
+#: src/components/MeaningMap.tsx:65
+msgid "A simplified meaning map"
+msgstr "A simplified meaning map"
+
+#: src/components/MeaningMap.tsx:72
+msgid "Animal meaning map: singular or plural horizontally, size vertically"
+msgstr "Animal meaning map: singular or plural horizontally, size vertically"
+
+#: src/components/MeaningMap.tsx:29
+msgid "ant"
+msgstr "ant"
+
+#: src/components/MeaningMap.tsx:29
+msgid "ants"
+msgstr "ants"
+
+#: src/components/MeaningMap.tsx:179
+msgid "Back to exploration"
+msgstr "Back to exploration"
+
+#: src/components/MeaningMap.tsx:30
+msgid "cat"
+msgstr "cat"
+
+#: src/components/MeaningMap.tsx:30
+msgid "cats"
+msgstr "cats"
+
+#: src/components/MeaningMap.tsx:155
+msgid "Check placement"
+msgstr "Check placement"
+
+#: src/components/MeaningMap.tsx:150
+msgid "Choose a position on the map."
+msgstr "Choose a position on the map."
+
+#: src/components/MeaningMap.tsx:31
+msgid "elephant"
+msgstr "elephant"
+
+#: src/components/MeaningMap.tsx:31
+msgid "elephants"
+msgstr "elephants"
+
+#: src/components/MeaningMap.tsx:45
+msgid "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
+msgstr "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
+
+#: src/components/MeaningMap.tsx:147
+msgid "First number"
+msgstr "First number"
+
+#: src/components/MeaningMap.tsx:66
+msgid "Imagine giving each animal word two numbers: one for singular or plural, and one for the typical size of one animal. Together, these numbers form a vector — an address on this map."
+msgstr "Imagine giving each animal word two numbers: one for singular or plural, and one for the typical size of one animal. Together, these numbers form a vector — an address on this map."
+
+#: src/components/MeaningMap.tsx:96
+msgid "Large"
+msgstr "Large"
+
+#: src/chapters/EmbeddingsChapter.tsx:46
+msgid "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
+msgstr "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
+
+#: src/components/MeaningMap.tsx:99
+msgid "Origin"
+msgstr "Origin"
+
+#: src/components/MeaningMap.tsx:109
+msgid "Place {rabbits} at [{x}, {y}]"
+msgstr "Place {rabbits} at [{x}, {y}]"
+
+#: src/components/MeaningMap.tsx:37
+#: src/components/MeaningMap.tsx:129
+#: src/components/MeaningMap.tsx:170
+msgid "Plural"
+msgstr "Plural"
+
+#: src/components/MeaningMap.tsx:32
+msgid "rabbit"
+msgstr "rabbit"
+
+#: src/components/MeaningMap.tsx:32
+msgid "rabbits"
+msgstr "rabbits"
+
+#: src/components/MeaningMap.tsx:162
+msgid "Restart challenge"
+msgstr "Restart challenge"
+
+#: src/components/MeaningMap.tsx:148
+msgid "Second number"
+msgstr "Second number"
+
+#: src/components/MeaningMap.tsx:109
+msgid "Select {word}: [{x}, {y}]"
+msgstr "Select {word}: [{x}, {y}]"
+
+#: src/components/MeaningMap.tsx:138
+msgid "Select words directly on the map to compare their positions."
+msgstr "Select words directly on the map to compare their positions."
+
+#: src/components/MeaningMap.tsx:37
+#: src/components/MeaningMap.tsx:128
+#: src/components/MeaningMap.tsx:170
+msgid "Singular"
+msgstr "Singular"
+
+#: src/components/MeaningMap.tsx:71
+msgid "Size of one animal"
+msgstr "Size of one animal"
+
+#. placeholder {0}: vector.y
+#: src/components/MeaningMap.tsx:148
+msgid "Size: {0}"
+msgstr "Size: {0}"
+
+#: src/components/MeaningMap.tsx:97
+msgid "Small"
+msgstr "Small"
+
+#: src/components/MeaningMap.tsx:64
+msgid "Start with two dimensions"
+msgstr "Start with two dimensions"
+
+#: src/components/MeaningMap.tsx:174
+msgid "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
+msgstr "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
+
+#: src/components/MeaningMap.tsx:173
+msgid "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
+msgstr "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
+
+#: src/components/MeaningMap.tsx:179
+msgid "Try it yourself"
+msgstr "Try it yourself"
+
+#. placeholder {0}: vector.x
+#. placeholder {1}: vector.y
+#: src/components/MeaningMap.tsx:143
+msgid "Vector: [{0}, {1}]"
+msgstr "Vector: [{0}, {1}]"
+
+#: src/components/MeaningMap.tsx:182
+msgid "We chose these axes and numbers for teaching. Two properties cannot capture an animal's whole meaning: different animals could share a position. We use whole words here for clarity; a real tokenizer may split a word into several tokens."
+msgstr "We chose these axes and numbers for teaching. Two properties cannot capture an animal's whole meaning: different animals could share a position. We use whole words here for clarity; a real tokenizer may split a word into several tokens."
+
+#: src/components/MeaningMap.tsx:137
+msgid "We placed “{rabbit}” at [0, 2]. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+msgstr "We placed “{rabbit}” at [0, 2]. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+
+#: src/components/MeaningMap.tsx:164
+msgid "Word form"
+msgstr "Word form"
+
+#: src/components/VectorExplanation.tsx
+msgid "What is a vector?"
+msgstr "What is a vector?"
+
+#: src/components/VectorExplanation.tsx
+msgid "A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis."
+msgstr "A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis."
+
+#: src/components/VectorExplanation.tsx
+msgid "Example vector: [3, 2]"
+msgstr "Example vector: [3, 2]"
+
+#: src/components/VectorExplanation.tsx
+msgid "Start at the origin: [0, 0]. Read the numbers in order."
+msgstr "Start at the origin: [0, 0]. Read the numbers in order."
+
+#: src/components/VectorExplanation.tsx
+msgid "3 steps right"
+msgstr "3 steps right"
+
+#: src/components/VectorExplanation.tsx
+msgid "The first number gives the horizontal movement."
+msgstr "The first number gives the horizontal movement."
+
+#: src/components/VectorExplanation.tsx
+msgid "2 steps up"
+msgstr "2 steps up"
+
+#: src/components/VectorExplanation.tsx
+msgid "The second number gives the vertical movement."
+msgstr "The second number gives the vertical movement."
+
+#: src/components/VectorExplanation.tsx
+msgid "The diagonal arrow combines both movements. Its tip is at the position [3, 2]."
+msgstr "The diagonal arrow combines both movements. Its tip is at the position [3, 2]."
+
+#: src/components/VectorExplanation.tsx
+msgid "The vector [3, 2], drawn as an arrow"
+msgstr "The vector [3, 2], drawn as an arrow"
+
+#: src/components/VectorExplanation.tsx
+msgid "From the origin [0, 0], move three units right and two units up. A diagonal arrow connects the origin to the endpoint [3, 2]."
+msgstr "From the origin [0, 0], move three units right and two units up. A diagonal arrow connects the origin to the endpoint [3, 2]."
+
+#: src/components/VectorExplanation.tsx
+msgid "3 right"
+msgstr "3 right"
+
+#: src/components/VectorExplanation.tsx
+msgid "2 up"
+msgstr "2 up"
+
+#: src/components/VectorExplanation.tsx
+msgid "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
+msgstr "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
+
+#: src/components/MeaningMap.tsx
+msgid "Very small"
+msgstr "Very small"
+
+#: src/components/MeaningMap.tsx
+msgid "Medium"
+msgstr "Medium"
+
+#: src/components/MeaningMap.tsx
+msgid "Very large"
+msgstr "Very large"
+
+#: src/components/MeaningMap.tsx
+msgid "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
+msgstr "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
+
+#: src/components/MeaningMap.tsx
+msgid "Place animal words by two properties: singular or plural across the map, and the typical size of one animal from bottom to top."
+msgstr "Place animal words by two properties: singular or plural across the map, and the typical size of one animal from bottom to top."
+
+#: src/components/MeaningMap.tsx
+msgid "Show grid and vectors"
+msgstr "Show grid and vectors"
+
+#: src/components/MeaningMap.tsx
+msgid "Place {rabbits}: {form}, {size}"
+msgstr "Place {rabbits}: {form}, {size}"
+
+#: src/components/MeaningMap.tsx
+msgid "Select {word}"
+msgstr "Select {word}"
+
+#: src/components/MeaningMap.tsx
+msgid "Turn on “Show grid and vectors” to reveal the numbers behind each position."
+msgstr "Turn on “Show grid and vectors” to reveal the numbers behind each position."
+
+#: src/components/MeaningMap.tsx
+msgid "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+msgstr "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+
+#: src/components/MeaningMap.tsx
+msgid "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
+msgstr "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
+
+#: src/components/MeaningMap.tsx
+msgid "whale"
+msgstr "whale"
+
+#: src/components/MeaningMap.tsx
+msgid "Largest"
+msgstr "Largest"
+
+#: src/components/MeaningMap.tsx
+msgid "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
+msgstr "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
+
+#: src/components/MeaningMap.tsx
+msgid "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
+msgstr "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
+
+#: src/components/MeaningMap.tsx
+msgid "Place {targetWord} at [{x}, {y}]"
+msgstr "Place {targetWord} at [{x}, {y}]"
+
+#: src/components/MeaningMap.tsx
+msgid "Place {targetWord}: {form}, {size}"
+msgstr "Place {targetWord}: {form}, {size}"
+
+#: src/components/MeaningMap.tsx
+msgid "Next word"
+msgstr "Next word"
+
+#: src/components/MeaningMap.tsx
+msgid "an ant"
+msgstr "an ant"
+
+#: src/components/MeaningMap.tsx
+msgid "a cat"
+msgstr "a cat"
+
+#: src/components/MeaningMap.tsx
+msgid "an elephant"
+msgstr "an elephant"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a whale really bigger than {comparisonAnimal}?"
+msgstr "Is a whale really bigger than {comparisonAnimal}?"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a rabbit really bigger than {comparisonAnimal}?"
+msgstr "Is a rabbit really bigger than {comparisonAnimal}?"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a whale really smaller than {comparisonAnimal}?"
+msgstr "Is a whale really smaller than {comparisonAnimal}?"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a rabbit really smaller than {comparisonAnimal}?"
+msgstr "Is a rabbit really smaller than {comparisonAnimal}?"
+
+#: src/components/MeaningMap.tsx
+msgid "How does this animal's size compare with the animals already on the map?"
+msgstr "How does this animal's size compare with the animals already on the map?"
+
+#: src/components/MeaningMap.tsx
+msgid "Does “{targetWord}” name one animal or several?"
+msgstr "Does “{targetWord}” name one animal or several?"
+
+#: src/components/MeaningMap.tsx
+msgid "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
+msgstr "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."

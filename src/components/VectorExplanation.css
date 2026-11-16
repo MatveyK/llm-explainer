@@ -1,0 +1,136 @@
+.vector-explanation {
+  margin: 2rem 0;
+  border: 1px solid #d8d1c6;
+  border-radius: 8px;
+  background: #fffdfa;
+  overflow: hidden;
+}
+
+.vector-explanation figcaption {
+  padding: 1.25rem 1.25rem 0;
+}
+
+.vector-explanation h3 {
+  margin: 0;
+  font: bold 1.5rem/1.2 Georgia, 'Times New Roman', serif;
+}
+
+.vector-explanation p,
+.vector-explanation li {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.vector-explanation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.vector-explanation-numbers {
+  font: 2.6rem/1.2 ui-monospace, monospace;
+}
+
+.vector-explanation-x {
+  color: #276b91;
+  fill: #276b91;
+}
+
+.vector-explanation-y {
+  color: #886019;
+  fill: #886019;
+}
+
+.vector-explanation ol {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+}
+
+.vector-explanation li::marker {
+  color: #596066;
+}
+
+.vector-explanation-plot {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+}
+
+.vector-explanation-grid {
+  stroke: #e3ddd3;
+  stroke-width: 1;
+}
+
+.vector-explanation-axes {
+  fill: none;
+  stroke: #a0998d;
+  stroke-width: 1.5;
+}
+
+.vector-explanation-tick {
+  fill: #596066;
+  font-size: 14px;
+}
+
+.vector-explanation-move-x,
+.vector-explanation-move-y {
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.vector-explanation-move-x {
+  stroke: #276b91;
+}
+
+.vector-explanation-move-y {
+  stroke: #886019;
+}
+
+.vector-explanation-result {
+  stroke: #1f2428;
+  stroke-width: 3.5;
+}
+
+.vector-explanation-fill-x {
+  fill: #276b91;
+}
+
+.vector-explanation-fill-y {
+  fill: #886019;
+}
+
+.vector-explanation-fill-result {
+  fill: #1f2428;
+}
+
+.vector-explanation-endpoint {
+  fill: #1f2428;
+  font: bold 20px ui-monospace, monospace;
+}
+
+.vector-explanation-label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.vector-explanation .vector-explanation-takeaway {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #e3ddd3;
+  background: #f3efe8;
+}
+
+@media (max-width: 640px) {
+  .vector-explanation-layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .vector-explanation figcaption {
+    padding: 1rem 1rem 0;
+  }
+}

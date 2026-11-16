@@ -1574,3 +1574,338 @@ msgstr "Tokens pour {text}"
 #: src/components/TokenWordExplanation.tsx:26
 msgid "Why one word can become several tokens"
 msgstr "Pourquoi un mot peut devenir plusieurs tokens"
+
+#: src/components/MeaningMap.tsx:131
+msgid "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
+msgstr "0 et 1 désignent des catégories, pas un nombre d’animaux. Les valeurs de taille sont inventées pour cet exemple."
+
+#: src/components/MeaningMap.tsx:135
+msgid "1. Explore the map"
+msgstr "1. Explorer la carte"
+
+#: src/components/MeaningMap.tsx:135
+msgid "2. Place a new word"
+msgstr "2. Placer un nouveau mot"
+
+#: src/components/MeaningMap.tsx:65
+msgid "A simplified meaning map"
+msgstr "Une carte simplifiée du sens"
+
+#: src/components/MeaningMap.tsx:72
+msgid "Animal meaning map: singular or plural horizontally, size vertically"
+msgstr "Carte du sens des mots d’animaux : singulier ou pluriel à l’horizontale, taille à la verticale"
+
+#: src/components/MeaningMap.tsx:29
+msgid "ant"
+msgstr "fourmi"
+
+#: src/components/MeaningMap.tsx:29
+msgid "ants"
+msgstr "fourmis"
+
+#: src/components/MeaningMap.tsx:179
+msgid "Back to exploration"
+msgstr "Revenir à l’exploration"
+
+#: src/components/MeaningMap.tsx:30
+msgid "cat"
+msgstr "chat"
+
+#: src/components/MeaningMap.tsx:30
+msgid "cats"
+msgstr "chats"
+
+#: src/components/MeaningMap.tsx:155
+msgid "Check placement"
+msgstr "Vérifier la position"
+
+#: src/components/MeaningMap.tsx:150
+msgid "Choose a position on the map."
+msgstr "Choisissez une position sur la carte."
+
+#: src/components/MeaningMap.tsx:31
+msgid "elephant"
+msgstr "éléphant"
+
+#: src/components/MeaningMap.tsx:31
+msgid "elephants"
+msgstr "éléphants"
+
+#: src/components/MeaningMap.tsx:45
+msgid "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
+msgstr "Exactement ! [0, 2] devient [1, 2]. On se déplace horizontalement vers le pluriel ; la taille de l’animal reste la même."
+
+#: src/components/MeaningMap.tsx:147
+msgid "First number"
+msgstr "Premier nombre"
+
+#: src/components/MeaningMap.tsx:66
+msgid "Imagine giving each animal word two numbers: one for singular or plural, and one for the typical size of one animal. Together, these numbers form a vector — an address on this map."
+msgstr "Imaginons que chaque mot d’animal reçoive deux nombres : l’un pour le singulier ou le pluriel, l’autre pour la taille habituelle d’un animal. Ensemble, ces nombres forment un vecteur : une adresse sur cette carte."
+
+#: src/components/MeaningMap.tsx:96
+msgid "Large"
+msgstr "Grand"
+
+#: src/chapters/EmbeddingsChapter.tsx:46
+msgid "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
+msgstr "Essayez maintenant un vrai modèle d’embeddings. Il apprend de nombreuses coordonnées dont le sens individuel est généralement difficile à nommer. L’explorateur ci-dessous calcule les vecteurs de votre texte et les ramène à deux dimensions. Cette réduction perd de l’information : des points voisins sur la carte ne sont pas toujours proches dans l’espace d’origine, et les axes ne représentent ni le singulier, ni le pluriel, ni la taille des animaux."
+
+#: src/components/MeaningMap.tsx:99
+msgid "Origin"
+msgstr "Origine"
+
+#: src/components/MeaningMap.tsx:109
+msgid "Place {rabbits} at [{x}, {y}]"
+msgstr "Placer {rabbits} en [{x}, {y}]"
+
+#: src/components/MeaningMap.tsx:37
+#: src/components/MeaningMap.tsx:129
+#: src/components/MeaningMap.tsx:170
+msgid "Plural"
+msgstr "Pluriel"
+
+#: src/components/MeaningMap.tsx:32
+msgid "rabbit"
+msgstr "lapin"
+
+#: src/components/MeaningMap.tsx:32
+msgid "rabbits"
+msgstr "lapins"
+
+#: src/components/MeaningMap.tsx:162
+msgid "Restart challenge"
+msgstr "Recommencer le défi"
+
+#: src/components/MeaningMap.tsx:148
+msgid "Second number"
+msgstr "Second nombre"
+
+#: src/components/MeaningMap.tsx:109
+msgid "Select {word}: [{x}, {y}]"
+msgstr "Sélectionner {word} : [{x}, {y}]"
+
+#: src/components/MeaningMap.tsx:138
+msgid "Select words directly on the map to compare their positions."
+msgstr "Sélectionnez directement les mots sur la carte pour comparer leurs positions."
+
+#: src/components/MeaningMap.tsx:37
+#: src/components/MeaningMap.tsx:128
+#: src/components/MeaningMap.tsx:170
+msgid "Singular"
+msgstr "Singulier"
+
+#: src/components/MeaningMap.tsx:71
+msgid "Size of one animal"
+msgstr "Taille d’un animal"
+
+#. placeholder {0}: vector.y
+#: src/components/MeaningMap.tsx:148
+msgid "Size: {0}"
+msgstr "Taille : {0}"
+
+#: src/components/MeaningMap.tsx:97
+msgid "Small"
+msgstr "Petit"
+
+#: src/components/MeaningMap.tsx:64
+msgid "Start with two dimensions"
+msgstr "Commençons par deux dimensions"
+
+#: src/components/MeaningMap.tsx:174
+msgid "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
+msgstr "La flèche bleue va de l’origine à la position du mot. Ses deux coordonnées forment le vecteur du mot."
+
+#: src/components/MeaningMap.tsx:173
+msgid "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
+msgstr "Le premier nombre change ; le second reste identique. La flèche horizontale représente le changement de forme du mot."
+
+#: src/components/MeaningMap.tsx:179
+msgid "Try it yourself"
+msgstr "À vous de jouer"
+
+#. placeholder {0}: vector.x
+#. placeholder {1}: vector.y
+#: src/components/MeaningMap.tsx:143
+msgid "Vector: [{0}, {1}]"
+msgstr "Vecteur : [{0}, {1}]"
+
+#: src/components/MeaningMap.tsx:182
+msgid "We chose these axes and numbers for teaching. Two properties cannot capture an animal's whole meaning: different animals could share a position. We use whole words here for clarity; a real tokenizer may split a word into several tokens."
+msgstr "Ces axes et ces nombres ont été choisis pour l’explication. Deux propriétés ne suffisent pas à représenter tout le sens d’un animal : des animaux différents pourraient partager une position. Nous utilisons ici des mots entiers pour plus de clarté ; un vrai tokenizer peut découper un mot en plusieurs tokens."
+
+#: src/components/MeaningMap.tsx:137
+msgid "We placed “{rabbit}” at [0, 2]. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+msgstr "Nous avons placé « {rabbit} » en [0, 2]. Où placer « {rabbits} » ? Sélectionnez une position vide pour voir si votre réponse est correcte."
+
+#: src/components/MeaningMap.tsx:164
+msgid "Word form"
+msgstr "Forme du mot"
+
+#: src/components/VectorExplanation.tsx
+msgid "What is a vector?"
+msgstr "Qu’est-ce qu’un vecteur ?"
+
+#: src/components/VectorExplanation.tsx
+msgid "A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis."
+msgstr "Un vecteur est une liste ordonnée de nombres. En deux dimensions, on peut le dessiner sous forme de flèche : chaque nombre indique de combien se déplacer le long d’un axe."
+
+#: src/components/VectorExplanation.tsx
+msgid "Example vector: [3, 2]"
+msgstr "Exemple de vecteur : [3, 2]"
+
+#: src/components/VectorExplanation.tsx
+msgid "Start at the origin: [0, 0]. Read the numbers in order."
+msgstr "Partez de l’origine : [0, 0]. Lisez les nombres dans l’ordre."
+
+#: src/components/VectorExplanation.tsx
+msgid "3 steps right"
+msgstr "3 pas vers la droite"
+
+#: src/components/VectorExplanation.tsx
+msgid "The first number gives the horizontal movement."
+msgstr "Le premier nombre indique le déplacement horizontal."
+
+#: src/components/VectorExplanation.tsx
+msgid "2 steps up"
+msgstr "2 pas vers le haut"
+
+#: src/components/VectorExplanation.tsx
+msgid "The second number gives the vertical movement."
+msgstr "Le second nombre indique le déplacement vertical."
+
+#: src/components/VectorExplanation.tsx
+msgid "The diagonal arrow combines both movements. Its tip is at the position [3, 2]."
+msgstr "La flèche diagonale combine les deux déplacements. Sa pointe se trouve à la position [3, 2]."
+
+#: src/components/VectorExplanation.tsx
+msgid "The vector [3, 2], drawn as an arrow"
+msgstr "Le vecteur [3, 2], dessiné sous forme de flèche"
+
+#: src/components/VectorExplanation.tsx
+msgid "From the origin [0, 0], move three units right and two units up. A diagonal arrow connects the origin to the endpoint [3, 2]."
+msgstr "Depuis l’origine [0, 0], avancez de trois unités vers la droite et de deux unités vers le haut. Une flèche diagonale relie l’origine au point d’arrivée [3, 2]."
+
+#: src/components/VectorExplanation.tsx
+msgid "3 right"
+msgstr "3 à droite"
+
+#: src/components/VectorExplanation.tsx
+msgid "2 up"
+msgstr "2 en haut"
+
+#: src/components/VectorExplanation.tsx
+msgid "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
+msgstr "Deux nombres, deux dimensions. Les embeddings de mots utilisent la même idée avec beaucoup plus de nombres. Donnons maintenant un sens simple aux coordonnées."
+
+#: src/components/MeaningMap.tsx
+msgid "Very small"
+msgstr "Très petit"
+
+#: src/components/MeaningMap.tsx
+msgid "Medium"
+msgstr "Moyen"
+
+#: src/components/MeaningMap.tsx
+msgid "Very large"
+msgstr "Très grand"
+
+#: src/components/MeaningMap.tsx
+msgid "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
+msgstr "Exactement ! « Lapins » se place à droite de « lapin », à la même hauteur. Le mot passe au pluriel ; la taille de l’animal reste la même."
+
+#: src/components/MeaningMap.tsx
+msgid "Place animal words by two properties: singular or plural across the map, and the typical size of one animal from bottom to top."
+msgstr "Plaçons les mots d’animaux selon deux propriétés : le singulier ou le pluriel à l’horizontale, et la taille habituelle d’un animal de bas en haut."
+
+#: src/components/MeaningMap.tsx
+msgid "Show grid and vectors"
+msgstr "Afficher la grille et les vecteurs"
+
+#: src/components/MeaningMap.tsx
+msgid "Place {rabbits}: {form}, {size}"
+msgstr "Placer {rabbits} : {form}, {size}"
+
+#: src/components/MeaningMap.tsx
+msgid "Select {word}"
+msgstr "Sélectionner {word}"
+
+#: src/components/MeaningMap.tsx
+msgid "Turn on “Show grid and vectors” to reveal the numbers behind each position."
+msgstr "Activez « Afficher la grille et les vecteurs » pour découvrir les nombres derrière chaque position."
+
+#: src/components/MeaningMap.tsx
+msgid "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+msgstr "Voici « {rabbit} ». Où placer « {rabbits} » ? Sélectionnez une position vide pour voir si votre réponse est correcte."
+
+#: src/components/MeaningMap.tsx
+msgid "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
+msgstr "Les mots au singulier et au pluriel sont côte à côte. Leur hauteur reste identique, car la taille d’un animal n’a pas changé."
+
+#: src/components/MeaningMap.tsx
+msgid "whale"
+msgstr "baleine"
+
+#: src/components/MeaningMap.tsx
+msgid "Largest"
+msgstr "Le plus grand"
+
+#: src/components/MeaningMap.tsx
+msgid "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
+msgstr "Exactement ! « Baleine » se trouve en [0, 6]. Par rapport à « éléphant » en [0, 5], seule la coordonnée de taille change."
+
+#: src/components/MeaningMap.tsx
+msgid "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
+msgstr "Exactement ! Une grande baleine se place au-dessus de l’éléphant dans la colonne du singulier. La taille change ; le mot reste au singulier."
+
+#: src/components/MeaningMap.tsx
+msgid "Place {targetWord} at [{x}, {y}]"
+msgstr "Placer {targetWord} en [{x}, {y}]"
+
+#: src/components/MeaningMap.tsx
+msgid "Place {targetWord}: {form}, {size}"
+msgstr "Placer {targetWord} : {form}, {size}"
+
+#: src/components/MeaningMap.tsx
+msgid "Next word"
+msgstr "Mot suivant"
+
+#: src/components/MeaningMap.tsx
+msgid "an ant"
+msgstr "la fourmi"
+
+#: src/components/MeaningMap.tsx
+msgid "a cat"
+msgstr "le chat"
+
+#: src/components/MeaningMap.tsx
+msgid "an elephant"
+msgstr "l’éléphant"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a whale really bigger than {comparisonAnimal}?"
+msgstr "Une baleine est-elle vraiment plus grande que {comparisonAnimal} ?"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a rabbit really bigger than {comparisonAnimal}?"
+msgstr "Un lapin est-il vraiment plus grand que {comparisonAnimal} ?"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a whale really smaller than {comparisonAnimal}?"
+msgstr "Une baleine est-elle vraiment plus petite que {comparisonAnimal} ?"
+
+#: src/components/MeaningMap.tsx
+msgid "Is a rabbit really smaller than {comparisonAnimal}?"
+msgstr "Un lapin est-il vraiment plus petit que {comparisonAnimal} ?"
+
+#: src/components/MeaningMap.tsx
+msgid "How does this animal's size compare with the animals already on the map?"
+msgstr "Comment la taille de cet animal se compare-t-elle à celle des animaux déjà sur la carte ?"
+
+#: src/components/MeaningMap.tsx
+msgid "Does “{targetWord}” name one animal or several?"
+msgstr "Le mot « {targetWord} » désigne-t-il un seul animal ou plusieurs ?"
+
+#: src/components/MeaningMap.tsx
+msgid "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
+msgstr "Placez maintenant « {whale} ». Imaginez une grande baleine. Sélectionnez une position vide pour voir si votre réponse est correcte."
