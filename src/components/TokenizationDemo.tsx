@@ -13,6 +13,7 @@ export function TokenizationDemo() {
   const [input, setInput] = useState(() => t`Tokenization is surprisingly useful!`)
   const [status, setStatus] = useState<Status>('idle')
   const [tokens, setTokens] = useState<DisplayToken[]>([])
+  const [showAllTokens, setShowAllTokens] = useState(false)
   const [processedInput, setProcessedInput] = useState('')
   const [tokenizationFailed, setTokenizationFailed] = useState(false)
   const tokenizerRef = useRef<DemoTokenizer | null>(null)
@@ -21,7 +22,12 @@ export function TokenizationDemo() {
   const currentInputRef = useRef(input)
   const isUpdating = status === 'ready' && processedInput !== input && !tokenizationFailed
   // Keep the last result visible while the next phrase is being tokenized.
-  const visibleTokens = status === 'ready' && !tokenizationFailed ? tokens : []
+  const allTokens = status === 'ready' && !tokenizationFailed ? tokens : []
+  const visibleTokens = showAllTokens
+    ? allTokens
+    : allTokens.filter((token) => !token.isPartialCharacter && /\p{L}/u.test(token.text))
+  const visibleCount = visibleTokens.length
+  const totalCount = allTokens.length
   const hasPartialCharacters = visibleTokens.some((token) => token.isPartialCharacter)
 
   useEffect(() => {
@@ -101,13 +107,23 @@ export function TokenizationDemo() {
         />
       </label>
 
+      <label className="tokenization-filter">
+        <input
+          type="checkbox"
+          checked={showAllTokens}
+          onChange={(event) => setShowAllTokens(event.currentTarget.checked)}
+        />
+        <span><Trans>Show all tokens</Trans></span>
+      </label>
+
       <div className="tokenization-results" aria-busy={isUpdating}>
         <p className="tokenization-count" role="status" aria-atomic="true">
           {status === 'loading' ? <Trans>Loading tokenizer...</Trans>
             : status === 'failed' ? <Trans>Tokenizer unavailable</Trans>
               : status === 'idle' ? <Trans>Your tokens will appear here.</Trans>
                 : tokenizationFailed ? <Trans>Unable to tokenize this phrase.</Trans>
-                  : <Plural value={visibleTokens.length} one="# token" other="# tokens" />}
+                  : showAllTokens ? <Plural value={visibleTokens.length} one="# token" other="# tokens" />
+                    : <Trans>{visibleCount} of {totalCount} tokens shown</Trans>}
         </p>
 
         {status === 'failed' ? (
@@ -120,6 +136,10 @@ export function TokenizationDemo() {
           </p>
         ) : status === 'ready' && input === '' ? (
           <p className="tokenization-empty"><Trans>Type a phrase to see how it splits into tokens.</Trans></p>
+        ) : status === 'ready' && !isUpdating && !showAllTokens && visibleCount === 0 ? (
+          <p className="tokenization-empty">
+            <Trans>No word tokens to display. Enable “Show all tokens” to see the full result.</Trans>
+          </p>
         ) : null}
 
         {visibleTokens.length > 0 ? (
@@ -129,7 +149,9 @@ export function TokenizationDemo() {
                 className={`tokenization-chip tokenization-chip--${index % 5}`}
                 key={`${index}-${token.id}`}
               >
-                <bdi className="tokenization-piece">{showWhitespace(token.text)}</bdi>
+                <bdi className="tokenization-piece">
+                  {showAllTokens ? showWhitespace(token.text) : token.text.trim()}
+                </bdi>
                 <span className="tokenization-id" aria-label={t`Token ID: ${token.id}`}>
                   {token.id}
                 </span>
@@ -141,9 +163,15 @@ export function TokenizationDemo() {
           </ol>
         ) : null}
 
-        <p className="tokenization-legend">
-          <Trans>· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return</Trans>
-        </p>
+        {showAllTokens ? (
+          <p className="tokenization-legend">
+            <Trans>· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return</Trans>
+          </p>
+        ) : (
+          <p className="tokenization-note">
+            <Trans>This view shows words and word fragments. Other token types and whitespace markers are hidden.</Trans>
+          </p>
+        )}
         {hasPartialCharacters ? (
           <p className="tokenization-note">
             <Trans>

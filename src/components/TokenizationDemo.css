@@ -60,9 +60,29 @@
 }
 
 .tokenization-demo button:focus-visible,
+.tokenization-demo input:focus-visible,
 .tokenization-demo textarea:focus-visible {
   outline: 3px solid #1d5f8f;
   outline-offset: 3px;
+}
+
+.tokenization-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  color: #1f2428;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tokenization-filter input {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: #1d5f8f;
+  cursor: pointer;
 }
 
 .tokenization-results {

@@ -13,12 +13,12 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/TokenizationDemo.tsx:145
+#: src/components/TokenizationDemo.tsx:168
 msgid "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
 msgstr "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
 
 #. placeholder {0}: visibleTokens.length
-#: src/components/TokenizationDemo.tsx:110
+#: src/components/TokenizationDemo.tsx:125
 msgid "{0, plural, one {# token} other {# tokens}}"
 msgstr "{0, plural, one {# token} other {# tokens}}"
 
@@ -343,7 +343,7 @@ msgstr "CPU"
 #~ msgid "Each block represents a transformation the model applies before it can produce a continuation."
 #~ msgstr "Each block represents a transformation the model applies before it can produce a continuation."
 
-#: src/components/TokenizationDemo.tsx:158
+#: src/components/TokenizationDemo.tsx:186
 msgid "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
 msgstr "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
 
@@ -593,8 +593,8 @@ msgstr "Loading the model. The first run can take a moment."
 msgid "Loading the tokenizer in the background..."
 msgstr "Loading the tokenizer in the background..."
 
-#: src/components/TokenizationDemo.tsx:77
-#: src/components/TokenizationDemo.tsx:106
+#: src/components/TokenizationDemo.tsx:83
+#: src/components/TokenizationDemo.tsx:121
 msgid "Loading tokenizer..."
 msgstr "Loading tokenizer..."
 
@@ -719,7 +719,7 @@ msgstr "Output scores become next-token probabilities."
 msgid "Paris"
 msgstr "Paris"
 
-#: src/components/TokenizationDemo.tsx:137
+#: src/components/TokenizationDemo.tsx:159
 msgid "Partial character"
 msgstr "Partial character"
 
@@ -810,7 +810,7 @@ msgstr "Reply complete. Try another question."
 msgid "Reset"
 msgstr "Reset"
 
-#: src/components/TokenizationDemo.tsx:78
+#: src/components/TokenizationDemo.tsx:84
 msgid "Retry"
 msgstr "Retry"
 
@@ -901,7 +901,7 @@ msgstr "Showing {0} of {sourceTokenCount} tokens. Shorten the sentence to see ev
 #~ msgid "Showing {0} tokens."
 #~ msgstr "Showing {0} tokens."
 
-#: src/components/TokenizationDemo.tsx:149
+#: src/components/TokenizationDemo.tsx:177
 msgid "Some characters, including emoji, span several tokens. Chips marked “Partial character” show the raw vocabulary entry for that piece."
 msgstr "Some characters, including emoji, span several tokens. Chips marked “Partial character” show the raw vocabulary entry for that piece."
 
@@ -925,7 +925,7 @@ msgstr "Start a phrase, then choose its next token from the wheel or list. Each 
 #~ msgid "Start a phrase, then choose its next token on the wheel. Each choice opens up new possibilities."
 #~ msgstr "Start a phrase, then choose its next token on the wheel. Each choice opens up new possibilities."
 
-#: src/components/TokenizationDemo.tsx:79
+#: src/components/TokenizationDemo.tsx:85
 msgid "Start demo"
 msgstr "Start demo"
 
@@ -1059,7 +1059,7 @@ msgstr "The model's outputs still need context, evaluation, and careful use. The
 #~ msgid "The pattern is useful for showing that repeated tokens can create a visible bridge across the phrase."
 #~ msgstr "The pattern is useful for showing that repeated tokens can create a visible bridge across the phrase."
 
-#: src/components/TokenizationDemo.tsx:119
+#: src/components/TokenizationDemo.tsx:135
 msgid "The phrase could not be tokenized. Try editing it."
 msgstr "The phrase could not be tokenized. Try editing it."
 
@@ -1099,7 +1099,7 @@ msgstr "The stage is yours. The reply will appear here."
 #~ msgid "The thickest line points back to the object, which is a simplified version of reference tracking."
 #~ msgstr "The thickest line points back to the object, which is a simplified version of reference tracking."
 
-#: src/components/TokenizationDemo.tsx:115
+#: src/components/TokenizationDemo.tsx:131
 msgid "The tokenizer could not be loaded. Check your connection and press Retry."
 msgstr "The tokenizer could not be loaded. Check your connection and press Retry."
 
@@ -1245,7 +1245,7 @@ msgid "Token generation"
 msgstr "Token generation"
 
 #. placeholder {0}: token.id
-#: src/components/TokenizationDemo.tsx:133
+#: src/components/TokenizationDemo.tsx:155
 msgid "Token ID: {0}"
 msgstr "Token ID: {0}"
 
@@ -1266,7 +1266,7 @@ msgstr "Tokenization"
 msgid "Tokenization is surprisingly useful!"
 msgstr "Tokenization is surprisingly useful!"
 
-#: src/components/TokenizationDemo.tsx:107
+#: src/components/TokenizationDemo.tsx:122
 msgid "Tokenizer unavailable"
 msgstr "Tokenizer unavailable"
 
@@ -1278,7 +1278,7 @@ msgstr "Tokenizer unavailable"
 msgid "Tokens · original probabilities"
 msgstr "Tokens · original probabilities"
 
-#: src/components/TokenizationDemo.tsx:126
+#: src/components/TokenizationDemo.tsx:146
 msgid "Tokens and vocabulary IDs"
 msgstr "Tokens and vocabulary IDs"
 
@@ -1327,11 +1327,11 @@ msgstr "Try again"
 msgid "Two-dimensional projection of word embeddings"
 msgstr "Two-dimensional projection of word embeddings"
 
-#: src/components/TokenizationDemo.tsx:122
+#: src/components/TokenizationDemo.tsx:138
 msgid "Type a phrase to see how it splits into tokens."
 msgstr "Type a phrase to see how it splits into tokens."
 
-#: src/components/TokenizationDemo.tsx:109
+#: src/components/TokenizationDemo.tsx:124
 msgid "Unable to tokenize this phrase."
 msgstr "Unable to tokenize this phrase."
 
@@ -1413,7 +1413,7 @@ msgid "Writing the reply, one token at a time…"
 msgstr "Writing the reply, one token at a time…"
 
 #: src/components/NextTokenPredictionDemo.tsx:204
-#: src/components/TokenizationDemo.tsx:87
+#: src/components/TokenizationDemo.tsx:93
 msgid "Your phrase"
 msgstr "Your phrase"
 
@@ -1429,7 +1429,7 @@ msgstr "Your question"
 msgid "Your sentence"
 msgstr "Your sentence"
 
-#: src/components/TokenizationDemo.tsx:108
+#: src/components/TokenizationDemo.tsx:123
 msgid "Your tokens will appear here."
 msgstr "Your tokens will appear here."
 
@@ -1512,3 +1512,19 @@ msgstr "Training complete"
 #: src/components/TrainingSimulation.tsx:33
 msgid "Training data"
 msgstr "Training data"
+
+#: src/components/TokenizationDemo.tsx:126
+msgid "{visibleCount} of {totalCount} tokens shown"
+msgstr "{visibleCount} of {totalCount} tokens shown"
+
+#: src/components/TokenizationDemo.tsx:141
+msgid "No word tokens to display. Enable “Show all tokens” to see the full result."
+msgstr "No word tokens to display. Enable “Show all tokens” to see the full result."
+
+#: src/components/TokenizationDemo.tsx:116
+msgid "Show all tokens"
+msgstr "Show all tokens"
+
+#: src/components/TokenizationDemo.tsx:172
+msgid "This view shows words and word fragments. Other token types and whitespace markers are hidden."
+msgstr "This view shows words and word fragments. Other token types and whitespace markers are hidden."
