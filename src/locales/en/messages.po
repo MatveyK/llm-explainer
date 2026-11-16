@@ -17,8 +17,10 @@ msgstr ""
 msgid "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
 msgstr "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
 
+#. placeholder {0}: pieces.length
 #. placeholder {0}: visibleTokens.length
 #: src/components/TokenizationDemo.tsx:125
+#: src/components/TokenWordExplanation.tsx:61
 msgid "{0, plural, one {# token} other {# tokens}}"
 msgstr "{0, plural, one {# token} other {# tokens}}"
 
@@ -55,7 +57,7 @@ msgstr "{tokensPerSecond} tokens/s"
 msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 msgstr "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 
-#: src/chapters/TokensChapter.tsx:29
+#: src/chapters/TokensChapter.tsx:30
 msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 msgstr "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
 
@@ -91,11 +93,11 @@ msgstr "A journey"
 msgid "A Machine Made of Small Steps"
 msgstr "A Machine Made of Small Steps"
 
-#: src/chapters/TokensChapter.tsx:14
+#: src/chapters/TokensChapter.tsx:15
 msgid "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
 msgstr "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
 
-#: src/chapters/TokensChapter.tsx:45
+#: src/chapters/TokensChapter.tsx:48
 msgid "A phrase, split into tokens and their numeric IDs."
 msgstr "A phrase, split into tokens and their numeric IDs."
 
@@ -271,7 +273,7 @@ msgstr "Chapter 2"
 msgid "Chapter 3"
 msgstr "Chapter 3"
 
-#: src/chapters/TokensChapter.tsx:9
+#: src/chapters/TokensChapter.tsx:10
 msgid "Chapter 4"
 msgstr "Chapter 4"
 
@@ -399,7 +401,7 @@ msgstr "Example sentence"
 msgid "Explore embeddings"
 msgstr "Explore embeddings"
 
-#: src/chapters/TokensChapter.tsx:43
+#: src/chapters/TokensChapter.tsx:46
 msgid "Explore tokenization"
 msgstr "Explore tokenization"
 
@@ -1282,7 +1284,7 @@ msgstr "Tokens · original probabilities"
 msgid "Tokens and vocabulary IDs"
 msgstr "Tokens and vocabulary IDs"
 
-#: src/chapters/TokensChapter.tsx:11
+#: src/chapters/TokensChapter.tsx:12
 msgid "Tokens Are the Model's Alphabet"
 msgstr "Tokens Are the Model's Alphabet"
 
@@ -1528,3 +1530,51 @@ msgstr "Show all tokens"
 #: src/components/TokenizationDemo.tsx:172
 msgid "This view shows words and word fragments. Other token types and whitespace markers are hidden."
 msgstr "This view shows words and word fragments. Other token types and whitespace markers are hidden."
+
+#: src/components/TokenWordExplanation.tsx:45
+msgid "1 word"
+msgstr "1 word"
+
+#: src/components/TokenWordExplanation.tsx:28
+msgid "A tokenizer has a fixed vocabulary of text pieces. Reusing pieces lets it represent many more words than it could store as whole words."
+msgstr "A tokenizer has a fixed vocabulary of text pieces. Reusing pieces lets it represent many more words than it could store as whole words."
+
+#: src/components/TokenWordExplanation.tsx:64
+msgid "A whole word can be one vocabulary entry."
+msgstr "A whole word can be one vocabulary entry."
+
+#: src/components/TokenWordExplanation.tsx:40
+msgid "Illustrative word-to-token mappings"
+msgstr "Illustrative word-to-token mappings"
+
+#: src/components/TokenWordExplanation.tsx:38
+msgid "Pieces the model receives"
+msgstr "Pieces the model receives"
+
+#: src/components/TokenWordExplanation.tsx:66
+msgid "Punctuation takes a token too. Spaces can be part of a token."
+msgstr "Punctuation takes a token too. Spaces can be part of a token."
+
+#: src/components/TokenWordExplanation.tsx:76
+msgid "Same piece, reused across words. No separate vocabulary entry is needed for every whole word."
+msgstr "Same piece, reused across words. No separate vocabulary entry is needed for every whole word."
+
+#: src/components/TokenWordExplanation.tsx:79
+msgid "Simplified examples, not the live tokenizer's output. Real splits depend on patterns learned from text, not necessarily syllables or meaningful word parts. Try your own phrase below."
+msgstr "Simplified examples, not the live tokenizer's output. Real splits depend on patterns learned from text, not necessarily syllables or meaningful word parts. Try your own phrase below."
+
+#: src/components/TokenWordExplanation.tsx:37
+msgid "Text we read"
+msgstr "Text we read"
+
+#: src/components/TokenWordExplanation.tsx:65
+msgid "The same piece can be reused inside a longer word."
+msgstr "The same piece can be reused inside a longer word."
+
+#: src/components/TokenWordExplanation.tsx:49
+msgid "Tokens for {text}"
+msgstr "Tokens for {text}"
+
+#: src/components/TokenWordExplanation.tsx:26
+msgid "Why one word can become several tokens"
+msgstr "Why one word can become several tokens"

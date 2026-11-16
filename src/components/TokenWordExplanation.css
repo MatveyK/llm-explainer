@@ -1,0 +1,172 @@
+.token-word-explanation {
+  margin: 1.75rem 0 2rem;
+  border: 1px solid #d8d1c6;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #1f2428;
+  overflow: hidden;
+}
+
+.token-word-explanation figcaption {
+  padding: 1.25rem;
+}
+
+.token-word-explanation h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.token-word-explanation p {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.token-word-comparison {
+  padding: 0 1.25rem;
+}
+
+.token-word-headings,
+.token-word-example {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) 1.5rem minmax(0, 1.5fr);
+  gap: 0.75rem;
+}
+
+.token-word-headings {
+  padding-bottom: 0.6rem;
+  color: #596066;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.token-word-headings > :last-child {
+  grid-column: 3;
+}
+
+.token-word-examples,
+.token-word-pieces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.token-word-example {
+  padding: 1rem 0;
+  border-top: 1px solid #e3ddd3;
+}
+
+.token-word-source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-top: 0.35rem;
+  min-width: 0;
+}
+
+.token-word-source strong {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.token-word-source > span,
+.token-word-count {
+  color: #596066;
+  font-size: 0.78rem;
+}
+
+.token-word-arrow {
+  padding-top: 0.2rem;
+  color: #596066;
+  font-size: 1.3rem;
+}
+
+.token-word-result {
+  min-width: 0;
+}
+
+.token-word-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.token-word-piece {
+  display: inline-block;
+  border: 1px solid #cfc7ba;
+  border-radius: 5px;
+  padding: 0.35rem 0.55rem;
+  background: #f3efe8;
+  color: #343b40;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+.token-word-piece[data-shared='true'] {
+  border-color: #afc7a5;
+  background: #edf3e7;
+  color: #324727;
+  font-weight: 700;
+}
+
+.token-word-explanation .token-word-reason {
+  margin-top: 0.3rem;
+  color: #596066;
+  font-size: 0.82rem;
+}
+
+.token-word-takeaway {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #e3ddd3;
+  background: #f4f7ef;
+}
+
+.token-word-takeaway p {
+  margin: 0;
+}
+
+.token-word-takeaway > span {
+  flex-shrink: 0;
+}
+
+.token-word-explanation .token-word-footnote {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  color: #596066;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 520px) {
+  .token-word-headings {
+    display: none;
+  }
+
+  .token-word-example {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .token-word-source {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .token-word-arrow {
+    transform: rotate(90deg);
+    align-self: start;
+    padding: 0;
+  }
+}

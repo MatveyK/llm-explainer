@@ -2,6 +2,7 @@ import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import { DemoPanel } from '../components/DemoPanel'
 import { TokenizationDemo } from '../components/TokenizationDemo'
+import { TokenWordExplanation } from '../components/TokenWordExplanation'
 
 export function TokensChapter() {
   return (
@@ -38,6 +39,8 @@ export function TokensChapter() {
           through pieces that do not always match how humans divide words.
         </Trans>
       </p>
+
+      <TokenWordExplanation />
 
       <DemoPanel
         title={<Trans>Explore tokenization</Trans>}
