@@ -212,8 +212,8 @@
 
 .next-token-results {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-  grid-template-areas: 'list wheel';
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: 'wheel list';
   align-items: start;
   gap: 1.5rem;
   width: min(100%, 820px);

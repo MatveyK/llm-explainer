@@ -50,7 +50,7 @@ export function NextTokenPredictionDemo() {
         : status === 'ready'
           ? realOptions.length
             ? t`Choose a token from the wheel or list to continue.`
-            : t`No tokens have at least 0.25% probability. Try another phrase or a lower temperature.`
+            : t`No token predictions are available. Try another phrase.`
           : status === 'failed'
             ? t`Click Predict to try again.`
             : t`Choose a phrase, then click Predict to begin.`
@@ -234,9 +234,10 @@ export function NextTokenPredictionDemo() {
         />
         <p className="next-token-caption">
           <Trans>
-            The wheel shows up to five tokens, rescaled to total 100%. Tiny slices
-            are omitted for readability. The list shows every token with at least
-            0.25% probability and its original probability at this temperature.
+            The wheel shows up to five of the most likely tokens. Slice sizes are
+            adjusted for easy selection; labels show probabilities rescaled to
+            total 100%. The list shows original probabilities for these tokens
+            and every other token with at least 0.25% probability.
           </Trans>
         </p>
       </div>

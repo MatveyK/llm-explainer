@@ -10,19 +10,24 @@ export type PredictionOption = {
 }
 
 export type WheelOption = PredictionOption & {
+  // Probability among the displayed tokens, before enlarging small slices.
   wheelProbability: number
   wheelPercentage: number
+  // Visual share used only for slice geometry and its clickable area.
+  wheelShare: number
 }
 
-const MIN_TOKEN_PROBABILITY = 0.0025
+const MIN_LIST_PROBABILITY = 0.0025
 const MAX_WHEEL_OPTIONS = 5
-const MIN_WHEEL_SHARE = 0.08
+const MIN_WHEEL_SHARE = 0.1
 
 export function getPredictionCandidates(probabilities: readonly number[]) {
   return probabilities
     .map((probability, tokenId) => ({ probability, tokenId }))
-    .filter(({ probability }) => Number.isFinite(probability) && probability >= MIN_TOKEN_PROBABILITY)
+    .filter(({ probability }) => Number.isFinite(probability) && probability > 0)
     .sort((a, b) => b.probability - a.probability)
+    // Keep every wheel token, plus other tokens above the list's cutoff.
+    .filter(({ probability }, index) => index < MAX_WHEEL_OPTIONS || probability >= MIN_LIST_PROBABILITY)
 }
 
 export function getWheelOptions(options: readonly PredictionOption[]): WheelOption[] {
@@ -33,13 +38,22 @@ export function getWheelOptions(options: readonly PredictionOption[]): WheelOpti
 
   if (!selected.length) return []
 
-  let total = selected.reduce((sum, option) => sum + option.probability, 0)
-  while (selected.length > 1 && selected[selected.length - 1].probability / total + Number.EPSILON < MIN_WHEEL_SHARE) {
-    selected.pop()
-    total = selected.reduce((sum, option) => sum + option.probability, 0)
+  const total = selected.reduce((sum, option) => sum + option.probability, 0)
+  const shares = selected.map((option) => option.probability / total)
+  const wheelShares = [...shares]
+  let remainingShare = 1
+  let remainingProbability = total
+  // Reserve the minimum for the smallest slices first. Larger slices share
+  // the remaining space proportionally, without changing probability labels.
+  for (let index = selected.length - 1; index >= 0; index -= 1) {
+    const share = index === 0
+      ? remainingShare
+      : Math.max(MIN_WHEEL_SHARE, remainingShare * (selected[index].probability / remainingProbability))
+    wheelShares[index] = share
+    remainingShare -= share
+    remainingProbability -= selected[index].probability
   }
 
-  const shares = selected.map((option) => option.probability / total)
   // Allocate tenths of a percent by largest remainder so labels total 100.0%.
   const units = shares.map((share) => Math.floor(share * 1000))
   const remainderOrder = shares
@@ -54,6 +68,7 @@ export function getWheelOptions(options: readonly PredictionOption[]): WheelOpti
     ...option,
     wheelProbability: shares[index],
     wheelPercentage: units[index] / 10,
+    wheelShare: wheelShares[index],
   }))
 }
 

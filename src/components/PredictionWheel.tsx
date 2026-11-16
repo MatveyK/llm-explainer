@@ -26,6 +26,7 @@ const EMPTY_OPTIONS = [
   colors: COLORS[index],
   wheelProbability: option.probability,
   wheelPercentage: option.probability * 100,
+  wheelShare: option.probability,
 }))
 
 function displayToken(token: string) {
@@ -87,13 +88,13 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
     const visible = empty ? EMPTY_OPTIONS : wheelOptions
     return visible.map((option, index) => {
       const startAngle = cursor
-      cursor = index === visible.length - 1 ? 360 : cursor + option.wheelProbability * 360
+      cursor = index === visible.length - 1 ? 360 : cursor + option.wheelShare * 360
       const angle = (startAngle + cursor) / 2
       return {
         ...option,
         label: point(angle, 110),
         // Narrow wedges need radial labels; keep the text upright on either side.
-        rotation: option.wheelProbability < 0.14 ? angle > 180 ? angle - 270 : angle - 90 : 0,
+        rotation: option.wheelShare < 0.14 ? angle > 180 ? angle - 270 : angle - 90 : 0,
         path: slicePath(startAngle, cursor),
       }
     })
@@ -153,7 +154,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
         </button>
         <svg
           aria-busy={busy}
-          aria-label={t`Next-token choices, rescaled to 100%`}
+          aria-label={t`Next-token choices with enlarged small slices`}
           className="next-token-wheel"
           data-disabled={unavailable && !empty}
           data-empty={empty}
@@ -164,7 +165,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
           {slices.map((slice) => {
             const token = displayToken(slice.token)
             const probability = wheelFormat.format(slice.wheelPercentage / 100)
-            const accessibleLabel = t`Add ${token}, ${probability} of the displayed wheel`
+            const accessibleLabel = t`Add ${token}, ${probability} among the displayed tokens`
 
             return (
               <g
@@ -219,7 +220,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
       {!empty && (
         <div className="next-token-list">
           <p className="next-token-list__heading">{t`Tokens · original probabilities`}</p>
-          <ul aria-label={t`Tokens with at least 0.25% probability`} className="next-token-options" ref={listRef}>
+          <ul aria-label={t`Wheel tokens and other tokens with at least 0.25% probability`} className="next-token-options" ref={listRef}>
             {sortedOptions.map((option) => {
               const token = displayToken(option.token)
               const probability = listFormat.format(option.probability)

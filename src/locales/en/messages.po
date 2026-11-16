@@ -128,8 +128,8 @@ msgid "Add {token}, {probability}"
 msgstr "Add {token}, {probability}"
 
 #: src/components/PredictionWheel.tsx:155
-msgid "Add {token}, {probability} of the displayed wheel"
-msgstr "Add {token}, {probability} of the displayed wheel"
+msgid "Add {token}, {probability} among the displayed tokens"
+msgstr "Add {token}, {probability} among the displayed tokens"
 
 #: src/components/NextTokenPredictionDemo.tsx:222
 msgid "Added {lastAddedToken} to your phrase."
@@ -748,8 +748,8 @@ msgstr "Nearest words"
 #~ msgstr "Next-token choices"
 
 #: src/components/PredictionWheel.tsx:144
-msgid "Next-token choices, rescaled to 100%"
-msgstr "Next-token choices, rescaled to 100%"
+msgid "Next-token choices with enlarged small slices"
+msgstr "Next-token choices with enlarged small slices"
 
 #: src/components/NextTokenPredictionDemo.tsx:148
 msgid "Next-token prediction wheel"
@@ -760,8 +760,8 @@ msgid "Next-token probabilities"
 msgstr "Next-token probabilities"
 
 #: src/components/NextTokenPredictionDemo.tsx:53
-msgid "No tokens have at least 0.25% probability. Try another phrase or a lower temperature."
-msgstr "No tokens have at least 0.25% probability. Try another phrase or a lower temperature."
+msgid "No token predictions are available. Try another phrase."
+msgstr "No token predictions are available. Try another phrase."
 
 #: src/components/EmbeddingExplorer.tsx:372
 msgid "None"
@@ -1256,8 +1256,8 @@ msgid "The training algorithm adjusts the parameters to reduce this error. Repea
 msgstr "The training algorithm adjusts the parameters to reduce this error. Repeating this process across many texts teaches the model patterns of language, facts, and styles. During generation, those learned parameters stay fixed: the context changes with each new token, and the model calculates new probabilities from it."
 
 #: src/components/NextTokenPredictionDemo.tsx:236
-msgid "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
-msgstr "The wheel shows up to five tokens, rescaled to total 100%. Tiny slices are omitted for readability. The list shows every token with at least 0.25% probability and its original probability at this temperature."
+msgid "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection; labels show probabilities rescaled to total 100%. The list shows original probabilities for these tokens and every other token with at least 0.25% probability."
+msgstr "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection; labels show probabilities rescaled to total 100%. The list shows original probabilities for these tokens and every other token with at least 0.25% probability."
 
 #: src/components/AuthorStyleDemo.tsx:134
 #~ msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
@@ -1435,8 +1435,8 @@ msgid "Tokens Are the Model's Alphabet"
 msgstr "Tokens Are the Model's Alphabet"
 
 #: src/components/PredictionWheel.tsx:207
-msgid "Tokens with at least 0.25% probability"
-msgstr "Tokens with at least 0.25% probability"
+msgid "Wheel tokens and other tokens with at least 0.25% probability"
+msgstr "Wheel tokens and other tokens with at least 0.25% probability"
 
 #: src/components/AttentionMechanismExplorer.tsx:1375
 msgid "Top attention tokens"
