@@ -8,7 +8,7 @@ export function TrainingChapter() {
     <ChapterFrame
       eyebrow={<Trans>Chapter 3</Trans>}
       id="training"
-      title={<Trans>Training and Data</Trans>}
+      title={<Trans>Data and Training</Trans>}
     >
       <p>
         <Trans>

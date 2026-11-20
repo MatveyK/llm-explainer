@@ -1298,8 +1298,8 @@ msgstr "Top attention tokens"
 
 #: src/App.tsx:52
 #: src/chapters/TrainingChapter.tsx:11
-msgid "Training and Data"
-msgstr "Training and Data"
+msgid "Data and Training"
+msgstr "Data and Training"
 
 #: src/chapters/ConclusionChapter.tsx:41
 msgid "Training adjusts the model's parameters using examples. During generation, the model uses those learned parameters to process the context; it does not retrain them for each new token."

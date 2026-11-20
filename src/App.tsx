@@ -49,7 +49,7 @@ export function App() {
               <Trans>Token generation</Trans>
             </a>
             <a href="#training">
-              <Trans>Training and Data</Trans>
+              <Trans>Data and Training</Trans>
             </a>
             <a href="#tokens">
               <Trans>Tokenization</Trans>

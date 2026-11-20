@@ -1294,8 +1294,8 @@ msgstr "Tokens les plus regardés"
 
 #: src/App.tsx:52
 #: src/chapters/TrainingChapter.tsx:11
-msgid "Training and Data"
-msgstr "Entraînement et données"
+msgid "Data and Training"
+msgstr "Données et entraînement"
 
 #: src/chapters/ConclusionChapter.tsx:41
 msgid "Training adjusts the model's parameters using examples. During generation, the model uses those learned parameters to process the context; it does not retrain them for each new token."
