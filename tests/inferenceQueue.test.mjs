@@ -36,3 +36,54 @@ test('a request cancelled while waiting never enters the model', async () => {
   assert.equal(called, false)
   assert.equal(await run(async () => 'usable'), 'usable')
 })
+
+test('resident model switches after active work, skips cancelled switches, and can reload after failure', async () => {
+  const { createGenerationSessions } = await import('../src/lib/inferenceQueue.ts')
+  const events = []
+  let fail = true
+  const sessions = createGenerationSessions({ prediction: 'base', author: 'instruct' }, model => ({
+    async load() {
+      events.push('load ' + model)
+      if (model === 'instruct' && fail) { fail = false; throw Error('offline') }
+    },
+    dispose() { events.push('release ' + model) },
+  }))
+  const gate = Promise.withResolvers()
+  const first = sessions.run('prediction', undefined, () => gate.promise)
+  const controller = new AbortController()
+  const cancelled = sessions.run('author', controller.signal, () => assert.fail('cancelled'))
+  controller.abort()
+  gate.resolve()
+  await first
+  await assert.rejects(cancelled, { name: 'AbortError' })
+  assert.deepEqual(events, ['load base'])
+  await assert.rejects(sessions.run('author', undefined, async () => {}), /load-failed/)
+  assert.equal(sessions.resource('prediction').getStatus(), 'idle')
+  assert.equal(sessions.resource('author').getStatus(), 'failed')
+  await sessions.run('author', undefined, async () => {})
+  assert.deepEqual(events, ['load base', 'release base', 'load instruct', 'load instruct'])
+  sessions.dispose()
+  assert.equal(events.at(-1), 'release instruct')
+})
+
+test('stopping a cold download frees the worker for a queued model', async () => {
+  const { createGenerationSessions } = await import('../src/lib/inferenceQueue.ts')
+  const downloading = Promise.withResolvers()
+  const started = Promise.withResolvers()
+  const sessions = createGenerationSessions({ prediction: 'base', author: 'chat' }, id => ({
+    load() {
+      if (id === 'base') return Promise.resolve()
+      started.resolve()
+      return downloading.promise
+    },
+    dispose() { downloading.reject(new DOMException('Stopped', 'AbortError')) },
+  }))
+  const stop = new AbortController()
+  const author = sessions.run('author', stop.signal, () => assert.fail('cancelled inference'))
+  await started.promise
+  const wheel = sessions.run('prediction', undefined, async () => 'ready')
+  stop.abort()
+  await assert.rejects(author, { name: 'AbortError' })
+  assert.equal(await wheel, 'ready')
+  assert.equal(sessions.resource('author').getStatus(), 'idle')
+})

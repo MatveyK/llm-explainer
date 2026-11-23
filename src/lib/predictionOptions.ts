@@ -17,6 +17,7 @@ export type WheelOption = PredictionOption & {
   wheelShare: number
 }
 
+const MAX_PROMPT_TOKENS = 96
 const MIN_LIST_PROBABILITY = 0.0025
 const MAX_WHEEL_OPTIONS = 5
 const MIN_WHEEL_SHARE = 0.1
@@ -72,10 +73,27 @@ export function getWheelOptions(options: readonly PredictionOption[]): WheelOpti
   }))
 }
 
-export async function getRealPredictions(prompt: string, temperature: number, { model, tokenizer }: ModelResources) {
-  const inputs = tokenizer._call(prompt, { add_special_tokens: false, max_length: 96, truncation: true })
-  const inputIds = inputs.input_ids
-  if (!inputIds || !(inputIds.dims[inputIds.dims.length - 1] > 0)) throw new Error('empty-prompt')
+export async function getRealPredictions(prompt: string, temperature: number, { model, tokenizer }: ModelResources, instruction?: string) {
+  if (!prompt.trim()) throw new Error('empty-prompt')
+  const prefix = instruction ? `<|im_start|>user\n${instruction}<|im_end|>\n<|im_start|>assistant\n` : ''
+  const inputs = tokenizer._call(prefix + prompt, { add_special_tokens: false })
+  const length = inputs.input_ids?.dims[1] ?? 0
+  if (!length) throw new Error('empty-prompt')
+  if (length > MAX_PROMPT_TOKENS) {
+    const prefixLength = prefix ? tokenizer._call(prefix, { add_special_tokens: false }).input_ids.dims[1] : 0
+    const limit = prefixLength + MAX_PROMPT_TOKENS
+    if (length > limit) {
+      for (const [name, tensor] of Object.entries(inputs)) {
+        // Keep [instruction | last 96 phrase tokens] in both the IDs and mask.
+        const window = (tensor as Tensor).slice(null, [length - limit, length])
+        if (prefixLength) {
+          const data = window.data as BigInt64Array
+          data.set((tensor.data as BigInt64Array).subarray(0, prefixLength))
+        }
+        inputs[name] = window
+      }
+    }
+  }
   const output = await model.forward(inputs)
   try {
     const logits = output.logits as Tensor | undefined

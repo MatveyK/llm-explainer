@@ -2,13 +2,13 @@ import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
 import type { PredictionOption } from '../lib/predictionOptions'
-import { predictionResource, predictNextTokens } from '../lib/predictionModel'
-import { createPredictionPrompt, getPredictionInput, predictionPromptReducer } from '../lib/predictionPrompt'
+import { predictionResource, predictNextTokens, wheelUsesInstruction } from '../lib/predictionModel'
+import { createPredictionPrompt, isWheelEndToken, predictionPromptReducer, wheelInstructions } from '../lib/predictionPrompt'
 import type { PredictionPreset, PredictionPrompt } from '../lib/predictionPrompt'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './NextTokenPredictionDemo.css'
 
-type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
+type PredictionStatus = 'finished' | 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
 
 export function NextTokenPredictionDemo() {
@@ -16,12 +16,9 @@ export function NextTokenPredictionDemo() {
   const starterPhrases = useMemo<PredictionPreset[]>(() => [
     { id: 'cat', phrase: t`The cat sleeps on` },
     { id: 'quote', phrase: t`It was the best of times, it was the worst of` },
-    {
-      id: 'capital',
-      phrase: t`The capital of France is`,
-      context: t`The capital of Italy is Rome.\nThe capital of Germany is Berlin.`,
-    },
+    { id: 'capital', phrase: t`The capital of France is` },
   ], [t])
+  const instruction = wheelUsesInstruction ? wheelInstructions[i18n.locale === 'fr' ? 'fr' : 'en'] : undefined
   const requestIdRef = useRef(0)
   const busyRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
@@ -43,8 +40,8 @@ export function NextTokenPredictionDemo() {
         ? t`Spreads probabilities more evenly.`
         : t`Keeps the model's original probabilities.`
   const statusMessage =
-    status === 'loading'
-      ? t`Loading Qwen in your browser. The first prediction may take a moment.`
+    status === 'finished' ? t`End of text. Edit your phrase to continue.` : status === 'loading'
+      ? t`Loading the prediction model in your browser. The first prediction may take a moment.`
       : status === 'predicting'
         ? t`Calculating the next-token distribution...`
         : status === 'ready'
@@ -100,17 +97,13 @@ export function NextTokenPredictionDemo() {
     const nextRequestId = ++requestIdRef.current
     const isCurrentRequest = () =>
       requestIdRef.current === nextRequestId && prompt.locale === i18n.locale
-    let failureStage: PredictionError = 'load-failed'
     busyRef.current = true
     setStatus(predictionResource.getStatus() === 'ready' ? 'predicting' : 'loading')
 
     try {
-      await predictionResource.load()
-      if (!isCurrentRequest()) return
-
-      failureStage = 'predict-failed'
-      setStatus('predicting')
-      const predictions = await predictNextTokens(getPredictionInput(prompt), temperature, controller.signal)
+      const predictions = await predictNextTokens(prompt.phrase, temperature, controller.signal, () => {
+        if (isCurrentRequest()) setStatus('predicting')
+      }, instruction)
       if (!isCurrentRequest()) return
 
       setRealOptions(predictions)
@@ -121,7 +114,7 @@ export function NextTokenPredictionDemo() {
       setError(
         caughtError instanceof Error && caughtError.message === 'empty-prompt'
           ? 'empty-prompt'
-          : failureStage,
+          : caughtError instanceof Error && caughtError.message === 'load-failed' ? 'load-failed' : 'predict-failed',
       )
       setStatus('failed')
     } finally {
@@ -132,6 +125,13 @@ export function NextTokenPredictionDemo() {
 
   function appendRealToken(option: PredictionOption) {
     if (busyRef.current || status !== 'ready') return
+
+    if (isWheelEndToken(option.token)) {
+      setRealOptions([])
+      setLastAddedToken('')
+      setStatus('finished')
+      return
+    }
 
     const action = { type: 'append', token: option.token } as const
     const nextPrompt = predictionPromptReducer(realPrompt, action)

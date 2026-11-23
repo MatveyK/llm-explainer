@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useLingui } from '@lingui/react/macro'
+import { isWheelEndToken } from '../lib/predictionPrompt'
 import { getWheelOptions } from '../lib/predictionOptions'
 import type { PredictionOption } from '../lib/predictionOptions'
 
@@ -163,7 +164,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
         >
           <circle className="next-token-wheel__rim" cx={WHEEL_CENTER} cy={WHEEL_CENTER} r={WHEEL_RADIUS + 5} />
           {slices.map((slice) => {
-            const token = displayToken(slice.token)
+            const token = isWheelEndToken(slice.token) ? t`End of text` : displayToken(slice.token)
             const probability = wheelFormat.format(slice.wheelPercentage / 100)
             const accessibleLabel = t`Add ${token}, ${probability} among the displayed tokens`
 
@@ -222,7 +223,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
           <p className="next-token-list__heading">{t`Tokens · original probabilities`}</p>
           <ul aria-label={t`Wheel tokens and other tokens with at least 0.25% probability`} className="next-token-options" ref={listRef}>
             {sortedOptions.map((option) => {
-              const token = displayToken(option.token)
+              const token = isWheelEndToken(option.token) ? t`End of text` : displayToken(option.token)
               const probability = listFormat.format(option.probability)
               const colors = wheelColors.get(option.id)
               return (

@@ -246,3 +246,25 @@ test('generation metrics count new tokens and separate first-token delay from de
   assert.ok(metrics.totalMs > metrics.firstTokenMs)
   assert.ok(metrics.tokensPerSecond > 0)
 })
+
+test('experimental contexts expose the exact example turns sent to the tokenizer', () => {
+  for (const [locale, prompt] of [['fr', 'À quoi sert un écran ?'], ['en', 'What is a screen?']]) {
+    for (const [strategy, count] of [['current', 0], ['brief', 0], ['two-examples', 2], ['matched-example', 1]]) {
+      const messages = buildAuthorMessages(locale, prompt, strategy)
+      assert.deepEqual(messages.at(-1), { role: 'user', content: prompt })
+      assert.deepEqual(messages.slice(0, -1).map(m => m.role), ['system', ...Array(count).fill(['user', 'assistant']).flat()])
+      assert.equal(getAuthorContext(locale, prompt, strategy), messages.slice(0, -1).map(m => m.content).join('\n\n'))
+    }
+  }
+  const example = prompt => buildAuthorMessages('fr', prompt, 'matched-example')[1].content
+  assert.notEqual(example('À quoi sert un écran ?'), example('Comment étudier ?'))
+  assert.notEqual(example('Comment étudier ?'), example('Mon voisin chante.'))
+})
+
+test('reasoning markers and their contents are removed from the displayed answer', () => {
+  for (const partial of ['<', '<th', '<think>', '<think>scratch text', '<think>scratch text</thi']) {
+    assert.equal(filterAuthorReply(partial).text, '')
+  }
+  assert.equal(filterAuthorReply('<think>scratch text</think>\nBonjour !').text, 'Bonjour !')
+  assert.equal(filterAuthorReply('stray text\n</think>\nBonjour !', true).text, 'Bonjour !')
+})

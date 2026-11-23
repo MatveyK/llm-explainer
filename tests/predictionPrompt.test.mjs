@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createPredictionPrompt, getPredictionInput, predictionPromptReducer } from '../src/lib/predictionPrompt.ts'
+import { createPredictionPrompt, predictionPromptReducer } from '../src/lib/predictionPrompt.ts'
 
 const presets = {
   en: [
@@ -9,7 +9,6 @@ const presets = {
     {
       id: 'capital',
       phrase: 'The capital of France is',
-      context: 'The capital of Italy is Rome.\nThe capital of Germany is Berlin.',
     },
   ],
   fr: [
@@ -18,38 +17,30 @@ const presets = {
     {
       id: 'capital',
       phrase: 'La capitale de la France est',
-      context: 'La capitale de l’Italie est Rome.\nLa capitale de l’Allemagne est Berlin.',
     },
   ],
 }
 
 for (const locale of ['en', 'fr']) {
-  test(`${locale}: capital context stays separate and appears once across continuation and repeated predictions`, () => {
+  test(`${locale}: selected and typed capital phrases stay identical through continuations`, () => {
     const preset = presets[locale][2]
-    let prompt = createPredictionPrompt(preset, locale)
-    assert.equal(prompt.phrase, preset.phrase)
-    assert.equal(getPredictionInput(prompt), `${preset.context}\n${preset.phrase}`)
-
+    let selected = createPredictionPrompt(preset, locale)
+    let typed = predictionPromptReducer(createPredictionPrompt(presets[locale][0], locale), { type: 'edit', phrase: preset.phrase })
     for (const token of [' Paris', '.', '\n']) {
-      prompt = predictionPromptReducer(prompt, { type: 'append', token })
-      assert.equal(prompt.presetId, 'capital')
-      assert.equal(prompt.context, preset.context)
-      const expected = `${preset.context}\n${prompt.phrase}`
-      // Retries and temperature changes reuse the same prompt without mutating it.
-      assert.equal(getPredictionInput(prompt), expected)
-      assert.equal(getPredictionInput(prompt), expected)
-      assert.equal(prompt.phrase.includes('Rome'), false)
+      assert.equal(selected.phrase, typed.phrase)
+      selected = predictionPromptReducer(selected, { type: 'append', token })
+      typed = predictionPromptReducer(typed, { type: 'append', token })
     }
-    assert.equal(prompt.phrase, `${preset.phrase} Paris.\n`)
+    assert.equal(typed.phrase, `${preset.phrase} Paris.\n`)
+    assert.equal(selected.phrase, typed.phrase)
   })
 
-  test(`${locale}: selecting another preset removes capital context, and reselecting resets the phrase`, () => {
+  test(`${locale}: selecting another preset changes the phrase, and reselecting resets the phrase`, () => {
     const capital = createPredictionPrompt(presets[locale][2], locale)
     for (const preset of presets[locale].slice(0, 2)) {
       const selected = predictionPromptReducer(capital, { type: 'select', preset, locale })
       assert.equal(selected.presetId, preset.id)
-      assert.equal(selected.context, undefined)
-      assert.equal(getPredictionInput(selected), preset.phrase)
+      assert.equal(selected.phrase, preset.phrase)
     }
     const continued = predictionPromptReducer(capital, { type: 'append', token: ' Paris' })
     assert.deepEqual(
@@ -63,12 +54,11 @@ for (const locale of ['en', 'fr']) {
     for (const phrase of [capital.phrase, 'My own phrase', '']) {
       const edited = predictionPromptReducer(capital, { type: 'edit', phrase })
       assert.equal(edited.presetId, null)
-      assert.equal(edited.context, undefined)
-      assert.equal(getPredictionInput(edited), phrase)
+      assert.equal(edited.phrase, phrase)
     }
   })
 
-  test(`${locale}: switching languages resets every active preset and its context together`, () => {
+  test(`${locale}: switching languages resets every active preset to its translated phrase`, () => {
     const nextLocale = locale === 'en' ? 'fr' : 'en'
     for (const preset of presets[locale]) {
       const continued = predictionPromptReducer(createPredictionPrompt(preset, locale), {
@@ -79,10 +69,7 @@ for (const locale of ['en', 'fr']) {
       })
       const translated = presets[nextLocale].find(({ id }) => id === preset.id)
       assert.deepEqual(localized, createPredictionPrompt(translated, nextLocale))
-      assert.equal(
-        getPredictionInput(localized),
-        translated.context ? `${translated.context}\n${translated.phrase}` : translated.phrase,
-      )
+      assert.equal(localized.phrase, translated.phrase)
     }
   })
 
@@ -95,7 +82,7 @@ for (const locale of ['en', 'fr']) {
     })
     assert.equal(localized.locale, nextLocale)
     assert.equal(localized.presetId, null)
-    assert.equal(getPredictionInput(localized), edited.phrase)
+    assert.equal(localized.phrase, edited.phrase)
 
     const continued = predictionPromptReducer(capital, { type: 'append', token: ' Paris' })
     assert.equal(predictionPromptReducer(continued, {

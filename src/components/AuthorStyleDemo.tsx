@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { generateAuthorReply } from '../lib/authorModel'
-import { getAuthorContext } from '../lib/authorGeneration'
+import { authorContextMessages } from '../lib/authorGeneration'
 import type { AuthorGenerationStage, AuthorLocale, GenerationMetrics } from '../lib/authorGeneration'
 import type { QwenBackend } from '../lib/qwenWorkerProtocol'
-import { predictionResource } from '../lib/predictionModel'
+import { authorResource } from '../lib/predictionModel'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './TrainingDemos.css'
 
@@ -18,6 +18,8 @@ export function AuthorStyleDemo() {
   const [preset, setPreset] = useState<number | null>(0)
   const [customPrompt, setCustomPrompt] = useState('')
   const prompt = preset === null ? customPrompt : starters[preset]
+  const startedAt = useRef(0)
+  const [firstTextMs, setFirstTextMs] = useState<number | null>(null)
   const requestRef = useRef<AbortController | null>(null)
   const [result, setResult] = useState({ locale, text: '' })
   const [status, setStatus] = useState<Status>('idle')
@@ -25,6 +27,12 @@ export function AuthorStyleDemo() {
   const [performanceResult, setPerformanceResult] = useState<{ locale: AuthorLocale; metrics: GenerationMetrics; backend: QwenBackend } | null>(null)
   const busy = status === 'loading' || status === 'waiting' || status === 'generating'
   const reply = result.locale === locale ? result.text : ''
+
+  useLayoutEffect(() => {
+    if (reply && firstTextMs === null) {
+      setFirstTextMs(performance.now() - startedAt.current)
+    }
+  }, [reply, firstTextMs])
 
   useEffect(() => {
     requestRef.current?.abort()
@@ -51,6 +59,8 @@ export function AuthorStyleDemo() {
 
   async function generate() {
     if (requestRef.current) return
+    startedAt.current = performance.now()
+    setFirstTextMs(null)
     clearReply()
     const controller = new AbortController()
     requestRef.current = controller
@@ -62,7 +72,11 @@ export function AuthorStyleDemo() {
         prompt,
         signal: controller.signal,
         onStage: (stage) => { if (current()) setStatus(stage) },
-        onText: (text) => { if (current()) setResult({ locale, text }) },
+        onText: (text) => {
+          if (!current()) return
+          if (!text) setFirstTextMs(null)
+          setResult({ locale, text })
+        },
         onPerformance: (metrics, backend) => { if (current()) setPerformanceResult({ locale, metrics, backend }) },
       })
       if (current()) setStatus('ready')
@@ -86,7 +100,7 @@ export function AuthorStyleDemo() {
           : error ? t`The reply could not be generated. Try again.` : ''
   const statusMessage = {
     idle: t`Ask a question to hear a different voice.`,
-    loading: t`Preparing the shared Qwen model…`,
+    loading: t`Loading the author model…`,
     waiting: t`Waiting for the other demo to finish using the model…`,
     generating: t`Writing the reply, one token at a time…`,
     ready: t`Reply complete. Try another question.`,
@@ -94,13 +108,12 @@ export function AuthorStyleDemo() {
     failed: t`Generate again to retry.`,
   }[status]
   const metrics = status === 'ready' && performanceResult?.locale === locale ? performanceResult.metrics : null
-  const firstTokenSeconds = metrics ? (metrics.firstTokenMs / 1000).toLocaleString(locale, { maximumFractionDigits: 1 }) : ''
+  const firstTextSeconds = firstTextMs !== null ? (firstTextMs / 1000).toLocaleString(locale, { maximumFractionDigits: 1 }) : ''
   const tokensPerSecond = metrics?.tokensPerSecond?.toLocaleString(locale, { maximumFractionDigits: 1 })
 
   return (
     <section className="training-demo author-demo" aria-labelledby="author-demo-title">
       <header className="training-demo__header">
-        <span className="training-demo__eyebrow"><Trans>Same model, a different voice</Trans></span>
         <h3 id="author-demo-title"><Trans>A reply inspired by {author}</Trans></h3>
         <p><Trans>The instructions set the style. The model then replies to your question.</Trans></p>
       </header>
@@ -116,24 +129,29 @@ export function AuthorStyleDemo() {
           <button type="submit" disabled={busy}><Trans>Generate</Trans><span aria-hidden="true"> →</span></button>
           {busy && <button type="button" className="training-secondary" onClick={stop}><Trans>Stop</Trans></button>}
         </div>
-        {!busy && <ModelLoadingStatus resource={predictionResource} />}
+        {!busy && <ModelLoadingStatus resource={authorResource} />}
         <p className="author-status" role="status" aria-atomic="true">{statusMessage}</p>
         {errorMessage && <p className="training-error" role="alert">{errorMessage}</p>}
       </form>
       <div className="author-reply" aria-labelledby="author-reply-label" aria-busy={busy}>
         <span id="author-reply-label" className="training-card-label"><Trans>{author}'s imagined reply</Trans></span>
         {reply ? <p className="author-reply__text">{reply}</p> : <p className="author-reply__placeholder"><Trans>The stage is yours. The reply will appear here.</Trans></p>}
-        {metrics && <p className="author-performance" title={t`Timing excludes model loading and waiting for other requests.`}>
-          <Trans>First token: {firstTokenSeconds} s</Trans>
+        {metrics && <p className="author-performance" title={t`Time to first text includes loading and waiting.`}>
+          <Trans>First text: {firstTextSeconds} s</Trans>
           {tokensPerSecond && <> · <Trans>{tokensPerSecond} tokens/s</Trans></>}
           {' · '}{performanceResult?.backend.device === 'webgpu' ? t`GPU acceleration` : t`CPU`}
         </p>}
       </div>
       <details className="author-context">
         <summary><Trans>See the context</Trans></summary>
-        <p><Trans>These are the instructions sent before your question.</Trans></p>
-        <pre>{getAuthorContext(locale)}</pre>
-        <p><Trans>The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges.</Trans></p>
+        {authorContextMessages(locale, prompt).map(({ role, content }, index) => (
+          <div key={index}>
+            {role === 'user' && <p><Trans>Example question</Trans></p>}
+            {role === 'assistant' && <p><Trans>Example reply</Trans></p>}
+            <pre>{content}</pre>
+          </div>
+        ))}
+        <p><Trans>Each reply starts a fresh conversation. Your question follows the context shown above.</Trans></p>
       </details>
     </section>
   )

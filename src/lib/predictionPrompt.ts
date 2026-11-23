@@ -1,14 +1,21 @@
+export const wheelInstructions = {
+  en: 'Write a short, accurate, natural sentence in English.',
+  fr: 'Écris une phrase courte, exacte et naturelle en français.',
+} as const
+
+export function isWheelEndToken(token: string) {
+  return token === '<|im_end|>' || token === '<|endoftext|>'
+}
+
 export type PredictionPreset = {
   id: 'cat' | 'quote' | 'capital'
   phrase: string
-  context?: string
 }
 
 export type PredictionPrompt = {
   locale: string
   presetId: PredictionPreset['id'] | null
   phrase: string
-  context?: string
 }
 
 export type PredictionPromptAction =
@@ -18,7 +25,7 @@ export type PredictionPromptAction =
   | { type: 'localize'; presets: readonly PredictionPreset[]; locale: string }
 
 export function createPredictionPrompt(preset: PredictionPreset, locale: string): PredictionPrompt {
-  return { locale, presetId: preset.id, phrase: preset.phrase, context: preset.context }
+  return { locale, presetId: preset.id, phrase: preset.phrase }
 }
 
 export function predictionPromptReducer(
@@ -40,8 +47,4 @@ export function predictionPromptReducer(
         : { ...prompt, locale: action.locale }
     }
   }
-}
-
-export function getPredictionInput(prompt: PredictionPrompt) {
-  return prompt.context ? `${prompt.context}\n${prompt.phrase}` : prompt.phrase
 }

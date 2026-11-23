@@ -53,16 +53,57 @@ Réplique : Ses promesses ont de belles jambes : elles prennent la fuite sitôt 
   en: 'Limit each reply to two or three short sentences. Answer the question directly, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style.',
 }
 
-export function getAuthorContext(locale: AuthorLocale) {
-  return AUTHOR_CONTEXT[locale]
+export type AuthorStrategy = 'current' | 'brief' | 'two-examples' | 'matched-example'
+export type AuthorDecoding = 'current' | 'greedy' | 'low'
+function authorProfile(strategy?: string, decoding?: string): { strategy: AuthorStrategy; decoding: AuthorDecoding } {
+  return {
+    strategy: strategy === 'brief' || strategy === 'two-examples' || strategy === 'matched-example' ? strategy : 'current',
+    decoding: decoding === 'greedy' || decoding === 'low' ? decoding : 'current',
+  }
 }
 
-export function buildAuthorMessages(locale: AuthorLocale, prompt: string): ChatMessage[] {
+const preview = import.meta.env?.DEV ? import.meta.env : undefined
+export const authorDefaults = {
+  fr: authorProfile(preview?.VITE_AUTHOR_FR_STRATEGY, preview?.VITE_AUTHOR_FR_DECODING),
+  en: authorProfile(preview?.VITE_AUTHOR_EN_STRATEGY, preview?.VITE_AUTHOR_EN_DECODING),
+}
+
+const brief = {
+  fr: "Écrivez une réplique originale de comédie dans l’esprit de Molière. Vouvoyez votre interlocuteur. Répondez à sa demande en une ou deux phrases de français naturel. Faites sourire par une image précise ou une pointe d’ironie. Donnez seulement la réplique.",
+  en: "Write an original line for a Shakespearean comedy. Answer the speaker in one or two short English sentences, with a vivid image or a witty turn. Give only the spoken reply.",
+}
+
+const examples = {
+  fr: [
+    { match: /qu['’]est-ce|expliqu|défini|à quoi sert/i, question: 'À quoi sert une montre ?', reply: 'À vous dire où court le temps, monsieur, pendant que vous le perdez à me le demander.' },
+    { match: /conseil|comment|devrais|refus|encourag/i, question: 'Comment garder un secret ?', reply: 'Confiez-le à votre poche : elle a sur vos amis le grand avantage de se laisser boutonner.' },
+    { match: /./, question: 'Mon voisin vante sa modestie.', reply: 'Qu’il la vante un peu moins fort : nous finirions par le croire.' },
+  ],
+  en: [
+    { match: /what is|explain|define|what does/i, question: 'What is a compass?', reply: 'A needle with a faithful heart, that turns to one love though the whole ship reels.' },
+    { match: /advice|how|should|declin|encourag/i, question: 'How shall I keep a secret?', reply: 'Give it thy pocket for a bed. A button keeps a better watch than many a friend.' },
+    { match: /./, question: 'My neighbour boasts of modesty.', reply: 'His modesty hath hired a trumpet, and the whole street pays to hear it.' },
+  ],
+}
+
+export function authorContextMessages(locale: AuthorLocale, prompt: string, strategy = authorDefaults[locale].strategy): ChatMessage[] {
+  const messages: ChatMessage[] = [{ role: 'system', content: strategy === 'current' ? AUTHOR_CONTEXT[locale] : brief[locale] }]
+  const bank = examples[locale]
+  const selected = strategy === 'two-examples' ? bank.slice(0, 2) : strategy === 'matched-example'
+    ? [bank.find(example => example.match.test(prompt)) ?? bank[2]] : []
+  for (const example of selected) {
+    messages.push({ role: 'user', content: example.question }, { role: 'assistant', content: example.reply })
+  }
+  return messages
+}
+
+export function getAuthorContext(locale: AuthorLocale, prompt = '', strategy = authorDefaults[locale].strategy) {
+  return authorContextMessages(locale, prompt, strategy).map(({ content }) => content).join('\n\n')
+}
+
+export function buildAuthorMessages(locale: AuthorLocale, prompt: string, strategy = authorDefaults[locale].strategy): ChatMessage[] {
   if (!prompt.trim()) throw new Error('empty-prompt')
-  return [
-    { role: 'system', content: getAuthorContext(locale) },
-    { role: 'user', content: prompt.trim() },
-  ]
+  return [...authorContextMessages(locale, prompt, strategy), { role: 'user', content: prompt.trim() }]
 }
 
 export function validateAuthorInputLength(length: number) {
@@ -74,16 +115,24 @@ const DIALOGUE_MARKERS = [
   '\nShakespeare:', '\nShakespeare :', '\nQ:', '\nQ :',
 ]
 
+const THINK_OPEN = '<think>'
+const THINK_CLOSE = '</think>'
+const STREAM_MARKERS = [...DIALOGUE_MARKERS, THINK_OPEN, THINK_CLOSE]
+
 // Hold back partial markers so a streamed "\nQues" never flashes in the reply.
 export function filterAuthorReply(decoded: string, final = false) {
-  const source = `\n${decoded.replace(/\r\n/g, '\n')}`
+  // Some non-thinking Qwen replies still emit a closing tag after stray text.
+  const closedAt = decoded.lastIndexOf(THINK_CLOSE)
+  const answer = closedAt < 0 ? decoded : decoded.slice(closedAt + THINK_CLOSE.length)
+  if (answer.trimStart().startsWith(THINK_OPEN)) return { text: '', done: false }
+  const source = `\n${answer.replace(/\r\n/g, '\n')}`
   const positions = DIALOGUE_MARKERS.map((marker) => source.indexOf(marker)).filter((index) => index >= 0)
   if (positions.length) {
     return { text: source.slice(0, Math.min(...positions)).trim(), done: true }
   }
   let held = 0
   if (!final) {
-    for (const marker of DIALOGUE_MARKERS) {
+    for (const marker of STREAM_MARKERS) {
       for (let length = 1; length < marker.length; length += 1) {
         if (source.endsWith(marker.slice(0, length))) held = Math.max(held, length)
       }
@@ -103,6 +152,8 @@ export type GenerationMetrics = {
 export type AuthorRequest = {
   locale: AuthorLocale
   prompt: string
+  strategy?: AuthorStrategy
+  decoding?: AuthorDecoding
   signal: AbortSignal
   onText: (text: string) => void
   onStage?: (stage: AuthorGenerationStage) => void
@@ -121,9 +172,9 @@ type AuthorServices = {
 // Dependencies let us exercise cancellation and queue behavior without loading
 // weights in tests. The app supplies the already-cached Qwen resources.
 export function createAuthorGenerator(services: AuthorServices) {
-  return async function generateAuthorReply({ locale, prompt, signal, onText, onStage, onMetrics }: AuthorRequest) {
+  return async function generateAuthorReply({ locale, prompt, strategy, decoding = authorDefaults[locale].decoding, signal, onText, onStage, onMetrics }: AuthorRequest) {
     signal.throwIfAborted()
-    const messages = buildAuthorMessages(locale, prompt)
+    const messages = buildAuthorMessages(locale, prompt, strategy)
     onStage?.('loading')
     let tokenizer: TokenizerLike
     try {
@@ -208,6 +259,7 @@ export function createAuthorGenerator(services: AuthorServices) {
         await resources.model.generate({
           ...inputs,
           ...AUTHOR_GENERATION_OPTIONS,
+          ...(decoding === 'greedy' ? { do_sample: false, top_k: 1, temperature: 1 } : decoding === 'low' ? { temperature: 0.35 } : {}),
           logits_processor: logitsProcessors,
           streamer,
           stopping_criteria: criteria,

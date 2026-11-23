@@ -403,8 +403,8 @@ msgid "Favors the most likely tokens."
 msgstr "Favors the most likely tokens."
 
 #: src/components/AuthorStyleDemo.tsx:127
-msgid "First token: {firstTokenSeconds} s"
-msgstr "First token: {firstTokenSeconds} s"
+msgid "First text: {firstTextSeconds} s"
+msgstr "First text: {firstTextSeconds} s"
 
 #: src/components/AttentionMechanismExplorer.tsx:1286
 #~ msgid "Fixed phrase"
@@ -569,8 +569,8 @@ msgid "Loading models..."
 msgstr "Loading models..."
 
 #: src/components/NextTokenPredictionDemo.tsx:47
-msgid "Loading Qwen in your browser. The first prediction may take a moment."
-msgstr "Loading Qwen in your browser. The first prediction may take a moment."
+msgid "Loading the prediction model in your browser. The first prediction may take a moment."
+msgstr "Loading the prediction model in your browser. The first prediction may take a moment."
 
 #: src/components/EmbeddingExplorer.tsx:214
 msgid "Loading the embedding model..."
@@ -733,8 +733,8 @@ msgid "Predicting..."
 msgstr "Predicting..."
 
 #: src/components/AuthorStyleDemo.tsx:89
-msgid "Preparing the shared Qwen model…"
-msgstr "Preparing the shared Qwen model…"
+msgid "Loading the author model…"
+msgstr "Loading the author model…"
 
 #: src/components/AttentionMechanismExplorer.tsx:949
 msgid "Previous token"
@@ -826,10 +826,6 @@ msgstr "Rome"
 #: src/components/AttentionMechanismExplorer.tsx:918
 #~ msgid "Running..."
 #~ msgstr "Running..."
-
-#: src/components/AuthorStyleDemo.tsx:103
-msgid "Same model, a different voice"
-msgstr "Same model, a different voice"
 
 #: src/chapters/ConclusionChapter.tsx:72
 msgid "Sample a token or apply a deterministic rule."
@@ -1033,8 +1029,8 @@ msgstr "The model never stores a dictionary definition for each point. Instead, 
 #~ msgstr "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
 
 #: src/components/AuthorStyleDemo.tsx:136
-msgid "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
-msgstr "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
+msgid "Each reply starts a fresh conversation. Your question follows the context shown above."
+msgstr "Each reply starts a fresh conversation. Your question follows the context shown above."
 
 #: src/components/AttentionMechanismExplorer.tsx:1198
 #~ msgid "The model run failed. The fixed scenarios are still available."
@@ -1222,8 +1218,8 @@ msgstr "This question and the instructions exceed 1,024 tokens. Shorten your que
 #~ msgstr "This uses the same Qwen3-1.7B model as the prediction wheel. Instructions guide its reply; its parameters stay fixed. A small model's imitation can be uneven."
 
 #: src/components/AuthorStyleDemo.tsx:126
-msgid "Timing excludes model loading and waiting for other requests."
-msgstr "Timing excludes model loading and waiting for other requests."
+msgid "Time to first text includes loading and waiting."
+msgstr "Time to first text includes loading and waiting."
 
 #: src/components/PredictionWheel.tsx:282
 #~ msgid "to begin"
@@ -1905,3 +1901,21 @@ msgstr "Word"
 #: src/components/TokenWordExplanation.tsx:88
 msgid "Token IDs"
 msgstr "Token IDs"
+
+#: src/components/GlobalModelLoadingIndicator.tsx
+msgid "Loading the prediction model…"
+msgstr "Loading the prediction model…"
+
+#: src/components/AuthorStyleDemo.tsx
+msgid "Example question"
+msgstr "Example question"
+
+#: src/components/AuthorStyleDemo.tsx
+msgid "Example reply"
+msgstr "Example reply"
+
+msgid "End of text"
+msgstr "End of text"
+
+msgid "End of text. Edit your phrase to continue."
+msgstr "End of text. Edit your phrase to continue."

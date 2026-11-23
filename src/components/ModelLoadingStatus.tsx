@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react/macro'
 import type { ModelResource } from '../lib/modelResource'
 
 type ModelLoadingStatusProps = {
-  resource: ModelResource<unknown>
+  resource: Pick<ModelResource<unknown>, 'subscribe' | 'getStatus'>
   tokenizer?: boolean
 }
 

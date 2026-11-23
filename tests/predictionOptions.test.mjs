@@ -147,3 +147,42 @@ test('GPU prediction converts the final logits to float32 and releases every GPU
   await assert.rejects(getRealPredictions('Paris', 1, { model: { forward: async () => output }, tokenizer }), /conversion failed/)
   assert.deepEqual(disposed, ['key', 'value', 'key', 'value'])
 })
+
+test('long prompts retain the latest 96 token IDs and the corresponding attention mask', async () => {
+  const ids = Array.from({ length: 120 }, (_, index) => index)
+  function tensor(values) {
+    return { data: values, dims: [1, values.length], slice(_, [start, end]) { return tensor(values.slice(start, end)) } }
+  }
+  const tokenizer = { _call: () => ({ input_ids: tensor(ids), attention_mask: tensor(ids.map(() => 1)) }) }
+  const model = { forward(inputs) {
+    assert.deepEqual(inputs.input_ids.data, ids.slice(-96))
+    assert.deepEqual(inputs.attention_mask.data, Array(96).fill(1))
+    return {}
+  } }
+  await assert.rejects(getRealPredictions('long phrase', 0.8, { model, tokenizer }), /predict-failed/)
+})
+
+test('the model instruction precedes the most recent 96 phrase tokens on every prediction', async () => {
+  const instruction = 'Write a short sentence.'
+  const prefix = `<|im_start|>user\n${instruction}<|im_end|>\n<|im_start|>assistant\n`
+  const phrase = 'Discard this beginning. ' + 'Keep this recent text. '.repeat(5)
+  const tensor = data => ({
+    data, dims: [1, data.length],
+    slice(_, [start, end]) { return tensor(data.slice(start, end)) },
+  })
+  const tokenizer = { _call(text) {
+    assert.ok(text === prefix + phrase || text === prefix)
+    const ids = [...text].map(letter => letter.charCodeAt(0))
+    return {
+      input_ids: tensor(Int32Array.from(ids)),
+      attention_mask: tensor(new Int32Array(ids.length).fill(1)),
+    }
+  } }
+  const model = { async forward({ input_ids, attention_mask }) {
+    assert.equal(String.fromCharCode(...input_ids.data), prefix + phrase.slice(-96))
+    assert.deepEqual(attention_mask.dims, input_ids.dims)
+    assert.ok(attention_mask.data.every(value => value === 1))
+    throw Error('checked inputs')
+  } }
+  await assert.rejects(getRealPredictions(phrase, 0.8, { model, tokenizer }, instruction), /checked inputs/)
+})

@@ -19,12 +19,11 @@ type Pending = {
   callbacks?: Callbacks
 }
 
-// Only plain data crosses this boundary. Model weights, GPU tensors and the
-// shared inference queue stay in one worker for both demos.
-export function createQwenWorkerClient(createWorker: () => WorkerPort) {
+// Only plain data crosses this boundary. Model weights and tensors stay in the worker.
+export function createQwenWorkerClient(createWorker: () => WorkerPort, modelId?: string, cpuOnly = false) {
   let worker: WorkerPort | undefined
   let ready: Promise<QwenBackend> | undefined
-  let forceCpu = false
+  let forceCpu = cpuOnly
   let nextId = 0
   const pending = new Map<number, Pending>()
 
@@ -88,7 +87,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
   function fallBack(error: unknown) {
     if (!forceCpu) {
       forceCpu = true
-      // Release the failed GPU session and its WASM heap before loading q8.
+      // Release the failed GPU session and its WASM heap before loading on CPU.
       reset(error instanceof Error ? error : new Error('gpu-failed'))
     }
   }
@@ -100,7 +99,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
   function load(): Promise<QwenBackend> {
     if (ready) return ready
     const attempt = (async () => {
-      try { return await send<QwenBackend>({ type: 'load', forceCpu }) }
+      try { return await send<QwenBackend>({ type: 'load', forceCpu, modelId }) }
       catch (error) {
         if (!canRetry(error) || forceCpu) throw error
         fallBack(error)
@@ -131,9 +130,9 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
 
   return {
     load,
-    predict: (prompt: string, temperature: number, signal?: AbortSignal) => run<PredictionOption[]>({ type: 'predict', prompt, temperature }, signal),
+    predict: (prompt: string, temperature: number, signal?: AbortSignal, instruction?: string) => run<PredictionOption[]>({ type: 'predict', prompt, temperature, instruction }, signal),
     generate: (request: AuthorRequest, onMetrics?: Callbacks['onMetrics']) => run<string>(
-      { type: 'generate', locale: request.locale, prompt: request.prompt }, request.signal,
+      { type: 'generate', locale: request.locale, prompt: request.prompt, strategy: request.strategy, decoding: request.decoding }, request.signal,
       { onText: request.onText, onStage: request.onStage, onMetrics },
     ),
     dispose: () => reset(new DOMException('Aborted', 'AbortError')),
