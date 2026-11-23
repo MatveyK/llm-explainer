@@ -1,29 +1,22 @@
 import { useSyncExternalStore } from 'react'
 import { useLingui } from '@lingui/react/macro'
-import type { AppLocale } from '../i18n'
-import { getAttentionResource } from '../lib/attentionModel'
-import { embeddingResource } from '../lib/embeddingModel'
-import type { ModelResource } from '../lib/modelResource'
-import { authorResource, predictionResource, qwenTokenizerResource } from '../lib/predictionModel'
+import { modelLoadQueue } from '../lib/modelLoadQueue'
 import './GlobalModelLoadingIndicator.css'
 
-function useIsLoading(resource: Pick<ModelResource<unknown>, 'subscribe' | 'getStatus'>) {
-  return useSyncExternalStore(resource.subscribe, resource.getStatus) === 'loading'
-}
-
-export function GlobalModelLoadingIndicator({ locale }: { locale: AppLocale }) {
+export function GlobalModelLoadingIndicator() {
   const { t } = useLingui()
-  const authorLoading = useIsLoading(authorResource)
-  const predictionLoading = useIsLoading(predictionResource)
-  const tokenizerLoading = useIsLoading(qwenTokenizerResource)
-  const embeddingLoading = useIsLoading(embeddingResource)
-  const attentionLoading = useIsLoading(getAttentionResource(locale))
-
-  if (!authorLoading && !predictionLoading && !tokenizerLoading && !embeddingLoading && !attentionLoading) {
-    return null
+  const active = useSyncExternalStore(modelLoadQueue.subscribe, modelLoadQueue.getActive)
+  if (!active) return null
+  const labels = {
+    prediction: t`Loading the prediction model…`,
+    tokenizer: t`Loading the tokenizer…`,
+    embedding: t`Loading the embedding model…`,
+    'attention-en': t`Loading the English attention model…`,
+    'attention-fr': t`Loading the French attention model…`,
+    'author-files': t`Downloading the author model files…`,
+    author: t`Initializing the author model…`,
   }
-
-  const label = authorLoading ? t`Loading the author model…` : predictionLoading ? t`Loading the prediction model…` : t`Loading models...`
+  const label = labels[active]
 
   return (
     <div className="global-model-loading" role="status" title={label}>

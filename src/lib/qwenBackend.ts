@@ -13,3 +13,10 @@ export async function selectQwenBackend(gpu?: Gpu, forceCpu = false): Promise<Qw
   }
   return { device: 'wasm', dtype: 'q8' }
 }
+
+export function graphOptions(backend: QwenBackend, profile?: { dtype: 'q8' | 'q4'; explicitName?: string }) {
+  if (backend.device === 'wasm' && profile?.explicitName) {
+    return { device: backend.device, dtype: 'fp32' as const, model_file_name: profile.explicitName, use_external_data_format: true }
+  }
+  return { ...backend, dtype: backend.device === 'wasm' ? profile?.dtype ?? backend.dtype : backend.dtype }
+}

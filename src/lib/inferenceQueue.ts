@@ -1,3 +1,4 @@
+import type { LoadStep } from './modelLoadQueue'
 import type { ModelLoadState } from './modelResource'
 
 export function createInferenceQueue() {
@@ -19,7 +20,9 @@ export function createInferenceQueue() {
 type WorkerClient = { load: () => Promise<unknown>; dispose: () => void }
 type Demo = 'prediction' | 'author'
 
-export function createGenerationSessions<T extends WorkerClient>(models: Record<Demo, string>, create: (id: string) => T) {
+export function createGenerationSessions<T extends WorkerClient>(models: Record<Demo, string>, create: (id: string) => T,
+  schedule: (step: LoadStep, signal?: AbortSignal) => Promise<unknown> = step => step.load(),
+) {
   const queue = createInferenceQueue()
   let resident: { model: string; client: T } | undefined
   const status: Record<Demo, ModelLoadState> = { prediction: 'idle', author: 'idle' }
@@ -48,37 +51,53 @@ export function createGenerationSessions<T extends WorkerClient>(models: Record<
     }
   }
 
+  async function initialize(demo: Demo, signal?: AbortSignal) {
+    signal?.throwIfAborted()
+    const model = models[demo]
+    if (resident?.model !== model) {
+      dispose()
+      resident = { model, client: create(model) }
+    }
+    const { client } = resident
+    signal?.addEventListener('abort', dispose, { once: true })
+    try {
+      setStatus(demo, 'loading')
+      signal?.throwIfAborted()
+      await client.load()
+      signal?.throwIfAborted()
+      setStatus(demo, 'ready')
+    } catch (cause) {
+      signal?.throwIfAborted()
+      setStatus(demo, 'failed')
+      throw Object.assign(new Error('load-failed'), { cause })
+    } finally {
+      signal?.removeEventListener('abort', dispose)
+    }
+  }
+
   function run<R>(demo: Demo, signal: AbortSignal | undefined, task: (client: T) => Promise<R>, onLoad?: () => void) {
     return queue(async () => {
-      const model = models[demo]
-      if (resident?.model !== model) {
-        dispose()
-        resident = { model, client: create(model) }
+      if (status[demo] !== 'ready') {
+        onLoad?.()
+        await schedule({ key: demo, load: () => initialize(demo, signal) }, signal)
       }
-      const { client } = resident
-      const cold = status[demo] !== 'ready'
-      // A cancelled cold load can otherwise block the other demo for the whole download.
-      const cancelLoad = () => dispose()
-      if (cold) signal?.addEventListener('abort', cancelLoad, { once: true })
-      try {
-        if (cold) {
-          setStatus(demo, 'loading')
-          onLoad?.()
-        }
-        signal?.throwIfAborted()
-        await client.load()
-      } catch (cause) {
-        signal?.throwIfAborted()
-        setStatus(demo, 'failed')
-        throw Object.assign(new Error('load-failed'), { cause })
-      } finally {
-        signal?.removeEventListener('abort', cancelLoad)
-      }
-      setStatus(demo, 'ready')
       signal?.throwIfAborted()
-      return task(client)
+      return task(resident!.client)
     }, signal)
   }
 
-  return { run, resource, dispose }
+  function prepare(demo: Demo, signal: AbortSignal) {
+    return queue(async () => {
+      if (status[demo] === 'ready') return
+      // Cancel a queued warm-up on exit. Once initialization starts, Generate can reuse it.
+      await schedule({ key: demo, load: () => initialize(demo) }, signal)
+    }, signal)
+  }
+
+  const wheelPreload: LoadStep = {
+    key: 'prediction',
+    needed: () => !resident,
+    load: () => initialize('prediction'),
+  }
+  return { run, prepare, resource, dispose, wheelPreload }
 }

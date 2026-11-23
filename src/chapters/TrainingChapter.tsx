@@ -1,11 +1,36 @@
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import { TrainingSimulation } from '../components/TrainingSimulation'
+import { generationSessions } from '../lib/predictionModel'
+import { authorFileResource } from '../lib/preloadModels'
 import { AuthorStyleDemo } from '../components/AuthorStyleDemo'
 
 export function TrainingChapter() {
+  const chapter = useRef<HTMLElement>(null)
+  const fileStatus = useSyncExternalStore(authorFileResource.subscribe, authorFileResource.getStatus, authorFileResource.getStatus)
+
+  useEffect(() => {
+    if (fileStatus === 'idle' || fileStatus === 'loading' || !chapter.current || !window.IntersectionObserver) return
+    let visit: AbortController | undefined
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries[entries.length - 1].isIntersecting
+      if (visible && !visit) {
+        visit = new AbortController()
+        // Generate retries a failed background initialization through the same session.
+        void generationSessions.prepare('author', visit.signal).catch(() => {})
+      } else if (!visible) {
+        visit?.abort()
+        visit = undefined
+      }
+    })
+    observer.observe(chapter.current)
+    return () => { observer.disconnect(); visit?.abort() }
+  }, [fileStatus])
+
   return (
     <ChapterFrame
+      ref={chapter}
       eyebrow={<Trans>Chapter 3</Trans>}
       id="training"
       title={<Trans>Data and Training</Trans>}

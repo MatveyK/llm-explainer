@@ -19,7 +19,7 @@ export function App() {
   const [locale, setLocale] = useState<AppLocale>(() => getInitialLocale())
 
   useEffect(() => {
-    void preloadModels(locale)
+    preloadModels(locale)
   }, [locale])
 
   async function changeLocale(nextLocale: AppLocale) {
@@ -34,7 +34,7 @@ export function App() {
   return (
     <main className="app">
       <LanguageSwitcher locale={locale} onLocaleChange={changeLocale} />
-      <GlobalModelLoadingIndicator locale={locale} />
+      <GlobalModelLoadingIndicator />
 
       <article className="article-shell" aria-labelledby="app-title">
         <header className="site-header" aria-label="Site">

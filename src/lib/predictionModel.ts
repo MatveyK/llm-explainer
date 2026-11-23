@@ -1,3 +1,4 @@
+import { modelLoadQueue, queuedResource } from './modelLoadQueue'
 import { createGenerationSessions } from './inferenceQueue'
 import { createModelResource } from './modelResource'
 import { createQwenWorkerClient } from './qwenWorkerClient'
@@ -51,17 +52,25 @@ export type ModelResources = {
 const wheelModel = (import.meta.env.DEV && import.meta.env.VITE_PREDICTION_MODEL) || 'instructQ4'
 export const wheelUsesInstruction = wheelModel === 'instructQ4' || wheelModel.startsWith('/.cache/demo-benchmark/instructQ4/')
 
+export const authorModel = (import.meta.env.DEV && import.meta.env.VITE_AUTHOR_MODEL) || QWEN_MODEL_ID
+// Use the same backend policy when staging weights and creating the worker.
+export function cpuOnly(model: string) {
+  return (wheelUsesInstruction && model === wheelModel)
+    || (import.meta.env.DEV && import.meta.env.VITE_FORCE_CPU === '1')
+}
+
 export const generationSessions = createGenerationSessions({
   prediction: wheelModel,
-  author: (import.meta.env.DEV && import.meta.env.VITE_AUTHOR_MODEL) || QWEN_MODEL_ID,
+  author: authorModel,
 }, model => {
-  // The verified wheel uses the same q4 graph on machines with and without a GPU.
-  const cpuOnly = (model === wheelModel && wheelUsesInstruction)
-    || (import.meta.env.DEV && import.meta.env.VITE_FORCE_CPU === '1')
-  return createQwenWorkerClient(() => new Worker(
-    new URL('./qwen.worker.ts', import.meta.url), { type: 'module' },
-  ), model, cpuOnly)
-})
+  const key = model === wheelModel ? 'prediction' : 'author'
+  return createQwenWorkerClient(
+    () => new Worker(new URL('./qwen.worker.ts', import.meta.url), { type: 'module' }),
+    model,
+    cpuOnly(model),
+    (load, signal) => modelLoadQueue.request({ key, load }, signal),
+  )
+}, modelLoadQueue.request)
 
 export const predictionResource = generationSessions.resource('prediction')
 export const authorResource = generationSessions.resource('author')
@@ -75,9 +84,9 @@ export function predictNextTokens(prompt: string, temperature: number, signal?: 
 
 // The lightweight tokenization-only demo stays independent of model loading.
 // Preserve the tokenization lesson's vocabulary when the generation models change.
-export const qwenTokenizerResource = createModelResource(async () => {
+export const qwenTokenizerResource = queuedResource('tokenizer', createModelResource(async () => {
   const { AutoTokenizer } = await loadTransformers()
   return AutoTokenizer.from_pretrained(QWEN_MODEL_ID)
-})
+}))
 
 if (import.meta.hot) import.meta.hot.dispose(() => generationSessions.dispose())

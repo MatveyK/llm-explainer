@@ -41,6 +41,8 @@ Score author replies on three scales from 0 to 2. For voice, award 1 for a theat
 
 ## Test the lesson on target hardware
 
+On page opening, the lesson prepares the wheel, tokenizer, embeddings and current language’s attention model in sequence, then caches the author files. When the Training chapter enters the viewport, the author session initializes as soon as its files are available. Using the wheel again switches the resident session back to prediction. To measure first-visit downloads and second-visit cache reuse, use remote model IDs and reopen the lesson in the same browser profile. Staged local models already have their files on disk.
+
 To preview the current four-bit instruction-tuned wheel and the Liquid author model with the short French brief, start the development app with their benchmark keys.
 
 ```sh

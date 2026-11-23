@@ -1915,3 +1915,21 @@ msgstr "Fin du texte"
 
 msgid "End of text. Edit your phrase to continue."
 msgstr "Fin du texte. Modifiez votre phrase pour continuer."
+
+msgid "Loading the tokenizer…"
+msgstr "Chargement du tokenizer…"
+
+msgid "Loading the embedding model…"
+msgstr "Chargement du modèle de plongement…"
+
+msgid "Loading the English attention model…"
+msgstr "Chargement du modèle d’attention anglais…"
+
+msgid "Loading the French attention model…"
+msgstr "Chargement du modèle d’attention français…"
+
+msgid "Downloading the author model files…"
+msgstr "Téléchargement des fichiers du modèle d’auteur…"
+
+msgid "Initializing the author model…"
+msgstr "Initialisation du modèle d’auteur…"

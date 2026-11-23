@@ -1919,3 +1919,21 @@ msgstr "End of text"
 
 msgid "End of text. Edit your phrase to continue."
 msgstr "End of text. Edit your phrase to continue."
+
+msgid "Loading the tokenizer…"
+msgstr "Loading the tokenizer…"
+
+msgid "Loading the embedding model…"
+msgstr "Loading the embedding model…"
+
+msgid "Loading the English attention model…"
+msgstr "Loading the English attention model…"
+
+msgid "Loading the French attention model…"
+msgstr "Loading the French attention model…"
+
+msgid "Downloading the author model files…"
+msgstr "Downloading the author model files…"
+
+msgid "Initializing the author model…"
+msgstr "Initializing the author model…"

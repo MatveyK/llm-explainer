@@ -3,7 +3,7 @@ import { createInferenceQueue } from './inferenceQueue'
 import { createModelResource } from './modelResource'
 import { modelProfiles } from './modelProfiles'
 import { getRealPredictions } from './predictionOptions'
-import { QWEN_MODEL_ID, selectQwenBackend } from './qwenBackend'
+import { QWEN_MODEL_ID, selectQwenBackend, graphOptions } from './qwenBackend'
 import type { CausalModelLike, ModelResources, TokenizerLike } from './predictionModel'
 import type { QwenBackend, WorkerEvent, WorkerRequest } from './qwenWorkerProtocol'
 
@@ -40,11 +40,8 @@ const modelResource = createModelResource(async () => {
   if (backend.device === 'wasm' && cpuFile) backend = { device: 'wasm', dtype: cpuFile.dtype }
   try {
     const model = await AutoModelForCausalLM.from_pretrained(modelId, {
-      ...backend,
+      ...graphOptions(backend, cpuFile),
       revision,
-      // An explicit graph filename already contains its quantization suffix.
-      ...(backend.device === 'wasm' && cpuFile?.explicitName
-        ? { model_file_name: cpuFile.explicitName, dtype: 'fp32' as const, use_external_data_format: true } : {}),
       // ONNX's weight optimizations exceed the WASM initialization budget,
       // even when the resulting session will execute on the GPU.
       session_options: {
@@ -66,7 +63,8 @@ const modelResource = createModelResource(async () => {
   }
 })
 const resources = createModelResource<ModelResources>(async () => {
-  const [model, tokenizer] = await Promise.all([modelResource.load(), tokenizerResource.load()])
+  const tokenizer = await tokenizerResource.load()
+  const model = await modelResource.load()
   return { model, tokenizer }
 })
 const generate = createAuthorGenerator({

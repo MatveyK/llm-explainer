@@ -87,7 +87,8 @@ export async function run({ modelKey, modelPath, locales, limit, cases, repeats,
   await until(() => element('.author-composer'), 'Mount lesson')
   if (![modelKey, modelPath].includes(import.meta.env.VITE_AUTHOR_MODEL)) throw Error('The lesson server must use the requested staged author model')
   const { authorResource, predictionResource, predictNextTokens } = await import('../src/lib/predictionModel.ts')
-  if (authorResource.getStatus() !== 'idle' || predictionResource.getStatus() !== 'idle') throw Error('Generation model eagerly loaded')
+  await until(() => predictionResource.getStatus() === 'ready', 'Preload the wheel')
+  if (authorResource.getStatus() !== 'idle') throw Error('Startup initialized the author session')
   await record({ kind: 'lesson-config', author: import.meta.env.VITE_AUTHOR_MODEL, prediction: import.meta.env.VITE_PREDICTION_MODEL })
 
   await predict()
@@ -101,6 +102,10 @@ export async function run({ modelKey, modelPath, locales, limit, cases, repeats,
   if (JSON.stringify(b) === JSON.stringify(after.slice(0, 5))) throw Error('Appended token was lost')
   await record({ kind: 'lesson-long-window', prefixIgnored: true, lastTokenUsed: true })
 
+  element('#training').scrollIntoView({ block: 'start', behavior: 'instant' })
+  await until(() => authorResource.getStatus() === 'ready', 'Training chapter warms the author session')
+  if (authorText() || predictionResource.getStatus() !== 'idle') throw Error('Unexpected state after author warm-up')
+  await record({ kind: 'lesson-author-warmup', visibleBeforeGenerate: true })
   generate()
   await until(authorText, 'First visible author text')
   element('.author-composer .training-actions button[type=button]').click()

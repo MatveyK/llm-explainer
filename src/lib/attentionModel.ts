@@ -1,3 +1,4 @@
+import { queuedResource } from './modelLoadQueue'
 import type { AppLocale } from '../i18n'
 import { createModelResource } from './modelResource'
 import { loadTransformers } from './transformersRuntime'
@@ -120,18 +121,16 @@ function createAttentionResource(config: RealAttentionModelConfig) {
   })
 
   return createModelResource<RealAttentionResources>(async () => {
-    const [tokenizer, resources] = await Promise.all([
-      tokenizerResource.load(),
-      modelResource.load(),
-    ])
+    const tokenizer = await tokenizerResource.load()
+    const resources = await modelResource.load()
     return { ...resources, tokenizer: tokenizer as TokenizerLike }
   })
 }
 
 // Creating a resource does not start a download; only load() does.
 const attentionResources = {
-  en: createAttentionResource(REAL_MODEL_CONFIGS.en),
-  fr: createAttentionResource(REAL_MODEL_CONFIGS.fr),
+  en: queuedResource('attention-en', createAttentionResource(REAL_MODEL_CONFIGS.en)),
+  fr: queuedResource('attention-fr', createAttentionResource(REAL_MODEL_CONFIGS.fr)),
 }
 
 export function getAttentionResource(locale: AppLocale) {

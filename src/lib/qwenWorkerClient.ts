@@ -20,7 +20,9 @@ type Pending = {
 }
 
 // Only plain data crosses this boundary. Model weights and tensors stay in the worker.
-export function createQwenWorkerClient(createWorker: () => WorkerPort, modelId?: string, cpuOnly = false) {
+export function createQwenWorkerClient(createWorker: () => WorkerPort, modelId?: string, cpuOnly = false,
+  scheduleLoad: (load: () => Promise<QwenBackend>, signal?: AbortSignal) => Promise<unknown> = load => load(),
+) {
   let worker: WorkerPort | undefined
   let ready: Promise<QwenBackend> | undefined
   let forceCpu = cpuOnly
@@ -113,7 +115,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort, modelId?:
 
   async function run<T extends WorkerResult>(command: WorkerCommand, signal?: AbortSignal, callbacks?: Callbacks): Promise<T> {
     signal?.throwIfAborted()
-    await load()
+    await (ready ?? scheduleLoad(load, signal))
     signal?.throwIfAborted()
     try { return await send<T>(command, signal, callbacks) }
     catch (error) {
@@ -122,7 +124,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort, modelId?:
       fallBack(error)
       callbacks?.onText('')
       callbacks?.onStage?.('loading')
-      await load()
+      await (ready ?? scheduleLoad(load, signal))
       signal?.throwIfAborted()
       return send<T>(command, signal, callbacks)
     }

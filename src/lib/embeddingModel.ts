@@ -1,3 +1,4 @@
+import { queuedResource } from './modelLoadQueue'
 import { createModelResource } from './modelResource'
 import { loadTransformers } from './transformersRuntime'
 
@@ -12,7 +13,7 @@ export type FeatureExtractor = (
 
 export const EMBEDDING_MODEL_ID = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2'
 
-export const embeddingResource = createModelResource(async () => {
+export const embeddingResource = queuedResource('embedding', createModelResource(async () => {
   const { pipeline } = await loadTransformers()
   return pipeline('feature-extraction', EMBEDDING_MODEL_ID) as Promise<FeatureExtractor>
-})
+}))
