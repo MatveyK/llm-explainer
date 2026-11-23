@@ -17,13 +17,6 @@ msgstr ""
 msgid "· = space · ⇥ = tab · ↵ = newline · ␍ = carriage return"
 msgstr "· = espace · ⇥ = tabulation · ↵ = nouvelle ligne · ␍ = retour chariot"
 
-#. placeholder {0}: pieces.length
-#. placeholder {0}: visibleTokens.length
-#: src/components/TokenizationDemo.tsx:125
-#: src/components/TokenWordExplanation.tsx:61
-msgid "{0, plural, one {# token} other {# tokens}}"
-msgstr "{0, plural, one {# token} other {# tokens}}"
-
 #. placeholder {0}: token.label
 #: src/components/AttentionMechanismExplorer.tsx:1310
 msgid "{0} is masked for this query"
@@ -1266,10 +1259,6 @@ msgstr "La tokenisation est étonnamment utile !"
 msgid "Tokenizer unavailable"
 msgstr "Tokenizer indisponible"
 
-#: src/App.tsx:41
-#~ msgid "Tokens"
-#~ msgstr "Tokens"
-
 #: src/components/PredictionWheel.tsx:206
 msgid "Tokens · original probabilities"
 msgstr "Tokens · probabilités d’origine"
@@ -1528,54 +1517,6 @@ msgstr "Afficher tous les tokens"
 #: src/components/TokenizationDemo.tsx:172
 msgid "This view shows words and word fragments. Other token types and whitespace markers are hidden."
 msgstr "Cette vue affiche les mots et les fragments de mots. Les autres types de tokens et les marqueurs d’espacement sont masqués."
-
-#: src/components/TokenWordExplanation.tsx:45
-msgid "1 word"
-msgstr "1 mot"
-
-#: src/components/TokenWordExplanation.tsx:28
-msgid "A tokenizer has a fixed vocabulary of text pieces. Reusing pieces lets it represent many more words than it could store as whole words."
-msgstr "Un tokenizer dispose d’un vocabulaire fixe de fragments de texte. En réutilisant ces fragments, il peut représenter bien plus de mots qu’il ne pourrait en stocker sous forme de mots entiers."
-
-#: src/components/TokenWordExplanation.tsx:64
-msgid "A whole word can be one vocabulary entry."
-msgstr "Un mot entier peut être une entrée du vocabulaire."
-
-#: src/components/TokenWordExplanation.tsx:40
-msgid "Illustrative word-to-token mappings"
-msgstr "Exemples de correspondances entre mots et tokens"
-
-#: src/components/TokenWordExplanation.tsx:38
-msgid "Pieces the model receives"
-msgstr "Les fragments reçus par le modèle"
-
-#: src/components/TokenWordExplanation.tsx:66
-msgid "Punctuation takes a token too. Spaces can be part of a token."
-msgstr "La ponctuation occupe aussi un token. Un espace peut faire partie d’un token."
-
-#: src/components/TokenWordExplanation.tsx:76
-msgid "Same piece, reused across words. No separate vocabulary entry is needed for every whole word."
-msgstr "Le même fragment est réutilisé dans plusieurs mots. Inutile de prévoir une entrée distincte pour chaque mot entier."
-
-#: src/components/TokenWordExplanation.tsx:79
-msgid "Simplified examples, not the live tokenizer's output. Real splits depend on patterns learned from text, not necessarily syllables or meaningful word parts. Try your own phrase below."
-msgstr "Exemples simplifiés, différents du résultat du tokenizer de la démo. Les découpages réels dépendent de régularités apprises dans les textes, pas forcément de syllabes ou de fragments porteurs de sens. Essayez votre propre phrase ci-dessous."
-
-#: src/components/TokenWordExplanation.tsx:37
-msgid "Text we read"
-msgstr "Le texte que nous lisons"
-
-#: src/components/TokenWordExplanation.tsx:65
-msgid "The same piece can be reused inside a longer word."
-msgstr "Le même fragment peut être réutilisé dans un mot plus long."
-
-#: src/components/TokenWordExplanation.tsx:49
-msgid "Tokens for {text}"
-msgstr "Tokens pour {text}"
-
-#: src/components/TokenWordExplanation.tsx:26
-msgid "Why one word can become several tokens"
-msgstr "Pourquoi un mot peut devenir plusieurs tokens"
 
 #: src/components/MeaningMap.tsx:131
 msgid "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
@@ -1911,3 +1852,52 @@ msgstr "Le mot « {targetWord} » désigne-t-il un seul animal ou plusieurs ?"
 #: src/components/MeaningMap.tsx
 msgid "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
 msgstr "Placez maintenant « {whale} ». Imaginez une grande baleine. Sélectionnez une position vide pour voir si votre réponse est correcte."
+
+#: src/components/TokenWordExplanation.tsx:108
+msgid "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and <2>{secondId}</2>."
+msgstr "Le mot <0>{compound}</0> devient donc deux nombres, <1>{firstId}</1> et <2>{secondId}</2>."
+
+#: src/components/TokenWordExplanation.tsx:29
+msgid "How tokens become numbers"
+msgstr "Comment les tokens deviennent des nombres"
+
+#: src/components/TokenWordExplanation.tsx:63
+msgid "Imagine giving every word in a dictionary its own token. You’d need one token for <0>rain</0>, another for <1>raincoat</1>, and another for <2>rainfall</2>. That’s a lot of unique tokens!"
+msgstr "Imaginez que chaque mot du dictionnaire ait son propre token. Il en faudrait un pour <0>bon</0>, un autre pour <1>bonjour</1> et encore un autre pour <2>bonsoir</2>. Ça fait beaucoup de tokens uniques !"
+
+#: src/components/TokenWordExplanation.tsx:70
+msgid "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>. Reusing pieces lets a smaller list of tokens cover many different words."
+msgstr "Prenons <0>bonjour</0>. Le tokenizer peut le découper en deux morceaux, <1>bon</1> et <2>jour</2>. Il peut réutiliser <3>bon</3> dans <4>bonsoir</4> et <5>jour</5> dans <6>journée</6>. Avec ces morceaux, une liste de tokens plus courte suffit pour écrire beaucoup de mots différents."
+
+#: src/components/TokenWordExplanation.tsx:61
+msgid "One word can become several tokens"
+msgstr "Un mot peut devenir plusieurs tokens"
+
+#: src/components/TokenWordExplanation.tsx:32
+msgid "Take the word <0>{word}</0>. Here, the whole word becomes one token. Other words can split into several tokens. Each token has its own number, called an ID. Every time the token <1>{word}</1> appears, the model receives <2>{id}</2>."
+msgstr "Prenons le mot <0>{word}</0>. Ici, le mot entier devient un seul token. D’autres mots peuvent se découper en plusieurs tokens. Chaque token a son propre numéro, appelé identifiant. Chaque fois que le token <1>{word}</1> apparaît, le modèle reçoit <2>{id}</2>."
+
+#: src/components/TokenWordExplanation.tsx:106
+msgid "These IDs belong to our example vocabulary. Real tokenizers learn reusable pieces from patterns in their training text. Try the tokenizer below to see its pieces and IDs."
+msgstr "Ces identifiants appartiennent au vocabulaire de cet exemple. Les vrais tokenizers apprennent des fragments réutilisables à partir des suites de caractères fréquentes dans leurs textes d’entraînement. Essayez le tokenizer ci-dessous pour découvrir ses fragments et leurs identifiants."
+
+#: src/components/TokenWordExplanation.tsx:43
+msgid "Token"
+msgstr "Token"
+
+#: src/components/TokenWordExplanation.tsx:44
+msgid "Token ID"
+msgstr "Identifiant du token"
+
+#: src/components/TokenWordExplanation.tsx:82
+msgid "Tokens"
+msgstr "Tokens"
+
+#: src/components/TokenWordExplanation.tsx:42
+#: src/components/TokenWordExplanation.tsx:81
+msgid "Word"
+msgstr "Mot"
+
+#: src/components/TokenWordExplanation.tsx:88
+msgid "Token IDs"
+msgstr "Identifiants"
