@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   AUTHOR_GENERATION_OPTIONS,
+  authorReplyPrefix,
   buildAuthorMessages,
   createAuthorGenerator,
   filterAuthorReply,
@@ -70,12 +71,15 @@ for (const locale of ['fr', 'en']) {
     assert.deepEqual(messages.map(({ role }) => role), ['system', 'user'])
     assert.deepEqual(messages.at(-1), { role: 'user', content: question })
     const context = getAuthorContext(locale)
-    assert.equal(context, messages[0].content)
+    const prefix = authorReplyPrefix(locale, question)
+    const examples = prefix.split('\n\n').slice(0, -1).join('\n\n')
+    assert.equal(context, [messages[0].content, examples].filter(Boolean).join('\n\n'))
     assert.equal(context.includes(question), false)
     assert.equal(context.includes(locale === 'fr' ? 'Shakespeare' : 'Molière'), false)
     assert.equal(buildAuthorMessages(locale, 'Another question').some(({ content }) => content.includes(question)), false)
     messages[0].content = 'Changed by a caller'
-    assert.equal(getAuthorContext(locale), buildAuthorMessages(locale, 'Fresh')[0].content)
+    assert.equal(getAuthorContext(locale), context)
+    assert.notEqual(buildAuthorMessages(locale, 'Fresh')[0].content, messages[0].content)
   })
 }
 
@@ -91,7 +95,14 @@ test('input budget includes the non-thinking prefix, instructions and question; 
   assert.equal(large.calls.generation, 0)
   for (const message of buildAuthorMessages('fr', request().prompt)) assert.ok(large.calls.input.includes(message.content))
   assert.ok(large.calls.input.startsWith('<|im_start|>system\n'))
-  assert.ok(large.calls.input.endsWith('<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'))
+  const prefix = authorReplyPrefix('fr', request().prompt)
+  assert.ok(large.calls.input.endsWith('<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' + prefix))
+  assert.ok(prefix.endsWith('Question : ' + request().prompt + '\nMolière :'))
+  assert.equal(prefix.match(/^Molière : ./gm).length, 3)
+  assert.equal(authorReplyPrefix('en', request().prompt), '')
+  for (const strategy of ['brief', 'two-examples', 'matched-example']) {
+    assert.equal(authorReplyPrefix('fr', request().prompt, strategy), '')
+  }
 })
 
 test('dialogue markers split at every character boundary are withheld and terminate the answer', () => {
@@ -253,7 +264,13 @@ test('experimental contexts expose the exact example turns sent to the tokenizer
       const messages = buildAuthorMessages(locale, prompt, strategy)
       assert.deepEqual(messages.at(-1), { role: 'user', content: prompt })
       assert.deepEqual(messages.slice(0, -1).map(m => m.role), ['system', ...Array(count).fill(['user', 'assistant']).flat()])
-      assert.equal(getAuthorContext(locale, prompt, strategy), messages.slice(0, -1).map(m => m.content).join('\n\n'))
+      const context = getAuthorContext(locale, prompt, strategy)
+      const instructions = messages.slice(0, -1).map(m => m.content).join('\n\n')
+      if (locale === 'fr' && strategy === 'current') {
+        assert.equal(context + '\n\nQuestion : ' + prompt + '\nMolière :', instructions + '\n\n' + authorReplyPrefix(locale, prompt, strategy))
+      } else {
+        assert.equal(context, instructions)
+      }
     }
   }
   const example = prompt => buildAuthorMessages('fr', prompt, 'matched-example')[1].content

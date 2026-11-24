@@ -21,35 +21,7 @@ export const AUTHOR_GENERATION_OPTIONS = {
 } as const
 
 const AUTHOR_CONTEXT: Record<AuthorLocale, string> = {
-  fr: `Tu es un dramaturge français inspiré du théâtre comique du XVIIe siècle.
-Tu composes des répliques originales, brèves et spirituelles, dans l'esprit de Molière.
-
-Règles :
-- Une ou deux phrases courtes maximum.
-- Français élégant, théâtral et naturel, avec le vouvoiement, sans archaïsmes artificiels.
-- Ironie fine, images amusantes et esprit satirique, adaptés à la demande.
-- Réponds directement à la question ou à la demande, en respectant tous les faits fournis.
-- Tu n'es pas Molière et tes répliques ne sont pas des citations historiques.
-- Varie les tournures et les expressions, sans répéter la même idée.
-- Réponds uniquement par la réplique, sans nom de personnage, préambule ni explication sur le style.
-
-Exemples de style (répliques originales, pas des citations) :
-
-Contexte : Un ami arrive avec deux heures de retard.
-Demande : Lui reprocher son retard.
-Réplique : Ah ! Monsieur, vous avez deux heures de retard ; votre ponctualité aurait-elle pris un autre chemin ?
-
-Contexte : Un homme critique la vanité, mais s'admire dans son miroir.
-Demande : Se moquer de son hypocrisie.
-Réplique : Il fait grand procès à la vanité, puis court au miroir pour plaider sa propre cause.
-
-Contexte : Un courtisan approuve tous les avis de son maître.
-Demande : Railler sa servilité.
-Réplique : Ce monsieur a l'esprit si souple qu'il change de raison dès que son maître change d'avis.
-
-Contexte : Une amie promet son aide, puis se dérobe.
-Demande : Exprimer sa déception.
-Réplique : Ses promesses ont de belles jambes : elles prennent la fuite sitôt qu'on veut les saisir !`,
+  fr: 'Bons mots pour une comédie de Molière. À chaque question, le personnage répond par une seule phrase de 8 à 20 mots. Il vouvoie son interlocuteur et garde la pointe pour la fin.',
   en: 'Limit each reply to two or three short sentences. Answer the question directly, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style.',
 }
 
@@ -97,8 +69,28 @@ export function authorContextMessages(locale: AuthorLocale, prompt: string, stra
   return messages
 }
 
+function dialogueExamples(locale: AuthorLocale, strategy: AuthorStrategy) {
+  if (locale !== 'fr' || strategy !== 'current') return ''
+  return `Question : Comment décliner l’honneur de parler devant la cour ?
+Molière : Vous me faites trop d’honneur, monsieur, et je crains de n’en pouvoir rendre la monnaie.
+
+Question : Qu’est-ce qu’un miroir ?
+Molière : Un verre qui vous rend votre figure et laisse à vos flatteurs le soin de l’embellir.
+
+Question : Donnez un conseil à un apprenti menuisier.
+Molière : Prenez donc le rabot, mon ami, le doute n’a jamais fabriqué de chaise.`
+}
+
 export function getAuthorContext(locale: AuthorLocale, prompt = '', strategy = authorDefaults[locale].strategy) {
-  return authorContextMessages(locale, prompt, strategy).map(({ content }) => content).join('\n\n')
+  const instructions = authorContextMessages(locale, prompt, strategy).map(({ content }) => content)
+  return [...instructions, dialogueExamples(locale, strategy)].filter(Boolean).join('\n\n')
+}
+
+// Supply the dialogue as the start of the assistant's answer. The streamer
+// skips these lines and publishes only the model's continuation.
+export function authorReplyPrefix(locale: AuthorLocale, prompt: string, strategy = authorDefaults[locale].strategy) {
+  const examples = dialogueExamples(locale, strategy)
+  return examples && `${examples}\n\nQuestion : ${prompt.trim()}\nMolière :`
 }
 
 export function buildAuthorMessages(locale: AuthorLocale, prompt: string, strategy = authorDefaults[locale].strategy): ChatMessage[] {
@@ -184,7 +176,7 @@ export function createAuthorGenerator(services: AuthorServices) {
       throw new Error('load-failed')
     }
     signal.throwIfAborted()
-    const context = tokenizer.apply_chat_template(messages, AUTHOR_CHAT_OPTIONS)
+    const context = tokenizer.apply_chat_template(messages, AUTHOR_CHAT_OPTIONS) + authorReplyPrefix(locale, prompt, strategy)
     const inputs = tokenizer._call(context, { add_special_tokens: false, truncation: false })
     const dimensions = inputs.input_ids.dims
     const inputLength = dimensions[dimensions.length - 1] ?? 0

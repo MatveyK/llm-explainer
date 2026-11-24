@@ -70,9 +70,9 @@ msgstr "Un <0>token</0> est un morceau de texte : un mot, une partie de mot ou u
 msgid "A compact set of questions to keep beside any model response."
 msgstr "Une courte liste de questions à garder près de toute réponse du modèle."
 
-#: src/components/AuthorStyleDemo.tsx:105
-#~ msgid "A few examples set the scene. Your question becomes the next line of the dialogue."
-#~ msgstr "Quelques exemples plantent le décor. Votre question devient la prochaine réplique du dialogue."
+#: src/components/AuthorStyleDemo.tsx:157
+msgid "A few examples set the scene. Your question becomes the next line of the dialogue."
+msgstr "Quelques exemples plantent le décor. Votre question devient la prochaine réplique du dialogue."
 
 #: src/components/AttentionMechanismExplorer.tsx:1137
 #~ msgid "A head does not have to be a pointer. Sometimes it blends a wider slice of context."

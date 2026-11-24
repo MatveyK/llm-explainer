@@ -1,5 +1,5 @@
 import { createQwenWorkerClient } from '../src/lib/qwenWorkerClient.ts'
-import { buildAuthorMessages } from '../src/lib/authorGeneration.ts'
+import { authorReplyPrefix, buildAuthorMessages } from '../src/lib/authorGeneration.ts'
 import { wheelInstructions, isWheelEndToken } from '../src/lib/predictionPrompt.ts'
 import { authorCases, wheelCases } from './cases.mjs'
 
@@ -34,6 +34,8 @@ export async function run({ modelKey, modelPath, demo, strategies, decoding, rep
             let metrics, firstVisibleMs
             const started = performance.now()
             const row = { kind: demo, id, locale, prompt, strategy, decoding, repeat, messages: buildAuthorMessages(locale, prompt, strategy) }
+            const prefix = authorReplyPrefix(locale, prompt, strategy)
+            if (prefix) row.replyPrefix = prefix
             try {
               row.text = await client.generate({ locale, prompt, strategy, decoding, signal: new AbortController().signal,
                 onText(text) {

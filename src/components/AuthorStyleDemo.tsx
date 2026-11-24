@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { generateAuthorReply } from '../lib/authorModel'
-import { authorContextMessages } from '../lib/authorGeneration'
+import { authorContextMessages, authorReplyPrefix } from '../lib/authorGeneration'
 import type { AuthorGenerationStage, AuthorLocale, GenerationMetrics } from '../lib/authorGeneration'
 import type { QwenBackend } from '../lib/qwenWorkerProtocol'
 import { authorResource } from '../lib/predictionModel'
@@ -18,6 +18,7 @@ export function AuthorStyleDemo() {
   const [preset, setPreset] = useState<number | null>(0)
   const [customPrompt, setCustomPrompt] = useState('')
   const prompt = preset === null ? customPrompt : starters[preset]
+  const replyPrefix = authorReplyPrefix(locale, prompt)
   const startedAt = useRef(0)
   const [firstTextMs, setFirstTextMs] = useState<number | null>(null)
   const requestRef = useRef<AbortController | null>(null)
@@ -152,6 +153,10 @@ export function AuthorStyleDemo() {
           </div>
         ))}
         <p><Trans>Each reply starts a fresh conversation. Your question follows the context shown above.</Trans></p>
+        {replyPrefix && <>
+          <p><Trans>A few examples set the scene. Your question becomes the next line of the dialogue.</Trans></p>
+          <pre>{replyPrefix}</pre>
+        </>}
       </details>
     </section>
   )
