@@ -1101,8 +1101,8 @@ msgid "The training algorithm adjusts the parameters to reduce this error. Repea
 msgstr "L’algorithme d’entraînement ajuste les paramètres pour réduire cette erreur. En répétant ce processus sur de nombreux textes, le modèle apprend des régularités de la langue, des faits et des styles. Pendant la génération, ces paramètres restent fixes : le contexte change à chaque nouveau token, et le modèle en déduit de nouvelles probabilités."
 
 #: src/components/NextTokenPredictionDemo.tsx:236
-msgid "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection; labels show probabilities rescaled to total 100%. The list shows original probabilities for these tokens and every other token with at least 0.25% probability."
-msgstr "La roue affiche jusqu’à cinq des tokens les plus probables. La taille des parts est ajustée pour faciliter leur sélection ; les étiquettes indiquent les probabilités ramenées à un total de 100 %. La liste affiche les probabilités d’origine de ces tokens ainsi que de tous les autres ayant au moins 0,25 % de probabilité."
+msgid "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection. Labels show probabilities rescaled to total 100%. The list shows up to seven of the most likely tokens with their original probabilities."
+msgstr "La roue affiche jusqu’à cinq des tokens les plus probables. La taille des parts est ajustée pour faciliter leur sélection. Les étiquettes indiquent les probabilités ramenées à un total de 100 %. La liste affiche jusqu’à sept des tokens les plus probables avec leurs probabilités d’origine."
 
 #: src/components/AuthorStyleDemo.tsx:134
 #~ msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
@@ -1272,8 +1272,8 @@ msgid "Tokens Are the Model's Alphabet"
 msgstr "Les tokens sont l'alphabet du modèle"
 
 #: src/components/PredictionWheel.tsx:207
-msgid "Wheel tokens and other tokens with at least 0.25% probability"
-msgstr "Tokens de la roue et autres tokens ayant au moins 0,25 % de probabilité"
+msgid "Most likely next tokens"
+msgstr "Prochains tokens les plus probables"
 
 #: src/components/AttentionMechanismExplorer.tsx:1375
 msgid "Top attention tokens"

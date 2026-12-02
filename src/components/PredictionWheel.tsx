@@ -7,6 +7,7 @@ import type { PredictionOption } from '../lib/predictionOptions'
 const WHEEL_SIZE = 360
 const WHEEL_CENTER = WHEEL_SIZE / 2
 const WHEEL_RADIUS = 154
+const MAX_LIST_OPTIONS = 7
 // Match the token chips in TokenizationDemo.css, including their text and borders.
 const COLORS = [
   { fill: '#edf3e7', ink: '#324727', border: '#bdc7b2' },
@@ -220,8 +221,8 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
       {!empty && (
         <div className="next-token-list">
           <p className="next-token-list__heading">{t`Tokens · original probabilities`}</p>
-          <ul aria-label={t`Wheel tokens and other tokens with at least 0.25% probability`} className="next-token-options" ref={listRef}>
-            {sortedOptions.map((option) => {
+          <ul aria-label={t`Most likely next tokens`} className="next-token-options" ref={listRef}>
+            {sortedOptions.slice(0, MAX_LIST_OPTIONS).map((option) => {
               const token = displayToken(option.token)
               const probability = listFormat.format(option.probability)
               const colors = wheelColors.get(option.id)

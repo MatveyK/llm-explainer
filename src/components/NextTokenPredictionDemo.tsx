@@ -235,9 +235,9 @@ export function NextTokenPredictionDemo() {
         <p className="next-token-caption">
           <Trans>
             The wheel shows up to five of the most likely tokens. Slice sizes are
-            adjusted for easy selection; labels show probabilities rescaled to
-            total 100%. The list shows original probabilities for these tokens
-            and every other token with at least 0.25% probability.
+            adjusted for easy selection. Labels show probabilities rescaled to
+            total 100%. The list shows up to seven of the most likely tokens
+            with their original probabilities.
           </Trans>
         </p>
       </div>
