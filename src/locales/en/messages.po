@@ -2015,3 +2015,43 @@ msgstr "Where would “elephant” go?"
 #: src/components/MeaningMap.tsx:221
 msgid "Where would you place one large whale?"
 msgstr "Where would you place one large whale?"
+
+#: src/components/TrainingDataSources.tsx:16
+msgid "Where does the training text come from?"
+msgstr "Where does the training text come from?"
+
+#: src/components/TrainingDataSources.tsx:7
+msgid "Books"
+msgstr "Books"
+
+#: src/components/TrainingDataSources.tsx:7
+msgid "Novels and textbooks"
+msgstr "Novels and textbooks"
+
+#: src/components/TrainingDataSources.tsx:8
+msgid "Web pages"
+msgstr "Web pages"
+
+#: src/components/TrainingDataSources.tsx:8
+msgid "Wikipedia articles, recipes, and blog posts"
+msgstr "Wikipedia articles, recipes, and blog posts"
+
+#: src/components/TrainingDataSources.tsx:9
+msgid "Research papers"
+msgstr "Research papers"
+
+#: src/components/TrainingDataSources.tsx:9
+msgid "A scientist’s written account of an experiment"
+msgstr "A scientist’s written account of an experiment"
+
+#: src/components/TrainingDataSources.tsx:10
+msgid "Computer code"
+msgstr "Computer code"
+
+#: src/components/TrainingDataSources.tsx:10
+msgid "Programs people share, along with comments explaining how they work"
+msgstr "Programs people share, along with comments explaining how they work"
+
+#: src/components/TrainingDataSources.tsx:31
+msgid "People select and filter material from sources like these. The mix is different for each model."
+msgstr "People select and filter material from sources like these. The mix is different for each model."

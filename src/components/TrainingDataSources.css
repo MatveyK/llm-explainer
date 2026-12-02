@@ -1,0 +1,117 @@
+.training-sources__flow {
+  --branch: 1.25rem;
+  --line: 2px solid #839b89;
+  padding: 0 1rem 1.5rem;
+  font-size: 1rem;
+}
+
+.training-sources__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-sources__list li {
+  position: relative;
+  display: grid;
+  padding: 0 0.375rem var(--branch);
+}
+
+.training-sources__card {
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.85rem;
+}
+
+.training-sources__card span {
+  color: #4a5258;
+}
+
+/* The four stems join a shared line above the collection. */
+.training-sources__list li::after,
+.training-sources__collection::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: var(--branch);
+  border-left: var(--line);
+}
+
+.training-sources__list::after {
+  content: '';
+  position: absolute;
+  inset: auto 12.5% 0;
+  border-bottom: var(--line);
+}
+
+.training-sources__collection {
+  position: relative;
+  max-width: 33rem;
+  margin: var(--branch) auto 0;
+  padding: 1rem 1.25rem;
+  text-align: center;
+}
+
+.training-sources__collection::before {
+  bottom: calc(100% + 1px);
+}
+
+.training-sources__collection p {
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .training-sources__list {
+    grid-template-columns: 1fr;
+    margin-left: 0.75rem;
+  }
+
+  .training-sources__list li {
+    padding: 0 0 0 var(--branch);
+  }
+
+  .training-sources__list li + li {
+    padding-top: 0.5rem;
+  }
+
+  .training-sources__list li::after {
+    inset: 0 auto 0 0;
+    height: auto;
+  }
+
+  .training-sources__list li:first-child::after {
+    top: 50%;
+  }
+
+  .training-sources__card {
+    position: relative;
+  }
+
+  .training-sources__card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 1px);
+    width: var(--branch);
+    border-top: var(--line);
+  }
+
+  .training-sources__list::after {
+    display: none;
+  }
+
+  .training-sources__collection {
+    max-width: none;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .training-sources__collection::before {
+    left: calc(0.75rem - 1px);
+  }
+}

@@ -2,6 +2,7 @@ import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import { TrainingSimulation } from '../components/TrainingSimulation'
 import { AuthorStyleDemo } from '../components/AuthorStyleDemo'
+import { TrainingDataSources } from '../components/TrainingDataSources'
 
 export function TrainingChapter() {
   return (
@@ -29,6 +30,7 @@ export function TrainingChapter() {
           and the model calculates new probabilities from it.
         </Trans>
       </p>
+      <TrainingDataSources />
       <TrainingSimulation />
       <h3><Trans>Learning a style, or giving it context?</Trans></h3>
       <p>

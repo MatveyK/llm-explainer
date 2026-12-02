@@ -2011,3 +2011,43 @@ msgstr "Où placer « éléphant » ?"
 #: src/components/MeaningMap.tsx:221
 msgid "Where would you place one large whale?"
 msgstr "Où placeriez-vous une grande baleine ?"
+
+#: src/components/TrainingDataSources.tsx:16
+msgid "Where does the training text come from?"
+msgstr "D’où viennent les textes d’entraînement ?"
+
+#: src/components/TrainingDataSources.tsx:7
+msgid "Books"
+msgstr "Livres"
+
+#: src/components/TrainingDataSources.tsx:7
+msgid "Novels and textbooks"
+msgstr "Des romans et des manuels scolaires"
+
+#: src/components/TrainingDataSources.tsx:8
+msgid "Web pages"
+msgstr "Pages web"
+
+#: src/components/TrainingDataSources.tsx:8
+msgid "Wikipedia articles, recipes, and blog posts"
+msgstr "Des articles de Wikipédia, des recettes et des billets de blog"
+
+#: src/components/TrainingDataSources.tsx:9
+msgid "Research papers"
+msgstr "Articles scientifiques"
+
+#: src/components/TrainingDataSources.tsx:9
+msgid "A scientist’s written account of an experiment"
+msgstr "Le récit d’une expérience par un scientifique"
+
+#: src/components/TrainingDataSources.tsx:10
+msgid "Computer code"
+msgstr "Code informatique"
+
+#: src/components/TrainingDataSources.tsx:10
+msgid "Programs people share, along with comments explaining how they work"
+msgstr "Des programmes partagés et des commentaires qui expliquent leur fonctionnement"
+
+#: src/components/TrainingDataSources.tsx:31
+msgid "People select and filter material from sources like these. The mix is different for each model."
+msgstr "Les équipes qui entraînent les modèles choisissent et trient des textes issus de ces sources. Le mélange varie d’un modèle à l’autre."
