@@ -4,28 +4,31 @@ Code anonyme (le même sur les deux feuilles) : ………………
 
 Entourez une réponse par question. Pour les questions ouvertes, quelques mots ou une phrase suffisent.
 
-## Votre avis sur l’application
+## Votre avis sur le site
 
-**Comment avez-vous trouvé les explications de l’application ?**\
+**Comment avez-vous trouvé les explications du site ?**\
 Très peu claires · Peu claires · Moyennement claires · Claires · Très claires
 
-**Comment avez-vous trouvé les exemples interactifs de l'application ?**\
+**Comment avez-vous trouvé les exemples interactifs de l'application ?**
 Peu utiles Moyennement utiles Utiles Très utiles
 
-**Quelle note donneriez-vous à l’application dans son ensemble ?**\
-1 · 2 · 3 · 4 · 5 · 6
+**Quelle note donneriez-vous à cette activité, sur 6 ?**\
 
-**Quel aspect de l’application vous a le plus aidé à comprendre le sujet ?**
+____
 
-……………………………………………………………………………………………………………………
-
-**Quel aspect de l’application mériterait d’être amélioré ?**
+**Quelle partie du site avez-vous préféré ?**
 
 ……………………………………………………………………………………………………………………
 
-**Si vous ne deviez retenir qu’une seule idée de cette séance, laquelle serait-ce ?**
+**Quels aspects du site pourraient être améliorés ?**
 
 ……………………………………………………………………………………………………………………
+
+**Si vous ne deviez retenir qu’une seule idée de cette activité, laquelle serait-ce ?**
+
+……………………………………………………………………………………………………………………
+
+Ajoutez la question "Qu'est-ce que j'ai appris" comme dans l'exemple.
 
 ## Ce que vous avez compris
 
@@ -72,11 +75,3 @@ A. La comparer à celle qu’indique une source historique fiable.\
 B. Demander au même modèle s’il est certain de sa réponse.\
 C. Reposer la question au modèle en changeant quelques mots.\
 D. Je ne sais pas encore.
-
-## Pour terminer
-
-**Dans quelle mesure vous sentez-vous capable d’expliquer à un autre élève comment un LLM construit une réponse ?**\
-Pas du tout capable · Peu capable · Moyennement capable · Plutôt capable · Tout à fait capable
-
-**Dans l’ensemble, dans quelle mesure avez-vous apprécié cette activité ?**\
-Pas du tout · Un peu · Moyennement · Beaucoup · Énormément

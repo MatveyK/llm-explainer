@@ -3,39 +3,19 @@
 Code anonyme (le même sur les deux feuilles) : ………………
 
 
-## Vos connaissances et votre intérêt
+**Avez-vous déjà entendu parler des grands modèles de langage, aussi appelés LLM ?**
 
-**Utilisez-vous des outils de l'intelligence artificielle (IA) ?** Choisissez la phrase qui vous correspond le mieux.
+- Je n’en ai jamais entendu parler.
+- Je connais seulement le nom.
+- Je sais à quoi ça sert.
+- Je peux expliquer comment ça marche.
 
-- Jamais utilisé
-- Rarement
-- De temps en temps
-- Souvent
+**À votre avis, comment marche ChatGPT ?**
 
+____________________________
 
-**Avant cette séance, que connaissiez-vous de l’intelligence artificielle (IA) ?**
-
-- Je n’en avais jamais entendu parler.
-- J’en connaissais seulement le nom.
-- Je pouvais en donner un exemple d’utilisation.
-- Je pouvais expliquer ce qu’est l’IA en m’appuyant sur un exemple.
-
-**Avant cette séance, aviez-vous déjà entendu parler des grands modèles de langage, aussi appelés LLM ?**
-
-Oui · Non · Je ne sais pas
-
-**Si vous avez répondu « Oui », que saviez-vous de leur fonctionnement ?** Sinon, passez directement au paragraphe suivant.
-
-- J’en connaissais seulement le nom.
-- Je savais à quoi ils servent.
-- J’avais une idée générale de leur fonctionnement.
-- Je pouvais expliquer leur fonctionnement à une autre personne.
-
-**Dans quelle mesure le fonctionnement des LLM vous intéresse-t-il ?**\
+**Dans quelle mesure le fonctionnement de ChatGPT vous intéresse-t-il ?**\
 Pas du tout · Un peu · Moyennement · Beaucoup · Énormément
-
-**Quelle importance accordez-vous au fait de comprendre comment fonctionnent les LLM ?**\
-Aucune · Faible · Moyenne · Grande · Très grande
 
 ## Les sujets de la séance
 
@@ -50,23 +30,25 @@ Aucune · Faible · Moyenne · Grande · Très grande
 | Mécanisme d’attention | ☐ | ☐ | ☐ |
 | Fiabilité des réponses | ☐ | ☐ | ☐ |
 
-## Questions sur le fonctionnement des LLM
+## Questions sur le fonctionnement de l'IA
 
-Entourez une lettre par question. Si vous hésitez, vous pouvez choisir « Je ne sais pas encore ».
+Entourez une lettre par question. Si vous hésitez, vous pouvez choisir « Je ne sais pas ».
 
-### 1. Un LLM doit poursuivre la phrase « En ouvrant la fenêtre, j’ai vu… ». Comment construit-il la suite ?
+### 1. Un système d'IA doit poursuivre la phrase « En ouvrant la fenêtre, j’ai vu… ». Comment construit-il la suite ?
 
 A. Il cherche une phrase semblable dans ses textes d’entraînement et en recopie la fin.\
-B. Il estime quels morceaux de texte pourraient suivre, en choisit un et recommence avec le texte obtenu.\
-C. Il choisit d’abord le dernier mot de la phrase, puis complète le texte mot par mot.\
-D. Je ne sais pas encore.
+B. Il estime quels mots pourraient suivre et choisit le mot le plus probable.\
+C. Il estime quels mots pourraient suivre et en choisit un mot au hasard.\
+D. Je ne sais pas.
 
-### 2. Pendant l’entraînement, un modèle prédit mal la suite d’un texte. Qu’est-ce qui est ajusté pour améliorer ses prochaines prédictions ?
+### 2. L'IA peut-elle se tromper ?
 
-A. La liste des mots que le modèle a le droit d’utiliser.\
-B. Le texte de l’exemple sur lequel le modèle s’entraîne.\
-C. Des nombres internes au modèle, appelés paramètres.\
-D. Je ne sais pas encore.
+Jamais Rarement Parfois Souvent Je ne sais pas
 
-**Dans quelle mesure vous sentez-vous capable d’expliquer à un autre élève comment un LLM construit une réponse ?**\
-Pas du tout capable · Peu capable · Moyennement capable · Plutôt capable · Tout à fait capable
+### 3. Avec vos mots, expliquez comment fonctionne ChatGPT.
+
+### 4. Est-ce que ChatGPT peut être heureux de vous aider ? Justifiez votre réponse.
+
+# Post
+
+1. Expliquez avec vos mots l'entraînement d'un LLM.
