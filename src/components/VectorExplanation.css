@@ -6,13 +6,19 @@
   overflow: hidden;
 }
 
-.vector-explanation figcaption {
+.vector-explanation-intro {
   padding: 1.25rem 1.25rem 0;
 }
 
-.vector-explanation h3 {
-  margin: 0;
+.vector-explanation summary {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
   font: bold 1.5rem/1.2 Georgia, 'Times New Roman', serif;
+}
+
+.vector-explanation summary:focus-visible {
+  outline: 3px solid #276b91;
+  outline-offset: -4px;
 }
 
 .vector-explanation p,
@@ -130,7 +136,7 @@
     padding: 1rem;
   }
 
-  .vector-explanation figcaption {
+  .vector-explanation-intro {
     padding: 1rem 1rem 0;
   }
 }

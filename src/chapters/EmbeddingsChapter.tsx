@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import EmbeddingExplorer from '../components/EmbeddingExplorer'
+import { NumberAxis, VectorAddition } from '../components/EmbeddingExamples'
 import { MeaningMap } from '../components/MeaningMap'
 import { VectorExplanation } from '../components/VectorExplanation'
 
@@ -43,7 +44,11 @@ export function EmbeddingsChapter() {
 
       <VectorExplanation />
 
+      <NumberAxis />
+
       <MeaningMap />
+
+      <VectorAddition />
 
       <p>
         <Trans>

@@ -1,0 +1,89 @@
+.embedding-example {
+  padding: 1.25rem;
+}
+
+.number-axis {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  margin: 1.25rem auto;
+  max-width: 27rem;
+}
+
+.number-axis::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline: 25%;
+  height: 2px;
+  background: #a0998d;
+}
+
+.number-axis > div {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+  width: 50%;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.number-axis > div::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #276b91;
+}
+
+.addition-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.addition-layout svg {
+  width: 100%;
+  font-size: 15px;
+  fill: #343b40;
+}
+
+.addition-layout line:not(.vector-explanation-grid) {
+  stroke-width: 3;
+}
+
+.addition-water {
+  stroke: #276b91;
+  fill: #276b91;
+}
+
+.addition-bird {
+  stroke: #886019;
+  fill: #886019;
+}
+
+.addition-sum {
+  stroke: #343b40;
+  fill: #343b40;
+}
+
+.addition-layout button {
+  align-self: start;
+  margin-top: 1rem;
+}
+
+.addition-layout .addition-equation {
+  font: bold 0.95rem/1.5 ui-monospace, monospace;
+}
+
+@media (max-width: 640px) {
+  .embedding-example { padding: 1rem; }
+  .addition-layout { grid-template-columns: 1fr; }
+}

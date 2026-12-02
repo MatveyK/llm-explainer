@@ -11,12 +11,6 @@
   border-bottom: 1px solid #e3ddd3;
 }
 
-.meaning-map-eyebrow {
-  color: #8d4b33;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
 .meaning-map-overlay-toggle {
   display: flex;
   align-items: center;
@@ -229,19 +223,36 @@
   font-weight: 800;
 }
 
-.meaning-map-point[data-challenge='true'] .meaning-map-dot {
-  border-color: #946019;
+.meaning-map .meaning-map-placement {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
 }
 
-.meaning-map-point[data-available='true'] .meaning-map-dot {
-  width: 16px;
-  height: 16px;
-  border-style: dashed;
+.meaning-map .meaning-map-placement[aria-disabled="true"] {
+  pointer-events: none;
 }
 
-.meaning-map-point[data-challenge='true'][data-active='true'] .meaning-map-dot {
-  background: #946019;
-  box-shadow: 0 0 0 5px #f4e3a3;
+.meaning-map .meaning-map-placement:focus-visible {
+  outline-offset: -3px;
+}
+
+.meaning-map-cursor {
+  position: absolute;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #946019;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fffdfa;
+  pointer-events: none;
 }
 
 .meaning-map .meaning-map-hint {

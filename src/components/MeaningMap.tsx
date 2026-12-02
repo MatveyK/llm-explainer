@@ -1,9 +1,10 @@
 import { useId, useRef, useState } from 'react'
+import type { KeyboardEvent, MouseEvent } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import './MeaningMap.css'
 
-type Position = { x: 0 | 1; y: number }
-type Feedback = 'pending' | 'number' | 'size' | 'both' | 'correct'
+type Position = { x: number; y: number }
+const initialCursor: Position = { x: 0.5, y: 3 }
 
 // Teaching coordinates, deliberately independent of the real embedding model.
 const animals = [
@@ -14,21 +15,22 @@ const animals = [
 const rows = [6, 5, 4, 3, 2, 1]
 const columns = [0, 1] as const
 const challengeTargets: readonly Position[] = [{ x: 1, y: 2 }, { x: 0, y: 6 }]
-const plotX = (x: number) => 25 + x * 50
-const plotY = (y: number) => 86 - y * 12
+const origin = { x: 25, y: 86 }
+const step = { x: 50, y: 12 }
+const plotX = (x: number) => origin.x + x * step.x
+const plotY = (y: number) => origin.y - y * step.y
 
 export function MeaningMap() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const id = useId()
-  const stepHeading = useRef<HTMLHeadingElement>(null)
-  const [selected, setSelected] = useState<Position>({ x: 0, y: 3 })
+  const [selected, setSelected] = useState<{ x: 0 | 1; y: number }>({ x: 0, y: 3 })
   const [showDetails, setShowDetails] = useState(false)
   const [transformed, setTransformed] = useState(false)
   const [challenge, setChallenge] = useState(false)
   const [challengeIndex, setChallengeIndex] = useState<0 | 1>(0)
   const [proposal, setProposal] = useState<Position | null>(null)
-  const [feedback, setFeedback] = useState<Feedback>('pending')
-  const solved = feedback === 'correct'
+  const [cursor, setCursor] = useState<Position | null>(null)
+  const placementButton = useRef<HTMLButtonElement>(null)
   const words: Record<string, readonly [string, string]> = {
     ant: [t`ant`, t`ants`],
     cat: [t`cat`, t`cats`],
@@ -37,14 +39,19 @@ export function MeaningMap() {
   }
   const selectedAnimal = animals.find((animal) => animal.size === selected.y)!
   const selectedWord = words[selectedAnimal.id][selected.x]
-  const vector = challenge ? proposal : selected
-  const numberLabel = vector?.x === 1 ? t`Plural` : t`Singular`
   const rabbit = words.rabbit[0]
   const rabbits = words.rabbit[1]
   const whale = t`whale`
   const isWhale = challengeIndex === 1
   const targetWord = isWhale ? whale : rabbits
   const target = challengeTargets[challengeIndex]
+  const numberFits = proposal !== null && Math.abs(proposal.x - target.x) <= 0.2 + Number.EPSILON
+  const sizeFits = proposal !== null && Math.abs(proposal.y - target.y) <= 0.5
+  const solved = numberFits && sizeFits
+  const vector = challenge ? (solved ? target : cursor ?? proposal) : selected
+  const showCategories = !challenge || solved
+  const numberLabel = vector?.x === 1 ? t`Plural` : t`Singular`
+  const format = (value: number) => i18n.number(value, { maximumFractionDigits: 2 })
   const sizeLabels: Record<number, string> = {
     1: t`Very small`,
     2: t`Small`,
@@ -62,61 +69,64 @@ export function MeaningMap() {
       : showDetails
         ? t`Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same.`
         : t`Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same.`
-  } else if (proposal && feedback !== 'pending') {
-    const questions: string[] = []
-    if (feedback === 'size' || feedback === 'both') {
-      // Compare with the nearest known animal crossed by the attempted placement.
-      const comparison = animals
-        .filter((animal) => proposal.y > target.y
-          ? animal.size > target.y && animal.size < proposal.y
-          : animal.size < target.y && animal.size > proposal.y)
-        .sort((a, b) => Math.abs(a.size - proposal.y) - Math.abs(b.size - proposal.y))[0]
-      const comparisonNames = { ant: t`an ant`, cat: t`a cat`, elephant: t`an elephant` }
-      if (comparison) {
-        const comparisonAnimal = comparisonNames[comparison.id]
-        questions.push(proposal.y > target.y
-          ? isWhale
-            ? t`Is a whale really bigger than ${comparisonAnimal}?`
-            : t`Is a rabbit really bigger than ${comparisonAnimal}?`
-          : isWhale
-            ? t`Is a whale really smaller than ${comparisonAnimal}?`
-            : t`Is a rabbit really smaller than ${comparisonAnimal}?`)
-      } else {
-        questions.push(t`How does this animal's size compare with the animals already on the map?`)
-      }
+  } else if (proposal) {
+    const hints: string[] = []
+    if (!numberFits) {
+      const direction = proposal.x < target.x ? t`Move right` : t`Move left`
+      hints.push(isWhale
+        ? t`${direction} toward the singular column. “Whale” names one animal.`
+        : t`${direction} toward the plural column. “Rabbits” names several animals.`)
     }
-    if (feedback === 'number' || feedback === 'both') {
-      questions.push(t`Does “${targetWord}” name one animal or several?`)
+    if (!sizeFits) {
+      const direction = proposal.y < target.y ? t`Move up` : t`Move down`
+      hints.push(isWhale
+        ? t`${direction} until you are one size step above “elephant”. We chose a large whale for this map.`
+        : t`${direction} until you are level with “rabbit”. Each rabbit stays the same size when there are several.`)
     }
-    feedbackText = questions.join(' ')
+    feedbackText = hints.join(' ')
   }
 
-  function resetChallenge() {
-    setChallengeIndex(0)
+  function startWord(index: 0 | 1) {
+    setChallengeIndex(index)
     setProposal(null)
-    setFeedback('pending')
+    setCursor(null)
+    requestAnimationFrame(() => placementButton.current?.focus())
   }
 
-  function nextChallenge() {
-    setChallengeIndex(1)
-    setProposal(null)
-    setFeedback('pending')
-    requestAnimationFrame(() => stepHeading.current?.focus())
-  }
-
-  function placeWord(position: Position) {
+  function placeWord(event: MouseEvent<HTMLButtonElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const position = event.detail === 0 ? cursor ?? proposal ?? initialCursor : {
+      x: ((event.clientX - bounds.left) / bounds.width * 100 - plotX(0)) / step.x,
+      y: (plotY(0) - (event.clientY - bounds.top) / bounds.height * 100) / step.y,
+    }
     setProposal(position)
-    setFeedback(position.x === target.x
-      ? position.y === target.y ? 'correct' : 'size'
-      : position.y === target.y ? 'number' : 'both')
+    setCursor(null)
   }
 
+  function moveCursor(event: KeyboardEvent<HTMLButtonElement>) {
+    const position = cursor ?? proposal ?? initialCursor
+    let { x, y } = position
+    switch (event.key) {
+      case 'ArrowLeft': x -= 0.1; break
+      case 'ArrowRight': x += 0.1; break
+      case 'ArrowUp': y += 0.25; break
+      case 'ArrowDown': y -= 0.25; break
+      default: return
+    }
+    event.preventDefault()
+    setCursor({
+      x: Math.max(-origin.x / step.x, Math.min((100 - origin.x) / step.x, x)),
+      y: Math.max((origin.y - 100) / step.y, Math.min(origin.y / step.y, y)),
+    })
+  }
+
+  const marker = !solved && (cursor ?? proposal)
   return (
     <section className="meaning-map" aria-labelledby={`${id}-title`}>
       <header className="meaning-map-header">
-        <span className="meaning-map-eyebrow"><Trans>Start with two dimensions</Trans></span>
         <h3 id={`${id}-title`}><Trans>A simplified meaning map</Trans></h3>
-        <p><Trans>Place animal words by two properties: singular or plural across the map, and the typical size of one animal from bottom to top.</Trans></p>
+        <p><Trans>On our first axis, “elephant” lands in the same spot as “cat”. Both words name one animal. Let’s keep that axis running from left to right, with singular on the left and plural on the right.</Trans></p>
+        <p><Trans>Now add a second axis for the size of one animal. An elephant is bigger than a cat, so “elephant” goes higher up. Each word now has a vector with two numbers. The first gives its place from left to right, and the second gives its height.</Trans></p>
         <label className="meaning-map-overlay-toggle">
           <input type="checkbox" checked={showDetails}
             onChange={(event) => setShowDetails(event.currentTarget.checked)} />
@@ -165,36 +175,39 @@ export function MeaningMap() {
               let word = animal ? words[animal.id][x] : ''
               if (challenge && y === 2 && (x === 0 || isWhale || solved)) word = words.rabbit[x]
               if (challenge && isWhale && solved && x === target.x && y === target.y) word = whale
-              const active = challenge ? proposal?.x === x && proposal.y === y : selected.x === x && selected.y === y
-              const form = x === 0 ? t`Singular` : t`Plural`
-              const size = sizeLabels[y]
-              const pointLabel = showDetails
-                ? challenge ? t`Place ${targetWord} at [${x}, ${y}]` : t`Select ${word}: [${x}, ${y}]`
-                : challenge ? t`Place ${targetWord}: ${form}, ${size}` : t`Select ${word}`
-              if (!challenge && !word) return null
+              if (!word) return null
+              const style = { left: `${plotX(x)}%`, top: `${plotY(y)}%` }
+              const point = <>
+                <span className="meaning-map-word">{word}</span>
+                <span className="meaning-map-dot" aria-hidden="true" />
+              </>
+              if (challenge) return (
+                <span key={word} className="meaning-map-point" style={style}
+                  data-active={solved && x === target.x && y === target.y}>{point}</span>
+              )
+              const active = selected.x === x && selected.y === y
               return (
-                <button key={`${x}-${y}`} type="button"
-                  className="meaning-map-point"
-                  style={{ left: `${plotX(x)}%`, top: `${plotY(y)}%` }}
-                  aria-label={challenge && word ? word : pointLabel}
-                  aria-pressed={active}
-                  data-active={active}
-                  data-challenge={challenge}
-                  data-available={challenge && !word && !solved}
-                  disabled={challenge && (solved || Boolean(word))}
+                <button key={word} type="button" className="meaning-map-point" style={style}
+                  aria-label={showDetails ? t`Select ${word}: [${x}, ${y}]` : t`Select ${word}`}
+                  aria-pressed={active} data-active={active}
                   onClick={() => {
-                    if (challenge) {
-                      placeWord({ x, y })
-                    } else {
-                      setTransformed(selected.y === y && selected.x !== x)
-                      setSelected({ x, y })
-                    }
-                  }}>
-                  <span className="meaning-map-word">{word}</span>
-                  <span className="meaning-map-dot" aria-hidden="true" />
-                </button>
+                    setTransformed(selected.y === y && selected.x !== x)
+                    setSelected({ x, y })
+                  }}>{point}</button>
               )
             }))}
+            {challenge && <>
+              {marker && <span aria-hidden="true" className="meaning-map-cursor"
+                style={{ left: `${plotX(marker.x)}%`, top: `${plotY(marker.y)}%` }} />}
+              <button ref={placementButton} type="button" className="meaning-map-placement"
+                aria-label={t`Place ${targetWord} on the map`} aria-describedby={`${id}-instructions`}
+                aria-disabled={solved} tabIndex={solved ? -1 : 0}
+                onClick={solved ? undefined : placeWord} onKeyDown={solved ? undefined : moveCursor}
+                onFocus={event => {
+                  if (!solved && event.currentTarget.matches(':focus-visible')) setCursor(proposal ?? initialCursor)
+                }}
+                onBlur={() => setCursor(null)} />
+            </>}
             <span className="meaning-map-column" style={{ left: '25%' }}>{showDetails && '0 · '}<Trans>Singular</Trans></span>
             <span className="meaning-map-column" style={{ left: '75%' }}>{showDetails && '1 · '}<Trans>Plural</Trans></span>
           </div>
@@ -204,27 +217,29 @@ export function MeaningMap() {
         </div>
 
         <aside className="meaning-map-details" aria-labelledby={`${id}-step`}>
-          <h4 id={`${id}-step`} ref={stepHeading} tabIndex={-1}>{challenge ? <Trans>2. Place a new word</Trans> : <Trans>1. Explore the map</Trans>}</h4>
+          <h4 id={`${id}-step`}>{challenge ? <Trans>2. Place a new word</Trans> : <Trans>1. Explore the map</Trans>}</h4>
           {challenge ? (
-            <p>{isWhale
-              ? <Trans>Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct.</Trans>
-              : showDetails
-              ? <Trans>We placed “{rabbit}” at [0, 2]. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct.</Trans>
-              : <Trans>Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct.</Trans>}</p>
-          ) : <p><Trans>Select words directly on the map to compare their positions.</Trans></p>}
+            <div>
+              <p>{isWhale
+                ? <Trans>Where would you place one large whale?</Trans>
+                : <Trans>Here is “{rabbit}”. Where does “{rabbits}” belong?</Trans>}</p>
+              <p id={`${id}-instructions`}><Trans>Click or tap anywhere on the map. With a keyboard, move the cursor with the arrow keys and place the word with Enter or Space.</Trans></p>
+            </div>
+          ) : <p><Trans>Select “cat”, then “elephant”. You move up. Now select “elephants”. Which way did you move, and why?</Trans></p>}
 
           <div className="meaning-map-readout" aria-live="polite" aria-atomic="true">
             <strong>{challenge ? targetWord : selectedWord}</strong>
-            {vector ? showDetails ? <>
-              <div className="meaning-map-vector" aria-label={t`Vector: [${vector.x}, ${vector.y}]`}>
-                [<span>{vector.x}</span>, <span>{vector.y}</span>]
-              </div>
-              <dl>
-                <div><dt><Trans>First number</Trans></dt><dd>{vector.x} · {numberLabel}</dd></div>
-                <div><dt><Trans>Second number</Trans></dt><dd><Trans>Size: {vector.y}</Trans></dd></div>
-              </dl>
-            </> : <p>{numberLabel} · {sizeLabels[vector.y]}</p>
-              : <p><Trans>Choose a position on the map.</Trans></p>}
+            {cursor ? <p><Trans>Cursor at [{format(cursor.x)}, {format(cursor.y)}]</Trans></p>
+              : vector ? <>
+                {showDetails && <div className="meaning-map-vector">
+                  [<span>{format(vector.x)}</span>, <span>{format(vector.y)}</span>]
+                </div>}
+                {showCategories ? showDetails ? <dl>
+                  <div><dt><Trans>First number</Trans></dt><dd>{vector.x} · {numberLabel}</dd></div>
+                  <div><dt><Trans>Second number</Trans></dt><dd><Trans>Size: {vector.y}</Trans></dd></div>
+                </dl> : <p>{numberLabel} · {sizeLabels[vector.y]}</p>
+                  : <p><Trans>The ring marks your guess. Try another spot.</Trans></p>}
+              </> : <p><Trans>Choose a position on the map.</Trans></p>}
           </div>
 
           {challenge ? (
@@ -239,18 +254,22 @@ export function MeaningMap() {
           <div className="meaning-map-footer">
             {challenge && (
               <div className="meaning-map-challenge-actions">
-                {solved && !isWhale && <button type="button" onClick={nextChallenge}><Trans>Next word</Trans></button>}
-                <button type="button" className="meaning-map-secondary" onClick={resetChallenge}><Trans>Restart challenge</Trans></button>
+                {solved && !isWhale && <button type="button" onClick={() => startWord(1)}><Trans>Next word</Trans></button>}
+                <button type="button" className="meaning-map-secondary" onClick={() => startWord(0)}><Trans>Restart challenge</Trans></button>
               </div>
             )}
             <button className="meaning-map-mode" type="button" onClick={() => {
-              resetChallenge()
+              if (!challenge) startWord(0)
+              else {
+                setProposal(null)
+                setCursor(null)
+              }
               setChallenge(!challenge)
             }}>{challenge ? <Trans>Back to exploration</Trans> : <Trans>Try it yourself</Trans>}</button>
           </div>
         </aside>
       </div>
-      <p className="meaning-map-footnote"><Trans>We chose these axes and numbers for teaching. Two properties cannot capture an animal's whole meaning: different animals could share a position. We use whole words here for clarity; a real tokenizer may split a word into several tokens.</Trans></p>
+      <p className="meaning-map-footnote"><Trans>We chose two axes we could name. A real language model can learn a vector with many thousands of dimensions for each token. Clues about meaning can be spread across many numbers, so it’s often hard to say what a single dimension means on its own.</Trans></p>
     </section>
   )
 }

@@ -7,13 +7,13 @@ export function VectorExplanation() {
   const id = useId()
 
   return (
-    <figure className="vector-explanation" aria-labelledby={`${id}-title`}>
-      <figcaption>
-        <h3 id={`${id}-title`}><Trans>What is a vector?</Trans></h3>
+    <details className="vector-explanation">
+      <summary><Trans>What is a vector?</Trans></summary>
+      <div className="vector-explanation-intro">
         <p>
           <Trans>A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis.</Trans>
         </p>
-      </figcaption>
+      </div>
 
       <div className="vector-explanation-layout">
         <div className="vector-explanation-steps">
@@ -71,6 +71,6 @@ export function VectorExplanation() {
       <p className="vector-explanation-takeaway">
         <Trans>Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning.</Trans>
       </p>
-    </figure>
+    </details>
   )
 }
