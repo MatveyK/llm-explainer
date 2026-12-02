@@ -118,7 +118,7 @@ msgstr "Ajouter {token}, {probability} parmi les tokens affichés"
 msgid "Added {lastAddedToken} to your phrase."
 msgstr "{lastAddedToken} ajouté à votre phrase."
 
-#: src/components/TrainingSimulation.tsx:37
+#: src/components/TrainingSimulation.tsx:38
 msgid "Adjust the model parameters"
 msgstr "Ajuster les paramètres du modèle"
 
@@ -474,7 +474,7 @@ msgstr "Comment fonctionnent les grands modèles de langage"
 msgid "If you remember one thing: all these mechanisms produce probabilities for the next token. Fluent output does not guarantee truth."
 msgstr "S'il ne fallait retenir qu'une chose : tous ces mécanismes produisent des probabilités pour le token suivant. La fluidité d'une réponse ne garantit pas sa véracité."
 
-#: src/components/TrainingSimulation.tsx:87
+#: src/components/TrainingSimulation.tsx:102
 msgid "Illustrative probabilities"
 msgstr "Probabilités illustratives"
 
@@ -490,7 +490,7 @@ msgstr "Imaginez commencer un texte dans le style de Montesquieu et demander à 
 #~ msgid "Inspecting"
 #~ msgstr "Inspection"
 
-#: src/components/TrainingSimulation.tsx:140
+#: src/components/TrainingSimulation.tsx:129
 msgid "Inspired by LLM for Dummies."
 msgstr "Inspiré de LLM for Dummies."
 
@@ -535,10 +535,6 @@ msgstr "Couche"
 #: src/components/AttentionMechanismExplorer.tsx:1316
 #~ msgid "Layer {0}, head {1}"
 #~ msgstr "Couche {0}, tête {1}"
-
-#: src/components/TrainingSimulation.tsx:70
-msgid "Learn from the next token"
-msgstr "Apprendre grâce au token suivant"
 
 #: src/chapters/TrainingChapter.tsx:33
 msgid "Learning a style, or giving it context?"
@@ -588,10 +584,6 @@ msgstr "Chargement du tokenizer en arrière-plan..."
 #: src/components/TokenizationDemo.tsx:121
 msgid "Loading tokenizer..."
 msgstr "Chargement du tokenizer..."
-
-#: src/components/TrainingSimulation.tsx:32
-msgid "London"
-msgstr "Londres"
 
 #: src/components/AttentionMechanismExplorer.tsx:1008
 #~ msgid "Long input is capped so the lines stay readable. The hidden tokens are still in the text box, but this view only draws the first set."
@@ -698,17 +690,13 @@ msgstr "Une tête montre où elle lit l’information, sans forcément révéler
 msgid "One token at a time"
 msgstr "Un token à la fois"
 
-#: src/components/TrainingSimulation.tsx:32
+#: src/components/TrainingSimulation.tsx:33
 msgid "Other tokens"
 msgstr "Autres tokens"
 
 #: src/chapters/ConclusionChapter.tsx:68
 msgid "Output scores become next-token probabilities."
 msgstr "Les scores de sortie deviennent des probabilités pour le token suivant."
-
-#: src/components/TrainingSimulation.tsx:32
-msgid "Paris"
-msgstr "Paris"
 
 #: src/components/TokenizationDemo.tsx:159
 msgid "Partial character"
@@ -795,7 +783,7 @@ msgstr "Nom répété"
 msgid "Reply complete. Try another question."
 msgstr "Réponse terminée. Essayez une autre question."
 
-#: src/components/TrainingSimulation.tsx:134
+#: src/components/TrainingSimulation.tsx:99
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -806,10 +794,6 @@ msgstr "Réessayer"
 #: src/components/AttentionMechanismExplorer.tsx:1608
 #~ msgid "Return to scenarios"
 #~ msgstr "Retour aux scénarios"
-
-#: src/components/TrainingSimulation.tsx:32
-msgid "Rome"
-msgstr "Rome"
 
 #: src/components/AttentionMechanismExplorer.tsx:918
 #~ msgid "Run model"
@@ -956,7 +940,6 @@ msgstr "Texte"
 #~ msgstr "Texte à inspecter"
 
 #: src/components/NextTokenPredictionDemo.tsx:21
-#: src/components/TrainingSimulation.tsx:85
 msgid "The capital of France is"
 msgstr "La capitale de la France est"
 
@@ -1418,87 +1401,31 @@ msgstr "Votre phrase"
 msgid "Your tokens will appear here."
 msgstr "Vos tokens apparaîtront ici."
 
-#: src/components/TrainingSimulation.tsx:109
-msgid "After three rounds, Paris is much more likely to complete the phrase. Its probability is now the highest it reaches in this demo. Real training repeats this process across many different texts."
-msgstr "Après trois tours, Paris a beaucoup plus de chances de compléter la phrase. Sa probabilité atteint ici sa valeur la plus élevée de la démonstration. Un véritable entraînement répète ce processus sur de nombreux textes différents."
-
-#: src/components/TrainingSimulation.tsx:114
-msgid "<0>Paris finishes at {parisProbability}%, short of 100%.</0> When the model samples from these probabilities, there’s a {otherProbability}% chance it picks a different word, such as London. This is one way an LLM can give a wrong answer."
-msgstr "<0>Après trois tours, la probabilité de Paris atteint {parisProbability} %, en dessous de 100 %.</0> Si le modèle tire le mot suivant selon ces probabilités, il a {otherProbability} % de chances de choisir un autre mot, comme Londres. C’est l’une des raisons pour lesquelles un modèle de langage peut donner une réponse fausse."
-
-#: src/components/TrainingSimulation.tsx:78
-msgid "The capital of France is <0>Paris</0>"
-msgstr "La capitale de la France est <0>Paris</0>"
-
-#: src/components/TrainingSimulation.tsx:36
+#: src/components/TrainingSimulation.tsx:37
 msgid "Compare with the training data"
 msgstr "Comparer aux données d’entraînement"
 
-#: src/components/TrainingSimulation.tsx:99
-msgid "Completed rounds: {round} / {totalRounds}"
-msgstr "Tours terminés : {round} / {totalRounds}"
-
-#: src/components/TrainingSimulation.tsx:71
+#: src/components/TrainingSimulation.tsx:73
 msgid "Real data dictates the probabilities"
 msgstr "Les données réelles dictent les probabilités"
 
-#: src/components/TrainingSimulation.tsx:120
+#: src/components/TrainingSimulation.tsx:81
 msgid "Each training round"
 msgstr "Chaque tour d’entraînement"
 
-#: src/components/TrainingSimulation.tsx:139
+#: src/components/TrainingSimulation.tsx:128
 msgid "Illustrative probabilities, not a real training run."
 msgstr "Les probabilités sont illustratives : il ne s’agit pas d’un véritable entraînement."
 
-#: src/components/TrainingSimulation.tsx:85
-msgid "Next word to predict"
-msgstr "Mot suivant à prédire"
-
-#: src/components/TrainingSimulation.tsx:86
-msgid "Paris is held back from the model’s input and used to check its prediction."
-msgstr "Le mot Paris est masqué dans le texte fourni au modèle et sert à vérifier sa prédiction."
-
-#: src/components/TrainingSimulation.tsx:102
-msgid "Paris starts at {parisProbability}%"
-msgstr "Paris commence à {parisProbability} %"
-
-#: src/components/TrainingSimulation.tsx:103
-msgid "Paris: {previousProbability}% → {parisProbability}%"
-msgstr "Paris : {previousProbability} % → {parisProbability} %"
-
-#: src/components/TrainingSimulation.tsx:35
+#: src/components/TrainingSimulation.tsx:36
 msgid "Predict the next word"
 msgstr "Prédire le mot suivant"
 
-#: src/components/TrainingSimulation.tsx:107
-msgid "The model gives Paris a low probability. Train one round to compare its prediction with the text and adjust its parameters."
-msgstr "Le modèle attribue une faible probabilité à Paris. Lancez un tour pour comparer sa prédiction avec le texte et ajuster ses paramètres."
-
-#: src/components/TrainingSimulation.tsx:83
-msgid "Train the model"
-msgstr "Entraîner le modèle"
-
-#: src/components/TrainingSimulation.tsx:110
-msgid "The parameters have been adjusted to make Paris more likely. Repeat with the same example to increase its probability again."
-msgstr "Les paramètres ont été ajustés pour rendre Paris plus probable. Répétez avec le même exemple pour augmenter encore sa probabilité."
-
-#: src/components/TrainingSimulation.tsx:79
-msgid "Paris is the next word in the training text. Each round uses this same answer."
-msgstr "Dans le texte d’entraînement, le mot suivant est Paris. Cette réponse reste la même à chaque tour."
-
-#: src/components/TrainingSimulation.tsx:72
-msgid "Train on the same example again and watch the probability of Paris grow."
-msgstr "Répétez l’entraînement sur le même exemple et regardez la probabilité de Paris augmenter."
-
-#: src/components/TrainingSimulation.tsx:132
-msgid "Train one round"
-msgstr "Lancer un tour"
-
-#: src/components/TrainingSimulation.tsx:132
+#: src/components/TrainingSimulation.tsx:94
 msgid "Training complete"
 msgstr "Entraînement terminé"
 
-#: src/components/TrainingSimulation.tsx:77
+#: src/components/TrainingDataSources.tsx:43
 msgid "Training data"
 msgstr "Données d’entraînement"
 
@@ -2051,3 +1978,55 @@ msgstr "Des programmes partagés et des commentaires qui expliquent leur fonctio
 #: src/components/TrainingDataSources.tsx:31
 msgid "People select and filter material from sources like these. The mix is different for each model."
 msgstr "Les équipes qui entraînent les modèles choisissent et trient des textes issus de ces sources. Le mélange varie d’un modèle à l’autre."
+
+#: src/components/TrainingSimulation.tsx:120
+msgid "Before training, the model gives Zurich the highest chance of coming next."
+msgstr "Avant l’entraînement, c’est Zurich que le modèle juge le plus probable après ces mots."
+
+#: src/components/TrainingSimulation.tsx:33
+msgid "Bern"
+msgstr "Berne"
+
+#: src/components/TrainingSimulation.tsx:116
+msgid "Bern rises from {previousProbability}% to {bernProbability}%"
+msgstr "La probabilité de Berne passe de {previousProbability} % à {bernProbability} %"
+
+#: src/components/TrainingSimulation.tsx:115
+msgid "Bern starts at {bernProbability}%"
+msgstr "Au départ, la probabilité de Berne est de {bernProbability} %"
+
+#: src/components/TrainingSimulation.tsx:33
+msgid "Geneva"
+msgstr "Genève"
+
+#: src/components/TrainingSimulation.tsx:97
+msgid "Start round {nextRound}"
+msgstr "Commencer le tour {nextRound}"
+
+#: src/components/TrainingSimulation.tsx:75
+msgid "The capital of Switzerland is <0>Bern</0>."
+msgstr "La capitale de la Suisse est <0>Berne</0>."
+
+#: src/components/TrainingSimulation.tsx:122
+msgid "<0>After three rounds, Bern’s probability is {bernProbability}%, still below 100%.</0> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva."
+msgstr "<0>Après trois tours, la probabilité de choisir Berne atteint {bernProbability} %, ce qui reste en dessous de 100 %.</0> Le modèle a donc encore {otherProbability} % de chances de choisir une autre réponse, comme Zurich ou Genève."
+
+#: src/components/TrainingSimulation.tsx:74
+msgid "This sentence appears repeatedly in the training data."
+msgstr "Cette phrase revient plusieurs fois dans les données d’entraînement."
+
+#: src/components/TrainingSimulation.tsx:123
+msgid "Training on this sentence made the model more likely to predict Bern."
+msgstr "En s’entraînant sur cette phrase, le modèle a appris à donner plus de chances à Berne."
+
+#: src/components/TrainingSimulation.tsx:96
+msgid "Training round {nextRound}…"
+msgstr "Tour {nextRound} en cours…"
+
+#: src/components/TrainingSimulation.tsx:76
+msgid "We want the model to predict “Bern” after “The capital of Switzerland is …”"
+msgstr "Nous voulons que le modèle prédise « Berne » après « La capitale de la Suisse est … »."
+
+#: src/components/TrainingSimulation.tsx:33
+msgid "Zurich"
+msgstr "Zurich"

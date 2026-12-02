@@ -14,44 +14,26 @@
 .training-demo__header { display: grid; gap: 0.55rem; padding: 1.5rem 1.75rem 1.1rem; }
 .training-demo__eyebrow { color: #8d4b33; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
 .training-demo h3 { color: #111416; font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; line-height: 1.15; }
-.training-demo__header p, .training-card-note, .author-status { color: #596066; }
+.training-demo__header p, .author-status { color: #596066; }
 .training-demo button { border: 1px solid #1f2428; border-radius: 7px; padding: 0.6rem 1rem; background: #1f2428; color: #fffdfa; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
 .training-demo button:hover:not(:disabled) { background: #343b40; }
 .training-demo button:disabled { opacity: 0.55; cursor: default; }
 .training-demo .training-secondary { border-color: #d8d1c6; background: #fbfaf7; color: #4a5258; }
 .training-demo .training-secondary:hover:not(:disabled), .training-demo .training-secondary[aria-pressed='true'] { border-color: #bd8a74; background: #f6eae3; color: #783c29; }
 .training-demo :is(button, textarea, summary, a):focus-visible { outline: 3px solid #1d5f8f; outline-offset: 3px; }
-.training-simulation { display: grid; gap: 1rem; padding: 0 1.75rem 1.5rem; }
-.training-panel {
-  display: grid;
-  gap: 1rem;
-  min-width: 0;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #ded7cc;
+.training-process {
+  margin: 0 clamp(0.6rem, 2vw, 1.75rem) 1.25rem;
+  border: 1px solid #d8d1c6;
   border-radius: 9px;
   background: #fbfaf7;
+  overflow: hidden;
 }
-.training-example { gap: 0.55rem; background: #f0f5ef; border-color: #cbdccc; }
-.training-panel h4 { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1.1rem; }
-.training-panel-number {
-  display: grid;
-  place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  background: #1f2428;
-  color: white;
-  font-size: 1rem;
-}
+.training-simulation { display: grid; gap: 1rem; padding: 1.25rem 1.75rem; }
 .training-card-label { display: block; color: #596066; font-size: 0.75rem; font-weight: 700; }
 .training-phrase { font-family: Georgia, 'Times New Roman', serif; font-size: 1.4rem; line-height: 1.6; }
 .training-target { border-radius: 4px; padding: 0.1rem 0.25rem; background: #d9ead9; color: #2e654b; }
-.training-blank { display: inline-block; color: #8d4b33; border-bottom: 2px dashed #bd8a74; padding: 0 0.2rem; }
-.training-card-note { font-size: 0.95rem; }
-.training-probabilities { display: grid; gap: 0.55rem; }
-.training-probabilities ul { list-style: none; padding: 0; margin: 0.25rem 0 0; display: grid; gap: 0.55rem; }
-.training-progress { display: grid; gap: 0.25rem; border-block: 1px solid #ded7cc; padding-block: 0.85rem; }
-.training-progress .training-card-label { font-size: 0.875rem; }
+.training-probabilities { list-style: none; padding: 1rem 0 0; margin: 0; display: grid; gap: 0.55rem; border-top: 1px solid #ded7cc; }
+.training-progress { display: grid; gap: 0.25rem; }
 .training-loop { --arrow-color: #95674f; --active-color: #783c29; --arrow-gap: 2.75rem; }
 .training-steps {
   display: grid;
