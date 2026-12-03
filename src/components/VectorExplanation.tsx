@@ -69,7 +69,7 @@ export function VectorExplanation() {
       </div>
 
       <p className="vector-explanation-takeaway">
-        <Trans>Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning.</Trans>
+        <Trans>Two numbers were enough to draw this arrow. The model uses many more numbers for each token. A clue like “more than one” can be spread across many of them.</Trans>
       </p>
     </details>
   )

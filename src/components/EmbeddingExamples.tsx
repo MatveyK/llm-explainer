@@ -1,76 +1,257 @@
 import { useId, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import './EmbeddingExamples.css'
 
-export function NumberAxis() {
+type Point = readonly [number, number]
+
+function Arrow({ from, to, tone = 'word' }: {
+  from: Point
+  to: Point
+  tone?: 'word' | 'clue' | 'sum'
+}) {
+  const marker = useId()
+  return (
+    <g className={`lesson-arrow lesson-arrow-${tone}`}>
+      <defs>
+        <marker id={marker} viewBox="0 0 10 10" refX="10" refY="5"
+          markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 L3 5 Z" fill="currentColor" />
+        </marker>
+      </defs>
+      <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]}
+        stroke="currentColor" strokeWidth="3" markerEnd={`url(#${marker})`} />
+    </g>
+  )
+}
+
+function Example({ title, children, diagram, description, afterDiagram, viewBox = '0 0 300 160' }: {
+  title: ReactNode
+  children: ReactNode
+  diagram: ReactNode
+  description: string
+  afterDiagram?: ReactNode
+  viewBox?: string
+}) {
   const id = useId()
   return (
-    <section className="meaning-map embedding-example" aria-labelledby={id}>
-      <h3 id={id}><Trans>One axis for one property</Trans></h3>
-      <p><Trans>A vector is a list of numbers. In our example, each number gives you one clue about a word. Each clue has its own axis, called a dimension. Let’s start with one clue. Does the word name one thing or several?</Trans></p>
-      <div className="number-axis">
-        <div><strong><Trans>cat</Trans> [0]</strong><span><Trans>Single</Trans></span></div>
-        <div><strong><Trans>cats</Trans> [1]</strong><span><Trans>Multiple</Trans></span></div>
+    <section className="embedding-example" aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="embedding-example-body">
+        <div>{children}</div>
+        <svg className="embedding-example-map" viewBox={viewBox} role="img" aria-label={description}>
+          {diagram}
+        </svg>
       </div>
-      <p><Trans>Start with “cat” at 0. Slide to 1 and you get “cats”. It’s still the same kind of animal. All you changed is how many you’re talking about. Try the same move with “child” and you get “children”.</Trans></p>
-      <p><Trans>Where would “elephant” go?</Trans></p>
+      {afterDiagram}
     </section>
   )
 }
 
-export function VectorAddition() {
-  const id = useId()
+// Reuse the same starting point and word position for the lookup and plural move.
+const start: Point = [35, 118]
+const singular: Point = [127, 65]
+const plural: Point = [249, 65]
+
+function useExampleAnimal() {
   const { t } = useLingui()
-  const [added, setAdded] = useState(false)
+  return t({ context: 'singular animal in the plural lesson', message: 'horse' })
+}
+
+function useComparisonWords() {
+  const { t } = useLingui()
+  const animal = useExampleAnimal()
+  const neighbor = t({ context: 'nearby word in the embedding comparison', message: 'pony' })
+  const distant = t`bicycle`
+  return { animal, neighbor, distant }
+}
+
+function WordArrows({ words, comparing }: { words: ReturnType<typeof useComparisonWords>; comparing: boolean }) {
   return (
-    <section className="meaning-map embedding-example" aria-labelledby={id}>
-      <h3 id={id}><Trans>What happens when we add two word vectors?</Trans></h3>
-      <p><Trans>Imagine a map with two scores for each word. Move right for a stronger link to water and up for a stronger link to birds. We chose these scores for this example.</Trans></p>
-      <div className="addition-layout">
-        <svg viewBox="0 0 380 266" role="img" aria-label={added
-          ? t`The sum lands at [3, 3], one step to the right of duck at [2, 3].`
-          : t`Water points three steps right. Bird points three steps up. Duck sits at [2, 3].`}>
-          <defs>
-            {['water', 'bird', 'sum'].map(word => (
-              <marker key={word} id={`${id}-${word}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-                <path className={`addition-${word}`} d="M0 0 L10 5 L0 10 Z" />
-              </marker>
-            ))}
-          </defs>
-          <g aria-hidden="true">
-            <text x="12" y="18"><Trans>Link to birds ↑</Trans></text>
-            <text x="340" y="258" textAnchor="end"><Trans>Link to water →</Trans></text>
-            {[0, 1, 2, 3].map(n => (
-              <g key={n}>
-                <line className="vector-explanation-grid" x1={50 + 82 * n} x2={50 + 82 * n} y1="45" y2="201" />
-                <line className="vector-explanation-grid" x1="50" x2="310" y1={201 - 52 * n} y2={201 - 52 * n} />
-              </g>
-            ))}
-            <line className="addition-water" x1="50" y1="201" x2="296" y2="201" markerEnd={`url(#${id}-water)`} />
-            <line className="addition-bird" x1="50" y1="201" x2="50" y2="45" markerEnd={`url(#${id}-bird)`} />
-            {added && <>
-              <line className="addition-bird" x1="296" y1="201" x2="296" y2="45" markerEnd={`url(#${id}-bird)`} />
-              <line className="addition-sum" x1="50" y1="201" x2="296" y2="45" markerEnd={`url(#${id}-sum)`} />
-              <text x="296" y="33" textAnchor="middle">[3, 3]</text>
-            </>}
-            <circle cx="214" cy="45" r="5" fill="#343b40" />
-            <text x="208" y="70" textAnchor="end"><Trans>duck</Trans> [2, 3]</text>
-            <text x="60" y="38"><Trans>bird</Trans> [0, 3]</text>
-            <text x="296" y="225" textAnchor="middle"><Trans>water</Trans> [3, 0]</text>
-            <text x="50" y="225" textAnchor="middle">[0, 0]</text>
-          </g>
-        </svg>
-        <div className="meaning-map-details">
-          <p><Trans>Start at the tip of “water” [3, 0]. Add “bird” [0, 3] by moving three steps up from there. Which word will be closest?</Trans></p>
-          <button type="button" aria-expanded={added} aria-controls={`${id}-result`} onClick={() => setAdded(!added)}>
-            {added ? <Trans>Reset example</Trans> : <Trans>Add vectors</Trans>}
-          </button>
-          <div id={`${id}-result`} hidden={!added}>
-            <p className="addition-equation">[3 + 0, 0 + 3] = [3, 3]</p>
-            <p><Trans>Add the first coordinates together, then the second coordinates. The sum gives us a position. Of the words on this map, “duck” is closest. A duck is a bird that spends time in water, so the word fits both clues.</Trans></p>
+    <g className="token-direction-reveal">
+      <Arrow from={start} to={singular} />
+      <text x="136" y="71">{words.animal}</text>
+      {comparing && <>
+        <Arrow from={start} to={[140, 87]} />
+        <text x="149" y="93">{words.neighbor}</text>
+        <g className="token-direction-down">
+          <Arrow from={start} to={[83, 147]} />
+          <text x="92" y="152">{words.distant}</text>
+        </g>
+      </>}
+    </g>
+  )
+}
+
+const nextTokenStage = { start: 'word', word: 'comparison', comparison: 'start' } as const
+
+export function TokenDirection() {
+  const { t } = useLingui()
+  const [stage, setStage] = useState<keyof typeof nextTokenStage>('start')
+  const revealed = stage !== 'start'
+  const comparing = stage === 'comparison'
+  const explanationId = useId()
+  const comparisonId = useId()
+  const words = useComparisonWords()
+  const { animal, neighbor, distant } = words
+  let description = t`Example token number 42 identifies “${animal}”.`
+  if (comparing) {
+    description = t`All three arrows start at the same dot. “${neighbor}” ends near “${animal}”. “${distant}” points away from both.`
+  } else if (revealed) {
+    description = t`Token 42 leads to an arrow whose tip marks the place of “${animal}”.`
+  }
+  return (
+    <Example title={<Trans>From a token number to an arrow</Trans>}
+      description={description}
+      diagram={<>
+        <rect x="18" y="12" width="264" height="34" rx="6" className="embedding-token-card" />
+        <text x="32" y="35">{animal}</text>
+        <text x="266" y="35" textAnchor="end"><Trans>Token 42</Trans></text>
+        <circle cx={start[0]} cy={start[1]} r="4" />
+        <text x="19" y="143" className="map-caption"><Trans>Start</Trans></text>
+        {revealed && <WordArrows words={words} comparing={comparing} />}
+      </>}
+      afterDiagram={<>
+        <div id={explanationId} role="status" className="token-direction-details" data-open={revealed}>
+          <div inert={!revealed}>
+            <p><Trans>This arrow represents the <strong>embedding</strong> of the token “{animal}”. This embedding represents the “meaning” of the word.</Trans></p>
           </div>
         </div>
-      </div>
-    </section>
+        <div id={comparisonId} role="status" className="token-direction-details" data-open={comparing}>
+          <div inert={!comparing}>
+            <p><Trans>During training, words used in similar ways tend to end up near each other.</Trans></p>
+          </div>
+        </div>
+        <button type="button" aria-controls={`${explanationId} ${comparisonId}`}
+          onClick={() => setStage(nextTokenStage[stage])}>
+          {stage === 'start' && <Trans>Show the arrow</Trans>}
+          {stage === 'word' && <Trans>Show two more words</Trans>}
+          {stage === 'comparison' && <Trans>Reset example</Trans>}
+        </button>
+      </>}>
+      <p><Trans>Each token has its own arrow (a vector) that points in a particular direction.</Trans></p>
+    </Example>
+  )
+}
+
+export function MeaningDirections() {
+  const { t } = useLingui()
+  const [placed, setPlaced] = useState(false)
+  const explanationId = useId()
+  const words = useComparisonWords()
+  const { animal, neighbor, distant } = words
+  return (
+    <Example title={<Trans>What can a direction tell us?</Trans>} viewBox="0 0 300 218"
+      description={placed
+        ? t`Three solid arrows start at the same dot as the two dashed directions. “${animal}” and “${neighbor}” point mostly toward animals. “${distant}” points mostly toward transport.`
+        : t`Two dashed arrows start at the same dot. One points toward animals, the other toward transport.`}
+      diagram={<>
+        <g className="meaning-directions-guides">
+          <Arrow from={start} to={[179, 18]} tone="clue" />
+          <text x="186" y="24"><Trans>animals</Trans></text>
+          <Arrow from={start} to={[131, 198]} tone="clue" />
+          <text x="139" y="203"><Trans>transport</Trans></text>
+        </g>
+        {placed && <WordArrows words={words} comparing />}
+        <circle cx={start[0]} cy={start[1]} r="4" />
+      </>}
+      afterDiagram={<>
+        <div id={explanationId} role="status" className="token-direction-details" data-open={placed}>
+          <div inert={!placed}>
+            <p><Trans>The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <strong>dimensions</strong> of meaning. Each word’s arrow is its <strong>vector</strong>. The way it points shows how strongly the word is linked to each dimension.</Trans></p>
+          </div>
+        </div>
+        <button type="button" aria-expanded={placed} aria-controls={explanationId} onClick={() => setPlaced(!placed)}>
+          {placed ? <Trans>Reset example</Trans> : <Trans>Place the word arrows</Trans>}
+        </button>
+      </>}>
+      <p><Trans>On this map, each direction gives you a clue about meaning.</Trans></p>
+    </Example>
+  )
+}
+
+export function PluralDirection() {
+  const { t } = useLingui()
+  const [moved, setMoved] = useState(false)
+  const explanationId = useId()
+  const animal = useExampleAnimal()
+  const animals = t({ context: 'plural animal in the plural lesson', message: 'horses' })
+  return (
+    <Example title={<Trans>One animal or several?</Trans>}
+      description={moved
+        ? t`The dashed arrow points right toward “more than one”. Following that direction from “${animal}” leads to “${animals}”.`
+        : t`The word arrow points to “${animal}”. The dashed arrow points right toward “more than one”.`}
+      diagram={<>
+        <g className="meaning-directions-guides">
+          <Arrow from={start} to={[plural[0], start[1]]} tone="clue" />
+          <text x={(start[0] + plural[0]) / 2} y="144" textAnchor="middle"><Trans>more than one</Trans></text>
+        </g>
+        <Arrow from={start} to={singular} />
+        <circle cx={start[0]} cy={start[1]} r="4" />
+        <text x={singular[0]} y="52" textAnchor="middle">{animal}</text>
+        {moved && <g className="embedding-reveal">
+          <Arrow from={singular} to={plural} tone="clue" />
+          <text x={plural[0]} y="52" textAnchor="middle">{animals}</text>
+        </g>}
+      </>}
+      afterDiagram={<>
+        <div id={explanationId} role="status" className="token-direction-details" data-open={moved}>
+          <div inert={!moved}>
+            <p><Trans>You reached <strong>{animals}</strong>. It’s the same kind of animal. Now you’re talking about several of them.</Trans></p>
+          </div>
+        </div>
+        <button type="button" aria-expanded={moved} aria-controls={explanationId} onClick={() => setMoved(!moved)}>
+          {moved ? <Trans>Back to one animal</Trans> : <Trans>Follow the direction</Trans>}
+        </button>
+      </>}>
+      <p><Trans>Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?</Trans></p>
+    </Example>
+  )
+}
+
+export function CombinedDirections() {
+  const { t } = useLingui()
+  const [combined, setCombined] = useState(false)
+  const explanationId = useId()
+  const origin: Point = [40, 130]
+  const horse: Point = [178, 117]
+  const fish: Point = [92, 59]
+  const sum: Point = [horse[0] + fish[0] - origin[0], horse[1] + fish[1] - origin[1]]
+  return (
+    <Example title={<Trans>Where do “horse” and “fish” take us?</Trans>}
+      description={combined ? t`A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse.` : t`The horse and fish arrows leave the same starting point and point to different words.`}
+      diagram={<>
+        <Arrow from={origin} to={horse} />
+        <Arrow from={origin} to={fish} tone="clue" />
+        <text x="178" y="143" textAnchor="middle"><Trans>horse</Trans></text>
+        <text x="88" y="48" textAnchor="end"><Trans>fish</Trans></text>
+        {combined && <>
+          <g className="addition-copy" style={{ transform: `translate(${horse[0] - origin[0]}px, ${horse[1] - origin[1]}px)` }}>
+            <Arrow from={origin} to={fish} tone="clue" />
+          </g>
+          <g className="addition-sum">
+            <Arrow from={origin} to={sum} tone="sum" />
+          </g>
+          <g className="addition-neighbor">
+            <circle cx="242" cy="36" r="4" />
+            <text x="276" y="24" textAnchor="end"><Trans>seahorse</Trans></text>
+          </g>
+        </>}
+        <circle cx={origin[0]} cy={origin[1]} r="4" />
+      </>}
+      afterDiagram={<>
+        <div id={explanationId} role="status" className="token-direction-details addition-explanation" data-open={combined}>
+          <div inert={!combined}>
+            <p><Trans>Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <strong>seahorse</strong>, a fish with a head shaped like a horse’s. The result brings together an idea from each word.</Trans></p>
+            <p><Trans>By adding their vectors, we can do math with words.</Trans></p>
+          </div>
+        </div>
+        <button type="button" aria-expanded={combined} aria-controls={explanationId} onClick={() => setCombined(!combined)}>
+          {combined ? <Trans>Reset example</Trans> : <Trans>Add the two vectors</Trans>}
+        </button>
+      </>}>
+      <p><Trans>Each token is a vector. This means we can do math with them. In particular, we can add them together.</Trans></p>
+      <p><Trans>Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two.</Trans></p>
+    </Example>
   )
 }

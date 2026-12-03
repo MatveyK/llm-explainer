@@ -1,89 +1,142 @@
 .embedding-example {
+  margin: 1.5rem 0;
   padding: 1.25rem;
+  border: 1px solid #d8d1c6;
+  border-radius: 8px;
+  background: #fffdfa;
 }
 
-.number-axis {
-  display: flex;
-  position: relative;
-  justify-content: space-between;
-  margin: 1.25rem auto;
-  max-width: 27rem;
+.embedding-example h3 {
+  margin: 0;
+  font: bold 1.5rem/1.2 Georgia, 'Times New Roman', serif;
 }
 
-.number-axis::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  inset-inline: 25%;
-  height: 2px;
-  background: #a0998d;
-}
-
-.number-axis > div {
-  position: relative;
+.embedding-example-body {
   display: grid;
-  gap: 1.4rem;
-  width: 50%;
-  text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.number-axis > div::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: #276b91;
-}
-
-.addition-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
 }
 
-.addition-layout svg {
+.embedding-example p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.embedding-example p + p,
+.embedding-example button,
+.embedding-example-body [role='status']:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.embedding-example button {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #1f2428;
+  border-radius: 6px;
+  background: #1f2428;
+  color: #fffdfa;
+  font: inherit;
+  cursor: pointer;
+}
+
+.embedding-example button:hover {
+  background: #343b40;
+}
+
+.embedding-example button:focus-visible {
+  outline: 3px solid #276b91;
+  outline-offset: 3px;
+}
+
+.embedding-example-map {
+  display: block;
   width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #f3efe8;
+  fill: #343b40;
+  font: 600 16px/1.4 system-ui, sans-serif;
+}
+
+.embedding-example-map .map-caption {
+  fill: #596066;
   font-size: 15px;
-  fill: #343b40;
 }
 
-.addition-layout line:not(.vector-explanation-grid) {
-  stroke-width: 3;
+.embedding-token-card {
+  fill: #fffdfa;
+  stroke: #c8c0b3;
 }
 
-.addition-water {
-  stroke: #276b91;
-  fill: #276b91;
+.lesson-arrow-word { color: #276b91; }
+.lesson-arrow-clue { color: #886019; }
+.meaning-directions-guides line { stroke-dasharray: 5 4; stroke-width: 2; }
+.lesson-arrow-sum { color: #386541; stroke-dasharray: 5 3; }
+
+.token-direction-details {
+  display: grid;
+  grid-template-rows: 0fr;
 }
 
-.addition-bird {
-  stroke: #886019;
-  fill: #886019;
-}
+.token-direction-details[data-open='true'] { grid-template-rows: 1fr; }
+.token-direction-details > div { overflow: hidden; }
+.token-direction-details p:first-child { padding-top: 0.75rem; }
 
-.addition-sum {
-  stroke: #343b40;
-  fill: #343b40;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .token-direction-reveal .lesson-arrow {
+    transform-box: fill-box;
+    transform-origin: bottom left;
+    animation: token-arrow-grow 240ms ease-out;
+  }
 
-.addition-layout button {
-  align-self: start;
-  margin-top: 1rem;
-}
+  .token-direction-down .lesson-arrow { transform-origin: top left; }
 
-.addition-layout .addition-equation {
-  font: bold 0.95rem/1.5 ui-monospace, monospace;
+  .token-direction-reveal text {
+    animation: token-label-appear 160ms ease-out 120ms backwards;
+  }
+
+  .token-direction-details { transition: grid-template-rows 300ms ease; }
+  .token-direction-details p { opacity: 0; transition: opacity 140ms ease-out; }
+  .token-direction-details[data-open='true'] p { opacity: 1; transition-delay: 280ms; }
+
+  .addition-copy { animation: addition-slide 360ms ease-in-out; }
+  .addition-sum {
+    transform-box: fill-box;
+    transform-origin: bottom left;
+    animation: token-arrow-grow 240ms ease-out 360ms backwards;
+  }
+  .addition-neighbor { animation: token-label-appear 160ms ease-out 600ms backwards; }
+  .addition-explanation[data-open='true'] p { transition-delay: 600ms; }
+
+  @keyframes addition-slide {
+    from { transform: translate(0, 0); }
+  }
+
+  @keyframes token-arrow-grow {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes token-label-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .embedding-reveal {
+    animation: embedding-move 400ms ease-out;
+  }
+
+  @keyframes embedding-move {
+    from { clip-path: inset(0 58% 0 0); }
+    to { clip-path: inset(0); }
+  }
 }
 
 @media (max-width: 640px) {
   .embedding-example { padding: 1rem; }
-  .addition-layout { grid-template-columns: 1fr; }
+  .embedding-example-body { grid-template-columns: 1fr; }
+  .embedding-example-map { max-width: 24rem; margin-inline: auto; }
 }

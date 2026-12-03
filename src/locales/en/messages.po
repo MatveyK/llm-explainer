@@ -123,8 +123,8 @@ msgid "Adjust the model parameters"
 msgstr "Adjust the model parameters"
 
 #: src/chapters/EmbeddingsChapter.tsx:17
-msgid "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
-msgstr "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
+#~ msgid "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
+#~ msgstr "After tokenization, every token becomes a <0>vector</0>. You can picture that vector as a <1>position</1> in a very large meaning space, where nearby positions tend to behave similarly."
 
 #: src/chapters/Chapter0Introduction.tsx:48
 #~ msgid "An <0>LLM</0> can seem complex at a first glance, but each individual component is not that hard. An <1>LLM</1> is just a culmination of years of research and data accumulation."
@@ -270,7 +270,7 @@ msgstr "Chapter 3"
 msgid "Chapter 4"
 msgstr "Chapter 4"
 
-#: src/chapters/EmbeddingsChapter.tsx:12
+#: src/chapters/EmbeddingsChapter.tsx:10
 msgid "Chapter 5"
 msgstr "Chapter 5"
 
@@ -283,8 +283,8 @@ msgid "Chapter 7"
 msgstr "Chapter 7"
 
 #: src/components/EmbeddingExplorer.tsx:290
-msgid "chat, chien, pizza, reine"
-msgstr "chat, chien, pizza, reine"
+#~ msgid "chat, chien, pizza, reine"
+#~ msgstr "chat, chien, pizza, reine"
 
 #: src/chapters/Chapter3Attention.tsx:45
 #~ msgid "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
@@ -351,16 +351,16 @@ msgstr "EARLIER TOKENS + ITSELF"
 #~ msgstr "Edit the sentence, choose a head, then pick the token doing the looking."
 
 #: src/components/EmbeddingExplorer.tsx:276
-msgid "Embed"
-msgstr "Embed"
+#~ msgid "Embed"
+#~ msgstr "Embed"
 
-#: src/components/EmbeddingExplorer.tsx:216
+#: src/components/EmbeddingExplorer.tsx:217
 msgid "Embedding words and projecting them..."
 msgstr "Embedding words and projecting them..."
 
 #: src/components/EmbeddingExplorer.tsx:276
-msgid "Embedding..."
-msgstr "Embedding..."
+#~ msgid "Embedding..."
+#~ msgstr "Embedding..."
 
 #: src/chapters/ConclusionChapter.tsx:59
 msgid "Embeddings"
@@ -378,11 +378,11 @@ msgstr "Enter a question before generating a reply."
 msgid "Enter at least one token before running the model."
 msgstr "Enter at least one token before running the model."
 
-#: src/components/EmbeddingExplorer.tsx:224
+#: src/components/EmbeddingExplorer.tsx:225
 msgid "Enter at least two unique words or phrases to draw the map."
 msgstr "Enter at least two unique words or phrases to draw the map."
 
-#: src/components/EmbeddingExplorer.tsx:221
+#: src/components/EmbeddingExplorer.tsx:222
 msgid "Enter at least two words or short phrases to project them on the map."
 msgstr "Enter at least two words or short phrases to project them on the map."
 
@@ -390,7 +390,7 @@ msgstr "Enter at least two words or short phrases to project them on the map."
 msgid "Example sentence"
 msgstr "Example sentence"
 
-#: src/components/EmbeddingExplorer.tsx:271
+#: src/components/EmbeddingExplorer.tsx:273
 msgid "Explore embeddings"
 msgstr "Explore embeddings"
 
@@ -568,7 +568,7 @@ msgstr "Loading models..."
 msgid "Loading Qwen in your browser. The first prediction may take a moment."
 msgstr "Loading Qwen in your browser. The first prediction may take a moment."
 
-#: src/components/EmbeddingExplorer.tsx:214
+#: src/components/EmbeddingExplorer.tsx:215
 msgid "Loading the embedding model..."
 msgstr "Loading the embedding model..."
 
@@ -637,7 +637,7 @@ msgstr "Most attention goes to the first token. Try another layer or head using 
 msgid "Names and objects receive more attention than connecting words."
 msgstr "Names and objects receive more attention than connecting words."
 
-#: src/components/EmbeddingExplorer.tsx:387
+#: src/components/EmbeddingExplorer.tsx:389
 msgid "Nearest words"
 msgstr "Nearest words"
 
@@ -662,7 +662,7 @@ msgstr "Next-token prediction wheel"
 msgid "No token predictions are available. Try another phrase."
 msgstr "No token predictions are available. Try another phrase."
 
-#: src/components/EmbeddingExplorer.tsx:372
+#: src/components/EmbeddingExplorer.tsx:374
 msgid "None"
 msgstr "None"
 
@@ -732,7 +732,7 @@ msgstr "Previous token"
 msgid "Probabilities"
 msgstr "Probabilities"
 
-#: src/components/EmbeddingExplorer.tsx:218
+#: src/components/EmbeddingExplorer.tsx:219
 msgid "Projected {projectedCount} entries with {MODEL_ID}."
 msgstr "Projected {projectedCount} entries with {MODEL_ID}."
 
@@ -763,7 +763,7 @@ msgstr "Reading your sentence…"
 #~ msgid "Real attention from {0}, layer {1}, head {2}."
 #~ msgstr "Real attention from {0}, layer {1}, head {2}."
 
-#: src/components/EmbeddingExplorer.tsx:401
+#: src/components/EmbeddingExplorer.tsx:403
 msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
 msgstr "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
 
@@ -837,7 +837,7 @@ msgid "See which tokens receive the most attention."
 msgstr "See which tokens receive the most attention."
 
 #. placeholder {0}: point.label
-#: src/components/EmbeddingExplorer.tsx:329
+#: src/components/EmbeddingExplorer.tsx:331
 msgid "Select {0}"
 msgstr "Select {0}"
 
@@ -851,7 +851,7 @@ msgstr "Select {0}, attention {1}"
 msgid "SELECTED TOKEN"
 msgstr "SELECTED TOKEN"
 
-#: src/components/EmbeddingExplorer.tsx:369
+#: src/components/EmbeddingExplorer.tsx:371
 msgid "Selected word"
 msgstr "Selected word"
 
@@ -965,7 +965,7 @@ msgstr "The capital of Italy is Rome.\n"
 msgid "The cat sleeps on"
 msgstr "The cat sleeps on"
 
-#: src/components/EmbeddingExplorer.tsx:226
+#: src/components/EmbeddingExplorer.tsx:227
 msgid "The embedding model could not be loaded."
 msgstr "The embedding model could not be loaded."
 
@@ -1004,8 +1004,8 @@ msgstr "The model ended without a reply. Try another question or generate again.
 #~ msgstr "The model is loaded. Run it to replace the toy tokens with tokenizer tokens and real attention values."
 
 #: src/chapters/EmbeddingsChapter.tsx:31
-msgid "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
-msgstr "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
+#~ msgid "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
+#~ msgstr "The model never stores a dictionary definition for each point. Instead, it learns useful <0>coordinates</0> from the <1>statistical company</1> each token keeps across training examples."
 
 #: src/chapters/Chapter4Generation.tsx:13
 #~ msgid "The model produces text by <0>predicting one token</0>, adding it to the context, and then predicting again. A full answer is the trace left by thousands of small <1>probability decisions</1>."
@@ -1039,7 +1039,7 @@ msgstr "The model's outputs still need context, evaluation, and careful use. The
 msgid "The phrase could not be tokenized. Try editing it."
 msgstr "The phrase could not be tokenized. Try editing it."
 
-#: src/components/EmbeddingExplorer.tsx:220
+#: src/components/EmbeddingExplorer.tsx:221
 msgid "The previous map is still shown."
 msgstr "The previous map is still shown."
 
@@ -1295,7 +1295,7 @@ msgstr "Try a real model"
 msgid "Try again"
 msgstr "Try again"
 
-#: src/components/EmbeddingExplorer.tsx:301
+#: src/components/EmbeddingExplorer.tsx:303
 msgid "Two-dimensional projection of word embeddings"
 msgstr "Two-dimensional projection of word embeddings"
 
@@ -1311,7 +1311,7 @@ msgstr "Unable to tokenize this phrase."
 #~ msgid "Updating tokens..."
 #~ msgstr "Updating tokens..."
 
-#: src/components/EmbeddingExplorer.tsx:376
+#: src/components/EmbeddingExplorer.tsx:378
 msgid "Vector preview"
 msgstr "Vector preview"
 
@@ -1367,12 +1367,12 @@ msgstr "Which part depends on hidden context?"
 msgid "Word embeddings"
 msgstr "Word embeddings"
 
-#: src/chapters/EmbeddingsChapter.tsx:14
+#: src/chapters/EmbeddingsChapter.tsx:12
 msgid "Word Embeddings"
 msgstr "Word Embeddings"
 
-#: src/components/EmbeddingExplorer.tsx:284
-#: src/components/EmbeddingExplorer.tsx:288
+#: src/components/EmbeddingExplorer.tsx:286
+#: src/components/EmbeddingExplorer.tsx:290
 msgid "Words or short phrases"
 msgstr "Words or short phrases"
 
@@ -1450,143 +1450,143 @@ msgid "This view shows words and word fragments. Other token types and whitespac
 msgstr "This view shows words and word fragments. Other token types and whitespace markers are hidden."
 
 #: src/components/MeaningMap.tsx:212
-msgid "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
-msgstr "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
+#~ msgid "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
+#~ msgstr "0 and 1 are category labels, not counts of animals. Size scores are invented for this example."
 
 #: src/components/MeaningMap.tsx:217
-msgid "1. Explore the map"
-msgstr "1. Explore the map"
+#~ msgid "1. Explore the map"
+#~ msgstr "1. Explore the map"
 
 #: src/components/MeaningMap.tsx:217
-msgid "2. Place a new word"
-msgstr "2. Place a new word"
+#~ msgid "2. Place a new word"
+#~ msgstr "2. Place a new word"
 
 #: src/components/MeaningMap.tsx:127
-msgid "A simplified meaning map"
-msgstr "A simplified meaning map"
+#~ msgid "A simplified meaning map"
+#~ msgstr "A simplified meaning map"
 
 #: src/components/MeaningMap.tsx:139
-msgid "Animal meaning map: singular or plural horizontally, size vertically"
-msgstr "Animal meaning map: singular or plural horizontally, size vertically"
+#~ msgid "Animal meaning map: singular or plural horizontally, size vertically"
+#~ msgstr "Animal meaning map: singular or plural horizontally, size vertically"
 
 #: src/components/MeaningMap.tsx:35
-msgid "ant"
-msgstr "ant"
+#~ msgid "ant"
+#~ msgstr "ant"
 
 #: src/components/MeaningMap.tsx:35
-msgid "ants"
-msgstr "ants"
+#~ msgid "ants"
+#~ msgstr "ants"
 
 #: src/components/MeaningMap.tsx:265
-msgid "Back to exploration"
-msgstr "Back to exploration"
+#~ msgid "Back to exploration"
+#~ msgstr "Back to exploration"
 
 #: src/components/EmbeddingExamples.tsx:12
 #: src/components/MeaningMap.tsx:36
-msgid "cat"
-msgstr "cat"
+#~ msgid "cat"
+#~ msgstr "cat"
 
 #: src/components/EmbeddingExamples.tsx:13
 #: src/components/MeaningMap.tsx:36
-msgid "cats"
-msgstr "cats"
+#~ msgid "cats"
+#~ msgstr "cats"
 
 #: src/components/MeaningMap.tsx:239
-msgid "Choose a position on the map."
-msgstr "Choose a position on the map."
+#~ msgid "Choose a position on the map."
+#~ msgstr "Choose a position on the map."
 
 #: src/components/MeaningMap.tsx:37
-msgid "elephant"
-msgstr "elephant"
+#~ msgid "elephant"
+#~ msgstr "elephant"
 
 #: src/components/MeaningMap.tsx:37
-msgid "elephants"
-msgstr "elephants"
+#~ msgid "elephants"
+#~ msgstr "elephants"
 
 #: src/components/MeaningMap.tsx:70
-msgid "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
-msgstr "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
+#~ msgid "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
+#~ msgstr "Exactly! [0, 2] becomes [1, 2]. Move horizontally to plural; the animal's size stays the same."
 
 #: src/components/MeaningMap.tsx:235
-msgid "First number"
-msgstr "First number"
+#~ msgid "First number"
+#~ msgstr "First number"
 
 #: src/components/MeaningMap.tsx:59
 #: src/components/MeaningMap.tsx:168
-msgid "Large"
-msgstr "Large"
+#~ msgid "Large"
+#~ msgstr "Large"
 
 #: src/chapters/EmbeddingsChapter.tsx:54
-msgid "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
-msgstr "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
+#~ msgid "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
+#~ msgstr "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
 
 #: src/components/MeaningMap.tsx:171
-msgid "Origin"
-msgstr "Origin"
+#~ msgid "Origin"
+#~ msgstr "Origin"
 
 #: src/components/MeaningMap.tsx:53
 #: src/components/MeaningMap.tsx:209
-msgid "Plural"
-msgstr "Plural"
+#~ msgid "Plural"
+#~ msgstr "Plural"
 
 #: src/components/MeaningMap.tsx:38
-msgid "rabbit"
-msgstr "rabbit"
+#~ msgid "rabbit"
+#~ msgstr "rabbit"
 
 #: src/components/MeaningMap.tsx:38
-msgid "rabbits"
-msgstr "rabbits"
+#~ msgid "rabbits"
+#~ msgstr "rabbits"
 
 #: src/components/MeaningMap.tsx:255
-msgid "Restart challenge"
-msgstr "Restart challenge"
+#~ msgid "Restart challenge"
+#~ msgstr "Restart challenge"
 
 #: src/components/MeaningMap.tsx:236
-msgid "Second number"
-msgstr "Second number"
+#~ msgid "Second number"
+#~ msgstr "Second number"
 
 #: src/components/MeaningMap.tsx:190
-msgid "Select {word}: [{x}, {y}]"
-msgstr "Select {word}: [{x}, {y}]"
+#~ msgid "Select {word}: [{x}, {y}]"
+#~ msgstr "Select {word}: [{x}, {y}]"
 
 #: src/components/MeaningMap.tsx:228
-msgid "Select “cat”, then “elephant”. You move up. Now select “elephants”. Which way did you move, and why?"
-msgstr "Select “cat”, then “elephant”. You move up. Now select “elephants”. Which way did you move, and why?"
+#~ msgid "Select “cat”, then “elephant”. You move up. Now select “elephants”. Which way did you move, and why?"
+#~ msgstr "Select “cat”, then “elephant”. You move up. Now select “elephants”. Which way did you move, and why?"
 
 #: src/components/MeaningMap.tsx:53
 #: src/components/MeaningMap.tsx:208
-msgid "Singular"
-msgstr "Singular"
+#~ msgid "Singular"
+#~ msgstr "Singular"
 
 #: src/components/MeaningMap.tsx:138
-msgid "Size of one animal"
-msgstr "Size of one animal"
+#~ msgid "Size of one animal"
+#~ msgstr "Size of one animal"
 
 #. placeholder {0}: vector.y
 #: src/components/MeaningMap.tsx:236
-msgid "Size: {0}"
-msgstr "Size: {0}"
+#~ msgid "Size: {0}"
+#~ msgstr "Size: {0}"
 
 #: src/components/MeaningMap.tsx:57
 #: src/components/MeaningMap.tsx:169
-msgid "Small"
-msgstr "Small"
+#~ msgid "Small"
+#~ msgstr "Small"
 
 #: src/components/MeaningMap.tsx:248
-msgid "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
-msgstr "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
+#~ msgid "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
+#~ msgstr "The blue arrow runs from the origin to the word's position. Its two coordinates are the word's vector."
 
 #: src/components/MeaningMap.tsx:247
-msgid "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
-msgstr "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
+#~ msgid "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
+#~ msgstr "The first number changes; the second stays the same. The horizontal arrow represents the change in word form."
 
 #: src/components/MeaningMap.tsx:265
-msgid "Try it yourself"
-msgstr "Try it yourself"
+#~ msgid "Try it yourself"
+#~ msgstr "Try it yourself"
 
 #: src/components/MeaningMap.tsx:272
-msgid "We chose two axes we could name. A real language model can learn a vector with many thousands of dimensions for each token. Clues about meaning can be spread across many numbers, so it’s often hard to say what a single dimension means on its own."
-msgstr "We chose two axes we could name. A real language model can learn a vector with many thousands of dimensions for each token. Clues about meaning can be spread across many numbers, so it’s often hard to say what a single dimension means on its own."
+#~ msgid "We chose two axes we could name. A real language model can learn a vector with many thousands of dimensions for each token. Clues about meaning can be spread across many numbers, so it’s often hard to say what a single dimension means on its own."
+#~ msgstr "We chose two axes we could name. A real language model can learn a vector with many thousands of dimensions for each token. Clues about meaning can be spread across many numbers, so it’s often hard to say what a single dimension means on its own."
 
 #: src/components/VectorExplanation.tsx:11
 msgid "What is a vector?"
@@ -1641,124 +1641,124 @@ msgid "2 up"
 msgstr "2 up"
 
 #: src/components/VectorExplanation.tsx:72
-msgid "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
-msgstr "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
+#~ msgid "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
+#~ msgstr "Two numbers, two dimensions. Word embeddings use the same idea with many more numbers. Next, let’s give the coordinates a simple meaning."
 
 #: src/components/MeaningMap.tsx:56
-msgid "Very small"
-msgstr "Very small"
+#~ msgid "Very small"
+#~ msgstr "Very small"
 
 #: src/components/MeaningMap.tsx:58
-msgid "Medium"
-msgstr "Medium"
+#~ msgid "Medium"
+#~ msgstr "Medium"
 
 #: src/components/MeaningMap.tsx:60
-msgid "Very large"
-msgstr "Very large"
+#~ msgid "Very large"
+#~ msgstr "Very large"
 
 #: src/components/MeaningMap.tsx:71
-msgid "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
-msgstr "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
+#~ msgid "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
+#~ msgstr "Exactly! “Rabbits” belongs to the right of “rabbit”, at the same height. The word becomes plural; the animal's size stays the same."
 
 #: src/components/MeaningMap.tsx:128
-msgid "On our first axis, “elephant” lands in the same spot as “cat”. Both words name one animal. Let’s keep that axis running from left to right, with singular on the left and plural on the right."
-msgstr "On our first axis, “elephant” lands in the same spot as “cat”. Both words name one animal. Let’s keep that axis running from left to right, with singular on the left and plural on the right."
+#~ msgid "On our first axis, “elephant” lands in the same spot as “cat”. Both words name one animal. Let’s keep that axis running from left to right, with singular on the left and plural on the right."
+#~ msgstr "On our first axis, “elephant” lands in the same spot as “cat”. Both words name one animal. Let’s keep that axis running from left to right, with singular on the left and plural on the right."
 
 #: src/components/MeaningMap.tsx:129
-msgid "Now add a second axis for the size of one animal. An elephant is bigger than a cat, so “elephant” goes higher up. Each word now has a vector with two numbers. The first gives its place from left to right, and the second gives its height."
-msgstr "Now add a second axis for the size of one animal. An elephant is bigger than a cat, so “elephant” goes higher up. Each word now has a vector with two numbers. The first gives its place from left to right, and the second gives its height."
+#~ msgid "Now add a second axis for the size of one animal. An elephant is bigger than a cat, so “elephant” goes higher up. Each word now has a vector with two numbers. The first gives its place from left to right, and the second gives its height."
+#~ msgstr "Now add a second axis for the size of one animal. An elephant is bigger than a cat, so “elephant” goes higher up. Each word now has a vector with two numbers. The first gives its place from left to right, and the second gives its height."
 
 #: src/components/MeaningMap.tsx:132
-msgid "Show grid and vectors"
-msgstr "Show grid and vectors"
+#~ msgid "Show grid and vectors"
+#~ msgstr "Show grid and vectors"
 
-#: src/components/MeaningMap.tsx
-msgid "Place {rabbits}: {form}, {size}"
-msgstr "Place {rabbits}: {form}, {size}"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Place {rabbits}: {form}, {size}"
+#~ msgstr "Place {rabbits}: {form}, {size}"
 
 #: src/components/MeaningMap.tsx:190
-msgid "Select {word}"
-msgstr "Select {word}"
+#~ msgid "Select {word}"
+#~ msgstr "Select {word}"
 
 #: src/components/MeaningMap.tsx:213
-msgid "Turn on “Show grid and vectors” to reveal the numbers behind each position."
-msgstr "Turn on “Show grid and vectors” to reveal the numbers behind each position."
+#~ msgid "Turn on “Show grid and vectors” to reveal the numbers behind each position."
+#~ msgstr "Turn on “Show grid and vectors” to reveal the numbers behind each position."
 
-#: src/components/MeaningMap.tsx
-msgid "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
-msgstr "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+#: src/components/MeaningMap.tsx:
+#~ msgid "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
+#~ msgstr "Here is “{rabbit}”. Where does “{rabbits}” belong? Select an empty position to see if your answer is correct."
 
 #: src/components/MeaningMap.tsx:249
-msgid "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
-msgstr "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
+#~ msgid "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
+#~ msgstr "Singular and plural words sit side by side. Their height stays the same because the size of one animal has not changed."
 
 #: src/components/MeaningMap.tsx:44
-msgid "whale"
-msgstr "whale"
+#~ msgid "whale"
+#~ msgstr "whale"
 
 #: src/components/MeaningMap.tsx:61
-msgid "Largest"
-msgstr "Largest"
+#~ msgid "Largest"
+#~ msgstr "Largest"
 
 #: src/components/MeaningMap.tsx:67
-msgid "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
-msgstr "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
+#~ msgid "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
+#~ msgstr "Exactly! Whale is at [0, 6]. Compared with elephant at [0, 5], only the size coordinate changes."
 
 #: src/components/MeaningMap.tsx:68
-msgid "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
-msgstr "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
+#~ msgid "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
+#~ msgstr "Exactly! One large whale belongs above elephant in the singular column. The size changes; the word stays singular."
 
-#: src/components/MeaningMap.tsx
-msgid "Place {targetWord} at [{x}, {y}]"
-msgstr "Place {targetWord} at [{x}, {y}]"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Place {targetWord} at [{x}, {y}]"
+#~ msgstr "Place {targetWord} at [{x}, {y}]"
 
-#: src/components/MeaningMap.tsx
-msgid "Place {targetWord}: {form}, {size}"
-msgstr "Place {targetWord}: {form}, {size}"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Place {targetWord}: {form}, {size}"
+#~ msgstr "Place {targetWord}: {form}, {size}"
 
 #: src/components/MeaningMap.tsx:254
-msgid "Next word"
-msgstr "Next word"
+#~ msgid "Next word"
+#~ msgstr "Next word"
 
-#: src/components/MeaningMap.tsx
-msgid "an ant"
-msgstr "an ant"
+#: src/components/MeaningMap.tsx:
+#~ msgid "an ant"
+#~ msgstr "an ant"
 
-#: src/components/MeaningMap.tsx
-msgid "a cat"
-msgstr "a cat"
+#: src/components/MeaningMap.tsx:
+#~ msgid "a cat"
+#~ msgstr "a cat"
 
-#: src/components/MeaningMap.tsx
-msgid "an elephant"
-msgstr "an elephant"
+#: src/components/MeaningMap.tsx:
+#~ msgid "an elephant"
+#~ msgstr "an elephant"
 
-#: src/components/MeaningMap.tsx
-msgid "Is a whale really bigger than {comparisonAnimal}?"
-msgstr "Is a whale really bigger than {comparisonAnimal}?"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Is a whale really bigger than {comparisonAnimal}?"
+#~ msgstr "Is a whale really bigger than {comparisonAnimal}?"
 
-#: src/components/MeaningMap.tsx
-msgid "Is a rabbit really bigger than {comparisonAnimal}?"
-msgstr "Is a rabbit really bigger than {comparisonAnimal}?"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Is a rabbit really bigger than {comparisonAnimal}?"
+#~ msgstr "Is a rabbit really bigger than {comparisonAnimal}?"
 
-#: src/components/MeaningMap.tsx
-msgid "Is a whale really smaller than {comparisonAnimal}?"
-msgstr "Is a whale really smaller than {comparisonAnimal}?"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Is a whale really smaller than {comparisonAnimal}?"
+#~ msgstr "Is a whale really smaller than {comparisonAnimal}?"
 
-#: src/components/MeaningMap.tsx
-msgid "Is a rabbit really smaller than {comparisonAnimal}?"
-msgstr "Is a rabbit really smaller than {comparisonAnimal}?"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Is a rabbit really smaller than {comparisonAnimal}?"
+#~ msgstr "Is a rabbit really smaller than {comparisonAnimal}?"
 
-#: src/components/MeaningMap.tsx
-msgid "How does this animal's size compare with the animals already on the map?"
-msgstr "How does this animal's size compare with the animals already on the map?"
+#: src/components/MeaningMap.tsx:
+#~ msgid "How does this animal's size compare with the animals already on the map?"
+#~ msgstr "How does this animal's size compare with the animals already on the map?"
 
-#: src/components/MeaningMap.tsx
-msgid "Does “{targetWord}” name one animal or several?"
-msgstr "Does “{targetWord}” name one animal or several?"
+#: src/components/MeaningMap.tsx:
+#~ msgid "Does “{targetWord}” name one animal or several?"
+#~ msgstr "Does “{targetWord}” name one animal or several?"
 
-#: src/components/MeaningMap.tsx
-msgid "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
-msgstr "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
+#: src/components/MeaningMap.tsx:
+#~ msgid "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
+#~ msgstr "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
 
 #: src/components/TokenWordExplanation.tsx:108
 msgid "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and <2>{secondId}</2>."
@@ -1818,138 +1818,140 @@ msgid "Token IDs"
 msgstr "Token IDs"
 
 #: src/components/MeaningMap.tsx:78
-msgid "{direction} toward the plural column. “Rabbits” names several animals."
-msgstr "{direction} toward the plural column. “Rabbits” names several animals."
+#~ msgid "{direction} toward the plural column. “Rabbits” names several animals."
+#~ msgstr "{direction} toward the plural column. “Rabbits” names several animals."
 
 #: src/components/MeaningMap.tsx:77
-msgid "{direction} toward the singular column. “Whale” names one animal."
-msgstr "{direction} toward the singular column. “Whale” names one animal."
+#~ msgid "{direction} toward the singular column. “Whale” names one animal."
+#~ msgstr "{direction} toward the singular column. “Whale” names one animal."
 
 #: src/components/MeaningMap.tsx:84
-msgid "{direction} until you are level with “rabbit”. Each rabbit stays the same size when there are several."
-msgstr "{direction} until you are level with “rabbit”. Each rabbit stays the same size when there are several."
+#~ msgid "{direction} until you are level with “rabbit”. Each rabbit stays the same size when there are several."
+#~ msgstr "{direction} until you are level with “rabbit”. Each rabbit stays the same size when there are several."
 
 #: src/components/MeaningMap.tsx:83
-msgid "{direction} until you are one size step above “elephant”. We chose a large whale for this map."
-msgstr "{direction} until you are one size step above “elephant”. We chose a large whale for this map."
+#~ msgid "{direction} until you are one size step above “elephant”. We chose a large whale for this map."
+#~ msgstr "{direction} until you are one size step above “elephant”. We chose a large whale for this map."
 
 #: src/components/EmbeddingExamples.tsx:70
-msgid "Add the first coordinates together, then the second coordinates. The sum gives us a position. Of the words on this map, “duck” is closest. A duck is a bird that spends time in water, so the word fits both clues."
-msgstr "Add the first coordinates together, then the second coordinates. The sum gives us a position. Of the words on this map, “duck” is closest. A duck is a bird that spends time in water, so the word fits both clues."
+#~ msgid "Add the first coordinates together, then the second coordinates. The sum gives us a position. Of the words on this map, “duck” is closest. A duck is a bird that spends time in water, so the word fits both clues."
+#~ msgstr "Add the first coordinates together, then the second coordinates. The sum gives us a position. Of the words on this map, “duck” is closest. A duck is a bird that spends time in water, so the word fits both clues."
 
 #: src/components/EmbeddingExamples.tsx:66
-msgid "Add vectors"
-msgstr "Add vectors"
+#~ msgid "Add vectors"
+#~ msgstr "Add vectors"
 
 #: src/components/EmbeddingExamples.tsx:58
-msgid "bird"
-msgstr "bird"
+#~ msgid "bird"
+#~ msgstr "bird"
 
 #: src/components/MeaningMap.tsx:223
-msgid "Click or tap anywhere on the map. With a keyboard, move the cursor with the arrow keys and place the word with Enter or Space."
-msgstr "Click or tap anywhere on the map. With a keyboard, move the cursor with the arrow keys and place the word with Enter or Space."
+#~ msgid "Click or tap anywhere on the map. With a keyboard, move the cursor with the arrow keys and place the word with Enter or Space."
+#~ msgstr "Click or tap anywhere on the map. With a keyboard, move the cursor with the arrow keys and place the word with Enter or Space."
 
 #. placeholder {0}: format(cursor.x)
 #. placeholder {1}: format(cursor.y)
 #: src/components/MeaningMap.tsx:229
-msgid "Cursor at [{0}, {1}]"
-msgstr "Cursor at [{0}, {1}]"
+#~ msgid "Cursor at [{0}, {1}]"
+#~ msgstr "Cursor at [{0}, {1}]"
 
 #: src/components/EmbeddingExamples.tsx:57
-msgid "duck"
-msgstr "duck"
+#~ msgid "duck"
+#~ msgstr "duck"
 
 #: src/components/MeaningMap.tsx:222
-msgid "Here is “{rabbit}”. Where does “{rabbits}” belong?"
-msgstr "Here is “{rabbit}”. Where does “{rabbits}” belong?"
+#~ msgid "Here is “{rabbit}”. Where does “{rabbits}” belong?"
+#~ msgstr "Here is “{rabbit}”. Where does “{rabbits}” belong?"
 
 #: src/components/EmbeddingExamples.tsx:10
-msgid "A vector is a list of numbers. In our example, each number gives you one clue about a word. Each clue has its own axis, called a dimension. Let’s start with one clue. Does the word name one thing or several?"
-msgstr "A vector is a list of numbers. In our example, each number gives you one clue about a word. Each clue has its own axis, called a dimension. Let’s start with one clue. Does the word name one thing or several?"
+#~ msgid "A vector is a list of numbers. In our example, each number gives you one clue about a word. Each clue has its own axis, called a dimension. Let’s start with one clue. Does the word name one thing or several?"
+#~ msgstr "A vector is a list of numbers. In our example, each number gives you one clue about a word. Each clue has its own axis, called a dimension. Let’s start with one clue. Does the word name one thing or several?"
 
 #: src/components/EmbeddingExamples.tsx:28
-msgid "Imagine a map with two scores for each word. Move right for a stronger link to water and up for a stronger link to birds. We chose these scores for this example."
-msgstr "Imagine a map with two scores for each word. Move right for a stronger link to water and up for a stronger link to birds. We chose these scores for this example."
+#~ msgid "Imagine a map with two scores for each word. Move right for a stronger link to water and up for a stronger link to birds. We chose these scores for this example."
+#~ msgstr "Imagine a map with two scores for each word. Move right for a stronger link to water and up for a stronger link to birds. We chose these scores for this example."
 
 #: src/components/EmbeddingExamples.tsx:41
-msgid "Link to birds ↑"
-msgstr "Link to birds ↑"
+#~ msgid "Link to birds ↑"
+#~ msgstr "Link to birds ↑"
 
 #: src/components/EmbeddingExamples.tsx:42
-msgid "Link to water →"
-msgstr "Link to water →"
+#~ msgid "Link to water →"
+#~ msgstr "Link to water →"
 
 #: src/components/MeaningMap.tsx:81
-msgid "Move down"
-msgstr "Move down"
+#~ msgid "Move down"
+#~ msgstr "Move down"
 
 #: src/components/MeaningMap.tsx:75
-msgid "Move left"
-msgstr "Move left"
+#~ msgid "Move left"
+#~ msgstr "Move left"
 
 #: src/components/MeaningMap.tsx:75
-msgid "Move right"
-msgstr "Move right"
+#~ msgid "Move right"
+#~ msgstr "Move right"
 
 #: src/components/MeaningMap.tsx:81
-msgid "Move up"
-msgstr "Move up"
+#~ msgid "Move up"
+#~ msgstr "Move up"
 
 #: src/components/EmbeddingExamples.tsx:13
-msgid "Multiple"
-msgstr "Multiple"
+#~ msgid "Multiple"
+#~ msgstr "Multiple"
 
 #: src/components/EmbeddingExamples.tsx:9
-msgid "One axis for one property"
-msgstr "One axis for one property"
+#~ msgid "One axis for one property"
+#~ msgstr "One axis for one property"
 
 #: src/components/MeaningMap.tsx:202
-msgid "Place {targetWord} on the map"
-msgstr "Place {targetWord} on the map"
+#~ msgid "Place {targetWord} on the map"
+#~ msgstr "Place {targetWord} on the map"
 
-#: src/components/EmbeddingExamples.tsx:66
+#: src/components/EmbeddingExamples.tsx:129
+#: src/components/EmbeddingExamples.tsx:165
+#: src/components/EmbeddingExamples.tsx:250
 msgid "Reset example"
 msgstr "Reset example"
 
 #: src/components/EmbeddingExamples.tsx:12
-msgid "Single"
-msgstr "Single"
+#~ msgid "Single"
+#~ msgstr "Single"
 
 #: src/components/EmbeddingExamples.tsx:64
-msgid "Start at the tip of “water” [3, 0]. Add “bird” [0, 3] by moving three steps up from there. Which word will be closest?"
-msgstr "Start at the tip of “water” [3, 0]. Add “bird” [0, 3] by moving three steps up from there. Which word will be closest?"
+#~ msgid "Start at the tip of “water” [3, 0]. Add “bird” [0, 3] by moving three steps up from there. Which word will be closest?"
+#~ msgstr "Start at the tip of “water” [3, 0]. Add “bird” [0, 3] by moving three steps up from there. Which word will be closest?"
 
 #: src/components/MeaningMap.tsx:238
-msgid "The ring marks your guess. Try another spot."
-msgstr "The ring marks your guess. Try another spot."
+#~ msgid "The ring marks your guess. Try another spot."
+#~ msgstr "The ring marks your guess. Try another spot."
 
 #: src/components/EmbeddingExamples.tsx:31
-msgid "The sum lands at [3, 3], one step to the right of duck at [2, 3]."
-msgstr "The sum lands at [3, 3], one step to the right of duck at [2, 3]."
+#~ msgid "The sum lands at [3, 3], one step to the right of duck at [2, 3]."
+#~ msgstr "The sum lands at [3, 3], one step to the right of duck at [2, 3]."
 
 #: src/components/EmbeddingExamples.tsx:59
-msgid "water"
-msgstr "water"
+#~ msgid "water"
+#~ msgstr "water"
 
 #: src/components/EmbeddingExamples.tsx:32
-msgid "Water points three steps right. Bird points three steps up. Duck sits at [2, 3]."
-msgstr "Water points three steps right. Bird points three steps up. Duck sits at [2, 3]."
+#~ msgid "Water points three steps right. Bird points three steps up. Duck sits at [2, 3]."
+#~ msgstr "Water points three steps right. Bird points three steps up. Duck sits at [2, 3]."
 
 #: src/components/EmbeddingExamples.tsx:27
-msgid "What happens when we add two word vectors?"
-msgstr "What happens when we add two word vectors?"
+#~ msgid "What happens when we add two word vectors?"
+#~ msgstr "What happens when we add two word vectors?"
 
 #: src/components/EmbeddingExamples.tsx:15
-msgid "Start with “cat” at 0. Slide to 1 and you get “cats”. It’s still the same kind of animal. All you changed is how many you’re talking about. Try the same move with “child” and you get “children”."
-msgstr "Start with “cat” at 0. Slide to 1 and you get “cats”. It’s still the same kind of animal. All you changed is how many you’re talking about. Try the same move with “child” and you get “children”."
+#~ msgid "Start with “cat” at 0. Slide to 1 and you get “cats”. It’s still the same kind of animal. All you changed is how many you’re talking about. Try the same move with “child” and you get “children”."
+#~ msgstr "Start with “cat” at 0. Slide to 1 and you get “cats”. It’s still the same kind of animal. All you changed is how many you’re talking about. Try the same move with “child” and you get “children”."
 
 #: src/components/EmbeddingExamples.tsx:16
-msgid "Where would “elephant” go?"
-msgstr "Where would “elephant” go?"
+#~ msgid "Where would “elephant” go?"
+#~ msgstr "Where would “elephant” go?"
 
 #: src/components/MeaningMap.tsx:221
-msgid "Where would you place one large whale?"
-msgstr "Where would you place one large whale?"
+#~ msgid "Where would you place one large whale?"
+#~ msgstr "Where would you place one large whale?"
 
 #: src/components/TrainingDataSources.tsx:16
 msgid "Where does the training text come from?"
@@ -2042,3 +2044,206 @@ msgstr "We want the model to predict “Bern” after “The capital of Switzerl
 #: src/components/TrainingSimulation.tsx:33
 msgid "Zurich"
 msgstr "Zurich"
+
+#: src/components/EmbeddingExamples.tsx:222
+msgid "A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse."
+msgstr "A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse."
+
+#: src/components/EmbeddingExamples.tsx:204
+msgid "Back to one animal"
+msgstr "Back to one animal"
+
+#: src/components/EmbeddingExplorer.tsx:278
+msgid "Draw the map"
+msgstr "Draw the map"
+
+#: src/components/EmbeddingExplorer.tsx:278
+msgid "Drawing…"
+msgstr "Drawing…"
+
+#: src/components/EmbeddingExamples.tsx:122
+msgid "During training, words used in similar ways tend to end up near each other."
+msgstr "During training, words used in similar ways tend to end up near each other."
+
+#: src/chapters/EmbeddingsChapter.tsx:14
+msgid "Each token now has a number. How can the model use it to learn something about what a word means?"
+msgstr "Each token now has a number. How can the model use it to learn something about what a word means?"
+
+#: src/components/EmbeddingExamples.tsx:97
+msgid "Example token number 42 identifies “{animal}”."
+msgstr "Example token number 42 identifies “{animal}”."
+
+#: src/components/EmbeddingExamples.tsx:227
+msgid "fish"
+msgstr "fish"
+
+#: src/components/EmbeddingExplorer.tsx:292
+msgid "fish, shark, gorilla"
+msgstr "fish, shark, gorilla"
+
+#: src/components/EmbeddingExplorer.tsx:194
+msgid "fish, whale, shark, primate, gorilla, macaque, tuna, mackerel, sardine"
+msgstr "fish, whale, shark, primate, gorilla, macaque, tuna, mackerel, sardine"
+
+#: src/components/EmbeddingExamples.tsx:182
+msgid "The dashed arrow points right toward “more than one”. Following that direction from “{animal}” leads to “{animals}”."
+msgstr "The dashed arrow points right toward “more than one”. Following that direction from “{animal}” leads to “{animals}”."
+
+#: src/components/EmbeddingExamples.tsx:204
+msgid "Follow the direction"
+msgstr "Follow the direction"
+
+#: src/components/EmbeddingExamples.tsx:104
+msgid "From a token number to an arrow"
+msgstr "From a token number to an arrow"
+
+#: src/components/EmbeddingExamples.tsx:226
+msgid "horse"
+msgstr "horse"
+
+#: src/components/EmbeddingExamples.tsx:58
+msgctxt "singular animal in the plural lesson"
+msgid "horse"
+msgstr "horse"
+
+#: src/components/EmbeddingExamples.tsx:178
+msgctxt "plural animal in the plural lesson"
+msgid "horses"
+msgstr "horses"
+
+#: src/components/EmbeddingExamples.tsx:132
+msgid "Each token has its own arrow (a vector) that points in a particular direction."
+msgstr "Each token has its own arrow (a vector) that points in a particular direction."
+
+#: src/components/EmbeddingExamples.tsx:180
+msgid "One animal or several?"
+msgstr "One animal or several?"
+
+#: src/components/EmbeddingExamples.tsx:237
+msgid "seahorse"
+msgstr "seahorse"
+
+#: src/components/EmbeddingExamples.tsx:127
+msgid "Show the arrow"
+msgstr "Show the arrow"
+
+#: src/components/EmbeddingExamples.tsx:111
+msgid "Start"
+msgstr "Start"
+
+#: src/components/EmbeddingExamples.tsx:207
+msgid "Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?"
+msgstr "Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?"
+
+#: src/components/EmbeddingExamples.tsx:222
+msgid "The horse and fish arrows leave the same starting point and point to different words."
+msgstr "The horse and fish arrows leave the same starting point and point to different words."
+
+#: src/components/EmbeddingExamples.tsx:183
+msgid "The word arrow points to “{animal}”. The dashed arrow points right toward “more than one”."
+msgstr "The word arrow points to “{animal}”. The dashed arrow points right toward “more than one”."
+
+#: src/components/EmbeddingExamples.tsx:109
+msgid "Token 42"
+msgstr "Token 42"
+
+#: src/components/EmbeddingExamples.tsx:101
+msgid "Token 42 leads to an arrow whose tip marks the place of “{animal}”."
+msgstr "Token 42 leads to an arrow whose tip marks the place of “{animal}”."
+
+#: src/components/VectorExplanation.tsx:72
+msgid "Two numbers were enough to draw this arrow. The model uses many more numbers for each token. A clue like “more than one” can be spread across many of them."
+msgstr "Two numbers were enough to draw this arrow. The model uses many more numbers for each token. A clue like “more than one” can be spread across many of them."
+
+#: src/components/EmbeddingExamples.tsx:117
+msgid "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “meaning” of the word."
+msgstr "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “meaning” of the word."
+
+#: src/chapters/EmbeddingsChapter.tsx:24
+msgid "We placed the words by hand in the examples above. A real model learns many clues at once. Fitting them onto a flat map loses some detail, so two words drawn close together can be farther apart in the model."
+msgstr "We placed the words by hand in the examples above. A real model learns many clues at once. Fitting them onto a flat map loses some detail, so two words drawn close together can be farther apart in the model."
+
+#: src/components/EmbeddingExamples.tsx:144
+msgid "What can a direction tell us?"
+msgstr "What can a direction tell us?"
+
+#: src/components/EmbeddingExamples.tsx:221
+msgid "Where do “horse” and “fish” take us?"
+msgstr "Where do “horse” and “fish” take us?"
+
+#: src/chapters/EmbeddingsChapter.tsx:23
+msgid "Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors."
+msgstr "Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors."
+
+#: src/components/EmbeddingExamples.tsx:200
+msgid "You reached <0>{animals}</0>. It’s the same kind of animal. Now you’re talking about several of them."
+msgstr "You reached <0>{animals}</0>. It’s the same kind of animal. Now you’re talking about several of them."
+
+#: src/components/EmbeddingExamples.tsx:99
+msgid "All three arrows start at the same dot. “{neighbor}” ends near “{animal}”. “{distant}” points away from both."
+msgstr "All three arrows start at the same dot. “{neighbor}” ends near “{animal}”. “{distant}” points away from both."
+
+#: src/components/EmbeddingExamples.tsx:65
+msgid "bicycle"
+msgstr "bicycle"
+
+#: src/components/EmbeddingExamples.tsx:64
+msgctxt "nearby word in the embedding comparison"
+msgid "pony"
+msgstr "pony"
+
+#: src/components/EmbeddingExamples.tsx:128
+msgid "Show two more words"
+msgstr "Show two more words"
+
+#: src/components/EmbeddingExamples.tsx:151
+msgid "animals"
+msgstr "animals"
+
+#: src/components/EmbeddingExamples.tsx:168
+msgid "On this map, each direction gives you a clue about meaning."
+msgstr "On this map, each direction gives you a clue about meaning."
+
+#: src/components/EmbeddingExamples.tsx:165
+msgid "Place the word arrows"
+msgstr "Place the word arrows"
+
+#: src/components/EmbeddingExamples.tsx:161
+msgid "The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <0>dimensions</0> of meaning. Each word’s arrow is its <1>vector</1>. The way it points shows how strongly the word is linked to each dimension."
+msgstr "The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <0>dimensions</0> of meaning. Each word’s arrow is its <1>vector</1>. The way it points shows how strongly the word is linked to each dimension."
+
+#: src/components/EmbeddingExamples.tsx:146
+msgid "Three solid arrows start at the same dot as the two dashed directions. “{animal}” and “{neighbor}” point mostly toward animals. “{distant}” points mostly toward transport."
+msgstr "Three solid arrows start at the same dot as the two dashed directions. “{animal}” and “{neighbor}” point mostly toward animals. “{distant}” points mostly toward transport."
+
+#: src/components/EmbeddingExamples.tsx:153
+msgid "transport"
+msgstr "transport"
+
+#: src/components/EmbeddingExamples.tsx:147
+msgid "Two dashed arrows start at the same dot. One points toward animals, the other toward transport."
+msgstr "Two dashed arrows start at the same dot. One points toward animals, the other toward transport."
+
+#: src/components/EmbeddingExamples.tsx:187
+msgid "more than one"
+msgstr "more than one"
+
+#: src/components/EmbeddingExamples.tsx:250
+msgid "Add the two vectors"
+msgstr "Add the two vectors"
+
+#: src/components/EmbeddingExamples.tsx:246
+msgid "By adding their vectors, we can do math with words."
+msgstr "By adding their vectors, we can do math with words."
+
+#: src/components/EmbeddingExamples.tsx:253
+msgid "Each token is a vector. This means we can do math with them. In particular, we can add them together."
+msgstr "Each token is a vector. This means we can do math with them. In particular, we can add them together."
+
+#: src/components/EmbeddingExamples.tsx:254
+msgid "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
+msgstr "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
+
+#: src/components/EmbeddingExamples.tsx:245
+msgid "Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <0>seahorse</0>, a fish with a head shaped like a horse’s. The result brings together an idea from each word."
+msgstr "Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <0>seahorse</0>, a fish with a head shaped like a horse’s. The result brings together an idea from each word."

@@ -190,7 +190,8 @@ function projectVectors(labels: string[], vectors: number[][]) {
 
 export default function EmbeddingExplorer() {
   const { t } = useLingui()
-  const [input, setInput] = useState('baleine, poisson, requin, primate, gorille, macaque, thon, maquereau, sardine')
+  const [editedInput, setEditedInput] = useState<string | null>(null)
+  const input = editedInput ?? t`fish, whale, shark, primate, gorilla, macaque, tuna, mackerel, sardine`
   const [points, setPoints] = useState<WordPoint[]>([])
   const [selectedLabel, setSelectedLabel] = useState('')
   const [status, setStatus] = useState<ExplorerStatus>('idle')
@@ -236,6 +237,7 @@ export default function EmbeddingExplorer() {
       return
     }
 
+    setEditedInput(input)
     setIsLoading(true)
     setStatus(embeddingResource.getStatus() === 'ready' ? 'projecting' : 'loading-model')
 
@@ -273,7 +275,7 @@ export default function EmbeddingExplorer() {
           <p>{statusMessage}</p>
         </div>
         <button disabled={isLoading} onClick={embedWords} type="button">
-          {isLoading ? <Trans>Embedding...</Trans> : <Trans>Embed</Trans>}
+          {isLoading ? <Trans>Drawing…</Trans> : <Trans>Draw the map</Trans>}
         </button>
       </div>
 
@@ -286,8 +288,8 @@ export default function EmbeddingExplorer() {
         <textarea
           disabled={isLoading}
           aria-label={t`Words or short phrases`}
-          onChange={(event) => setInput(event.currentTarget.value)}
-          placeholder={t`chat, chien, pizza, reine`}
+          onChange={(event) => setEditedInput(event.currentTarget.value)}
+          placeholder={t`fish, shark, gorilla`}
           rows={3}
           value={input}
         />
