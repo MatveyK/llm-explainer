@@ -119,6 +119,20 @@
 .training-probabilities li[data-target='true'] { color: #2e654b; font-weight: 700; }
 .training-probabilities li[data-target='true'] .training-bar i { background: #458263; }
 .training-demo .training-explanation { font-size: 1rem; line-height: 1.5; }
+.training-feedback { display: grid; }
+/* The previous explanation holds its space while the callout grows over it. */
+.training-feedback > * { grid-area: 1 / 1; align-self: start; }
+.training-feedback > [aria-hidden='true'] { opacity: 0; transition: opacity 100ms ease-out; }
+.training-callout-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: training-reveal 350ms ease-out;
+}
+.training-callout-reveal > div { overflow: hidden; }
+@keyframes training-reveal {
+  from { grid-template-rows: 0fr; opacity: 0; }
+  to { grid-template-rows: 1fr; opacity: 1; }
+}
 .training-demo .training-callout {
   margin-top: 0.5rem;
   padding: 0.85rem 1rem;

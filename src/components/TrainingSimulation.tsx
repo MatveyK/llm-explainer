@@ -117,13 +117,22 @@ export function TrainingSimulation() {
                 ? <Trans>Bern starts at {bernProbability}%</Trans>
                 : <Trans>Bern rises from {previousProbability}% to {bernProbability}%</Trans>}
             </p>
-            <p className={complete ? 'training-explanation training-callout' : 'training-explanation'}>
-              {round === 0
-                ? <Trans>Before training, the model gives Zurich the highest chance of coming next.</Trans>
-                : complete
-                  ? <Trans><strong>After three rounds, Bern’s probability is {bernProbability}%, still below 100%.</strong> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva.</Trans>
+            <div className="training-feedback">
+              <p className="training-explanation" aria-hidden={complete}>
+                {round === 0
+                  ? <Trans>Before training, the model gives Zurich the highest chance of coming next.</Trans>
                   : <Trans>Training on this sentence made the model more likely to predict Bern.</Trans>}
-            </p>
+              </p>
+              {complete && (
+                <div className="training-callout-reveal">
+                  <div>
+                    <p className="training-explanation training-callout">
+                      <Trans><strong>After three rounds, Bern’s probability is {bernProbability}%, still below 100%.</strong> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva.</Trans>
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
         <footer className="training-demo__footnote">
