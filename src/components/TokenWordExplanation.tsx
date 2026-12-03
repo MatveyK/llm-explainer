@@ -6,28 +6,31 @@ const examples = {
   en: {
     vocabulary: { rain: 17, coat: 42, fall: 8 },
     words: [['rain'], ['rain', 'coat'], ['rain', 'fall']],
+    explainedWordIndex: 1,
   },
   fr: {
     vocabulary: { bon: 17, jour: 42, soir: 8 },
-    words: [['bon'], ['bon', 'jour'], ['bon', 'soir']],
+    words: [['bon'], ['bon', 'jour'], ['bon', 'soir'], ['bon', 'bon']],
+    explainedWordIndex: 3,
   },
 }
 
 export function TokenWordExplanation() {
   const { i18n } = useLingui()
-  const { words, vocabulary }: { words: string[][]; vocabulary: Record<string, number> } =
-    examples[i18n.locale === 'fr' ? 'fr' : 'en']
+  const { words, explainedWordIndex, vocabulary } = examples[i18n.locale === 'fr' ? 'fr' : 'en']
+  const tokenIds: Record<string, number> = vocabulary
   const [selectedIndex, setSelectedIndex] = useState(1)
   const entries = Object.entries(vocabulary)
   const [word, id] = entries[selectedIndex]
-  const compound = words[1].join('')
-  const [firstId, secondId] = words[1].map(piece => vocabulary[piece])
+  const explainedPieces = words[explainedWordIndex]
+  const compound = explainedPieces.join('')
+  const [firstId, secondId] = explainedPieces.map(piece => tokenIds[piece])
 
   return (
     <>
       <figure className="token-word-explanation" aria-labelledby="token-id-title">
         <figcaption>
-          <h3 id="token-id-title"><Trans>How tokens become numbers</Trans></h3>
+          <h3 id="token-id-title"><Trans>How words become numbers</Trans></h3>
           <p>
             <Trans>
               Take the word <strong>{word}</strong>. Here, the whole word becomes one token.
@@ -48,7 +51,7 @@ export function TokenWordExplanation() {
                 {entries.map(([piece], index) => <option key={piece} value={index}>{piece}</option>)}
               </select>
             </div>
-            <label htmlFor="token-example-word"><Trans>Word</Trans></label>
+            <label htmlFor="token-example-word"><Trans>Choose a word</Trans></label>
           </li>
           <li>
             <span className="token-id-chip">{word}</span>
@@ -75,7 +78,6 @@ export function TokenWordExplanation() {
             <Trans>
               Now look at <strong>rainfall</strong>. A tokenizer can split it into two pieces, <strong>rain</strong> and <strong>fall</strong>.
               It can reuse <strong>rain</strong> in <strong>raincoat</strong> and <strong>fall</strong> in <strong>waterfall</strong>.
-              Reusing pieces lets a smaller list of tokens cover many different words.
             </Trans>
           </p>
         </figcaption>
@@ -96,9 +98,9 @@ export function TokenWordExplanation() {
                   <th scope="row">{word}</th>
                   <td>
                     <span className="token-word-arrow" aria-hidden="true">→</span>
-                    {pieces.map(piece => <span className="token-word-piece" key={piece}>{piece}</span>)}
+                    {pieces.map((piece, index) => <span className="token-word-piece" key={index}>{piece}</span>)}
                   </td>
-                  <td>{pieces.map(piece => vocabulary[piece]).join(', ')}</td>
+                  <td>{pieces.map(piece => tokenIds[piece]).join(', ')}</td>
                 </tr>
               )
             })}
@@ -109,6 +111,7 @@ export function TokenWordExplanation() {
             Thus the word <strong>{compound}</strong> becomes two numbers, <strong>{firstId}</strong> and <strong>{secondId}</strong>.
           </Trans>
         </p>
+        <p><Trans>Reusing pieces lets a smaller list of tokens cover many different words.</Trans></p>
         <p className="token-word-footnote">
           <Trans>
             These IDs belong to our example vocabulary. Real tokenizers learn reusable pieces

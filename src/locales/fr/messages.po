@@ -1758,19 +1758,27 @@ msgstr "Placez maintenant « {whale} ». Imaginez une grande baleine. Sélection
 
 #: src/components/TokenWordExplanation.tsx:108
 msgid "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and <2>{secondId}</2>."
-msgstr "Le mot <0>{compound}</0> devient donc deux nombres, <1>{firstId}</1> et <2>{secondId}</2>."
+msgstr "Regardez « <0>{compound}</0> ». Le morceau « bon » apparaît deux fois. Le modèle reçoit donc deux fois le même numéro : <1>{firstId}</1>, puis <2>{secondId}</2>."
 
 #: src/components/TokenWordExplanation.tsx:29
-msgid "How tokens become numbers"
-msgstr "Comment les tokens deviennent des nombres"
+msgid "How words become numbers"
+msgstr "Comment les mots deviennent des nombres"
+
+#: src/components/TokenWordExplanation.tsx:51
+msgid "Choose a word"
+msgstr "Choisissez un mot"
 
 #: src/components/TokenWordExplanation.tsx:63
 msgid "Imagine giving every word in a dictionary its own token. You’d need one token for <0>rain</0>, another for <1>raincoat</1>, and another for <2>rainfall</2>. That’s a lot of unique tokens!"
-msgstr "Imaginez que chaque mot du dictionnaire ait son propre token. Il en faudrait un pour <0>bon</0>, un autre pour <1>bonjour</1> et encore un autre pour <2>bonsoir</2>. Ça fait beaucoup de tokens uniques !"
+msgstr "Quel morceau retrouvez-vous dans « <0>bonjour</0> », « <1>bonsoir</1> » et « <2>bonbon</2> » ? C’est « bon »."
 
 #: src/components/TokenWordExplanation.tsx:70
-msgid "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>. Reusing pieces lets a smaller list of tokens cover many different words."
-msgstr "Prenons <0>bonjour</0>. Le tokenizer peut le découper en deux morceaux, <1>bon</1> et <2>jour</2>. Il peut réutiliser <3>bon</3> dans <4>bonsoir</4> et <5>jour</5> dans <6>journée</6>. Avec ces morceaux, une liste de tokens plus courte suffit pour écrire beaucoup de mots différents."
+msgid "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>."
+msgstr "Imaginons un modèle dont le vocabulaire contient trois tokens : « <0>bon</0> », « <1>jour</1> » et « <2>soir</2> ». Voici les mots qu’il peut écrire en les combinant."
+
+#: src/components/TokenWordExplanation.tsx
+msgid "Reusing pieces lets a smaller list of tokens cover many different words."
+msgstr "Quel est l’intérêt de ce découpage ? Avec seulement trois tokens différents, on peut déjà écrire les quatre mots du tableau. À plus grande échelle, le principe est le même : en réutilisant des morceaux fréquents, le modèle peut représenter beaucoup de mots avec un vocabulaire plus petit."
 
 #: src/components/TokenWordExplanation.tsx:61
 msgid "One word can become several tokens"
@@ -1782,7 +1790,7 @@ msgstr "Prenons le mot <0>{word}</0>. Ici, le mot entier devient un seul token. 
 
 #: src/components/TokenWordExplanation.tsx:106
 msgid "These IDs belong to our example vocabulary. Real tokenizers learn reusable pieces from patterns in their training text. Try the tokenizer below to see its pieces and IDs."
-msgstr "Ces identifiants appartiennent au vocabulaire de cet exemple. Les vrais tokenizers apprennent des fragments réutilisables à partir des suites de caractères fréquentes dans leurs textes d’entraînement. Essayez le tokenizer ci-dessous pour découvrir ses fragments et leurs identifiants."
+msgstr "Essayez « bonbon » dans l’outil ci-dessous. Quel découpage obtenez-vous ? Chaque tokenizer a son propre vocabulaire, donc le résultat peut être différent de celui du tableau."
 
 #: src/components/TokenWordExplanation.tsx:43
 msgid "Token"

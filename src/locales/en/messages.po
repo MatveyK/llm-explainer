@@ -1765,16 +1765,24 @@ msgid "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and
 msgstr "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and <2>{secondId}</2>."
 
 #: src/components/TokenWordExplanation.tsx:29
-msgid "How tokens become numbers"
-msgstr "How tokens become numbers"
+msgid "How words become numbers"
+msgstr "How words become numbers"
+
+#: src/components/TokenWordExplanation.tsx:51
+msgid "Choose a word"
+msgstr "Choose a word"
 
 #: src/components/TokenWordExplanation.tsx:63
 msgid "Imagine giving every word in a dictionary its own token. You’d need one token for <0>rain</0>, another for <1>raincoat</1>, and another for <2>rainfall</2>. That’s a lot of unique tokens!"
 msgstr "Imagine giving every word in a dictionary its own token. You’d need one token for <0>rain</0>, another for <1>raincoat</1>, and another for <2>rainfall</2>. That’s a lot of unique tokens!"
 
 #: src/components/TokenWordExplanation.tsx:70
-msgid "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>. Reusing pieces lets a smaller list of tokens cover many different words."
-msgstr "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>. Reusing pieces lets a smaller list of tokens cover many different words."
+msgid "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>."
+msgstr "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>."
+
+#: src/components/TokenWordExplanation.tsx
+msgid "Reusing pieces lets a smaller list of tokens cover many different words."
+msgstr "Reusing pieces lets a smaller list of tokens cover many different words."
 
 #: src/components/TokenWordExplanation.tsx:61
 msgid "One word can become several tokens"
