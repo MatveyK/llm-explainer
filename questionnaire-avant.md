@@ -1,6 +1,6 @@
 # Avant la séance · Que connaissez-vous de l’intelligence artificielle ?
 
-Code anonyme (le même sur les deux feuilles) : ………………
+Code anonyme : ………………
 
 
 **Avez-vous déjà entendu parler des grands modèles de langage, aussi appelés LLM ?**
@@ -32,8 +32,6 @@ Pas du tout · Un peu · Moyennement · Beaucoup · Énormément
 
 ## Questions sur le fonctionnement de l'IA
 
-Entourez une lettre par question. Si vous hésitez, vous pouvez choisir « Je ne sais pas ».
-
 ### 1. Un système d'IA doit poursuivre la phrase « En ouvrant la fenêtre, j’ai vu… ». Comment construit-il la suite ?
 
 A. Il cherche une phrase semblable dans ses textes d’entraînement et en recopie la fin.\
@@ -47,8 +45,6 @@ Jamais Rarement Parfois Souvent Je ne sais pas
 
 ### 3. Avec vos mots, expliquez comment fonctionne ChatGPT.
 
+
 ### 4. Est-ce que ChatGPT peut être heureux de vous aider ? Justifiez votre réponse.
 
-# Post
-
-1. Expliquez avec vos mots l'entraînement d'un LLM.
