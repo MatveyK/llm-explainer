@@ -764,8 +764,8 @@ msgstr "Reading your sentence…"
 #~ msgstr "Real attention from {0}, layer {1}, head {2}."
 
 #: src/components/EmbeddingExplorer.tsx:403
-msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
-msgstr "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
+msgid "This model uses hundreds of <0>dimensions</0>. The map brings them down to two so we can see which words are close together."
+msgstr "This model uses hundreds of <0>dimensions</0>. The map brings them down to two so we can see which words are close together."
 
 #: src/components/AttentionMechanismExplorer.tsx:977
 #~ msgid "Real mode downloads the model in your browser only after you ask for it."
@@ -1593,8 +1593,8 @@ msgid "What is a vector?"
 msgstr "What is a vector?"
 
 #: src/components/VectorExplanation.tsx:14
-msgid "A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis."
-msgstr "A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis."
+msgid "A <0>vector</0> is an ordered list of numbers. In two <1>dimensions</1>, we can draw it as an arrow: each number tells us how far to move along one axis."
+msgstr "A <0>vector</0> is an ordered list of numbers. In two <1>dimensions</1>, we can draw it as an arrow: each number tells us how far to move along one axis."
 
 #: src/components/VectorExplanation.tsx:20
 msgid "Example vector: [3, 2]"
@@ -2065,9 +2065,13 @@ msgstr "Drawing…"
 msgid "During training, words used in similar ways tend to end up near each other."
 msgstr "During training, words used in similar ways tend to end up near each other."
 
-#: src/chapters/EmbeddingsChapter.tsx:14
-msgid "Each token now has a number. How can the model use it to learn something about what a word means?"
-msgstr "Each token now has a number. How can the model use it to learn something about what a word means?"
+#: src/chapters/EmbeddingsChapter.tsx:15
+msgid "With <0>tokenization</0>, each <1>token</1> gets a number (so each word gets one in our examples). But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?"
+msgstr "With <0>tokenization</0>, each <1>token</1> gets a number (so each word gets one in our examples). But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?"
+
+#: src/chapters/EmbeddingsChapter.tsx:21
+msgid "With <0>embeddings</0>, we can put meaning into numbers and even do math with them!"
+msgstr "With <0>embeddings</0>, we can put meaning into numbers and even do math with them!"
 
 #: src/components/EmbeddingExamples.tsx:97
 msgid "Example token number 42 identifies “{animal}”."
@@ -2112,12 +2116,12 @@ msgid "horses"
 msgstr "horses"
 
 #: src/components/EmbeddingExamples.tsx:132
-msgid "Each token has its own arrow (a vector) that points in a particular direction."
-msgstr "Each token has its own arrow (a vector) that points in a particular direction."
+msgid "Each token has its own arrow (a <0>vector</0>) that points in a particular direction."
+msgstr "Each token has its own arrow (a <0>vector</0>) that points in a particular direction."
 
 #: src/components/EmbeddingExamples.tsx:180
-msgid "One animal or several?"
-msgstr "One animal or several?"
+msgid "A change in direction is a change in meaning"
+msgstr "A change in direction is a change in meaning"
 
 #: src/components/EmbeddingExamples.tsx:237
 msgid "seahorse"
@@ -2132,8 +2136,8 @@ msgid "Start"
 msgstr "Start"
 
 #: src/components/EmbeddingExamples.tsx:207
-msgid "Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?"
-msgstr "Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?"
+msgid "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
+msgstr "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
 
 #: src/components/EmbeddingExamples.tsx:222
 msgid "The horse and fish arrows leave the same starting point and point to different words."
@@ -2156,12 +2160,12 @@ msgid "Two numbers were enough to draw this arrow. The model uses many more numb
 msgstr "Two numbers were enough to draw this arrow. The model uses many more numbers for each token. A clue like “more than one” can be spread across many of them."
 
 #: src/components/EmbeddingExamples.tsx:117
-msgid "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “meaning” of the word."
-msgstr "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “meaning” of the word."
+msgid "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “<1>meaning</1>” of the word."
+msgstr "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “<1>meaning</1>” of the word."
 
-#: src/chapters/EmbeddingsChapter.tsx:24
-msgid "We placed the words by hand in the examples above. A real model learns many clues at once. Fitting them onto a flat map loses some detail, so two words drawn close together can be farther apart in the model."
-msgstr "We placed the words by hand in the examples above. A real model learns many clues at once. Fitting them onto a flat map loses some detail, so two words drawn close together can be farther apart in the model."
+#: src/chapters/EmbeddingsChapter.tsx:34
+msgid "Real models are way more complex than our map. Their <0>vectors</0> can have thousands of <1>dimensions</1>. A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”. Some information is also lost when we draw everything on a flat map."
+msgstr "Real models are way more complex than our map. Their <0>vectors</0> can have thousands of <1>dimensions</1>. A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”. Some information is also lost when we draw everything on a flat map."
 
 #: src/components/EmbeddingExamples.tsx:144
 msgid "What can a direction tell us?"
@@ -2176,8 +2180,8 @@ msgid "Which animals will a real model place near “fish”? Draw the map below
 msgstr "Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors."
 
 #: src/components/EmbeddingExamples.tsx:200
-msgid "You reached <0>{animals}</0>. It’s the same kind of animal. Now you’re talking about several of them."
-msgstr "You reached <0>{animals}</0>. It’s the same kind of animal. Now you’re talking about several of them."
+msgid "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
+msgstr "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
 
 #: src/components/EmbeddingExamples.tsx:99
 msgid "All three arrows start at the same dot. “{neighbor}” ends near “{animal}”. “{distant}” points away from both."
@@ -2201,8 +2205,8 @@ msgid "animals"
 msgstr "animals"
 
 #: src/components/EmbeddingExamples.tsx:168
-msgid "On this map, each direction gives you a clue about meaning."
-msgstr "On this map, each direction gives you a clue about meaning."
+msgid "On this map, each <0>direction</0> gives you a clue about meaning."
+msgstr "On this map, each <0>direction</0> gives you a clue about meaning."
 
 #: src/components/EmbeddingExamples.tsx:165
 msgid "Place the word arrows"
@@ -2237,8 +2241,8 @@ msgid "By adding their vectors, we can do math with words."
 msgstr "By adding their vectors, we can do math with words."
 
 #: src/components/EmbeddingExamples.tsx:253
-msgid "Each token is a vector. This means we can do math with them. In particular, we can add them together."
-msgstr "Each token is a vector. This means we can do math with them. In particular, we can add them together."
+msgid "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
+msgstr "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
 
 #: src/components/EmbeddingExamples.tsx:254
 msgid "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."

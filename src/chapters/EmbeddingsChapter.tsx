@@ -11,7 +11,17 @@ export function EmbeddingsChapter() {
       id="embeddings"
       title={<Trans>Word Embeddings</Trans>}
     >
-      <p><Trans>Each token now has a number. How can the model use it to learn something about what a word means?</Trans></p>
+      <p>
+        <Trans>
+          With <mark className="keyword-highlight keyword-highlight-green">tokenization</mark>, each <mark className="keyword-highlight keyword-highlight-green">token</mark> gets a number (so each word gets one in our examples).
+          But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?
+        </Trans>
+      </p>
+      <p>
+        <Trans>
+          With <mark className="keyword-highlight keyword-highlight-blue">embeddings</mark>, we can put meaning into numbers and even do math with them!
+        </Trans>
+      </p>
 
       <TokenDirection />
       <MeaningDirections />
@@ -20,8 +30,14 @@ export function EmbeddingsChapter() {
 
       <VectorExplanation />
 
+      <p>
+        <Trans>
+          Real models are way more complex than our map. Their <mark className="keyword-highlight keyword-highlight-blue">vectors</mark> can have thousands of <mark className="keyword-highlight keyword-highlight-yellow">dimensions</mark>.
+          A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”.
+          Some information is also lost when we draw everything on a flat map.
+        </Trans>
+      </p>
       <p><Trans>Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors.</Trans></p>
-      <p><Trans>We placed the words by hand in the examples above. A real model learns many clues at once. Fitting them onto a flat map loses some detail, so two words drawn close together can be farther apart in the model.</Trans></p>
       <EmbeddingExplorer />
     </ChapterFrame>
   )

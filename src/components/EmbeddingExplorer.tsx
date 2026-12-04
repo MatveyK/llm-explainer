@@ -401,9 +401,8 @@ export default function EmbeddingExplorer() {
 
           <p className="embedding-note">
             <Trans>
-              Real embedding vectors usually contain hundreds of dimensions.
-              This view projects them down to two so we can inspect the
-              neighborhood.
+              This model uses hundreds of <mark className="keyword-highlight keyword-highlight-yellow">dimensions</mark>.
+              The map brings them down to two so we can see which words are close together.
             </Trans>
           </p>
         </aside>

@@ -11,7 +11,7 @@ export function VectorExplanation() {
       <summary><Trans>What is a vector?</Trans></summary>
       <div className="vector-explanation-intro">
         <p>
-          <Trans>A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis.</Trans>
+          <Trans>A <mark className="keyword-highlight keyword-highlight-blue">vector</mark> is an ordered list of numbers. In two <mark className="keyword-highlight keyword-highlight-yellow">dimensions</mark>, we can draw it as an arrow: each number tells us how far to move along one axis.</Trans>
         </p>
       </div>
 

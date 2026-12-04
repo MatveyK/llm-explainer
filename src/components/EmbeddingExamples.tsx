@@ -114,7 +114,7 @@ export function TokenDirection() {
       afterDiagram={<>
         <div id={explanationId} role="status" className="token-direction-details" data-open={revealed}>
           <div inert={!revealed}>
-            <p><Trans>This arrow represents the <strong>embedding</strong> of the token “{animal}”. This embedding represents the “meaning” of the word.</Trans></p>
+            <p><Trans>This arrow represents the <mark className="keyword-highlight keyword-highlight-blue">embedding</mark> of the token “{animal}”. This embedding represents the “<mark className="keyword-highlight keyword-highlight-red">meaning</mark>” of the word.</Trans></p>
           </div>
         </div>
         <div id={comparisonId} role="status" className="token-direction-details" data-open={comparing}>
@@ -129,7 +129,7 @@ export function TokenDirection() {
           {stage === 'comparison' && <Trans>Reset example</Trans>}
         </button>
       </>}>
-      <p><Trans>Each token has its own arrow (a vector) that points in a particular direction.</Trans></p>
+      <p><Trans>Each token has its own arrow (a <mark className="keyword-highlight keyword-highlight-blue">vector</mark>) that points in a particular direction.</Trans></p>
     </Example>
   )
 }
@@ -158,14 +158,14 @@ export function MeaningDirections() {
       afterDiagram={<>
         <div id={explanationId} role="status" className="token-direction-details" data-open={placed}>
           <div inert={!placed}>
-            <p><Trans>The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <strong>dimensions</strong> of meaning. Each word’s arrow is its <strong>vector</strong>. The way it points shows how strongly the word is linked to each dimension.</Trans></p>
+            <p><Trans>The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <mark className="keyword-highlight keyword-highlight-yellow">dimensions</mark> of meaning. Each word’s arrow is its <mark className="keyword-highlight keyword-highlight-blue">vector</mark>. The way it points shows how strongly the word is linked to each dimension.</Trans></p>
           </div>
         </div>
         <button type="button" aria-expanded={placed} aria-controls={explanationId} onClick={() => setPlaced(!placed)}>
           {placed ? <Trans>Reset example</Trans> : <Trans>Place the word arrows</Trans>}
         </button>
       </>}>
-      <p><Trans>On this map, each direction gives you a clue about meaning.</Trans></p>
+      <p><Trans>On this map, each <mark className="keyword-highlight keyword-highlight-yellow">direction</mark> gives you a clue about meaning.</Trans></p>
     </Example>
   )
 }
@@ -177,7 +177,7 @@ export function PluralDirection() {
   const animal = useExampleAnimal()
   const animals = t({ context: 'plural animal in the plural lesson', message: 'horses' })
   return (
-    <Example title={<Trans>One animal or several?</Trans>}
+    <Example title={<Trans>A change in direction is a change in meaning</Trans>}
       description={moved
         ? t`The dashed arrow points right toward “more than one”. Following that direction from “${animal}” leads to “${animals}”.`
         : t`The word arrow points to “${animal}”. The dashed arrow points right toward “more than one”.`}
@@ -197,14 +197,14 @@ export function PluralDirection() {
       afterDiagram={<>
         <div id={explanationId} role="status" className="token-direction-details" data-open={moved}>
           <div inert={!moved}>
-            <p><Trans>You reached <strong>{animals}</strong>. It’s the same kind of animal. Now you’re talking about several of them.</Trans></p>
+            <p><Trans>We reach the word “<strong>{animals}</strong>”. On this map, changing the <mark className="keyword-highlight keyword-highlight-yellow">direction</mark> of the arrow changes the <mark className="keyword-highlight keyword-highlight-red">meaning</mark> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several.</Trans></p>
           </div>
         </div>
         <button type="button" aria-expanded={moved} aria-controls={explanationId} onClick={() => setMoved(!moved)}>
           {moved ? <Trans>Back to one animal</Trans> : <Trans>Follow the direction</Trans>}
         </button>
       </>}>
-      <p><Trans>Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?</Trans></p>
+      <p><Trans>If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?</Trans></p>
     </Example>
   )
 }
@@ -250,7 +250,7 @@ export function CombinedDirections() {
           {combined ? <Trans>Reset example</Trans> : <Trans>Add the two vectors</Trans>}
         </button>
       </>}>
-      <p><Trans>Each token is a vector. This means we can do math with them. In particular, we can add them together.</Trans></p>
+      <p><Trans>Each token is a <mark className="keyword-highlight keyword-highlight-blue">vector</mark>. This means we can do math with them. In particular, we can add them together.</Trans></p>
       <p><Trans>Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two.</Trans></p>
     </Example>
   )

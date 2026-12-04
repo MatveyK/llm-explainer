@@ -760,8 +760,8 @@ msgstr "Lecture de votre phrase…"
 #~ msgstr "Attention réelle de {0}, couche {1}, tête {2}."
 
 #: src/components/EmbeddingExplorer.tsx:403
-msgid "Real embedding vectors usually contain hundreds of dimensions. This view projects them down to two so we can inspect the neighborhood."
-msgstr "Les véritables vecteurs d'embedding comportent généralement des centaines de dimensions. Cette vue les projette en deux dimensions pour inspecter leur voisinage."
+msgid "This model uses hundreds of <0>dimensions</0>. The map brings them down to two so we can see which words are close together."
+msgstr "Ce modèle utilise des centaines de <0>dimensions</0>. La carte les ramène à deux pour qu’on puisse voir quels mots sont proches."
 
 #: src/components/AttentionMechanismExplorer.tsx:977
 #~ msgid "Real mode downloads the model in your browser only after you ask for it."
@@ -1589,8 +1589,8 @@ msgid "What is a vector?"
 msgstr "Qu’est-ce qu’un vecteur ?"
 
 #: src/components/VectorExplanation.tsx:14
-msgid "A vector is an ordered list of numbers. In two dimensions, we can draw it as an arrow: each number tells us how far to move along one axis."
-msgstr "Un vecteur est une liste ordonnée de nombres. En deux dimensions, on peut le dessiner sous forme de flèche : chaque nombre indique de combien se déplacer le long d’un axe."
+msgid "A <0>vector</0> is an ordered list of numbers. In two <1>dimensions</1>, we can draw it as an arrow: each number tells us how far to move along one axis."
+msgstr "Un <0>vecteur</0> est une liste ordonnée de nombres. En deux <1>dimensions</1>, on peut le dessiner sous forme de flèche : chaque nombre indique de combien se déplacer le long d’un axe."
 
 #: src/components/VectorExplanation.tsx:20
 msgid "Example vector: [3, 2]"
@@ -2061,9 +2061,13 @@ msgstr "Tracé en cours…"
 msgid "During training, words used in similar ways tend to end up near each other."
 msgstr "Pendant son entraînement, le modèle apprend à rapprocher les mots qu’on utilise de façon semblable."
 
-#: src/chapters/EmbeddingsChapter.tsx:14
-msgid "Each token now has a number. How can the model use it to learn something about what a word means?"
-msgstr "Chaque token a maintenant un numéro. Comment le modèle passe-t-il de ce numéro à une idée du sens d’un mot ?"
+#: src/chapters/EmbeddingsChapter.tsx:15
+msgid "With <0>tokenization</0>, each <1>token</1> gets a number (so each word gets one in our examples). But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?"
+msgstr "Grâce à la <0>tokenisation</0>, on a un numéro associé à chaque <1>token</1> (donc à chaque mot dans nos exemples). Mais pour construire des phrases qui ont du sens, il faut transmettre le sens de chaque mot au modèle. Comment est-ce qu’on fait cela ?"
+
+#: src/chapters/EmbeddingsChapter.tsx:21
+msgid "With <0>embeddings</0>, we can put meaning into numbers and even do math with them!"
+msgstr "Grâce à la technique des <0>embeddings</0>, on peut infuser du sens dans les chiffres et même faire des opérations mathématiques avec !"
 
 #: src/components/EmbeddingExamples.tsx:97
 msgid "Example token number 42 identifies “{animal}”."
@@ -2108,12 +2112,12 @@ msgid "horses"
 msgstr "poissons"
 
 #: src/components/EmbeddingExamples.tsx:132
-msgid "Each token has its own arrow (a vector) that points in a particular direction."
-msgstr "À chaque token correspond une flèche (un vecteur) qui pointe dans une certaine direction."
+msgid "Each token has its own arrow (a <0>vector</0>) that points in a particular direction."
+msgstr "À chaque token correspond une flèche (un <0>vecteur</0>) qui pointe dans une certaine direction."
 
 #: src/components/EmbeddingExamples.tsx:180
-msgid "One animal or several?"
-msgstr "Un animal ou plusieurs ?"
+msgid "A change in direction is a change in meaning"
+msgstr "Le changement de direction est un changement de sens"
 
 #: src/components/EmbeddingExamples.tsx:237
 msgid "seahorse"
@@ -2128,8 +2132,8 @@ msgid "Start"
 msgstr "Départ"
 
 #: src/components/EmbeddingExamples.tsx:207
-msgid "Start at “{animal}”. If you follow the direction “more than one”, which word will you reach?"
-msgstr "Pars de « {animal} ». Si tu suis la direction « vers plusieurs », quel mot vas-tu atteindre ?"
+msgid "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
+msgstr "Si on part depuis le mot « {animal} » et qu’on suit la direction « vers plusieurs », quel mot va-t-on atteindre ?"
 
 #: src/components/EmbeddingExamples.tsx:222
 msgid "The horse and fish arrows leave the same starting point and point to different words."
@@ -2152,12 +2156,12 @@ msgid "Two numbers were enough to draw this arrow. The model uses many more numb
 msgstr "Deux nombres ont suffi pour tracer cette flèche. Le modèle en utilise beaucoup plus pour chaque token. Un indice comme le pluriel peut se répartir sur plusieurs de ces nombres."
 
 #: src/components/EmbeddingExamples.tsx:117
-msgid "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “meaning” of the word."
-msgstr "Cette flèche représente l’<0>embedding</0> du token « {animal} ». Cet embedding représente le « sens » du mot."
+msgid "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “<1>meaning</1>” of the word."
+msgstr "Cette flèche représente l’<0>embedding</0> du token « {animal} ». Cet embedding représente le « <1>sens</1> » du mot."
 
-#: src/chapters/EmbeddingsChapter.tsx:24
-msgid "We placed the words by hand in the examples above. A real model learns many clues at once. Fitting them onto a flat map loses some detail, so two words drawn close together can be farther apart in the model."
-msgstr "Dans nos exemples, nous avons placé les mots à la main. Un vrai modèle apprend beaucoup d’indices à la fois. Une carte à plat en perd une partie. Deux mots qui semblent proches à l’écran peuvent donc être plus éloignés dans le modèle."
+#: src/chapters/EmbeddingsChapter.tsx:34
+msgid "Real models are way more complex than our map. Their <0>vectors</0> can have thousands of <1>dimensions</1>. A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”. Some information is also lost when we draw everything on a flat map."
+msgstr "Les vrais modèles sont vachement plus complexes que notre carte. Leurs <0>vecteurs</0> peuvent avoir des milliers de <1>dimensions</1>. Le sens d’un mot se répartit entre plusieurs d’entre elles. Il est donc souvent difficile de dire ce que représente une dimension à elle seule, comme on l’a fait avec « les animaux ». Pour afficher tout ça sur une carte à plat, on perd aussi une partie de l’information."
 
 #: src/components/EmbeddingExamples.tsx:144
 msgid "What can a direction tell us?"
@@ -2172,8 +2176,8 @@ msgid "Which animals will a real model place near “fish”? Draw the map below
 msgstr "Quels animaux un vrai modèle placera-t-il près de « poisson » ? Trace la carte ci-dessous, puis sélectionne « poisson » pour découvrir ses voisins les plus proches."
 
 #: src/components/EmbeddingExamples.tsx:200
-msgid "You reached <0>{animals}</0>. It’s the same kind of animal. Now you’re talking about several of them."
-msgstr "Tu arrives à « <0>{animals}</0> ». On parle toujours du même animal, mais cette fois il y en a plusieurs."
+msgid "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
+msgstr "On arrive au mot « <0>{animals}</0> ». Sur cette carte, changer la <1>direction</1> de la flèche change le <2>sens</2> du mot. On parle toujours du même animal, mais on passe d’un seul {animal} à plusieurs."
 
 #: src/components/EmbeddingExamples.tsx:99
 msgid "All three arrows start at the same dot. “{neighbor}” ends near “{animal}”. “{distant}” points away from both."
@@ -2197,8 +2201,8 @@ msgid "animals"
 msgstr "les animaux"
 
 #: src/components/EmbeddingExamples.tsx:168
-msgid "On this map, each direction gives you a clue about meaning."
-msgstr "Sur cette carte, chaque direction donne un indice sur le sens des mots."
+msgid "On this map, each <0>direction</0> gives you a clue about meaning."
+msgstr "Sur cette carte, chaque <0>direction</0> donne un indice sur le sens des mots."
 
 #: src/components/EmbeddingExamples.tsx:165
 msgid "Place the word arrows"
@@ -2233,8 +2237,8 @@ msgid "By adding their vectors, we can do math with words."
 msgstr "En additionnant leurs vecteurs, on peut donc faire des maths avec des mots."
 
 #: src/components/EmbeddingExamples.tsx:253
-msgid "Each token is a vector. This means we can do math with them. In particular, we can add them together."
-msgstr "Chaque token est un vecteur. Cela nous permet de faire des calculs avec. Notamment, on peut les ajouter les uns aux autres."
+msgid "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
+msgstr "Chaque token est un <0>vecteur</0>. Cela nous permet de faire des calculs avec. Notamment, on peut les ajouter les uns aux autres."
 
 #: src/components/EmbeddingExamples.tsx:254
 msgid "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
