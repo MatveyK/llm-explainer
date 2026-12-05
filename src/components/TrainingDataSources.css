@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: minmax(0, 38fr) minmax(0, 22fr) minmax(0, 40fr);
   margin: 0 clamp(1rem, 3vw, 1.75rem) 1.25rem;
-  background: radial-gradient(ellipse at 72% 54%, #f2f5ec, transparent 66%);
 }
 
 .training-sources__list {
@@ -18,7 +17,7 @@
   grid-template-columns: minmax(0, 1fr) clamp(2.6rem, 5vw, 3.8rem);
   align-items: center;
   gap: 0.75rem;
-  padding-block: 0.45rem;
+  padding: 0.45rem 0.65rem;
 }
 
 .training-sources__list strong,
@@ -26,6 +25,16 @@
   display: block;
   font-size: 1rem;
   line-height: 1.35;
+}
+
+.training-sources__primary {
+  border-radius: 8px;
+  background: #cde9f5;
+  color: #173d5f;
+}
+
+.training-sources__primary strong {
+  font-size: 1.3rem;
 }
 
 .training-sources__list span {
@@ -64,8 +73,8 @@
 
 .training-sources .training-sources__note {
   padding: 1rem clamp(1rem, 3vw, 1.75rem);
-  border-top: 1px solid #d6dfd3;
-  background: #f0f5ef;
+  border-top: 1px solid #bdc7b2;
+  background: #f0f6eb;
   font-size: 1rem;
   line-height: 1.5;
 }

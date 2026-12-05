@@ -1406,8 +1406,8 @@ msgid "Compare with the training data"
 msgstr "Comparer aux données d’entraînement"
 
 #: src/components/TrainingSimulation.tsx:73
-msgid "Real data dictates the probabilities"
-msgstr "Les données réelles dictent les probabilités"
+msgid "How data influences probabilities"
+msgstr "Comment les données influent sur les probabilités"
 
 #: src/components/TrainingSimulation.tsx:81
 msgid "Each training round"
@@ -1962,12 +1962,20 @@ msgid "Novels and textbooks"
 msgstr "Des romans et des manuels scolaires"
 
 #: src/components/TrainingDataSources.tsx:8
-msgid "Web pages"
-msgstr "Pages web"
+msgid "Internet"
+msgstr "Internet"
+
+#: src/components/TrainingDataSources.tsx:12
+msgid "And many other sources"
+msgstr "Et plein d’autres sources"
+
+#: src/components/TrainingDataSources.tsx:19
+msgid "For many language models, the vast majority of training text comes from the internet."
+msgstr "Pour beaucoup de modèles de langage, la grande majorité des textes d’entraînement proviennent d’Internet."
 
 #: src/components/TrainingDataSources.tsx:8
-msgid "Wikipedia articles, recipes, and blog posts"
-msgstr "Des articles de Wikipédia, des recettes et des billets de blog"
+msgid "Wikipedia, news sites, blogs, forums… All kinds of web content get collected on a massive scale."
+msgstr "Wikipédia, sites d’actualité, blogs, forums… On aspire de tout sur le Web, à grande échelle."
 
 #: src/components/TrainingDataSources.tsx:9
 msgid "Research papers"
@@ -2018,16 +2026,16 @@ msgid "The capital of Switzerland is <0>Bern</0>."
 msgstr "La capitale de la Suisse est <0>Berne</0>."
 
 #: src/components/TrainingSimulation.tsx:122
-msgid "<0>After three rounds, Bern’s probability is {bernProbability}%, still below 100%.</0> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva."
-msgstr "<0>Après trois tours, la probabilité de choisir Berne atteint {bernProbability} %, ce qui reste en dessous de 100 %.</0> Le modèle a donc encore {otherProbability} % de chances de choisir une autre réponse, comme Zurich ou Genève."
+msgid "<0>Training is complete. After three rounds, the probability of choosing Bern reaches {bernProbability}%. Even though this probability is high, it’s still below 100%.</0> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva."
+msgstr "<0>L’entraînement est fini. Après trois tours, la probabilité de choisir Berne atteint {bernProbability}%. Même si cette probabilité est haute, ce n'est pas 100%.</0> Le modèle a donc encore {otherProbability} % de chances de choisir une autre réponse, comme Zurich ou Genève."
 
 #: src/components/TrainingSimulation.tsx:74
-msgid "This sentence appears repeatedly in the training data."
-msgstr "Cette phrase revient plusieurs fois dans les données d’entraînement."
+msgid "Consider the following sentence from the training texts."
+msgstr "Prenons la phrase suivante qui apparaît dans les textes"
 
 #: src/components/TrainingSimulation.tsx:123
-msgid "Training on this sentence made the model more likely to predict Bern."
-msgstr "En s’entraînant sur cette phrase, le modèle a appris à donner plus de chances à Berne."
+msgid "Training on the sentence “The capital of Switzerland is Bern.” made the model more likely to predict Bern."
+msgstr "En s’entraînant sur la phrase « La capitale de la Suisse est Berne. », le modèle a appris à donner plus de chances à Berne."
 
 #: src/components/TrainingSimulation.tsx:96
 msgid "Training round {nextRound}…"

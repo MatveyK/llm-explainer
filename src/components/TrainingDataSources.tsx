@@ -5,24 +5,26 @@ import './TrainingDataSources.css'
 export function TrainingDataSources() {
   const { t } = useLingui()
   const sources = [
+    { icon: 'internet', name: t`Internet`, example: t`Wikipedia, news sites, blogs, forums… All kinds of web content get collected on a massive scale.` },
     { icon: 'books', name: t`Books`, example: t`Novels and textbooks` },
-    { icon: 'web', name: t`Web pages`, example: t`Wikipedia articles, recipes, and blog posts` },
     { icon: 'paper', name: t`Research papers`, example: t`A scientist’s written account of an experiment` },
     { icon: 'code', name: t`Computer code`, example: t`Programs people share, along with comments explaining how they work` },
+    { icon: 'more', name: t`And many other sources` },
   ]
 
   return (
     <figure className="training-demo training-sources">
       <figcaption className="training-demo__header">
         <h3><Trans>Where does the training text come from?</Trans></h3>
+        <p><Trans>For many language models, the vast majority of training text comes from the internet.</Trans></p>
       </figcaption>
       <div className="training-sources__flow">
         <ul className="training-sources__list" role="list">
           {sources.map(({ icon, name, example }) => (
-            <li key={icon}>
+            <li key={icon} className={icon === 'internet' ? 'training-sources__primary' : undefined}>
               <div>
                 <strong>{name}</strong>
-                <span>{example}</span>
+                {example && <span>{example}</span>}
               </div>
               <svg viewBox="0 0 64 56" aria-hidden="true">
                 <use href={`${artwork}#${icon}`} />

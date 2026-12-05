@@ -70,30 +70,20 @@ export function TrainingSimulation() {
   return (
     <section className="training-demo" aria-labelledby="training-simulation-title">
       <header className="training-demo__header">
-        <h3 id="training-simulation-title"><Trans>Real data dictates the probabilities</Trans></h3>
-        <p><Trans>This sentence appears repeatedly in the training data.</Trans></p>
+        <h3 id="training-simulation-title"><Trans>How data influences probabilities</Trans></h3>
+        <p><Trans>Consider the following sentence from the training texts.</Trans></p>
         <p className="training-phrase"><Trans>The capital of Switzerland is <mark className="training-target">Bern</mark>.</Trans></p>
       </header>
 
       <div className="training-process">
         <div className="training-simulation">
           <p><Trans>We want the model to predict “Bern” after “The capital of Switzerland is …”</Trans></p>
-          <div className="training-actions">
-            <button type="button" onClick={trainOneRound} disabled={complete || frame !== null}>
-              {complete
-                ? <Trans>Training complete</Trans>
-                : frame !== null
-                  ? <Trans>Training round {nextRound}…</Trans>
-                  : <Trans>Start round {nextRound}</Trans>}
-            </button>
-            <button className="training-secondary" type="button" onClick={reset}><Trans>Reset</Trans></button>
-          </div>
 
           <div className="training-loop">
             <ol className="training-steps" aria-label={t`Each training round`}>
-              {steps.map(step => (
+              {steps.map((step, index) => (
                 <li key={step.phase} aria-current={phase === step.phase ? 'step' : undefined}>
-                  <span className="training-step-label">{step.label}</span>
+                  <span className="training-step-label">{index + 1}.&nbsp;{step.label}</span>
                   {step.arrow && <span className="training-arrow" aria-hidden="true" data-active={phase === step.arrow}>→</span>}
                 </li>
               ))}
@@ -121,18 +111,29 @@ export function TrainingSimulation() {
               <p className="training-explanation" aria-hidden={complete}>
                 {round === 0
                   ? <Trans>Before training, the model gives Zurich the highest chance of coming next.</Trans>
-                  : <Trans>Training on this sentence made the model more likely to predict Bern.</Trans>}
+                  : <Trans>Training on the sentence “The capital of Switzerland is Bern.” made the model more likely to predict Bern.</Trans>}
               </p>
               {complete && (
                 <div className="training-callout-reveal">
                   <div>
                     <p className="training-explanation training-callout">
-                      <Trans><strong>After three rounds, Bern’s probability is {bernProbability}%, still below 100%.</strong> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva.</Trans>
+                      <Trans><strong>Training is complete. After three rounds, the probability of choosing Bern reaches {bernProbability}%. Even though this probability is high, it’s still below 100%.</strong> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva.</Trans>
                     </p>
                   </div>
                 </div>
               )}
             </div>
+          </div>
+
+          <div className="training-actions">
+            <button type="button" onClick={trainOneRound} disabled={complete || frame !== null}>
+              {complete
+                ? <Trans>Training complete</Trans>
+                : frame !== null
+                  ? <Trans>Training round {nextRound}…</Trans>
+                  : <Trans>Start round {nextRound}</Trans>}
+            </button>
+            <button className="training-secondary" type="button" onClick={reset}><Trans>Reset</Trans></button>
           </div>
         </div>
         <footer className="training-demo__footnote">
