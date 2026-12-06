@@ -5,7 +5,7 @@ import { DemoPanel } from '../components/DemoPanel'
 export function ConclusionChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 7</Trans>}
+      eyebrow={<Trans>Chapter 6</Trans>}
       id="conclusion"
       title={<Trans>How It All Fits in a Real Model</Trans>}
     >

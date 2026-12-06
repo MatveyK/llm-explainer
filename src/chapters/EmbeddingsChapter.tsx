@@ -7,7 +7,7 @@ import { VectorExplanation } from '../components/VectorExplanation'
 export function EmbeddingsChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 5</Trans>}
+      eyebrow={<Trans>Chapter 4</Trans>}
       id="embeddings"
       title={<Trans>Word Embeddings</Trans>}
     >

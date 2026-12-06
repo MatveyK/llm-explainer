@@ -6,7 +6,7 @@ import { DemoPanel } from '../components/DemoPanel'
 export function AttentionChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 6</Trans>}
+      eyebrow={<Trans>Chapter 5</Trans>}
       id="attention"
       title={<Trans>Attention Lets Tokens Compare Notes</Trans>}
     >

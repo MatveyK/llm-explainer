@@ -7,7 +7,7 @@ import { TrainingDataSources } from '../components/TrainingDataSources'
 export function TrainingChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 3</Trans>}
+      eyebrow={<Trans>Chapter 2</Trans>}
       id="training"
       title={<Trans>Data and Training</Trans>}
     >

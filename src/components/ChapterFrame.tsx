@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 type ChapterFrameProps = {
   children: ReactNode
-  eyebrow: ReactNode
+  eyebrow?: ReactNode
   id: string
   title: ReactNode
 }
@@ -15,7 +15,7 @@ export function ChapterFrame({
 }: ChapterFrameProps) {
   return (
     <section className="chapter" id={id} aria-labelledby={`${id}-title`}>
-      <p className="chapter-eyebrow">{eyebrow}</p>
+      {eyebrow && <p className="chapter-eyebrow">{eyebrow}</p>}
       <h2 id={`${id}-title`}>{title}</h2>
       <div className="chapter-body">{children}</div>
     </section>

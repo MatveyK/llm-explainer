@@ -7,7 +7,7 @@ import { TokenWordExplanation } from '../components/TokenWordExplanation'
 export function TokensChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 4</Trans>}
+      eyebrow={<Trans>Chapter 3</Trans>}
       id="tokens"
       title={<Trans>From Text to Numbers</Trans>}
     >

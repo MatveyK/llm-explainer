@@ -78,10 +78,6 @@ msgstr "A compact set of questions to keep beside any model response."
 #~ msgid "A head does not have to be a pointer. Sometimes it blends a wider slice of context."
 #~ msgstr "A head does not have to be a pointer. Sometimes it blends a wider slice of context."
 
-#: src/components/PageTitle.tsx:7
-msgid "A journey"
-msgstr "A journey"
-
 #: src/chapters/IntroductionChapter.tsx:9
 msgid "A Machine Made of Small Steps"
 msgstr "A Machine Made of Small Steps"
@@ -482,9 +478,9 @@ msgstr "How can I politely decline an invitation?"
 msgid "How It All Fits in a Real Model"
 msgstr "How It All Fits in a Real Model"
 
-#: src/components/PageTitle.tsx:10
-msgid "How Large Language Models Work"
-msgstr "How Large Language Models Work"
+#: src/components/PageTitle.tsx:7
+msgid "How a Machine Learns to Write"
+msgstr "How a Machine Learns to Write"
 
 #: src/chapters/ConclusionChapter.tsx:138
 msgid "If you remember one thing: all these mechanisms produce probabilities for the next token. Fluent output does not guarantee truth."

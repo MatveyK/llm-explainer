@@ -4,9 +4,8 @@ import { ChapterFrame } from '../components/ChapterFrame'
 export function IntroductionChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 1</Trans>}
       id="introduction"
-      title={<Trans>A Machine Made of Small Steps</Trans>}
+      title={<Trans>Introduction</Trans>}
     >
       <p className="lede">
         <Trans>

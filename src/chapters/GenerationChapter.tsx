@@ -5,7 +5,7 @@ import { NextTokenPredictionDemo } from '../components/NextTokenPredictionDemo'
 export function GenerationChapter() {
   return (
     <ChapterFrame
-      eyebrow={<Trans>Chapter 2</Trans>}
+      eyebrow={<Trans>Chapter 1</Trans>}
       id="generation"
       title={<Trans>How an Answer Takes Shape Step by Step</Trans>}
     >
