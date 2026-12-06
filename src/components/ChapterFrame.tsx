@@ -14,7 +14,7 @@ export function ChapterFrame({
   title,
 }: ChapterFrameProps) {
   return (
-    <section className="chapter" id={id} aria-labelledby={`${id}-title`}>
+    <section className="chapter" id={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
       {eyebrow && <p className="chapter-eyebrow">{eyebrow}</p>}
       <h2 id={`${id}-title`}>{title}</h2>
       <div className="chapter-body">{children}</div>

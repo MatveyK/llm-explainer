@@ -326,6 +326,10 @@ msgstr "Cliquez sur Prédire pour réessayer."
 msgid "Conclusion"
 msgstr "Conclusion"
 
+#: src/components/ContentsNav.tsx
+msgid "Contents"
+msgstr "Sommaire"
+
 #: src/components/AttentionMechanismExplorer.tsx:747
 #~ msgid "Content"
 #~ msgstr "Contenu"

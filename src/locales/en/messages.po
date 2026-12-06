@@ -330,6 +330,10 @@ msgstr "Click Predict to try again."
 msgid "Conclusion"
 msgstr "Conclusion"
 
+#: src/components/ContentsNav.tsx
+msgid "Contents"
+msgstr "Contents"
+
 #: src/components/AttentionMechanismExplorer.tsx:747
 #~ msgid "Content"
 #~ msgstr "Content"

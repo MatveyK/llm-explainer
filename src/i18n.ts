@@ -1,7 +1,7 @@
 import { i18n } from '@lingui/core'
 import type { Messages } from '@lingui/core'
 
-export const supportedLocales = ['en', 'fr'] as const
+export const supportedLocales = ['fr', 'en'] as const
 export const defaultLocale = 'fr'
 
 export type AppLocale = (typeof supportedLocales)[number]

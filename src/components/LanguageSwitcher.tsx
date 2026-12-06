@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { useLingui } from '@lingui/react/macro'
 import { supportedLocales } from '../i18n'
 import type { AppLocale } from '../i18n'
 
@@ -11,24 +11,20 @@ export function LanguageSwitcher({
   locale,
   onLocaleChange,
 }: LanguageSwitcherProps) {
+  const { t } = useLingui()
   return (
-    <aside className="language-dock" aria-label="Language">
-      <span>
-        <Trans>Language</Trans>
-      </span>
-      <div className="language-switcher">
-        {supportedLocales.map((supportedLocale) => (
-          <button
-            aria-pressed={supportedLocale === locale}
-            className="language-button"
-            key={supportedLocale}
-            onClick={() => void onLocaleChange(supportedLocale)}
-            type="button"
-          >
-            {supportedLocale.toUpperCase()}
-          </button>
-        ))}
-      </div>
-    </aside>
+    <div className="language-switcher" role="group" aria-label={t`Language`}>
+      {supportedLocales.map((supportedLocale) => (
+        <button
+          aria-pressed={supportedLocale === locale}
+          className="language-button"
+          key={supportedLocale}
+          onClick={() => void onLocaleChange(supportedLocale)}
+          type="button"
+        >
+          {supportedLocale.toUpperCase()}
+        </button>
+      ))}
+    </div>
   )
 }
