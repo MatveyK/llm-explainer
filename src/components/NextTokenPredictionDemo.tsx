@@ -1,34 +1,25 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
 import type { PredictionOption } from '../lib/predictionOptions'
 import { predictionResource, predictNextTokens } from '../lib/predictionModel'
-import { createPredictionPrompt, getPredictionInput, predictionPromptReducer } from '../lib/predictionPrompt'
-import type { PredictionPreset, PredictionPrompt } from '../lib/predictionPrompt'
+import { createPredictionPrompt, endsPredictionSentence, getPredictionInput, predictionPromptReducer } from '../lib/predictionPrompt'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './NextTokenPredictionDemo.css'
 
-type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'failed'
+type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'paused' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
 
 export function NextTokenPredictionDemo() {
   const { t, i18n } = useLingui()
-  const starterPhrases = useMemo<PredictionPreset[]>(() => [
-    { id: 'cat', phrase: t`The cat sleeps on` },
-    { id: 'quote', phrase: t`It was the best of times, it was the worst of` },
-    {
-      id: 'capital',
-      phrase: t`The capital of France is`,
-      context: t`The capital of Italy is Rome.\nThe capital of Germany is Berlin.`,
-    },
-  ], [t])
+  const locale = i18n.locale === 'fr' ? 'fr' : 'en'
   const requestIdRef = useRef(0)
   const busyRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
   const [realPrompt, dispatchPrompt] = useReducer(
     predictionPromptReducer,
-    undefined,
-    () => createPredictionPrompt(starterPhrases[0], i18n.locale),
+    locale,
+    createPredictionPrompt,
   )
   const [temperature, setTemperature] = useState(0.8)
   const [realOptions, setRealOptions] = useState<PredictionOption[]>([])
@@ -51,9 +42,11 @@ export function NextTokenPredictionDemo() {
           ? realOptions.length
             ? t`Choose a token from the wheel or list to continue.`
             : t`No token predictions are available. Try another phrase.`
-          : status === 'failed'
-            ? t`Click Predict to try again.`
-            : t`Choose a phrase, then click Predict to begin.`
+          : status === 'paused'
+            ? t`Sentence complete. Edit your phrase or click Predict to continue.`
+            : status === 'failed'
+              ? t`Click Predict to try again.`
+              : ''
   const errorMessage =
     error === 'empty-prompt'
       ? t`Enter a prompt before asking the model for the next token.`
@@ -69,11 +62,11 @@ export function NextTokenPredictionDemo() {
   }, [])
 
   useEffect(() => {
-    if (realPrompt.locale === i18n.locale) return
+    if (realPrompt.locale === locale) return
 
-    dispatchPrompt({ type: 'localize', presets: starterPhrases, locale: i18n.locale })
+    dispatchPrompt({ type: 'localize', locale })
     clearPredictions()
-  }, [i18n.locale, realPrompt.locale, starterPhrases])
+  }, [locale, realPrompt.locale])
 
   function clearPredictions() {
     abortRef.current?.abort()
@@ -137,6 +130,11 @@ export function NextTokenPredictionDemo() {
     const nextPrompt = predictionPromptReducer(realPrompt, action)
     dispatchPrompt(action)
     setLastAddedToken(option.token)
+    if (endsPredictionSentence(option.token)) {
+      setRealOptions([])
+      setStatus('paused')
+      return
+    }
     void predictRealTokens(nextPrompt)
   }
 
@@ -147,59 +145,14 @@ export function NextTokenPredictionDemo() {
         <h3 id="next-token-demo-title">
           <Trans>Next-token prediction wheel</Trans>
         </h3>
-        <p>
-          <Trans>
-            Start a phrase, then choose its next token from the wheel or list. Each choice
-            opens up new possibilities.
-          </Trans>
-        </p>
+        <ol className="next-token-steps">
+          <li><Trans>Enter your own phrase or keep the one provided.</Trans></li>
+          <li><Trans>Click “Predict” in the center of the wheel.</Trans></li>
+          <li><Trans>Choose the next token from the options on the wheel.</Trans></li>
+        </ol>
       </div>
 
       <div className="next-token-composer">
-        <div className="next-token-toolbar">
-          <div aria-label={t`Starter phrases`} className="next-token-starters" role="group">
-            {starterPhrases.map((preset) => (
-              <button
-                aria-pressed={realPrompt.presetId === preset.id}
-                disabled={isBusy}
-                key={preset.id}
-                onClick={() => {
-                  dispatchPrompt({ type: 'select', preset, locale: i18n.locale })
-                  clearPredictions()
-                }}
-                title={preset.phrase}
-                type="button"
-              >
-                {preset.phrase}<span aria-hidden="true">…</span>
-              </button>
-            ))}
-          </div>
-          <div className="next-token-temperature">
-            <label className="next-token-field">
-              <span>
-                <Trans>Temperature</Trans>
-                <output>{temperature.toFixed(1)}</output>
-              </span>
-              <input
-                aria-describedby="next-token-temperature-help"
-                disabled={isBusy}
-                max="1.8"
-                min="0.2"
-                onChange={(event) => {
-                  setTemperature(Number(event.currentTarget.value))
-                  clearPredictions()
-                }}
-                step="0.1"
-                type="range"
-                value={temperature}
-              />
-            </label>
-            <p className="next-token-temperature-help" id="next-token-temperature-help">
-              {temperatureExplanation}
-            </p>
-          </div>
-        </div>
-
         <label className="next-token-field">
           <span><Trans>Your phrase</Trans></span>
           <textarea
@@ -212,12 +165,36 @@ export function NextTokenPredictionDemo() {
             value={realPrompt.phrase}
           />
         </label>
+        <div className="next-token-temperature">
+          <label className="next-token-field">
+            <span>
+              <Trans>Temperature</Trans>
+              <output>{temperature.toFixed(1)}</output>
+            </span>
+            <input
+              aria-describedby="next-token-temperature-help"
+              disabled={isBusy}
+              max="1.8"
+              min="0.2"
+              onChange={(event) => {
+                setTemperature(Number(event.currentTarget.value))
+                clearPredictions()
+              }}
+              step="0.1"
+              type="range"
+              value={temperature}
+            />
+          </label>
+          <p className="next-token-temperature-help" id="next-token-temperature-help">
+            {temperatureExplanation}
+          </p>
+        </div>
       </div>
 
       <div className="next-token-stage">
         {!isBusy && status !== 'failed' ? <ModelLoadingStatus resource={predictionResource} /> : null}
         <p className="next-token-status" role="status" aria-atomic="true">
-          {lastAddedToken && status === 'ready' ? (
+          {lastAddedToken && (status === 'ready' || status === 'paused') ? (
             <span className="next-token-sr-only">
               <Trans>Added {lastAddedToken} to your phrase.</Trans>{' '}
             </span>

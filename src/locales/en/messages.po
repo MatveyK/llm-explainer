@@ -46,9 +46,9 @@ msgstr "{author}'s imagined reply"
 msgid "{tokensPerSecond} tokens/s"
 msgstr "{tokensPerSecond} tokens/s"
 
-#: src/chapters/GenerationChapter.tsx:38
-msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
-msgstr "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
+#: src/chapters/GenerationChapter.tsx:30
+msgid "The <0>temperature</0> changes how the probabilities are spread out. At a low temperature, the most likely token pulls further ahead. At a high temperature, the gaps narrow and less likely tokens have a better chance of being drawn."
+msgstr "The <0>temperature</0> changes how the probabilities are spread out. At a low temperature, the most likely token pulls further ahead. At a high temperature, the gaps narrow and less likely tokens have a better chance of being drawn."
 
 #: src/chapters/TokensChapter.tsx:28
 msgid "With <0>tokenization</0>, the model can represent almost any text using a <1>finite vocabulary</1> of tokens. A word we read as a whole can span several tokens."
@@ -63,8 +63,8 @@ msgid "A <0>large language model (LLM)</0> can write fluent text, but its centra
 msgstr "A <0>large language model (LLM)</0> can write fluent text, but its central task is to predict the <1>next token</1> from the context it has already received. Many mechanisms contribute to that prediction; the result is a set of <2>probabilities</2> for what could come next."
 
 #: src/chapters/GenerationChapter.tsx:13
-msgid "A <0>token</0> is a piece of text: a word, part of a word, or punctuation. Given the text so far, the model assigns a <1>probability</1> to each possible next token. A token is selected, added to the context, and the model predicts again. Repeating this loop produces a full answer."
-msgstr "A <0>token</0> is a piece of text: a word, part of a word, or punctuation. Given the text so far, the model assigns a <1>probability</1> to each possible next token. A token is selected, added to the context, and the model predicts again. Repeating this loop produces a full answer."
+msgid "How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”. The model works with pieces of text called <0>tokens</0>. A token can be a word, part of a word, or a punctuation mark. In the French version of the demo, you can build “Berne” by choosing “Ber” and then “ne”."
+msgstr "How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”. The model works with pieces of text called <0>tokens</0>. A token can be a word, part of a word, or a punctuation mark. In the French version of the demo, you can build “Berne” by choosing “Ber” and then “ne”."
 
 #: src/chapters/ConclusionChapter.tsx:122
 msgid "A compact set of questions to keep beside any model response."
@@ -114,7 +114,7 @@ msgstr "Add {token}, {probability}"
 msgid "Add {token}, {probability} among the displayed tokens"
 msgstr "Add {token}, {probability} among the displayed tokens"
 
-#: src/components/NextTokenPredictionDemo.tsx:222
+#: src/components/NextTokenPredictionDemo.tsx:192
 msgid "Added {lastAddedToken} to your phrase."
 msgstr "Added {lastAddedToken} to your phrase."
 
@@ -242,7 +242,7 @@ msgstr "bidirectional encoder"
 msgid "Broad context"
 msgstr "Broad context"
 
-#: src/components/NextTokenPredictionDemo.tsx:49
+#: src/components/NextTokenPredictionDemo.tsx:40
 msgid "Calculating the next-token distribution..."
 msgstr "Calculating the next-token distribution..."
 
@@ -290,15 +290,27 @@ msgstr "Chapter 7"
 #~ msgid "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
 #~ msgstr "Choose a fixed attention scenario, inspect the selected query token, then compare it with a real model run."
 
-#: src/components/NextTokenPredictionDemo.tsx:56
-msgid "Choose a phrase, then click Predict to begin."
-msgstr "Choose a phrase, then click Predict to begin."
+#: src/components/NextTokenPredictionDemo.tsx:46
+msgid "Sentence complete. Edit your phrase or click Predict to continue."
+msgstr "Sentence complete. Edit your phrase or click Predict to continue."
+
+#: src/components/NextTokenPredictionDemo.tsx:142
+msgid "Enter your own phrase or keep the one provided."
+msgstr "Enter your own phrase or keep the one provided."
+
+#: src/components/NextTokenPredictionDemo.tsx:143
+msgid "Click “Predict” in the center of the wheel."
+msgstr "Click “Predict” in the center of the wheel."
+
+#: src/components/NextTokenPredictionDemo.tsx:144
+msgid "Choose the next token from the options on the wheel."
+msgstr "Choose the next token from the options on the wheel."
 
 #: src/components/NextTokenPredictionDemo.tsx:226
 #~ msgid "Choose a token from the list to continue."
 #~ msgstr "Choose a token from the list to continue."
 
-#: src/components/NextTokenPredictionDemo.tsx:52
+#: src/components/NextTokenPredictionDemo.tsx:43
 msgid "Choose a token from the wheel or list to continue."
 msgstr "Choose a token from the wheel or list to continue."
 
@@ -310,7 +322,7 @@ msgstr "Choose a token from the wheel or list to continue."
 #~ msgid "Click a token to explore. Hover or focus to see its share."
 #~ msgstr "Click a token to explore. Hover or focus to see its share."
 
-#: src/components/NextTokenPredictionDemo.tsx:55
+#: src/components/NextTokenPredictionDemo.tsx:46
 msgid "Click Predict to try again."
 msgstr "Click Predict to try again."
 
@@ -366,7 +378,7 @@ msgstr "Embedding words and projecting them..."
 msgid "Embeddings"
 msgstr "Embeddings"
 
-#: src/components/NextTokenPredictionDemo.tsx:59
+#: src/components/NextTokenPredictionDemo.tsx:50
 msgid "Enter a prompt before asking the model for the next token."
 msgstr "Enter a prompt before asking the model for the next token."
 
@@ -398,7 +410,7 @@ msgstr "Explore embeddings"
 msgid "Explore tokenization"
 msgstr "Explore tokenization"
 
-#: src/components/NextTokenPredictionDemo.tsx:41
+#: src/components/NextTokenPredictionDemo.tsx:32
 msgid "Favors the most likely tokens."
 msgstr "Favors the most likely tokens."
 
@@ -439,8 +451,8 @@ msgstr "Generate again to retry."
 #~ msgstr "Generation"
 
 #: src/chapters/GenerationChapter.tsx:10
-msgid "Generation Is a Chain of Choices"
-msgstr "Generation Is a Chain of Choices"
+msgid "How an Answer Takes Shape Step by Step"
+msgstr "How an Answer Takes Shape Step by Step"
 
 #: src/components/AuthorStyleDemo.tsx:93
 msgid "Generation stopped. You can generate a new reply."
@@ -510,11 +522,7 @@ msgstr "Introduction"
 #~ msgid "It helps show the causal mask: the query can read itself and earlier tokens, but not future tokens."
 #~ msgstr "It helps show the causal mask: the query can read itself and earlier tokens, but not future tokens."
 
-#: src/components/NextTokenPredictionDemo.tsx:18
-msgid "It was the best of times, it was the worst of"
-msgstr "It was the best of times, it was the worst of"
-
-#: src/components/NextTokenPredictionDemo.tsx:44
+#: src/components/NextTokenPredictionDemo.tsx:35
 msgid "Keeps the model's original probabilities."
 msgstr "Keeps the model's original probabilities."
 
@@ -564,7 +572,7 @@ msgstr "Loading model..."
 msgid "Loading models..."
 msgstr "Loading models..."
 
-#: src/components/NextTokenPredictionDemo.tsx:47
+#: src/components/NextTokenPredictionDemo.tsx:38
 msgid "Loading Qwen in your browser. The first prediction may take a moment."
 msgstr "Loading Qwen in your browser. The first prediction may take a moment."
 
@@ -654,11 +662,11 @@ msgstr "Nearest words"
 msgid "Next-token choices with enlarged small slices"
 msgstr "Next-token choices with enlarged small slices"
 
-#: src/components/NextTokenPredictionDemo.tsx:148
+#: src/components/NextTokenPredictionDemo.tsx:139
 msgid "Next-token prediction wheel"
 msgstr "Next-token prediction wheel"
 
-#: src/components/NextTokenPredictionDemo.tsx:53
+#: src/components/NextTokenPredictionDemo.tsx:44
 msgid "No token predictions are available. Try another phrase."
 msgstr "No token predictions are available. Try another phrase."
 
@@ -690,7 +698,7 @@ msgstr "Once tokens have positions, the <0>transformer</0> repeatedly asks each 
 msgid "One head shows where it reads information, which may not match an obvious word relationship."
 msgstr "One head shows where it reads information, which may not match an obvious word relationship."
 
-#: src/components/NextTokenPredictionDemo.tsx:146
+#: src/components/NextTokenPredictionDemo.tsx:137
 msgid "One token at a time"
 msgstr "One token at a time"
 
@@ -819,9 +827,9 @@ msgstr "Same model, a different voice"
 msgid "Sample a token or apply a deterministic rule."
 msgstr "Sample a token or apply a deterministic rule."
 
-#: src/chapters/GenerationChapter.tsx:51
-msgid "Sampling draws a token using these probabilities, so the same prompt can lead to different continuations. A deterministic rule, such as always taking the most likely token, can give the same result again under the same conditions. In both cases, the model first produces probabilities; the selection rule decides which token to use."
-msgstr "Sampling draws a token using these probabilities, so the same prompt can lead to different continuations. A deterministic rule, such as always taking the most likely token, can give the same result again under the same conditions. In both cases, the model first produces probabilities; the selection rule decides which token to use."
+#: src/chapters/GenerationChapter.tsx:37
+msgid "How do we choose the next token? On the wheel, <0>you choose</0>. A computer can also <1>draw a token at random</1>, giving more likely tokens a better chance of being drawn. The same starting phrase can then lead to different texts. Another rule is to <2>always choose the most likely token</2>. Under the same conditions, this gives the same continuation each time."
+msgstr "How do we choose the next token? On the wheel, <0>you choose</0>. A computer can also <1>draw a token at random</1>, giving more likely tokens a better chance of being drawn. The same starting phrase can then lead to different texts. Another rule is to <2>always choose the most likely token</2>. Under the same conditions, this gives the same continuation each time."
 
 #. placeholder {0}: scenarioCopy.label
 #: src/components/AttentionMechanismExplorer.tsx:1345
@@ -886,17 +894,13 @@ msgstr "Some characters, including emoji, span several tokens. Chips marked “P
 msgid "Split the text into token IDs."
 msgstr "Split the text into token IDs."
 
-#: src/components/NextTokenPredictionDemo.tsx:43
+#: src/components/NextTokenPredictionDemo.tsx:34
 msgid "Spreads probabilities more evenly."
 msgstr "Spreads probabilities more evenly."
 
 #: src/components/NextTokenPredictionDemo.tsx:308
 #~ msgid "Start a phrase, then choose its next token from the list. Each choice opens up new possibilities."
 #~ msgstr "Start a phrase, then choose its next token from the list. Each choice opens up new possibilities."
-
-#: src/components/NextTokenPredictionDemo.tsx:151
-msgid "Start a phrase, then choose its next token from the wheel or list. Each choice opens up new possibilities."
-msgstr "Start a phrase, then choose its next token from the wheel or list. Each choice opens up new possibilities."
 
 #: src/components/NextTokenPredictionDemo.tsx:250
 #~ msgid "Start a phrase, then choose its next token on the wheel. Each choice opens up new possibilities."
@@ -909,10 +913,6 @@ msgstr "Start demo"
 #: src/components/AttentionMechanismExplorer.tsx:1275
 #~ msgid "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
 #~ msgstr "Start with a fixed phrase, choose a pattern, then pick the token doing the looking."
-
-#: src/components/NextTokenPredictionDemo.tsx:160
-msgid "Starter phrases"
-msgstr "Starter phrases"
 
 #: src/components/AuthorStyleDemo.tsx:108
 msgid "Starter questions"
@@ -930,7 +930,7 @@ msgstr "Stop"
 msgid "Teaching example"
 msgstr "Teaching example"
 
-#: src/components/NextTokenPredictionDemo.tsx:180
+#: src/components/NextTokenPredictionDemo.tsx:164
 msgid "Temperature"
 msgstr "Temperature"
 
@@ -943,16 +943,6 @@ msgstr "Text"
 #~ msgid "Text to inspect"
 #~ msgstr "Text to inspect"
 
-#: src/components/NextTokenPredictionDemo.tsx:21
-msgid "The capital of France is"
-msgstr "The capital of France is"
-
-#: src/components/NextTokenPredictionDemo.tsx:22
-msgid "The capital of Italy is Rome.\n"
-"The capital of Germany is Berlin."
-msgstr "The capital of Italy is Rome.\n"
-"The capital of Germany is Berlin."
-
 #: src/components/NextTokenPredictionDemo.tsx:96
 #~ msgid "The capital of Italy is Rome.\n"
 #~ "The capital of Germany is Berlin.\n"
@@ -960,10 +950,6 @@ msgstr "The capital of Italy is Rome.\n"
 #~ msgstr "The capital of Italy is Rome.\n"
 #~ "The capital of Germany is Berlin.\n"
 #~ "The capital of France is"
-
-#: src/components/NextTokenPredictionDemo.tsx:17
-msgid "The cat sleeps on"
-msgstr "The cat sleeps on"
 
 #: src/components/EmbeddingExplorer.tsx:227
 msgid "The embedding model could not be loaded."
@@ -983,7 +969,7 @@ msgstr "The instructions set the style. The model then replies to your question.
 
 #: src/components/AttentionMechanismExplorer.tsx:1044
 #: src/components/AuthorStyleDemo.tsx:83
-#: src/components/NextTokenPredictionDemo.tsx:61
+#: src/components/NextTokenPredictionDemo.tsx:52
 msgid "The model could not be loaded. Check the network connection and try again."
 msgstr "The model could not be loaded. Check the network connection and try again."
 
@@ -991,7 +977,7 @@ msgstr "The model could not be loaded. Check the network connection and try agai
 msgid "The model could not be loaded. Use the demo button to try again."
 msgstr "The model could not be loaded. Use the demo button to try again."
 
-#: src/components/NextTokenPredictionDemo.tsx:63
+#: src/components/NextTokenPredictionDemo.tsx:54
 msgid "The model could not produce probabilities for that prompt."
 msgstr "The model could not produce probabilities for that prompt."
 
@@ -1087,7 +1073,7 @@ msgstr "The tokenizer could not be loaded. Use the demo button to try again."
 msgid "The training algorithm adjusts the parameters to reduce this error. Repeating this process across many texts teaches the model patterns of language, facts, and styles. During generation, those learned parameters stay fixed: the context changes with each new token, and the model calculates new probabilities from it."
 msgstr "The training algorithm adjusts the parameters to reduce this error. Repeating this process across many texts teaches the model patterns of language, facts, and styles. During generation, those learned parameters stay fixed: the context changes with each new token, and the model calculates new probabilities from it."
 
-#: src/components/NextTokenPredictionDemo.tsx:236
+#: src/components/NextTokenPredictionDemo.tsx:206
 msgid "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection. Labels show probabilities rescaled to total 100%. The list shows up to seven of the most likely tokens with their original probabilities."
 msgstr "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection. Labels show probabilities rescaled to total 100%. The list shows up to seven of the most likely tokens with their original probabilities."
 
@@ -1103,9 +1089,9 @@ msgstr "These are the instructions sent before your question."
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
 msgstr "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
 
-#: src/chapters/GenerationChapter.tsx:29
-msgid "These probabilities come from parameters learned during training and the mechanisms that process the current context. We will explore those mechanisms later. For now, the key idea is that the model predicts a range of possible continuations, each with its own probability."
-msgstr "These probabilities come from parameters learned during training and the mechanisms that process the current context. We will explore those mechanisms later. For now, the key idea is that the model predicts a range of possible continuations, each with its own probability."
+#: src/chapters/GenerationChapter.tsx:21
+msgid "At each step, the model uses the <0>context</0>. That’s all the text it has so far, including the facts about Switzerland and the start of your sentence. It gives each possible next token a <1>probability</1>. As soon as you choose a token, it becomes part of the context and the model calculates the probabilities for the next token. Later, we’ll see how it calculates them using what it learned during training."
+msgstr "At each step, the model uses the <0>context</0>. That’s all the text it has so far, including the facts about Switzerland and the start of your sentence. It gives each possible next token a <1>probability</1>. As soon as you choose a token, it becomes part of the context and the model calculates the probabilities for the next token. Later, we’ll see how it calculates them using what it learned during training."
 
 #. placeholder {0}: realAttention.modelLabel
 #: src/components/AttentionMechanismExplorer.tsx:1321
@@ -1384,7 +1370,7 @@ msgstr "Words or short phrases"
 msgid "Writing the reply, one token at a time…"
 msgstr "Writing the reply, one token at a time…"
 
-#: src/components/NextTokenPredictionDemo.tsx:204
+#: src/components/NextTokenPredictionDemo.tsx:150
 #: src/components/TokenizationDemo.tsx:93
 msgid "Your phrase"
 msgstr "Your phrase"

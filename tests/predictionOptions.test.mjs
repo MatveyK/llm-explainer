@@ -147,3 +147,36 @@ test('GPU prediction converts the final logits to float32 and releases every GPU
   await assert.rejects(getRealPredictions('Paris', 1, { model: { forward: async () => output }, tokenizer }), /conversion failed/)
   assert.deepEqual(disposed, ['key', 'value', 'key', 'value'])
 })
+
+test('predictions keep the last 256 tokens and the matching attention mask', async () => {
+  function row(data) {
+    return {
+      data, dims: [1, data.length],
+      slice(batch, [start, end]) {
+        assert.equal(batch, null)
+        return row(data.slice(start, end ?? data.length))
+      },
+    }
+  }
+  for (const length of [96, 180, 255, 256, 257, 512]) {
+    const ids = BigInt64Array.from({ length }, (_, index) => BigInt(index))
+    const mask = new BigInt64Array(length).fill(1n)
+    const tokenizer = {
+      _call: () => ({
+        input_ids: row(ids),
+        attention_mask: row(mask),
+      }),
+      decode: () => 'test',
+    }
+    const model = {
+      async forward(inputs) {
+        for (const [field, values] of [['input_ids', ids], ['attention_mask', mask]]) {
+          assert.deepEqual(inputs[field].dims, [1, Math.min(length, 256)])
+          assert.deepEqual(inputs[field].data, values.slice(-256))
+        }
+        return { logits: { slice: () => ({ to: () => ({ data: [1] }) }) } }
+      },
+    }
+    await getRealPredictions('example', 0.8, { model, tokenizer })
+  }
+})

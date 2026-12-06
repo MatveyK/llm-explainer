@@ -7,6 +7,7 @@ import type { PreTrainedModel } from '@huggingface/transformers'
 export type TensorLike = {
   data: ArrayLike<number | bigint>
   dims: number[]
+  slice: (batch: null, range: [number, null]) => TensorLike
   tolist: () => unknown
 }
 

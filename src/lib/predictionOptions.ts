@@ -19,6 +19,7 @@ export type WheelOption = PredictionOption & {
 
 const MIN_LIST_PROBABILITY = 0.0025
 const MAX_WHEEL_OPTIONS = 5
+const MAX_INPUT_TOKENS = 256
 const MIN_WHEEL_SHARE = 0.1
 
 export function getPredictionCandidates(probabilities: readonly number[]) {
@@ -73,9 +74,15 @@ export function getWheelOptions(options: readonly PredictionOption[]): WheelOpti
 }
 
 export async function getRealPredictions(prompt: string, temperature: number, { model, tokenizer }: ModelResources) {
-  const inputs = tokenizer._call(prompt, { add_special_tokens: false, max_length: 96, truncation: true })
-  const inputIds = inputs.input_ids
-  if (!inputIds || !(inputIds.dims[inputIds.dims.length - 1] > 0)) throw new Error('empty-prompt')
+  const inputs = tokenizer._call(prompt, { add_special_tokens: false })
+  const length = inputs.input_ids?.dims[1]
+  if (!length) throw new Error('empty-prompt')
+  // The tokenizer's built-in truncation drops the end we want to continue.
+  if (length > MAX_INPUT_TOKENS) {
+    for (const [name, tensor] of Object.entries(inputs)) {
+      inputs[name] = tensor.slice(null, [length - MAX_INPUT_TOKENS, null])
+    }
+  }
   const output = await model.forward(inputs)
   try {
     const logits = output.logits as Tensor | undefined

@@ -7,53 +7,39 @@ export function GenerationChapter() {
     <ChapterFrame
       eyebrow={<Trans>Chapter 2</Trans>}
       id="generation"
-      title={<Trans>Generation Is a Chain of Choices</Trans>}
+      title={<Trans>How an Answer Takes Shape Step by Step</Trans>}
     >
       <p>
         <Trans>
-          A{' '}
-          <mark className="keyword-highlight keyword-highlight-green">
-            token
-          </mark>
-          {' '}is a piece of text: a word, part of a word, or punctuation. Given
-          the text so far, the model assigns a{' '}
-          <mark className="keyword-highlight keyword-highlight-blue">
-            probability
-          </mark>{' '}
-          to each possible next token. A token is selected, added to the
-          context, and the model predicts again. Repeating this loop produces
-          a full answer.
+          How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”.
+          The model works with pieces of text called <mark className="keyword-highlight keyword-highlight-green">tokens</mark>.
+          A token can be a word, part of a word, or a punctuation mark. In the French version of the demo,
+          you can build “Berne” by choosing “Ber” and then “ne”.
         </Trans>
       </p>
       <p>
         <Trans>
-          These probabilities come from parameters learned during training and
-          the mechanisms that process the current context. We will explore
-          those mechanisms later. For now, the key idea is that the model
-          predicts a range of possible continuations, each with its own
-          probability.
+          At each step, the model uses the <mark className="keyword-highlight keyword-highlight-red">context</mark>.
+          That’s all the text it has so far, including the facts about Switzerland and the start of your sentence.
+          It gives each possible next token a <mark className="keyword-highlight keyword-highlight-blue">probability</mark>.
+          As soon as you choose a token, it becomes part of the context and the model calculates the probabilities
+          for the next token. Later, we’ll see how it calculates them using what it learned during training.
         </Trans>
       </p>
       <p>
         <Trans>
-          <mark className="keyword-highlight keyword-highlight-red">
-            Sampling settings
-          </mark>{' '}
-          change how sharply the model favors its most likely option. Lower{' '}
-          <mark className="keyword-highlight keyword-highlight-yellow">
-            temperature
-          </mark>{' '}
-          is steadier. Higher temperature lets more unlikely continuations enter
-          the race.
+          The <mark className="keyword-highlight keyword-highlight-yellow">temperature</mark> changes how the
+          probabilities are spread out. At a low temperature, the most likely token pulls further ahead.
+          At a high temperature, the gaps narrow and less likely tokens have a better chance of being drawn.
         </Trans>
       </p>
       <p>
         <Trans>
-          Sampling draws a token using these probabilities, so the same prompt
-          can lead to different continuations. A deterministic rule, such as
-          always taking the most likely token, can give the same result again
-          under the same conditions. In both cases, the model first produces
-          probabilities; the selection rule decides which token to use.
+          How do we choose the next token? On the wheel, <mark className="keyword-highlight keyword-highlight-green">you choose</mark>.
+          A computer can also <mark className="keyword-highlight keyword-highlight-blue">draw a token at random</mark>,
+          giving more likely tokens a better chance of being drawn. The same starting phrase can then lead to different texts.
+          Another rule is to <mark className="keyword-highlight keyword-highlight-red">always choose the most likely token</mark>.
+          Under the same conditions, this gives the same continuation each time.
         </Trans>
       </p>
 

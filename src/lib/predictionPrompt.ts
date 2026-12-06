@@ -1,24 +1,29 @@
-export type PredictionPreset = {
-  id: 'cat' | 'quote' | 'capital'
+import type { AppLocale } from '../i18n'
+
+const swissExample = {
+  fr: {
+    phrase: 'La capitale de la Suisse est',
+    context: 'La Suisse se trouve en Europe, hors de l’Union européenne. Elle compte 26 cantons. Ses langues nationales sont l’allemand, le français, l’italien et le romanche. Sa monnaie est le franc suisse. Berne est la ville fédérale. La capitale de la Suisse est Berne.',
+  },
+  en: {
+    phrase: 'The capital of Switzerland is',
+    context: 'Switzerland is in Europe, outside the European Union. It has 26 cantons. Its national languages are German, French, Italian and Romansh. Its currency is the Swiss franc. Bern is the federal city. The capital of Switzerland is Bern.',
+  },
+} satisfies Record<AppLocale, { phrase: string; context: string }>
+
+type PredictionPrompt = {
+  locale: AppLocale
   phrase: string
-  context?: string
+  edited: boolean
 }
 
-export type PredictionPrompt = {
-  locale: string
-  presetId: PredictionPreset['id'] | null
-  phrase: string
-  context?: string
-}
-
-export type PredictionPromptAction =
-  | { type: 'select'; preset: PredictionPreset; locale: string }
+type PredictionPromptAction =
   | { type: 'edit'; phrase: string }
   | { type: 'append'; token: string }
-  | { type: 'localize'; presets: readonly PredictionPreset[]; locale: string }
+  | { type: 'localize'; locale: AppLocale }
 
-export function createPredictionPrompt(preset: PredictionPreset, locale: string): PredictionPrompt {
-  return { locale, presetId: preset.id, phrase: preset.phrase, context: preset.context }
+export function createPredictionPrompt(locale: AppLocale): PredictionPrompt {
+  return { locale, phrase: swissExample[locale].phrase, edited: false }
 }
 
 export function predictionPromptReducer(
@@ -26,22 +31,20 @@ export function predictionPromptReducer(
   action: PredictionPromptAction,
 ): PredictionPrompt {
   switch (action.type) {
-    case 'select':
-      return createPredictionPrompt(action.preset, action.locale)
     case 'edit':
-      return { locale: prompt.locale, presetId: null, phrase: action.phrase }
+      return { ...prompt, phrase: action.phrase, edited: true }
     case 'append':
       return { ...prompt, phrase: prompt.phrase + action.token }
-    case 'localize': {
+    case 'localize':
       if (prompt.locale === action.locale) return prompt
-      const preset = action.presets.find(({ id }) => id === prompt.presetId)
-      return preset
-        ? createPredictionPrompt(preset, action.locale)
-        : { ...prompt, locale: action.locale }
-    }
+      return prompt.edited ? { ...prompt, locale: action.locale } : createPredictionPrompt(action.locale)
   }
 }
 
 export function getPredictionInput(prompt: PredictionPrompt) {
-  return prompt.context ? `${prompt.context}\n${prompt.phrase}` : prompt.phrase
+  return `${swissExample[prompt.locale].context}\n${prompt.phrase}`
+}
+
+export function endsPredictionSentence(token: string) {
+  return /[.!?…][”’"'»)}\]]*\s*$/u.test(token)
 }
