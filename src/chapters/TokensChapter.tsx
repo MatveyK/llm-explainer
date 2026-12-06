@@ -9,34 +9,32 @@ export function TokensChapter() {
     <ChapterFrame
       eyebrow={<Trans>Chapter 4</Trans>}
       id="tokens"
-      title={<Trans>Tokens Are the Model's Alphabet</Trans>}
+      title={<Trans>From Text to Numbers</Trans>}
     >
       <p>
         <Trans>
-          A model does not receive a paragraph as one complete thought. The
-          text is split into{' '}
+          Before the model can read a paragraph, the text is split into{' '}
           <mark className="keyword-highlight keyword-highlight-green">
             tokens
           </mark>
-          : common words,{' '}
+          . A token can be a common word, a{' '}
           <mark className="keyword-highlight keyword-highlight-yellow">
-            word fragments
+            word fragment
           </mark>
-          , punctuation, and sometimes stray spaces that carry meaning of their
-          own.
+          , a punctuation mark, or even a single space.
         </Trans>
       </p>
       <p>
         <Trans>
+          With{' '}
           <mark className="keyword-highlight keyword-highlight-green">
-            Tokenization
-          </mark>{' '}
-          is the first compromise. It lets a{' '}
+            tokenization
+          </mark>
+          , the model can represent almost any text using a{' '}
           <mark className="keyword-highlight keyword-highlight-blue">
             finite vocabulary
           </mark>{' '}
-          cover almost any text, but it also means the model sees language
-          through pieces that do not always match how humans divide words.
+          of tokens. A word we read as a whole can span several tokens.
         </Trans>
       </p>
 
@@ -46,7 +44,7 @@ export function TokensChapter() {
         title={<Trans>Explore tokenization</Trans>}
         caption={
           <Trans>
-            A phrase, split into tokens and their numeric IDs.
+            See how a phrase splits into tokens and find the numeric ID for each one.
           </Trans>
         }
       >

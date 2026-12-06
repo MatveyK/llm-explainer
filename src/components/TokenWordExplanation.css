@@ -42,10 +42,6 @@
   font: 600 0.8rem/1.3 system-ui, sans-serif;
 }
 
-.token-word-splits thead th:nth-child(2) {
-  padding-left: 1.8rem;
-}
-
 .token-word-splits tbody tr {
   border-top: 1px solid #e3ddd3;
 }
@@ -54,29 +50,31 @@
   margin-bottom: 0;
 }
 
-.token-word-arrow {
-  display: inline-block;
-  width: 1.5rem;
-  color: #596066;
+.token-word-fragments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.token-word-piece {
-  display: inline-block;
-  margin: 0.15rem 0.2rem 0.15rem 0;
-  padding: 0.18rem 0.35rem;
+.token-word-piece,
+.token-id-chip {
   border: 1px solid #c5d4be;
   border-radius: 4px;
+  padding: 0.18rem 0.35rem;
   color: #324727;
   background: #edf3e7;
+  font-family: 'SFMono-Regular', Consolas, monospace;
 }
 
 .token-id-flow {
-  --stage-width: 6.25rem;
-  --stage-height: 4.5rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
   margin: 1.2rem 0 0;
-  padding: 1.25rem 0.5rem 1rem;
+  padding: 1rem;
   list-style: none;
   background: #f7f5f0;
   border-radius: 8px;
@@ -85,10 +83,11 @@
 .token-id-flow li {
   position: relative;
   display: grid;
-  grid-template-rows: var(--stage-height) auto;
+  grid-template-rows: 1fr auto;
   justify-items: center;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
+  text-align: center;
   color: #495157;
   font-size: 0.85rem;
   font-weight: 650;
@@ -97,104 +96,53 @@
 .token-id-flow li:not(:last-child)::after {
   content: '';
   position: absolute;
-  top: calc(var(--stage-height) / 2 - 0.375rem);
-  left: calc(50% + var(--stage-width) / 2 + 0.3rem);
-  width: calc(100% - var(--stage-width) - 0.6rem);
-  height: 0.75rem;
-  background: #7a8179;
-  clip-path: polygon(0 38%, calc(100% - 0.5rem) 38%, calc(100% - 0.5rem) 0, 100% 50%, calc(100% - 0.5rem) 100%, calc(100% - 0.5rem) 62%, 0 62%);
+  top: 1rem;
+  right: -1.1rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid #7a8179;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
 }
 
-.token-id-paper {
-  position: relative;
-  width: var(--stage-width);
-  height: var(--stage-height);
+.token-id-flow select,
+.token-id-chip,
+.token-id-number {
+  max-width: 100%;
+  border-radius: 0.45rem;
+  padding: 0.5rem;
+  font-size: 1rem;
 }
 
-.token-id-paper::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 0.8rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  border: solid #244e70;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-
-.token-id-paper select {
-  appearance: none;
-  width: 100%;
-  height: 100%;
-  padding: 0 1.75rem 0 0.75rem;
+.token-id-flow select {
   border: 2px solid #244e70;
-  border-radius: 0.5rem;
   color: #244e70;
   background: #fffdfa;
-  font: 1.6rem/1.2 Georgia, serif;
+  font: 1.15rem Georgia, serif;
   cursor: pointer;
 }
 
-.token-id-paper select:hover {
-  background: #edf4f8;
-}
-
-.token-id-paper select:focus-visible {
+.token-id-flow select:focus-visible {
   outline: 2px solid #244e70;
   outline-offset: 3px;
 }
 
-.token-id-chip,
 .token-id-number {
-  display: grid;
-  place-items: center;
+  color: #fff;
+  background: #244e70;
   font-family: 'SFMono-Regular', Consolas, monospace;
 }
 
-.token-id-chip {
-  width: var(--stage-width);
-  padding: 0.35rem 0;
-  border: 2px solid #9bb68b;
-  border-radius: 0.6rem;
-  color: #324727;
-  background: #e5eedf;
-  font-size: 1.45rem;
-}
-
-.token-id-number {
-  width: var(--stage-height);
-  height: var(--stage-height);
-  border-radius: 50%;
-  color: #fff;
-  background: #244e70;
-  font-size: 2.2rem;
-}
-
-@media (max-width: 540px) {
+@media (max-width: 600px) {
   .token-id-flow {
     grid-template-columns: 1fr;
-    gap: 1.6rem;
-    padding: 1rem;
-  }
-
-  .token-id-flow li {
-    grid-template: var(--stage-height) / var(--stage-width) 1fr;
-    justify-items: start;
-    gap: 0.8rem;
-  }
-
-  .token-id-flow li > :first-child {
-    justify-self: center;
   }
 
   .token-id-flow li:not(:last-child)::after {
-    top: calc(100% + 0.15rem);
-    left: calc(var(--stage-width) / 2 - 0.375rem);
-    width: 0.75rem;
-    height: 1.3rem;
-    clip-path: polygon(38% 0, 62% 0, 62% 65%, 100% 65%, 50% 100%, 0 65%, 38% 65%);
+    top: auto;
+    bottom: -1rem;
+    right: calc(50% - 0.275rem);
+    transform: rotate(135deg);
   }
 }
 

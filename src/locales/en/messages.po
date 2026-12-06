@@ -50,9 +50,9 @@ msgstr "{tokensPerSecond} tokens/s"
 msgid "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 msgstr "<0>Sampling settings</0> change how sharply the model favors its most likely option. Lower <1>temperature</1> is steadier. Higher temperature lets more unlikely continuations enter the race."
 
-#: src/chapters/TokensChapter.tsx:30
-msgid "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
-msgstr "<0>Tokenization</0> is the first compromise. It lets a <1>finite vocabulary</1> cover almost any text, but it also means the model sees language through pieces that do not always match how humans divide words."
+#: src/chapters/TokensChapter.tsx:28
+msgid "With <0>tokenization</0>, the model can represent almost any text using a <1>finite vocabulary</1> of tokens. A word we read as a whole can span several tokens."
+msgstr "With <0>tokenization</0>, the model can represent almost any text using a <1>finite vocabulary</1> of tokens. A word we read as a whole can span several tokens."
 
 #: src/chapters/Chapter0Introduction.tsx:13
 #~ msgid "A <0>large language model (LLM)</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
@@ -87,12 +87,12 @@ msgid "A Machine Made of Small Steps"
 msgstr "A Machine Made of Small Steps"
 
 #: src/chapters/TokensChapter.tsx:15
-msgid "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
-msgstr "A model does not receive a paragraph as one complete thought. The text is split into <0>tokens</0>: common words, <1>word fragments</1>, punctuation, and sometimes stray spaces that carry meaning of their own."
+msgid "Before the model can read a paragraph, the text is split into <0>tokens</0>. A token can be a common word, a <1>word fragment</1>, a punctuation mark, or even a single space."
+msgstr "Before the model can read a paragraph, the text is split into <0>tokens</0>. A token can be a common word, a <1>word fragment</1>, a punctuation mark, or even a single space."
 
-#: src/chapters/TokensChapter.tsx:48
-msgid "A phrase, split into tokens and their numeric IDs."
-msgstr "A phrase, split into tokens and their numeric IDs."
+#: src/chapters/TokensChapter.tsx:46
+msgid "See how a phrase splits into tokens and find the numeric ID for each one."
+msgstr "See how a phrase splits into tokens and find the numeric ID for each one."
 
 #: src/chapters/ConclusionChapter.tsx:22
 msgid "A real model combines these operations in many layers. This simplified decoder-only transformer shows where the ideas from the lesson fit during generation."
@@ -394,7 +394,7 @@ msgstr "Example sentence"
 msgid "Explore embeddings"
 msgstr "Explore embeddings"
 
-#: src/chapters/TokensChapter.tsx:46
+#: src/chapters/TokensChapter.tsx:44
 msgid "Explore tokenization"
 msgstr "Explore tokenization"
 
@@ -1255,8 +1255,8 @@ msgid "Tokens and vocabulary IDs"
 msgstr "Tokens and vocabulary IDs"
 
 #: src/chapters/TokensChapter.tsx:12
-msgid "Tokens Are the Model's Alphabet"
-msgstr "Tokens Are the Model's Alphabet"
+msgid "From Text to Numbers"
+msgstr "From Text to Numbers"
 
 #: src/components/PredictionWheel.tsx:207
 msgid "Most likely next tokens"
@@ -1760,62 +1760,49 @@ msgstr "2 up"
 #~ msgid "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
 #~ msgstr "Now place “{whale}”. Imagine a large whale. Select an empty position to see if your answer is correct."
 
-#: src/components/TokenWordExplanation.tsx:108
-msgid "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and <2>{secondId}</2>."
-msgstr "Thus the word <0>{compound}</0> becomes two numbers, <1>{firstId}</1> and <2>{secondId}</2>."
+#: src/components/TokenWordExplanation.tsx:69
+msgid "Assembly"
+msgstr "Assembly"
 
-#: src/components/TokenWordExplanation.tsx:29
-msgid "How words become numbers"
-msgstr "How words become numbers"
-
-#: src/components/TokenWordExplanation.tsx:51
+#: src/components/TokenWordExplanation.tsx:115
 msgid "Choose a word"
 msgstr "Choose a word"
 
-#: src/components/TokenWordExplanation.tsx:63
-msgid "Imagine giving every word in a dictionary its own token. You’d need one token for <0>rain</0>, another for <1>raincoat</1>, and another for <2>rainfall</2>. That’s a lot of unique tokens!"
-msgstr "Imagine giving every word in a dictionary its own token. You’d need one token for <0>rain</0>, another for <1>raincoat</1>, and another for <2>rainfall</2>. That’s a lot of unique tokens!"
+#: src/components/TokenWordExplanation.tsx:98
+msgid "Each token in the tokenizer’s vocabulary has a unique number called its ID. The model receives one number per token, in the order the tokens appear in the word."
+msgstr "Each token in the tokenizer’s vocabulary has a unique number called its ID. The model receives one number per token, in the order the tokens appear in the word."
 
-#: src/components/TokenWordExplanation.tsx:70
-msgid "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>."
-msgstr "Now look at <0>rainfall</0>. A tokenizer can split it into two pieces, <1>rain</1> and <2>fall</2>. It can reuse <3>rain</3> in <4>raincoat</4> and <5>fall</5> in <6>waterfall</6>."
+#: src/components/TokenWordExplanation.tsx:56
+msgid "These three fragments can form several English words. Both “raincoat” and “rainfall” start with “rain” and end with a different fragment."
+msgstr "These three fragments can form several English words. Both “raincoat” and “rainfall” start with “rain” and end with a different fragment."
 
-#: src/components/TokenWordExplanation.tsx
-msgid "Reusing pieces lets a smaller list of tokens cover many different words."
-msgstr "Reusing pieces lets a smaller list of tokens cover many different words."
+#: src/components/TokenWordExplanation.tsx:96
+msgid "How do words become numbers?"
+msgstr "How do words become numbers?"
 
-#: src/components/TokenWordExplanation.tsx:61
-msgid "One word can become several tokens"
-msgstr "One word can become several tokens"
+#: src/components/TokenWordExplanation.tsx:49
+msgid "Imagine a French dictionary with 135,000 words. If each word had its own token, the vocabulary would need 135,000 different tokens. By reusing word fragments, we can build many words with a smaller vocabulary."
+msgstr "Imagine a French dictionary with 135,000 words. If each word had its own token, the vocabulary would need 135,000 different tokens. By reusing word fragments, we can build many words with a smaller vocabulary."
 
-#: src/components/TokenWordExplanation.tsx:32
-msgid "Take the word <0>{word}</0>. Here, the whole word becomes one token. Other words can split into several tokens. Each token has its own number, called an ID. Every time the token <1>{word}</1> appears, the model receives <2>{id}</2>."
-msgstr "Take the word <0>{word}</0>. Here, the whole word becomes one token. Other words can split into several tokens. Each token has its own number, called an ID. Every time the token <1>{word}</1> appears, the model receives <2>{id}</2>."
+#: src/components/TokenWordExplanation.tsx:47
+msgid "A word can be one token or several."
+msgstr "A word can be one token or several."
 
-#: src/components/TokenWordExplanation.tsx:106
-msgid "These IDs belong to our example vocabulary. Real tokenizers learn reusable pieces from patterns in their training text. Try the tokenizer below to see its pieces and IDs."
-msgstr "These IDs belong to our example vocabulary. Real tokenizers learn reusable pieces from patterns in their training text. Try the tokenizer below to see its pieces and IDs."
+#: src/components/TokenWordExplanation.tsx:129
+msgid "We chose these IDs for this example. Try the tokenizer below to see which tokens and IDs it uses for the same word."
+msgstr "We chose these IDs for this example. Try the tokenizer below to see which tokens and IDs it uses for the same word."
 
-#: src/components/TokenWordExplanation.tsx:43
-msgid "Token"
-msgstr "Token"
+#: src/components/TokenWordExplanation.tsx:125
+msgid "Token IDs"
+msgstr "Token IDs"
 
-#: src/components/TokenWordExplanation.tsx:44
-msgid "Token ID"
-msgstr "Token ID"
-
-#: src/components/TokenWordExplanation.tsx:82
+#: src/components/TokenWordExplanation.tsx:119
 msgid "Tokens"
 msgstr "Tokens"
 
-#: src/components/TokenWordExplanation.tsx:42
-#: src/components/TokenWordExplanation.tsx:81
-msgid "Word"
-msgstr "Word"
-
-#: src/components/TokenWordExplanation.tsx:88
-msgid "Token IDs"
-msgstr "Token IDs"
+#: src/components/TokenWordExplanation.tsx:68
+msgid "Word formed"
+msgstr "Word formed"
 
 #: src/components/MeaningMap.tsx:78
 #~ msgid "{direction} toward the plural column. “Rabbits” names several animals."

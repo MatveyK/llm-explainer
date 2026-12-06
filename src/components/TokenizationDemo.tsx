@@ -10,7 +10,8 @@ type Status = 'idle' | 'loading' | 'ready' | 'failed'
 
 export function TokenizationDemo() {
   const { t } = useLingui()
-  const [input, setInput] = useState(() => t`Tokenization is surprisingly useful!`)
+  const [customInput, setCustomInput] = useState<string | null>(null)
+  const input = customInput ?? t`Tokenization is surprisingly useful!`
   const [status, setStatus] = useState<Status>('idle')
   const [tokens, setTokens] = useState<DisplayToken[]>([])
   const [showAllTokens, setShowAllTokens] = useState(false)
@@ -56,6 +57,10 @@ export function TokenizationDemo() {
     return () => window.clearTimeout(timeout)
   }, [input, processedInput, status])
 
+  useEffect(() => {
+    currentInputRef.current = input
+  }, [input])
+
   async function startDemo() {
     if (loadingRef.current) return
     loadingRef.current = true
@@ -77,16 +82,6 @@ export function TokenizationDemo() {
 
   return (
     <div className="tokenization-demo">
-      {status !== 'ready' ? (
-        <div className="tokenization-controls">
-          <button disabled={status === 'loading'} onClick={() => { void startDemo() }} type="button">
-            {status === 'loading' ? <Trans>Loading tokenizer...</Trans>
-              : status === 'failed' ? <Trans>Retry</Trans>
-                : <Trans>Start demo</Trans>}
-          </button>
-        </div>
-      ) : null}
-
       {status === 'idle' ? <ModelLoadingStatus resource={qwenTokenizerResource} tokenizer /> : null}
 
       <label className="tokenization-field">
@@ -95,7 +90,7 @@ export function TokenizationDemo() {
           onChange={(event) => {
             const text = event.currentTarget.value
             currentInputRef.current = text
-            setInput(text)
+            setCustomInput(text)
             setTokenizationFailed(false)
             if (text === '') {
               setTokens([])
@@ -181,6 +176,16 @@ export function TokenizationDemo() {
           </p>
         ) : null}
       </div>
+
+      {status !== 'ready' ? (
+        <div className="tokenization-controls">
+          <button disabled={status === 'loading'} onClick={() => { void startDemo() }} type="button">
+            {status === 'loading' ? <Trans>Loading tokenizer...</Trans>
+              : status === 'failed' ? <Trans>Retry</Trans>
+                : <Trans>Start demo</Trans>}
+          </button>
+        </div>
+      ) : null}
 
       <p className="tokenization-note">
         <Trans>
