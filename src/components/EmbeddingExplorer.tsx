@@ -191,7 +191,7 @@ function projectVectors(labels: string[], vectors: number[][]) {
 export default function EmbeddingExplorer() {
   const { t } = useLingui()
   const [editedInput, setEditedInput] = useState<string | null>(null)
-  const input = editedInput ?? t`fish, whale, shark, primate, gorilla, macaque, tuna, mackerel, sardine`
+  const input = editedInput ?? t`horse, fish, donkey, pony, seahorse, whale, shark`
   const [points, setPoints] = useState<WordPoint[]>([])
   const [selectedLabel, setSelectedLabel] = useState('')
   const [status, setStatus] = useState<ExplorerStatus>('idle')

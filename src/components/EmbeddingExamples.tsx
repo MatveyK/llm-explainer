@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import './EmbeddingExamples.css'
@@ -8,7 +8,7 @@ type Point = readonly [number, number]
 function Arrow({ from, to, tone = 'word' }: {
   from: Point
   to: Point
-  tone?: 'word' | 'clue' | 'sum'
+  tone?: 'word' | 'clue' | 'sum' | 'plural'
 }) {
   const marker = useId()
   return (
@@ -48,19 +48,12 @@ function Example({ title, children, diagram, description, afterDiagram, viewBox 
   )
 }
 
-// Reuse the same starting point and word position for the lookup and plural move.
 const start: Point = [35, 118]
 const singular: Point = [127, 65]
-const plural: Point = [249, 65]
-
-function useExampleAnimal() {
-  const { t } = useLingui()
-  return t({ context: 'singular animal in the plural lesson', message: 'horse' })
-}
 
 function useComparisonWords() {
   const { t } = useLingui()
-  const animal = useExampleAnimal()
+  const animal = t({ context: 'singular animal in the plural lesson', message: 'horse' })
   const neighbor = t({ context: 'nearby word in the embedding comparison', message: 'pony' })
   const distant = t`bicycle`
   return { animal, neighbor, distant }
@@ -91,7 +84,6 @@ export function TokenDirection() {
   const revealed = stage !== 'start'
   const comparing = stage === 'comparison'
   const explanationId = useId()
-  const comparisonId = useId()
   const words = useComparisonWords()
   const { animal, neighbor, distant } = words
   let description = t`Example token number 42 identifies “${animal}”.`
@@ -108,150 +100,132 @@ export function TokenDirection() {
         <text x="32" y="35">{animal}</text>
         <text x="266" y="35" textAnchor="end"><Trans>Token 42</Trans></text>
         <circle cx={start[0]} cy={start[1]} r="4" />
-        <text x="19" y="143" className="map-caption"><Trans>Start</Trans></text>
+        <text x="8" y="150" className="map-caption"><Trans>Origin</Trans></text>
         {revealed && <WordArrows words={words} comparing={comparing} />}
       </>}
-      afterDiagram={<>
-        <div id={explanationId} role="status" className="token-direction-details" data-open={revealed}>
-          <div inert={!revealed}>
-            <p><Trans>This arrow represents the <mark className="keyword-highlight keyword-highlight-blue">embedding</mark> of the token “{animal}”. This embedding represents the “<mark className="keyword-highlight keyword-highlight-red">meaning</mark>” of the word.</Trans></p>
-          </div>
-        </div>
-        <div id={comparisonId} role="status" className="token-direction-details" data-open={comparing}>
-          <div inert={!comparing}>
-            <p><Trans>During training, words used in similar ways tend to end up near each other.</Trans></p>
-          </div>
-        </div>
-        <button type="button" aria-controls={`${explanationId} ${comparisonId}`}
+      afterDiagram={
+        <button type="button" aria-controls={explanationId}
           onClick={() => setStage(nextTokenStage[stage])}>
           {stage === 'start' && <Trans>Show the arrow</Trans>}
           {stage === 'word' && <Trans>Show two more words</Trans>}
           {stage === 'comparison' && <Trans>Reset example</Trans>}
         </button>
-      </>}>
-      <p><Trans>Each token has its own arrow (a <mark className="keyword-highlight keyword-highlight-blue">vector</mark>) that points in a particular direction.</Trans></p>
+      }>
+      <div id={explanationId} className="map-explanations" role="status" aria-atomic="false">
+        <p><strong><Trans>An embedding is a representation of a token in space.</Trans></strong></p>
+        {revealed && <p><Trans>The direction in space (the arrow) represents the meaning of the word “{animal}”.</Trans></p>}
+        {comparing && <p><Trans>Words with similar meanings are close together in space.</Trans></p>}
+      </div>
     </Example>
   )
 }
 
-export function MeaningDirections() {
-  const { t } = useLingui()
-  const [placed, setPlaced] = useState(false)
-  const explanationId = useId()
-  const words = useComparisonWords()
-  const { animal, neighbor, distant } = words
-  return (
-    <Example title={<Trans>What can a direction tell us?</Trans>} viewBox="0 0 300 218"
-      description={placed
-        ? t`Three solid arrows start at the same dot as the two dashed directions. “${animal}” and “${neighbor}” point mostly toward animals. “${distant}” points mostly toward transport.`
-        : t`Two dashed arrows start at the same dot. One points toward animals, the other toward transport.`}
-      diagram={<>
-        <g className="meaning-directions-guides">
-          <Arrow from={start} to={[179, 18]} tone="clue" />
-          <text x="186" y="24"><Trans>animals</Trans></text>
-          <Arrow from={start} to={[131, 198]} tone="clue" />
-          <text x="139" y="203"><Trans>transport</Trans></text>
-        </g>
-        {placed && <WordArrows words={words} comparing />}
-        <circle cx={start[0]} cy={start[1]} r="4" />
-      </>}
-      afterDiagram={<>
-        <div id={explanationId} role="status" className="token-direction-details" data-open={placed}>
-          <div inert={!placed}>
-            <p><Trans>The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <mark className="keyword-highlight keyword-highlight-yellow">dimensions</mark> of meaning. Each word’s arrow is its <mark className="keyword-highlight keyword-highlight-blue">vector</mark>. The way it points shows how strongly the word is linked to each dimension.</Trans></p>
-          </div>
-        </div>
-        <button type="button" aria-expanded={placed} aria-controls={explanationId} onClick={() => setPlaced(!placed)}>
-          {placed ? <Trans>Reset example</Trans> : <Trans>Place the word arrows</Trans>}
-        </button>
-      </>}>
-      <p><Trans>On this map, each <mark className="keyword-highlight keyword-highlight-yellow">direction</mark> gives you a clue about meaning.</Trans></p>
-    </Example>
-  )
-}
+const nextMapStage = { words: 'sum', sum: 'plural', plural: 'words' } as const
+const origin: Point = [22, 174]
+const horse: Point = [128, 151]
+const fish: Point = [68, 104]
+const sum: Point = [horse[0] + fish[0] - origin[0], horse[1] + fish[1] - origin[1]]
+const pluralDistance = 54
 
-export function PluralDirection() {
-  const { t } = useLingui()
-  const [moved, setMoved] = useState(false)
-  const explanationId = useId()
-  const animal = useExampleAnimal()
-  const animals = t({ context: 'plural animal in the plural lesson', message: 'horses' })
-  return (
-    <Example title={<Trans>A change in direction is a change in meaning</Trans>}
-      description={moved
-        ? t`The dashed arrow points right toward “more than one”. Following that direction from “${animal}” leads to “${animals}”.`
-        : t`The word arrow points to “${animal}”. The dashed arrow points right toward “more than one”.`}
-      diagram={<>
-        <g className="meaning-directions-guides">
-          <Arrow from={start} to={[plural[0], start[1]]} tone="clue" />
-          <text x={(start[0] + plural[0]) / 2} y="144" textAnchor="middle"><Trans>more than one</Trans></text>
-        </g>
-        <Arrow from={start} to={singular} />
-        <circle cx={start[0]} cy={start[1]} r="4" />
-        <text x={singular[0]} y="52" textAnchor="middle">{animal}</text>
-        {moved && <g className="embedding-reveal">
-          <Arrow from={singular} to={plural} tone="clue" />
-          <text x={plural[0]} y="52" textAnchor="middle">{animals}</text>
-        </g>}
-      </>}
-      afterDiagram={<>
-        <div id={explanationId} role="status" className="token-direction-details" data-open={moved}>
-          <div inert={!moved}>
-            <p><Trans>We reach the word “<strong>{animals}</strong>”. On this map, changing the <mark className="keyword-highlight keyword-highlight-yellow">direction</mark> of the arrow changes the <mark className="keyword-highlight keyword-highlight-red">meaning</mark> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several.</Trans></p>
-          </div>
-        </div>
-        <button type="button" aria-expanded={moved} aria-controls={explanationId} onClick={() => setMoved(!moved)}>
-          {moved ? <Trans>Back to one animal</Trans> : <Trans>Follow the direction</Trans>}
-        </button>
-      </>}>
-      <p><Trans>If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?</Trans></p>
-    </Example>
-  )
+function usePluralOffset(plural: boolean) {
+  const [offset, setOffset] = useState(0)
+
+  useEffect(() => {
+    if (!plural) {
+      setOffset(0)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setOffset(pluralDistance)
+      return
+    }
+
+    // Give the reader a moment to see the guide before the words move.
+    const startTime = performance.now() + 550
+    let frame: number
+    function move(now: number) {
+      const progress = Math.max(0, Math.min(1, (now - startTime) / 1100))
+      setOffset(pluralDistance * progress * progress * (3 - 2 * progress))
+      if (progress < 1) frame = requestAnimationFrame(move)
+    }
+    frame = requestAnimationFrame(move)
+    return () => cancelAnimationFrame(frame)
+  }, [plural])
+
+  return plural ? offset : 0
 }
 
 export function CombinedDirections() {
   const { t } = useLingui()
-  const [combined, setCombined] = useState(false)
+  const [stage, setStage] = useState<keyof typeof nextMapStage>('words')
   const explanationId = useId()
-  const origin: Point = [40, 130]
-  const horse: Point = [178, 117]
-  const fish: Point = [92, 59]
-  const sum: Point = [horse[0] + fish[0] - origin[0], horse[1] + fish[1] - origin[1]]
+  const plural = stage === 'plural'
+  const offset = usePluralOffset(plural)
+  const atPlural = offset === pluralDistance
+  const descriptions = {
+    words: t`The horse and fish arrows start at the same dot and point toward animals. A second dashed guide points toward transport.`,
+    sum: t`A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse.`,
+    plural: t`The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses.`,
+  }
+
   return (
     <Example title={<Trans>Where do “horse” and “fish” take us?</Trans>}
-      description={combined ? t`A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse.` : t`The horse and fish arrows leave the same starting point and point to different words.`}
+      viewBox="0 0 300 252"
+      description={descriptions[stage]}
       diagram={<>
-        <Arrow from={origin} to={horse} />
-        <Arrow from={origin} to={fish} tone="clue" />
-        <text x="178" y="143" textAnchor="middle"><Trans>horse</Trans></text>
-        <text x="88" y="48" textAnchor="end"><Trans>fish</Trans></text>
-        {combined && <>
-          <g className="addition-copy" style={{ transform: `translate(${horse[0] - origin[0]}px, ${horse[1] - origin[1]}px)` }}>
-            <Arrow from={origin} to={fish} tone="clue" />
+        {stage === 'words' && <g className="meaning-directions-guides">
+          <Arrow from={origin} to={[152, 28]} tone="clue" />
+          <text x="157" y="30"><Trans>animals</Trans></text>
+          <Arrow from={origin} to={[99, 235]} tone="clue" />
+          <text x="106" y="241"><Trans>transport</Trans></text>
+        </g>}
+        {plural && <g className="plural-direction">
+          <Arrow from={origin} to={[origin[0] + pluralDistance, origin[1]]} tone="plural" />
+          <text x="80" y="193"><Trans>more than one</Trans></text>
+          {[horse, fish, sum].map(([x, y]) => (
+            <g key={y} className="plural-trail">
+              <line x1={x} y1={y} x2={x + offset} y2={y} />
+              <circle cx={x} cy={y} r="3.5" />
+            </g>
+          ))}
+        </g>}
+        <Arrow from={origin} to={[horse[0] + offset, horse[1]]} />
+        <Arrow from={origin} to={[fish[0] + offset, fish[1]]} tone="clue" />
+        <text className={atPlural ? 'plural-arrival' : undefined} x={horse[0] + offset} y={horse[1] + 19} textAnchor="middle">
+          {atPlural ? <Trans>horses</Trans> : <Trans>horse</Trans>}
+        </text>
+        <text className={atPlural ? 'plural-arrival' : undefined} x={fish[0] + offset - 3} y={fish[1] - 9} textAnchor="end">
+          {atPlural ? <Trans context="plural of fish">fish</Trans> : <Trans>fish</Trans>}
+        </text>
+        {stage === 'sum' && <g className="addition-copy" style={{ transform: `translate(${horse[0] - origin[0]}px, ${horse[1] - origin[1]}px)` }}>
+          <Arrow from={origin} to={fish} tone="clue" />
+        </g>}
+        {stage !== 'words' && <>
+          <g className={plural ? undefined : 'addition-sum'}>
+            <Arrow from={origin} to={[sum[0] + offset, sum[1]]} tone="sum" />
           </g>
-          <g className="addition-sum">
-            <Arrow from={origin} to={sum} tone="sum" />
-          </g>
-          <g className="addition-neighbor">
-            <circle cx="242" cy="36" r="4" />
-            <text x="276" y="24" textAnchor="end"><Trans>seahorse</Trans></text>
+          <g className={plural ? undefined : 'addition-neighbor'}>
+            <circle cx={sum[0] + 6 + offset} cy={sum[1] - 6} r="4" />
+            <text className={atPlural ? 'plural-arrival' : undefined} x={sum[0] + 6 + offset} y={sum[1] - 16} textAnchor="middle">
+              {atPlural ? <Trans>seahorses</Trans> : <Trans>seahorse</Trans>}
+            </text>
           </g>
         </>}
         <circle cx={origin[0]} cy={origin[1]} r="4" />
       </>}
-      afterDiagram={<>
-        <div id={explanationId} role="status" className="token-direction-details addition-explanation" data-open={combined}>
-          <div inert={!combined}>
-            <p><Trans>Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <strong>seahorse</strong>, a fish with a head shaped like a horse’s. The result brings together an idea from each word.</Trans></p>
-            <p><Trans>By adding their vectors, we can do math with words.</Trans></p>
-          </div>
-        </div>
-        <button type="button" aria-expanded={combined} aria-controls={explanationId} onClick={() => setCombined(!combined)}>
-          {combined ? <Trans>Reset example</Trans> : <Trans>Add the two vectors</Trans>}
+      afterDiagram={
+        <button type="button" aria-controls={explanationId}
+          onClick={() => setStage(nextMapStage[stage])}>
+          {stage === 'words' && <Trans>Add the two vectors</Trans>}
+          {stage === 'sum' && <Trans>Switch to the plural</Trans>}
+          {plural && <span className="plural-caption"><Trans>Reset example</Trans></span>}
         </button>
-      </>}>
-      <p><Trans>Each token is a <mark className="keyword-highlight keyword-highlight-blue">vector</mark>. This means we can do math with them. In particular, we can add them together.</Trans></p>
-      <p><Trans>Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two.</Trans></p>
+      }>
+      <div id={explanationId} className="map-explanations" role="status" aria-atomic="false">
+        <p><Trans>A direction in space gives a clue about the meaning of a word. Here, the arrows for “horse” and “fish” both point in the direction marked “animals”.</Trans></p>
+        {stage !== 'words' && <p><Trans>What happens if we add the “fish” arrow to the tip of the “horse” arrow? The green arrow shows the result. It ends near the word “<strong>seahorse</strong>”. This animal brings the two words together: it’s a fish with a head shaped like a horse’s.</Trans></p>}
+        {plural && <p><Trans>What happens if we add the purple “more than one” arrow to the tip of each arrow? All three tips move the same distance to the right. On this map, that same step takes us from one horse to several horses, from one fish to several fish, and from one seahorse to several seahorses.</Trans></p>}
+      </div>
     </Example>
   )
 }

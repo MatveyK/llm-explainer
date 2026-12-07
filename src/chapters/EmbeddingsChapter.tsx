@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro'
 import { ChapterFrame } from '../components/ChapterFrame'
 import EmbeddingExplorer from '../components/EmbeddingExplorer'
-import { CombinedDirections, MeaningDirections, PluralDirection, TokenDirection } from '../components/EmbeddingExamples'
+import { CombinedDirections, TokenDirection } from '../components/EmbeddingExamples'
 import { VectorExplanation } from '../components/VectorExplanation'
 
 export function EmbeddingsChapter() {
@@ -25,8 +25,6 @@ export function EmbeddingsChapter() {
       </p>
 
       <TokenDirection />
-      <MeaningDirections />
-      <PluralDirection />
       <CombinedDirections />
 
       <VectorExplanation />

@@ -262,7 +262,7 @@ msgstr "Chapter 2"
 msgid "Chapter 3"
 msgstr "Chapter 3"
 
-#: src/chapters/TokensChapter.tsx:10
+#: src/chapters/EmbeddingsChapter.tsx:10
 msgid "Chapter 4"
 msgstr "Chapter 4"
 
@@ -1506,10 +1506,6 @@ msgstr "This view shows words and word fragments. Other token types and whitespa
 #~ msgid "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
 #~ msgstr "Now try a real embedding model. It learns many coordinates whose individual meanings are usually not neatly labeled. The explorer below computes vectors for your text and compresses them into two dimensions. This loses information: nearby points on the map are not always close in the original space, and the axes do not stand for singular, plural, or animal size."
 
-#: src/components/MeaningMap.tsx:171
-#~ msgid "Origin"
-#~ msgstr "Origin"
-
 #: src/components/MeaningMap.tsx:53
 #: src/components/MeaningMap.tsx:209
 #~ msgid "Plural"
@@ -1880,9 +1876,8 @@ msgstr "Word formed"
 #~ msgid "Place {targetWord} on the map"
 #~ msgstr "Place {targetWord} on the map"
 
-#: src/components/EmbeddingExamples.tsx:129
-#: src/components/EmbeddingExamples.tsx:165
-#: src/components/EmbeddingExamples.tsx:250
+#: src/components/EmbeddingExamples.tsx:122
+#: src/components/EmbeddingExamples.tsx:220
 msgid "Reset example"
 msgstr "Reset example"
 
@@ -2026,13 +2021,13 @@ msgstr "We want the model to predict “Bern” after “The capital of Switzerl
 msgid "Zurich"
 msgstr "Zurich"
 
-#: src/components/EmbeddingExamples.tsx:222
+#: src/components/EmbeddingExamples.tsx:172
 msgid "A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse."
 msgstr "A copy of the fish arrow starts at the tip of horse. The combined arrow ends near seahorse."
 
 #: src/components/EmbeddingExamples.tsx:204
-msgid "Back to one animal"
-msgstr "Back to one animal"
+#~ msgid "Back to one animal"
+#~ msgstr "Back to one animal"
 
 #: src/components/EmbeddingExplorer.tsx:278
 msgid "Draw the map"
@@ -2042,9 +2037,9 @@ msgstr "Draw the map"
 msgid "Drawing…"
 msgstr "Drawing…"
 
-#: src/components/EmbeddingExamples.tsx:122
-msgid "During training, words used in similar ways tend to end up near each other."
-msgstr "During training, words used in similar ways tend to end up near each other."
+#: src/components/EmbeddingExamples.tsx:117
+msgid "Words with similar meanings are close together in space."
+msgstr "Words with similar meanings are close together in space."
 
 #: src/chapters/EmbeddingsChapter.tsx:15
 msgid "In the previous chapter’s example, <0>tokenization</0> splits “raincoat” into “rain” and “coat”. The model receives <1>[17, 42]</1>. How does it get from those numbers to the meaning of words?"
@@ -2054,11 +2049,11 @@ msgstr "In the previous chapter’s example, <0>tokenization</0> splits “rainc
 msgid "With <0>embeddings</0>, the model can represent the meaning of words using numbers. Take “fish” and “trout”. Since their meanings are related, the model can learn to place them close together on a map."
 msgstr "With <0>embeddings</0>, the model can represent the meaning of words using numbers. Take “fish” and “trout”. Since their meanings are related, the model can learn to place them close together on a map."
 
-#: src/components/EmbeddingExamples.tsx:97
+#: src/components/EmbeddingExamples.tsx:90
 msgid "Example token number 42 identifies “{animal}”."
 msgstr "Example token number 42 identifies “{animal}”."
 
-#: src/components/EmbeddingExamples.tsx:227
+#: src/components/EmbeddingExamples.tsx:197
 msgid "fish"
 msgstr "fish"
 
@@ -2067,72 +2062,72 @@ msgid "fish, shark, gorilla"
 msgstr "fish, shark, gorilla"
 
 #: src/components/EmbeddingExplorer.tsx:194
-msgid "fish, whale, shark, primate, gorilla, macaque, tuna, mackerel, sardine"
-msgstr "fish, whale, shark, primate, gorilla, macaque, tuna, mackerel, sardine"
+msgid "horse, fish, donkey, pony, seahorse, whale, shark"
+msgstr "horse, fish, donkey, pony, seahorse, whale, shark"
 
 #: src/components/EmbeddingExamples.tsx:182
-msgid "The dashed arrow points right toward “more than one”. Following that direction from “{animal}” leads to “{animals}”."
-msgstr "The dashed arrow points right toward “more than one”. Following that direction from “{animal}” leads to “{animals}”."
+#~ msgid "The dashed arrow points right toward “more than one”. Following that direction from “{animal}” leads to “{animals}”."
+#~ msgstr "The dashed arrow points right toward “more than one”. Following that direction from “{animal}” leads to “{animals}”."
 
 #: src/components/EmbeddingExamples.tsx:204
-msgid "Follow the direction"
-msgstr "Follow the direction"
+#~ msgid "Follow the direction"
+#~ msgstr "Follow the direction"
 
-#: src/components/EmbeddingExamples.tsx:104
+#: src/components/EmbeddingExamples.tsx:97
 msgid "From a token number to an arrow"
 msgstr "From a token number to an arrow"
 
-#: src/components/EmbeddingExamples.tsx:226
+#: src/components/EmbeddingExamples.tsx:194
 msgid "horse"
 msgstr "horse"
 
-#: src/components/EmbeddingExamples.tsx:58
+#: src/components/EmbeddingExamples.tsx:56
 msgctxt "singular animal in the plural lesson"
 msgid "horse"
 msgstr "horse"
 
 #: src/components/EmbeddingExamples.tsx:178
-msgctxt "plural animal in the plural lesson"
-msgid "horses"
-msgstr "horses"
+#~ msgctxt "plural animal in the plural lesson"
+#~ msgid "horses"
+#~ msgstr "horses"
 
-#: src/components/EmbeddingExamples.tsx:132
-msgid "Each token has its own arrow (a <0>vector</0>) that points in a particular direction."
-msgstr "Each token has its own arrow (a <0>vector</0>) that points in a particular direction."
+#: src/components/EmbeddingExamples.tsx:115
+msgid "An embedding is a representation of a token in space."
+msgstr "An embedding is a representation of a token in space."
 
 #: src/components/EmbeddingExamples.tsx:180
-msgid "A change in direction is a change in meaning"
-msgstr "A change in direction is a change in meaning"
+#~ msgid "A change in direction is a change in meaning"
+#~ msgstr "A change in direction is a change in meaning"
 
-#: src/components/EmbeddingExamples.tsx:237
+#: src/components/EmbeddingExamples.tsx:209
 msgid "seahorse"
 msgstr "seahorse"
 
-#: src/components/EmbeddingExamples.tsx:127
+#: src/components/EmbeddingExamples.tsx:120
 msgid "Show the arrow"
 msgstr "Show the arrow"
 
-#: src/components/EmbeddingExamples.tsx:111
-msgid "Start"
-msgstr "Start"
+#: src/components/EmbeddingExamples.tsx:103
+msgid "Origin"
+msgstr "Origin"
 
 #: src/components/EmbeddingExamples.tsx:207
-msgid "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
-msgstr "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
+#~ msgid "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
+#~ msgstr "If we start at the word “{animal}” and follow the direction “more than one”, which word will we reach?"
 
 #: src/components/EmbeddingExamples.tsx:222
-msgid "The horse and fish arrows leave the same starting point and point to different words."
-msgstr "The horse and fish arrows leave the same starting point and point to different words."
+#~ msgid "The horse and fish arrows leave the same starting point and point to different words."
+#~ msgstr "The horse and fish arrows leave the same starting point and point to different words."
 
 #: src/components/EmbeddingExamples.tsx:183
-msgid "The word arrow points to “{animal}”. The dashed arrow points right toward “more than one”."
-msgstr "The word arrow points to “{animal}”. The dashed arrow points right toward “more than one”."
+#~ msgid "The word arrow points to “{animal}”. The dashed arrow points right toward “more than one”."
+#~ msgstr "The word arrow points to “{animal}”. The dashed arrow points right toward “more than one”."
 
-#: src/components/EmbeddingExamples.tsx:109
+#: src/components/EmbeddingExamples.tsx:102
 msgid "Token 42"
 msgstr "Token 42"
 
-#: src/components/EmbeddingExamples.tsx:101
+#: src/components/EmbeddingExamples.tsx:94
 msgid "Token 42 leads to an arrow whose tip marks the place of “{animal}”."
 msgstr "Token 42 leads to an arrow whose tip marks the place of “{animal}”."
 
@@ -2140,95 +2135,132 @@ msgstr "Token 42 leads to an arrow whose tip marks the place of “{animal}”."
 msgid "Two numbers were enough to draw this arrow. The model uses many more numbers for each token. A clue like “more than one” can be spread across many of them."
 msgstr "Two numbers were enough to draw this arrow. The model uses many more numbers for each token. A clue like “more than one” can be spread across many of them."
 
-#: src/components/EmbeddingExamples.tsx:117
-msgid "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “<1>meaning</1>” of the word."
-msgstr "This arrow represents the <0>embedding</0> of the token “{animal}”. This embedding represents the “<1>meaning</1>” of the word."
+#: src/components/EmbeddingExamples.tsx:116
+msgid "The direction in space (the arrow) represents the meaning of the word “{animal}”."
+msgstr "The direction in space (the arrow) represents the meaning of the word “{animal}”."
 
-#: src/chapters/EmbeddingsChapter.tsx:34
+#: src/chapters/EmbeddingsChapter.tsx:33
 msgid "Real models are way more complex than our map. Their <0>vectors</0> can have thousands of <1>dimensions</1>. A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”. Some information is also lost when we draw everything on a flat map."
 msgstr "Real models are way more complex than our map. Their <0>vectors</0> can have thousands of <1>dimensions</1>. A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”. Some information is also lost when we draw everything on a flat map."
 
 #: src/components/EmbeddingExamples.tsx:144
-msgid "What can a direction tell us?"
-msgstr "What can a direction tell us?"
+#~ msgid "What can a direction tell us?"
+#~ msgstr "What can a direction tell us?"
 
-#: src/components/EmbeddingExamples.tsx:221
+#: src/components/EmbeddingExamples.tsx:177
 msgid "Where do “horse” and “fish” take us?"
 msgstr "Where do “horse” and “fish” take us?"
 
-#: src/chapters/EmbeddingsChapter.tsx:23
+#: src/chapters/EmbeddingsChapter.tsx:39
 msgid "Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors."
 msgstr "Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors."
 
 #: src/components/EmbeddingExamples.tsx:200
-msgid "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
-msgstr "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
+#~ msgid "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
+#~ msgstr "We reach the word “<0>{animals}</0>”. On this map, changing the <1>direction</1> of the arrow changes the <2>meaning</2> of the word. We’re still talking about the same kind of animal, but we’ve gone from one {animal} to several."
 
-#: src/components/EmbeddingExamples.tsx:99
+#: src/components/EmbeddingExamples.tsx:92
 msgid "All three arrows start at the same dot. “{neighbor}” ends near “{animal}”. “{distant}” points away from both."
 msgstr "All three arrows start at the same dot. “{neighbor}” ends near “{animal}”. “{distant}” points away from both."
 
-#: src/components/EmbeddingExamples.tsx:65
+#: src/components/EmbeddingExamples.tsx:58
 msgid "bicycle"
 msgstr "bicycle"
 
-#: src/components/EmbeddingExamples.tsx:64
+#: src/components/EmbeddingExamples.tsx:57
 msgctxt "nearby word in the embedding comparison"
 msgid "pony"
 msgstr "pony"
 
-#: src/components/EmbeddingExamples.tsx:128
+#: src/components/EmbeddingExamples.tsx:121
 msgid "Show two more words"
 msgstr "Show two more words"
 
-#: src/components/EmbeddingExamples.tsx:151
+#: src/components/EmbeddingExamples.tsx:183
 msgid "animals"
 msgstr "animals"
 
 #: src/components/EmbeddingExamples.tsx:168
-msgid "On this map, each <0>direction</0> gives you a clue about meaning."
-msgstr "On this map, each <0>direction</0> gives you a clue about meaning."
+#~ msgid "On this map, each <0>direction</0> gives you a clue about meaning."
+#~ msgstr "On this map, each <0>direction</0> gives you a clue about meaning."
 
 #: src/components/EmbeddingExamples.tsx:165
-msgid "Place the word arrows"
-msgstr "Place the word arrows"
+#~ msgid "Place the word arrows"
+#~ msgstr "Place the word arrows"
 
 #: src/components/EmbeddingExamples.tsx:161
-msgid "The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <0>dimensions</0> of meaning. Each word’s arrow is its <1>vector</1>. The way it points shows how strongly the word is linked to each dimension."
-msgstr "The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <0>dimensions</0> of meaning. Each word’s arrow is its <1>vector</1>. The way it points shows how strongly the word is linked to each dimension."
+#~ msgid "The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <0>dimensions</0> of meaning. Each word’s arrow is its <1>vector</1>. The way it points shows how strongly the word is linked to each dimension."
+#~ msgstr "The arrows for “{animal}” and “{neighbor}” point mostly toward animals. The arrow for “{distant}” points mostly toward transport. These two directions represent two <0>dimensions</0> of meaning. Each word’s arrow is its <1>vector</1>. The way it points shows how strongly the word is linked to each dimension."
 
 #: src/components/EmbeddingExamples.tsx:146
-msgid "Three solid arrows start at the same dot as the two dashed directions. “{animal}” and “{neighbor}” point mostly toward animals. “{distant}” points mostly toward transport."
-msgstr "Three solid arrows start at the same dot as the two dashed directions. “{animal}” and “{neighbor}” point mostly toward animals. “{distant}” points mostly toward transport."
+#~ msgid "Three solid arrows start at the same dot as the two dashed directions. “{animal}” and “{neighbor}” point mostly toward animals. “{distant}” points mostly toward transport."
+#~ msgstr "Three solid arrows start at the same dot as the two dashed directions. “{animal}” and “{neighbor}” point mostly toward animals. “{distant}” points mostly toward transport."
 
-#: src/components/EmbeddingExamples.tsx:153
+#: src/components/EmbeddingExamples.tsx:185
 msgid "transport"
 msgstr "transport"
 
 #: src/components/EmbeddingExamples.tsx:147
-msgid "Two dashed arrows start at the same dot. One points toward animals, the other toward transport."
-msgstr "Two dashed arrows start at the same dot. One points toward animals, the other toward transport."
+#~ msgid "Two dashed arrows start at the same dot. One points toward animals, the other toward transport."
+#~ msgstr "Two dashed arrows start at the same dot. One points toward animals, the other toward transport."
 
-#: src/components/EmbeddingExamples.tsx:187
+#: src/components/EmbeddingExamples.tsx:188
 msgid "more than one"
 msgstr "more than one"
 
-#: src/components/EmbeddingExamples.tsx:250
+#: src/components/EmbeddingExamples.tsx:218
 msgid "Add the two vectors"
 msgstr "Add the two vectors"
 
 #: src/components/EmbeddingExamples.tsx:246
-msgid "By adding their vectors, we can do math with words."
-msgstr "By adding their vectors, we can do math with words."
+#~ msgid "By adding their vectors, we can do math with words."
+#~ msgstr "By adding their vectors, we can do math with words."
 
 #: src/components/EmbeddingExamples.tsx:253
-msgid "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
-msgstr "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
+#~ msgid "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
+#~ msgstr "Each token is a <0>vector</0>. This means we can do math with them. In particular, we can add them together."
 
 #: src/components/EmbeddingExamples.tsx:254
-msgid "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
-msgstr "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
+#~ msgid "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
+#~ msgstr "Each vector carries meaning, so adding two vectors gives us a new meaning that combines the two."
 
 #: src/components/EmbeddingExamples.tsx:245
-msgid "Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <0>seahorse</0>, a fish with a head shaped like a horse’s. The result brings together an idea from each word."
-msgstr "Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <0>seahorse</0>, a fish with a head shaped like a horse’s. The result brings together an idea from each word."
+#~ msgid "Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <0>seahorse</0>, a fish with a head shaped like a horse’s. The result brings together an idea from each word."
+#~ msgstr "Each vector carries clues about its word’s meaning. The green arrow is their sum. On our map, it points near <0>seahorse</0>, a fish with a head shaped like a horse’s. The result brings together an idea from each word."
+
+#: src/components/EmbeddingExamples.tsx:197
+msgctxt "plural of fish"
+msgid "fish"
+msgstr "fish"
+
+#: src/components/EmbeddingExamples.tsx:226
+msgid "What happens if we add the purple “more than one” arrow to the tip of each arrow? All three tips move the same distance to the right. On this map, that same step takes us from one horse to several horses, from one fish to several fish, and from one seahorse to several seahorses."
+msgstr "What happens if we add the purple “more than one” arrow to the tip of each arrow? All three tips move the same distance to the right. On this map, that same step takes us from one horse to several horses, from one fish to several fish, and from one seahorse to several seahorses."
+
+#: src/components/EmbeddingExamples.tsx:225
+msgid "What happens if we add the “fish” arrow to the tip of the “horse” arrow? The green arrow shows the result. It ends near the word “<0>seahorse</0>”. This animal brings the two words together: it’s a fish with a head shaped like a horse’s."
+msgstr "What happens if we add the “fish” arrow to the tip of the “horse” arrow? The green arrow shows the result. It ends near the word “<0>seahorse</0>”. This animal brings the two words together: it’s a fish with a head shaped like a horse’s."
+
+#: src/components/EmbeddingExamples.tsx:194
+msgid "horses"
+msgstr "horses"
+
+#: src/components/EmbeddingExamples.tsx:209
+msgid "seahorses"
+msgstr "seahorses"
+
+#: src/components/EmbeddingExamples.tsx:219
+msgid "Switch to the plural"
+msgstr "Switch to the plural"
+
+#: src/components/EmbeddingExamples.tsx:224
+msgid "A direction in space gives a clue about the meaning of a word. Here, the arrows for “horse” and “fish” both point in the direction marked “animals”."
+msgstr "A direction in space gives a clue about the meaning of a word. Here, the arrows for “horse” and “fish” both point in the direction marked “animals”."
+
+#: src/components/EmbeddingExamples.tsx:171
+msgid "The horse and fish arrows start at the same dot and point toward animals. A second dashed guide points toward transport."
+msgstr "The horse and fish arrows start at the same dot and point toward animals. A second dashed guide points toward transport."
+
+#: src/components/EmbeddingExamples.tsx:173
+msgid "The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses."
+msgstr "The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses."

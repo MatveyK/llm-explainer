@@ -14,7 +14,7 @@
 .embedding-example-body {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: 1.25rem;
   margin-top: 0.75rem;
 }
@@ -26,8 +26,7 @@
 }
 
 .embedding-example p + p,
-.embedding-example button,
-.embedding-example-body [role='status']:not(:empty) {
+.embedding-example button {
   margin-top: 0.75rem;
 }
 
@@ -73,17 +72,27 @@
 
 .lesson-arrow-word { color: #276b91; }
 .lesson-arrow-clue { color: #886019; }
+.meaning-directions-guides { fill: #596066; font-size: 15px; }
+.meaning-directions-guides .lesson-arrow { color: #6a6e70; }
 .meaning-directions-guides line { stroke-dasharray: 5 4; stroke-width: 2; }
 .lesson-arrow-sum { color: #386541; stroke-dasharray: 5 3; }
 
-.token-direction-details {
-  display: grid;
-  grid-template-rows: 0fr;
+.plural-direction { color: #753e8b; }
+.lesson-arrow-plural line { stroke-width: 4; }
+.plural-direction text {
+  fill: currentColor;
+  stroke: #f3efe8;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 18px;
+  font-weight: 750;
 }
-
-.token-direction-details[data-open='true'] { grid-template-rows: 1fr; }
-.token-direction-details > div { overflow: hidden; }
-.token-direction-details p:first-child { padding-top: 0.75rem; }
+.plural-trail {
+  fill: #f3efe8;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.plural-trail line { stroke-dasharray: 3 3; }
 
 @media (prefers-reduced-motion: no-preference) {
   .token-direction-reveal .lesson-arrow {
@@ -98,10 +107,6 @@
     animation: token-label-appear 160ms ease-out 120ms backwards;
   }
 
-  .token-direction-details { transition: grid-template-rows 300ms ease; }
-  .token-direction-details p { opacity: 0; transition: opacity 140ms ease-out; }
-  .token-direction-details[data-open='true'] p { opacity: 1; transition-delay: 280ms; }
-
   .addition-copy { animation: addition-slide 360ms ease-in-out; }
   .addition-sum {
     transform-box: fill-box;
@@ -109,7 +114,28 @@
     animation: token-arrow-grow 240ms ease-out 360ms backwards;
   }
   .addition-neighbor { animation: token-label-appear 160ms ease-out 600ms backwards; }
-  .addition-explanation[data-open='true'] p { transition-delay: 600ms; }
+
+  .lesson-arrow-plural {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: plural-guide-grow 300ms ease-out;
+  }
+  .plural-direction text { animation: token-label-appear 220ms ease-out 80ms backwards; }
+  .plural-trail circle { animation: token-label-appear 240ms ease-out 240ms backwards; }
+  .plural-caption,
+  .plural-arrival { animation: token-label-appear 220ms ease-out; }
+
+  .map-explanations p + p { animation: map-paragraph-appear 280ms ease-out; }
+
+  @keyframes map-paragraph-appear {
+    from { opacity: 0; transform: translateY(0.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes plural-guide-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 
   @keyframes addition-slide {
     from { transform: translate(0, 0); }
@@ -125,14 +151,6 @@
     to { opacity: 1; }
   }
 
-  .embedding-reveal {
-    animation: embedding-move 400ms ease-out;
-  }
-
-  @keyframes embedding-move {
-    from { clip-path: inset(0 58% 0 0); }
-    to { clip-path: inset(0); }
-  }
 }
 
 @media (max-width: 640px) {
