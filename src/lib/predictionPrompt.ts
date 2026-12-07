@@ -42,9 +42,10 @@ export function predictionPromptReducer(
 }
 
 export function getPredictionInput(prompt: PredictionPrompt) {
+  if (prompt.edited) return prompt.phrase
   return `${swissExample[prompt.locale].context}\n${prompt.phrase}`
 }
 
 export function endsPredictionSentence(token: string) {
-  return /[.!?…][”’"'»)}\]]*\s*$/u.test(token)
+  return /[.!?…。！？][”’"'»)}\]]*\s*$/u.test(token)
 }

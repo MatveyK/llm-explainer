@@ -1,36 +1,37 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { selectQwenBackend } from '../src/lib/qwenBackend.ts'
-import { createQwenWorkerClient } from '../src/lib/qwenWorkerClient.ts'
+import { getInferenceFallback, selectInferenceBackend } from '../src/lib/inferenceBackend.ts'
+import { createInferenceWorkerClient } from '../src/lib/inferenceWorkerClient.ts'
 
-const cpu = { device: 'wasm', dtype: 'q8' }
+const cpu = { device: 'wasm', dtype: 'fp16' }
+const compact = { device: 'wasm', dtype: 'fp32', model_file_name: 'model_q4f32' }
 const gpu = { device: 'webgpu', dtype: 'q4f16' }
 const tick = () => new Promise(resolve => setImmediate(resolve))
 
-test('GPU selection requires an available adapter with half-precision support', async () => {
-  assert.deepEqual(await selectQwenBackend(), cpu)
-  assert.deepEqual(await selectQwenBackend({ requestAdapter: async () => null }), cpu)
-  assert.deepEqual(await selectQwenBackend({ requestAdapter: async () => { throw Error('denied') } }), cpu)
+test('GPU selection uses the matching 4-bit export with or without half-precision support', async () => {
+  assert.deepEqual(await selectInferenceBackend(), cpu)
+  assert.deepEqual(await selectInferenceBackend({ requestAdapter: async () => null }), cpu)
+  assert.deepEqual(await selectInferenceBackend({ requestAdapter: async () => { throw Error('denied') } }), cpu)
   for (const supported of [true, false]) {
     const api = { async requestAdapter(options) {
       assert.equal(options.powerPreference, 'high-performance')
       return { features: new Set(supported ? ['shader-f16'] : []) }
     } }
-    assert.deepEqual(await selectQwenBackend(api), supported ? gpu : cpu)
+    assert.deepEqual(await selectInferenceBackend(api), supported ? gpu : { device: 'webgpu', dtype: 'q4' })
   }
-  assert.deepEqual(await selectQwenBackend({ requestAdapter() { assert.fail('CPU fallback must not probe the GPU again') } }, true), cpu)
+  assert.deepEqual(await selectInferenceBackend({ requestAdapter() { assert.fail('CPU fallback must not probe the GPU again') } }, 'fp16'), cpu)
 })
 
 function fixture() {
   const workers = []
-  const client = createQwenWorkerClient(() => {
+  const client = createInferenceWorkerClient(() => {
     const worker = {
       messages: [], terminated: false,
       postMessage(message) { this.messages.push(message) },
       terminate() { this.terminated = true },
       emit(message) { this.onmessage({ data: message }) },
       result(request, value) { this.emit({ id: request.id, type: 'result', value }) },
-      fail(request, retryOnCpu = true) { this.emit({ id: request.id, type: 'error', name: 'Error', message: 'inference failed', retryOnCpu }) },
+      fail(request, retryWith = 'fp16') { this.emit({ id: request.id, type: 'error', name: 'Error', message: 'inference failed', retryWith }) },
     }
     workers.push(worker)
     return worker
@@ -76,7 +77,7 @@ test('GPU load failure terminates its worker before loading CPU weights and cach
   workers[0].fail(workers[0].messages[0])
   await tick()
   assert.equal(workers[0].terminated, true)
-  assert.equal(workers[1].messages[0].forceCpu, true)
+  assert.equal(workers[1].messages[0].cpuProfile, 'fp16')
   workers[1].result(workers[1].messages[0], cpu)
   assert.deepEqual(await ready, cpu)
   assert.deepEqual(await client.load(), cpu)
@@ -161,10 +162,28 @@ test('CPU failure remains retryable without repeatedly trying GPU or creating ex
   const rejected = assert.rejects(request, /inference failed/)
   workers[0].fail(workers[0].messages[0])
   await tick()
-  workers[1].fail(workers[1].messages[0], false)
+  workers[1].fail(workers[1].messages[0], null)
   await rejected
   const retry = client.load()
   workers[1].result(workers[1].messages[1], cpu)
   assert.deepEqual(await retry, cpu)
   assert.equal(workers.length, 2)
+})
+
+test('an incompatible half-precision CPU session retries once with the compact 4-bit export', async () => {
+  assert.deepEqual(await selectInferenceBackend(undefined, 'compact'), compact)
+  assert.equal(getInferenceFallback(cpu, Error("Can't create a session")), 'compact')
+  assert.equal(getInferenceFallback(cpu, Error('Failed to fetch')), undefined)
+  assert.equal(getInferenceFallback(compact, Error('out of memory')), undefined)
+  const { client, workers } = fixture()
+  const ready = client.load()
+  workers[0].fail(workers[0].messages[0])
+  await tick()
+  workers[1].fail(workers[1].messages[0], 'compact')
+  await tick()
+  assert.equal(workers[1].terminated, true)
+  assert.equal(workers[2].messages[0].cpuProfile, 'compact')
+  workers[2].result(workers[2].messages[0], compact)
+  assert.deepEqual(await ready, compact)
+  assert.deepEqual(await client.load(), compact)
 })

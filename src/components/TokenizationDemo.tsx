@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import { loadDemoTokenizer, showWhitespace, tokenizeForDisplay } from '../lib/tokenization'
 import type { DemoTokenizer, DisplayToken } from '../lib/tokenization'
-import { qwenTokenizerResource } from '../lib/predictionModel'
+import { inferenceTokenizerResource } from '../lib/predictionModel'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './TokenizationDemo.css'
 
@@ -82,7 +82,7 @@ export function TokenizationDemo() {
 
   return (
     <div className="tokenization-demo">
-      {status === 'idle' ? <ModelLoadingStatus resource={qwenTokenizerResource} tokenizer /> : null}
+      {status === 'idle' ? <ModelLoadingStatus resource={inferenceTokenizerResource} tokenizer /> : null}
 
       <label className="tokenization-field">
         <span><Trans>Your phrase</Trans></span>

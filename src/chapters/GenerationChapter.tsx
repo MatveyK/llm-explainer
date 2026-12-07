@@ -13,8 +13,8 @@ export function GenerationChapter() {
         <Trans>
           How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”.
           The model works with pieces of text called <mark className="keyword-highlight keyword-highlight-green">tokens</mark>.
-          A token can be a word, part of a word, or a punctuation mark. In the French version of the demo,
-          you can build “Berne” by choosing “Ber” and then “ne”.
+          A token can be a word, part of a word, or a punctuation mark. On the wheel, “·Bern” is one token in English.
+          In French, “·Ber” and “ne” make “Berne”. The dot marks a space.
         </Trans>
       </p>
       <p>

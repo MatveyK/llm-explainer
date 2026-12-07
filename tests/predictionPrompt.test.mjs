@@ -44,7 +44,7 @@ for (const locale of ['en', 'fr']) {
 }
 
 test('a selected sentence ending pauses the wheel, including punctuation bundled with a word or newline', () => {
-  for (const token of ['.', '.\n', 'Berne.', '?!', '!»', '.”', '…']) {
+  for (const token of ['.', '.\n', 'Berne.', '。', '！？', '?!', '!»', '.”', '…']) {
     assert.equal(endsPredictionSentence(token), true, JSON.stringify(token))
   }
   for (const token of [' Ber', 'ne', ',', '3.14', '.ch', ' ']) {

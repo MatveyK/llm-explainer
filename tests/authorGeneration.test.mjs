@@ -26,8 +26,8 @@ function fixture({ length = 300, generate, loadTokenizer } = {}) {
   const tokenizer = {
     all_special_ids: [],
     apply_chat_template(messages, options) {
-      assert.deepEqual(options, { tokenize: false, add_generation_prompt: true, enable_thinking: false })
-      return messages.map(({ role, content }) => `<|im_start|>${role}\n${content}<|im_end|>\n`).join('') + '<|im_start|>assistant\n<think>\n\n</think>\n\n'
+      assert.deepEqual(options, { tokenize: false, add_generation_prompt: true })
+      return '<|startoftext|>' + messages.map(({ role, content }) => `<|im_start|>${role}\n${content}<|im_end|>\n`).join('') + '<|im_start|>assistant\n'
     },
     _call(text, options) {
       calls.input = text
@@ -40,8 +40,8 @@ function fixture({ length = 300, generate, loadTokenizer } = {}) {
   const model = {
     async generate(options) {
       calls.generation += 1
-      assert.equal(options.temperature, 0.7)
-      assert.equal(options.top_k, 20)
+      assert.equal(options.temperature, 0.1)
+      assert.equal(options.top_k, 50)
       assert.equal(options.max_new_tokens, 128)
       await generate?.(options)
     },
@@ -79,7 +79,7 @@ for (const locale of ['fr', 'en']) {
   })
 }
 
-test('input budget includes the non-thinking prefix, instructions and question; oversized and empty requests never reach inference', async () => {
+test('input budget includes the chat template, instructions and question; oversized and empty requests never reach inference', async () => {
   assert.doesNotThrow(() => validateAuthorInputLength(1024))
   assert.throws(() => validateAuthorInputLength(1025), /prompt-too-long/)
   const empty = fixture()
@@ -90,8 +90,8 @@ test('input budget includes the non-thinking prefix, instructions and question; 
   assert.equal(large.calls.model, 0)
   assert.equal(large.calls.generation, 0)
   for (const message of buildAuthorMessages('fr', request().prompt)) assert.ok(large.calls.input.includes(message.content))
-  assert.ok(large.calls.input.startsWith('<|im_start|>system\n'))
-  assert.ok(large.calls.input.endsWith('<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'))
+  assert.ok(large.calls.input.startsWith('<|startoftext|><|im_start|>system\n'))
+  assert.ok(large.calls.input.endsWith('<|im_end|>\n<|im_start|>assistant\n'))
 })
 
 test('dialogue markers split at every character boundary are withheld and terminate the answer', () => {
@@ -122,7 +122,7 @@ test('streaming omits the input, stops at the next dialogue, and returns only th
   assert.ok(updates.length > 1)
   assert.ok(updates.every((text) => !text.includes('Question') && !text.includes(String.fromCodePoint(9999))))
   assert.deepEqual(stages, ['loading', 'waiting', 'generating'])
-  assert.deepEqual(AUTHOR_GENERATION_OPTIONS, { do_sample: true, temperature: 0.7, top_k: 20, max_new_tokens: 128, return_dict_in_generate: false })
+  assert.deepEqual(AUTHOR_GENERATION_OPTIONS, { do_sample: true, temperature: 0.1, top_k: 50, max_new_tokens: 128, return_dict_in_generate: false })
 })
 
 test('repetition controls preserve prompt vocabulary and discourage only tokens already in the reply', async () => {

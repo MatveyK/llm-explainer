@@ -1,6 +1,6 @@
 import type { AuthorRequest, GenerationMetrics } from './authorGeneration'
 import type { PredictionOption } from './predictionOptions'
-import type { QwenBackend, WorkerCommand, WorkerEvent, WorkerRequest, WorkerResult } from './qwenWorkerProtocol'
+import type { CpuProfile, InferenceBackend, InferenceTask, WorkerCommand, WorkerEvent, WorkerRequest, WorkerResult } from './inferenceWorkerProtocol'
 
 type WorkerPort = {
   postMessage: (message: WorkerRequest) => void
@@ -10,7 +10,7 @@ type WorkerPort = {
   onmessageerror: ((event: MessageEvent) => void) | null
 }
 type Callbacks = Pick<AuthorRequest, 'onText' | 'onStage'> & {
-  onMetrics?: (metrics: GenerationMetrics, backend: QwenBackend) => void
+  onMetrics?: (metrics: GenerationMetrics, backend: InferenceBackend) => void
 }
 type Pending = {
   resolve: (value: WorkerResult) => void
@@ -20,11 +20,11 @@ type Pending = {
 }
 
 // Only plain data crosses this boundary. Model weights, GPU tensors and the
-// shared inference queue stay in one worker for both demos.
-export function createQwenWorkerClient(createWorker: () => WorkerPort) {
+// inference queue stay in the worker for this task.
+export function createInferenceWorkerClient(task: InferenceTask, createWorker: () => WorkerPort) {
   let worker: WorkerPort | undefined
-  let ready: Promise<QwenBackend> | undefined
-  let forceCpu = false
+  let ready: Promise<InferenceBackend> | undefined
+  let cpuProfile: CpuProfile | undefined
   let nextId = 0
   const pending = new Map<number, Pending>()
 
@@ -54,7 +54,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
         pending.delete(data.id)
         request.cleanup()
         if (data.type === 'result') request.resolve(data.value)
-        else request.reject(Object.assign(new Error(data.message), { name: data.name, retryOnCpu: data.retryOnCpu }))
+        else request.reject(Object.assign(new Error(data.message), { name: data.name, retryWith: data.retryWith, worker: instance }))
       }
     }
     instance.onerror = (event) => {
@@ -86,24 +86,24 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
   }
 
   function fallBack(error: unknown) {
-    if (!forceCpu) {
-      forceCpu = true
-      // Release the failed GPU session and its WASM heap before loading q8.
-      reset(error instanceof Error ? error : new Error('gpu-failed'))
+    if (!(error instanceof Error) || !('retryWith' in error)) return false
+    const profile = error.retryWith
+    if (profile !== 'default' && profile !== 'compact') return false
+    // Concurrent callers rejected by reset() share the replacement worker.
+    if ('worker' in error && error.worker === worker) {
+      if (cpuProfile === profile) return false
+      cpuProfile = profile
+      reset(error)
     }
+    return true
   }
 
-  function canRetry(error: unknown): boolean {
-    return error instanceof Error && 'retryOnCpu' in error && error.retryOnCpu === true
-  }
-
-  function load(): Promise<QwenBackend> {
+  function load(): Promise<InferenceBackend> {
     if (ready) return ready
     const attempt = (async () => {
-      try { return await send<QwenBackend>({ type: 'load', forceCpu }) }
+      try { return await send<InferenceBackend>({ type: 'load', task, cpuProfile }) }
       catch (error) {
-        if (!canRetry(error) || forceCpu) throw error
-        fallBack(error)
+        if (!fallBack(error)) throw error
         return load()
       }
     })()
@@ -119,13 +119,10 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
     try { return await send<T>(command, signal, callbacks) }
     catch (error) {
       signal?.throwIfAborted()
-      if (!canRetry(error)) throw error
-      fallBack(error)
+      if (!fallBack(error)) throw error
       callbacks?.onText('')
       callbacks?.onStage?.('loading')
-      await load()
-      signal?.throwIfAborted()
-      return send<T>(command, signal, callbacks)
+      return run<T>(command, signal, callbacks)
     }
   }
 

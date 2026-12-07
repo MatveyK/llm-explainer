@@ -4,7 +4,7 @@ import type { AppLocale } from '../i18n'
 import { getAttentionResource } from '../lib/attentionModel'
 import { embeddingResource } from '../lib/embeddingModel'
 import type { ModelResource } from '../lib/modelResource'
-import { predictionResource, qwenTokenizerResource } from '../lib/predictionModel'
+import { authorResource, predictionResource, inferenceTokenizerResource } from '../lib/predictionModel'
 import './GlobalModelLoadingIndicator.css'
 
 function useIsLoading(resource: ModelResource<unknown>) {
@@ -13,12 +13,13 @@ function useIsLoading(resource: ModelResource<unknown>) {
 
 export function GlobalModelLoadingIndicator({ locale }: { locale: AppLocale }) {
   const { t } = useLingui()
+  const authorLoading = useIsLoading(authorResource)
   const predictionLoading = useIsLoading(predictionResource)
-  const tokenizerLoading = useIsLoading(qwenTokenizerResource)
+  const tokenizerLoading = useIsLoading(inferenceTokenizerResource)
   const embeddingLoading = useIsLoading(embeddingResource)
   const attentionLoading = useIsLoading(getAttentionResource(locale))
 
-  if (!predictionLoading && !tokenizerLoading && !embeddingLoading && !attentionLoading) {
+  if (!authorLoading && !predictionLoading && !tokenizerLoading && !embeddingLoading && !attentionLoading) {
     return null
   }
 

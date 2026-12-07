@@ -1,6 +1,6 @@
 import { createModelResource } from './modelResource'
-import { createQwenWorkerClient } from './qwenWorkerClient'
-import { QWEN_MODEL_ID } from './qwenBackend'
+import { createInferenceWorkerClient } from './inferenceWorkerClient'
+import { MODEL_IDS } from './inferenceBackend'
 import { loadTransformers } from './transformersRuntime'
 import type { PreTrainedModel } from '@huggingface/transformers'
 
@@ -12,9 +12,10 @@ export type TensorLike = {
 }
 
 export type TokenizerLike = {
+  all_special_ids: number[]
   apply_chat_template: (
     messages: ChatMessage[],
-    options: { tokenize: false; add_generation_prompt: true; enable_thinking: false },
+    options: { tokenize: false; add_generation_prompt: true },
   ) => string
   decode: (
     tokenIds: number[] | bigint[],
@@ -48,20 +49,23 @@ export type ModelResources = {
   tokenizer: TokenizerLike
 }
 
-export const qwenWorker = createQwenWorkerClient(() => new Worker(
-  new URL('./qwen.worker.ts', import.meta.url), { type: 'module' },
-))
+function createWorker() {
+  return new Worker(new URL('./inference.worker.ts', import.meta.url), { type: 'module' })
+}
 
-// Model/tokenizer caching and the shared inference queue live in the worker.
-// This resource exposes its loading state to both demos and the global spinner.
-export const predictionResource = createModelResource(qwenWorker.load)
-export const predictNextTokens = qwenWorker.predict
+const predictionWorker = createInferenceWorkerClient('prediction', createWorker)
+export const authorWorker = createInferenceWorkerClient('author', createWorker)
+export const predictionResource = createModelResource(predictionWorker.load)
+export const authorResource = createModelResource(authorWorker.load)
+export const predictNextTokens = predictionWorker.predict
 
-// The lightweight tokenization-only demo stays independent of model loading.
-// Its tokenizer files share the browser's download cache with the worker.
-export const qwenTokenizerResource = createModelResource(async () => {
+// The tokenization lesson shows the same tokens as the wheel.
+export const inferenceTokenizerResource = createModelResource(async () => {
   const { AutoTokenizer } = await loadTransformers()
-  return AutoTokenizer.from_pretrained(QWEN_MODEL_ID)
+  return AutoTokenizer.from_pretrained(MODEL_IDS.prediction)
 })
 
-if (import.meta.hot) import.meta.hot.dispose(() => qwenWorker.dispose())
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  predictionWorker.dispose()
+  authorWorker.dispose()
+})

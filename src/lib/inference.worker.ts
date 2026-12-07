@@ -2,12 +2,13 @@ import { createAuthorGenerator } from './authorGeneration'
 import { createInferenceQueue } from './inferenceQueue'
 import { createModelResource } from './modelResource'
 import { getRealPredictions } from './predictionOptions'
-import { QWEN_MODEL_ID, selectQwenBackend } from './qwenBackend'
+import { CPU_BACKEND, MODEL_IDS, getInferenceFallback, selectInferenceBackend } from './inferenceBackend'
 import type { CausalModelLike, ModelResources, TokenizerLike } from './predictionModel'
-import type { QwenBackend, WorkerEvent, WorkerRequest } from './qwenWorkerProtocol'
+import type { CpuProfile, InferenceBackend, InferenceTask, WorkerEvent, WorkerRequest } from './inferenceWorkerProtocol'
 
-let forceCpu = false
-let backend: QwenBackend = { device: 'wasm', dtype: 'q8' }
+let task: InferenceTask
+let cpuProfile: CpuProfile | undefined
+let backend: InferenceBackend = CPU_BACKEND
 const requests = new Map<number, AbortController>()
 const runExclusive = createInferenceQueue()
 const post = (message: WorkerEvent) => self.postMessage(message)
@@ -21,33 +22,21 @@ const runtime = createModelResource(async () => {
 })
 const tokenizerResource = createModelResource(async () => {
   const { AutoTokenizer } = await runtime.load()
-  return await AutoTokenizer.from_pretrained(QWEN_MODEL_ID) as TokenizerLike
+  return await AutoTokenizer.from_pretrained(MODEL_IDS[task]) as TokenizerLike
 })
 const modelResource = createModelResource(async () => {
   const { AutoModelForCausalLM } = await runtime.load()
-  backend = await selectQwenBackend(navigator.gpu, forceCpu)
-  try {
-    const model = await AutoModelForCausalLM.from_pretrained(QWEN_MODEL_ID, {
-      ...backend,
-      // ONNX's weight optimizations exceed the WASM initialization budget,
-      // even when the resulting session will execute on the GPU.
-      session_options: {
-        graphOptimizationLevel: 'disabled',
-        extra: { session: { disable_prepacking: '1' } },
-      },
-    })
-    const forward = model.forward.bind(model)
-    model.forward = async (inputs) => {
-      const output = await forward(inputs)
-      // WASM can otherwise monopolize this worker's event loop across all
-      // tokens. Yield so queued Stop/locale-change messages reach the signal.
-      if (backend.device === 'wasm') await new Promise((resolve) => setTimeout(resolve, 0))
-      return output
-    }
-    return model as CausalModelLike
-  } catch (error) {
-    throw Object.assign(error instanceof Error ? error : new Error(String(error)), { retryOnCpu: backend.device === 'webgpu' })
+  backend = await selectInferenceBackend(task, navigator.gpu, cpuProfile)
+  const model = await AutoModelForCausalLM.from_pretrained(MODEL_IDS[task], backend)
+  const forward = model.forward.bind(model)
+  model.forward = async (inputs) => {
+    const output = await forward(inputs)
+    // WASM can otherwise monopolize this worker's event loop across all
+    // tokens. Yield so queued Stop/locale-change messages reach the signal.
+    if (backend.device === 'wasm') await new Promise((resolve) => setTimeout(resolve, 0))
+    return output
   }
+  return model as CausalModelLike
 })
 const resources = createModelResource<ModelResources>(async () => {
   const [model, tokenizer] = await Promise.all([modelResource.load(), tokenizerResource.load()])
@@ -71,7 +60,8 @@ async function handle(message: WorkerRequest) {
   const { signal } = controller
   try {
     if (message.type === 'load') {
-      forceCpu = message.forceCpu
+      task = message.task
+      cpuProfile = message.cpuProfile
       await resources.load()
       post({ id, type: 'result', value: backend })
     } else if (message.type === 'predict') {
@@ -91,7 +81,7 @@ async function handle(message: WorkerRequest) {
     const caught = error instanceof Error ? error : new Error(String(error))
     const expected = ['empty-prompt', 'prompt-too-long', 'empty-reply', 'load-failed'].includes(caught.message)
     post({ id, type: 'error', message: caught.message, name: caught.name,
-      retryOnCpu: backend.device === 'webgpu' && caught.name !== 'AbortError' && !expected,
+      retryWith: caught.name === 'AbortError' || expected ? undefined : getInferenceFallback(backend, caught),
     })
   } finally { requests.delete(id) }
 }

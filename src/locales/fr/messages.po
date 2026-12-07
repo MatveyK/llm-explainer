@@ -63,8 +63,8 @@ msgid "A <0>large language model (LLM)</0> can write fluent text, but its centra
 msgstr "Un <0>grand modèle de langage (LLM)</0> peut rédiger un texte fluide, mais sa tâche centrale consiste à prédire le <1>token suivant</1> à partir du contexte déjà reçu. De nombreux mécanismes contribuent à cette prédiction ; le résultat est un ensemble de <2>probabilités</2> pour les suites possibles."
 
 #: src/chapters/GenerationChapter.tsx:13
-msgid "How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”. The model works with pieces of text called <0>tokens</0>. A token can be a word, part of a word, or a punctuation mark. In the French version of the demo, you can build “Berne” by choosing “Ber” and then “ne”."
-msgstr "Comment compléter « La capitale de la Suisse est » ? Vous avez peut-être déjà pensé à « Berne ». Le modèle, lui, avance par morceaux de texte appelés <0>tokens</0>. Un token peut être un mot, une partie de mot ou un signe de ponctuation. Dans la démo, vous pouvez ainsi construire « Berne » en choisissant d’abord « Ber », puis « ne »."
+msgid "How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”. The model works with pieces of text called <0>tokens</0>. A token can be a word, part of a word, or a punctuation mark. On the wheel, “·Bern” is one token in English. In French, “·Ber” and “ne” make “Berne”. The dot marks a space."
+msgstr "Comment compléter « La capitale de la Suisse est » ? Vous avez peut-être déjà pensé à « Berne ». Le modèle, lui, avance par morceaux de texte appelés <0>tokens</0>. Un token peut être un mot, une partie de mot ou un signe de ponctuation. Sur la roue, « ·Bern » forme un seul token en anglais. En français, « ·Ber » et « ne » forment « Berne ». Le point médian représente une espace."
 
 #: src/chapters/ConclusionChapter.tsx:122
 msgid "A compact set of questions to keep beside any model response."
@@ -569,8 +569,8 @@ msgid "Loading models..."
 msgstr "Chargement des modèles..."
 
 #: src/components/NextTokenPredictionDemo.tsx:38
-msgid "Loading Qwen in your browser. The first prediction may take a moment."
-msgstr "Chargement de Qwen dans votre navigateur. La première prédiction peut prendre un moment."
+msgid "Loading the next-token model in your browser. The first prediction may take a moment."
+msgstr "Chargement du modèle de prédiction dans votre navigateur. La première prédiction peut prendre un moment."
 
 #: src/components/EmbeddingExplorer.tsx:215
 msgid "Loading the embedding model..."
@@ -725,8 +725,8 @@ msgid "Predicting..."
 msgstr "Prédiction..."
 
 #: src/components/AuthorStyleDemo.tsx:89
-msgid "Preparing the shared Qwen model…"
-msgstr "Préparation du modèle Qwen partagé…"
+msgid "Preparing LFM2.5-350M to write your reply…"
+msgstr "Préparation de LFM2.5-350M pour rédiger votre réponse…"
 
 #: src/components/AttentionMechanismExplorer.tsx:949
 msgid "Previous token"
@@ -1070,8 +1070,8 @@ msgid "The training algorithm adjusts the parameters to reduce this error. Repea
 msgstr "L’algorithme d’entraînement ajuste les paramètres pour réduire cette erreur. En répétant ce processus sur de nombreux textes, le modèle apprend des régularités de la langue, des faits et des styles. Pendant la génération, ces paramètres restent fixes : le contexte change à chaque nouveau token, et le modèle en déduit de nouvelles probabilités."
 
 #: src/components/NextTokenPredictionDemo.tsx:206
-msgid "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection. Labels show probabilities rescaled to total 100%. The list shows up to seven of the most likely tokens with their original probabilities."
-msgstr "La roue affiche jusqu’à cinq des tokens les plus probables. La taille des parts est ajustée pour faciliter leur sélection. Les étiquettes indiquent les probabilités ramenées à un total de 100 %. La liste affiche jusqu’à sept des tokens les plus probables avec leurs probabilités d’origine."
+msgid "The wheel shows up to five of the most likely text tokens. Slice sizes are adjusted for easy selection. Labels show probabilities rescaled to total 100%. The list shows up to seven text tokens with their original probabilities."
+msgstr "La roue affiche jusqu’à cinq des tokens de texte les plus probables. La taille des parts est ajustée pour faciliter leur sélection. Les étiquettes indiquent les probabilités ramenées à un total de 100 %. La liste affiche jusqu’à sept tokens avec leurs probabilités d’origine."
 
 #: src/components/AuthorStyleDemo.tsx:134
 #~ msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
@@ -1302,8 +1302,8 @@ msgstr "Aperçu du vecteur"
 #~ msgstr "Tokens visibles"
 
 #: src/components/AuthorStyleDemo.tsx:90
-msgid "Waiting for the other demo to finish using the model…"
-msgstr "En attente de la fin de l’autre démonstration utilisant le modèle…"
+msgid "Waiting for the previous reply to finish…"
+msgstr "En attente de la fin de la réponse précédente…"
 
 #: src/chapters/ConclusionChapter.tsx:13
 msgid "We began with the next-token prediction. Tokenization breaks the context into pieces, embeddings turn those pieces into vectors, and attention lets each position draw on the context available to it. Together with other learned transformations, these mechanisms produce the probabilities used to choose the next token."

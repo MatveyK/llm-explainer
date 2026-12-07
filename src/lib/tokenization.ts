@@ -1,5 +1,5 @@
 import type { PreTrainedTokenizer } from '@huggingface/transformers'
-import { qwenTokenizerResource } from './predictionModel'
+import { inferenceTokenizerResource } from './predictionModel'
 
 export type DemoTokenizer = Pick<PreTrainedTokenizer, 'encode' | 'decode' | 'tokenize'>
 
@@ -12,7 +12,7 @@ export type DisplayToken = {
 const ENCODE_OPTIONS = { add_special_tokens: false }
 
 export function loadDemoTokenizer(): Promise<DemoTokenizer> {
-  return qwenTokenizerResource.load()
+  return inferenceTokenizerResource.load()
 }
 
 export function tokenizeForDisplay(text: string, tokenizer: DemoTokenizer): DisplayToken[] {

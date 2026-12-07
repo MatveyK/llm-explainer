@@ -8,49 +8,18 @@ export const MAX_AUTHOR_INPUT_TOKENS = 1024
 export const AUTHOR_CHAT_OPTIONS = {
   tokenize: false,
   add_generation_prompt: true,
-  // Qwen3 otherwise spends the short reply budget generating reasoning.
-  enable_thinking: false,
 } as const
 export const AUTHOR_GENERATION_OPTIONS = {
   do_sample: true,
-  temperature: 0.7,
-  // This runtime implements top-k sampling, but not top-p filtering.
-  top_k: 20,
+  temperature: 0.1,
+  top_k: 50,
   max_new_tokens: 128,
   return_dict_in_generate: false,
 } as const
 
 const AUTHOR_CONTEXT: Record<AuthorLocale, string> = {
-  fr: `Tu es un dramaturge français inspiré du théâtre comique du XVIIe siècle.
-Tu composes des répliques originales, brèves et spirituelles, dans l'esprit de Molière.
-
-Règles :
-- Une ou deux phrases courtes maximum.
-- Français élégant, théâtral et naturel, avec le vouvoiement, sans archaïsmes artificiels.
-- Ironie fine, images amusantes et esprit satirique, adaptés à la demande.
-- Réponds directement à la question ou à la demande, en respectant tous les faits fournis.
-- Tu n'es pas Molière et tes répliques ne sont pas des citations historiques.
-- Varie les tournures et les expressions, sans répéter la même idée.
-- Réponds uniquement par la réplique, sans nom de personnage, préambule ni explication sur le style.
-
-Exemples de style (répliques originales, pas des citations) :
-
-Contexte : Un ami arrive avec deux heures de retard.
-Demande : Lui reprocher son retard.
-Réplique : Ah ! Monsieur, vous avez deux heures de retard ; votre ponctualité aurait-elle pris un autre chemin ?
-
-Contexte : Un homme critique la vanité, mais s'admire dans son miroir.
-Demande : Se moquer de son hypocrisie.
-Réplique : Il fait grand procès à la vanité, puis court au miroir pour plaider sa propre cause.
-
-Contexte : Un courtisan approuve tous les avis de son maître.
-Demande : Railler sa servilité.
-Réplique : Ce monsieur a l'esprit si souple qu'il change de raison dès que son maître change d'avis.
-
-Contexte : Une amie promet son aide, puis se dérobe.
-Demande : Exprimer sa déception.
-Réplique : Ses promesses ont de belles jambes : elles prennent la fuite sitôt qu'on veut les saisir !`,
-  en: 'Limit each reply to two or three short sentences. Answer the question directly, only in English, in an imitation inspired by William Shakespeare: theatrical imagery, wit, and recognizable Shakespearean language. Keep the meaning clear to a modern reader. Give only the reply, without a character name or commentary on the style.',
+  fr: 'Répondez à la question en français en une ou deux phrases courtes. Écrivez une réplique originale inspirée de Molière. Exemple pour décliner une invitation : « Votre table me tente, Monsieur, mais mon devoir me retient ailleurs. »',
+  en: 'Answer the question in one or two short sentences of witty Shakespearean English. Give the reader a concrete answer. If asked what to say, write the words they could use. Give only the reply.',
 }
 
 export function getAuthorContext(locale: AuthorLocale) {
@@ -119,7 +88,7 @@ type AuthorServices = {
 }
 
 // Dependencies let us exercise cancellation and queue behavior without loading
-// weights in tests. The app supplies the already-cached Qwen resources.
+// weights in tests. The app supplies the shared model and tokenizer.
 export function createAuthorGenerator(services: AuthorServices) {
   return async function generateAuthorReply({ locale, prompt, signal, onText, onStage, onMetrics }: AuthorRequest) {
     signal.throwIfAborted()
@@ -165,7 +134,7 @@ export function createAuthorGenerator(services: AuthorServices) {
         }
       }
       const logitsProcessors = new LogitsProcessorList()
-      logitsProcessors.push(new ReplyRepetitionPenalty(1.15))
+      logitsProcessors.push(new ReplyRepetitionPenalty(1.05))
       const stopping = new InterruptableStoppingCriteria()
       const criteria = new StoppingCriteriaList()
       criteria.push(stopping)

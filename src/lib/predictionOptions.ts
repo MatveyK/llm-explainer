@@ -97,6 +97,11 @@ export async function getRealPredictions(prompt: string, temperature: number, { 
     if (!Number.isFinite(max)) throw new Error('predict-failed')
     const exps = scaled.map((value) => Math.exp(value - max))
     const total = exps.reduce((sum, value) => sum + value, 0)
+    // Control tokens are not text a student can append. Keep their mass in
+    // the denominator so the list still reports the model's probabilities.
+    for (const id of tokenizer.all_special_ids) {
+      if (id >= 0 && id < exps.length) exps[id] = 0
+    }
     return getPredictionCandidates(exps.map((value) => value / total)).map(({ probability, tokenId }) => ({
       id: String(tokenId), probability,
       token: tokenizer.decode([tokenId], { clean_up_tokenization_spaces: false, skip_special_tokens: false }),

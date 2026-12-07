@@ -35,7 +35,7 @@ export function NextTokenPredictionDemo() {
         : t`Keeps the model's original probabilities.`
   const statusMessage =
     status === 'loading'
-      ? t`Loading Qwen in your browser. The first prediction may take a moment.`
+      ? t`Loading the next-token model in your browser. The first prediction may take a moment.`
       : status === 'predicting'
         ? t`Calculating the next-token distribution...`
         : status === 'ready'
@@ -211,9 +211,9 @@ export function NextTokenPredictionDemo() {
         />
         <p className="next-token-caption">
           <Trans>
-            The wheel shows up to five of the most likely tokens. Slice sizes are
+            The wheel shows up to five of the most likely text tokens. Slice sizes are
             adjusted for easy selection. Labels show probabilities rescaled to
-            total 100%. The list shows up to seven of the most likely tokens
+            total 100%. The list shows up to seven text tokens
             with their original probabilities.
           </Trans>
         </p>

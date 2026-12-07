@@ -1,4 +1,4 @@
-// A single ONNX model is shared by the prediction and author demos.
+// Serialize calls to an ONNX session, including while a cancelled call finishes.
 export function createInferenceQueue() {
   let tail: Promise<unknown> = Promise.resolve()
 
