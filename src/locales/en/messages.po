@@ -2047,12 +2047,12 @@ msgid "During training, words used in similar ways tend to end up near each othe
 msgstr "During training, words used in similar ways tend to end up near each other."
 
 #: src/chapters/EmbeddingsChapter.tsx:15
-msgid "With <0>tokenization</0>, each <1>token</1> gets a number (so each word gets one in our examples). But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?"
-msgstr "With <0>tokenization</0>, each <1>token</1> gets a number (so each word gets one in our examples). But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?"
+msgid "In the previous chapter’s example, <0>tokenization</0> splits “raincoat” into “rain” and “coat”. The model receives <1>[17, 42]</1>. How does it get from those numbers to the meaning of words?"
+msgstr "In the previous chapter’s example, <0>tokenization</0> splits “raincoat” into “rain” and “coat”. The model receives <1>[17, 42]</1>. How does it get from those numbers to the meaning of words?"
 
 #: src/chapters/EmbeddingsChapter.tsx:21
-msgid "With <0>embeddings</0>, we can put meaning into numbers and even do math with them!"
-msgstr "With <0>embeddings</0>, we can put meaning into numbers and even do math with them!"
+msgid "With <0>embeddings</0>, the model can represent the meaning of words using numbers. Take “fish” and “trout”. Since their meanings are related, the model can learn to place them close together on a map."
+msgstr "With <0>embeddings</0>, the model can represent the meaning of words using numbers. Take “fish” and “trout”. Since their meanings are related, the model can learn to place them close together on a map."
 
 #: src/components/EmbeddingExamples.tsx:97
 msgid "Example token number 42 identifies “{animal}”."

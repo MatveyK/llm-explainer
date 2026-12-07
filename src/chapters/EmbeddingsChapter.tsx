@@ -13,13 +13,14 @@ export function EmbeddingsChapter() {
     >
       <p>
         <Trans>
-          With <mark className="keyword-highlight keyword-highlight-green">tokenization</mark>, each <mark className="keyword-highlight keyword-highlight-green">token</mark> gets a number (so each word gets one in our examples).
-          But to build sentences that make sense, we need a way to give the model the meaning of each word. How can we do that?
+          In the previous chapter’s example, <mark className="keyword-highlight keyword-highlight-green">tokenization</mark> splits “raincoat” into “rain” and “coat”.
+          The model receives <strong>[17, 42]</strong>. How does it get from those numbers to the meaning of words?
         </Trans>
       </p>
       <p>
         <Trans>
-          With <mark className="keyword-highlight keyword-highlight-blue">embeddings</mark>, we can put meaning into numbers and even do math with them!
+          With <mark className="keyword-highlight keyword-highlight-blue">embeddings</mark>, the model can represent the meaning of words using numbers.
+          Take “fish” and “trout”. Since their meanings are related, the model can learn to place them close together on a map.
         </Trans>
       </p>
 
