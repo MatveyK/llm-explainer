@@ -536,9 +536,13 @@ msgstr "LLM Explainer"
 msgid "Loading model..."
 msgstr "Loading model..."
 
-#: src/components/GlobalModelLoadingIndicator.tsx:25
-msgid "Loading models..."
-msgstr "Loading models..."
+#: src/components/GlobalModelLoadingIndicator.tsx:21
+msgid "Downloading models…"
+msgstr "Downloading models…"
+
+#: src/components/GlobalModelLoadingIndicator.tsx:21
+msgid "Preparing models…"
+msgstr "Preparing models…"
 
 #: src/components/NextTokenPredictionDemo.tsx:38
 msgid "Loading Qwen in your browser. The first prediction may take a moment."

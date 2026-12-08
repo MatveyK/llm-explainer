@@ -1,3 +1,4 @@
+import { trackModelFiles } from './modelProgress'
 import { createModelResource } from './modelResource'
 import { createQwenWorkerClient } from './qwenWorkerClient'
 import { QWEN_MODEL_ID } from './qwenBackend'
@@ -52,16 +53,14 @@ export const qwenWorker = createQwenWorkerClient(() => new Worker(
   new URL('./qwen.worker.ts', import.meta.url), { type: 'module' },
 ))
 
-// Model/tokenizer caching and the shared inference queue live in the worker.
-// This resource exposes its loading state to both demos and the global spinner.
-export const predictionResource = createModelResource(qwenWorker.load)
+export const predictionResource = qwenWorker.resource
 export const predictNextTokens = qwenWorker.predict
 
 // The lightweight tokenization-only demo stays independent of model loading.
 // Its tokenizer files share the browser's download cache with the worker.
-export const qwenTokenizerResource = createModelResource(async () => {
+export const qwenTokenizerResource = createModelResource(async (report) => {
   const { AutoTokenizer } = await loadTransformers()
-  return AutoTokenizer.from_pretrained(QWEN_MODEL_ID)
+  return AutoTokenizer.from_pretrained(QWEN_MODEL_ID, { progress_callback: trackModelFiles(report) })
 })
 
 if (import.meta.hot) import.meta.hot.dispose(() => qwenWorker.dispose())

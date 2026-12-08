@@ -1,6 +1,7 @@
+import { trackModelFiles } from './modelProgress'
 import { createAuthorGenerator } from './authorGeneration'
 import { createInferenceQueue } from './inferenceQueue'
-import { createModelResource } from './modelResource'
+import { createModelResource, observeModelDownloads } from './modelResource'
 import { getRealPredictions } from './predictionOptions'
 import { QWEN_MODEL_ID, selectQwenBackend } from './qwenBackend'
 import type { CausalModelLike, ModelResources, TokenizerLike } from './predictionModel'
@@ -19,16 +20,17 @@ const runtime = createModelResource(async () => {
   if (transformers.env.backends.onnx.wasm) transformers.env.backends.onnx.wasm.proxy = false
   return transformers
 })
-const tokenizerResource = createModelResource(async () => {
+const tokenizerResource = createModelResource(async (report) => {
   const { AutoTokenizer } = await runtime.load()
-  return await AutoTokenizer.from_pretrained(QWEN_MODEL_ID) as TokenizerLike
+  return await AutoTokenizer.from_pretrained(QWEN_MODEL_ID, { progress_callback: trackModelFiles(report) }) as TokenizerLike
 })
-const modelResource = createModelResource(async () => {
+const modelResource = createModelResource(async (report) => {
   const { AutoModelForCausalLM } = await runtime.load()
   backend = await selectQwenBackend(navigator.gpu, forceCpu)
   try {
     const model = await AutoModelForCausalLM.from_pretrained(QWEN_MODEL_ID, {
       ...backend,
+      progress_callback: trackModelFiles(report),
       // ONNX's weight optimizations exceed the WASM initialization budget,
       // even when the resulting session will execute on the GPU.
       session_options: {
@@ -72,7 +74,14 @@ async function handle(message: WorkerRequest) {
   try {
     if (message.type === 'load') {
       forceCpu = message.forceCpu
-      await resources.load()
+      const stop = observeModelDownloads([modelResource, tokenizerResource], progress => {
+        if (progress) post({ id, type: 'progress', progress })
+      })
+      try {
+        await resources.load()
+      } finally {
+        stop()
+      }
       post({ id, type: 'result', value: backend })
     } else if (message.type === 'predict') {
       const loaded = await resources.load()

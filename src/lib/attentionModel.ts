@@ -1,5 +1,6 @@
+import { trackModelFiles } from './modelProgress'
 import type { AppLocale } from '../i18n'
-import { createModelResource } from './modelResource'
+import { createModelResource, observeModelDownloads } from './modelResource'
 import { loadTransformers } from './transformersRuntime'
 
 export type AttentionArchitecture = 'causal-decoder' | 'bidirectional-encoder'
@@ -99,18 +100,19 @@ export const REAL_MODEL_CONFIGS: Record<AppLocale, RealAttentionModelConfig> = {
 }
 
 function createAttentionResource(config: RealAttentionModelConfig) {
-  const tokenizerResource = createModelResource(async () => {
+  const tokenizerResource = createModelResource(async (report) => {
     const { AutoTokenizer } = await loadTransformers()
-    return AutoTokenizer.from_pretrained(config.tokenizerModelId ?? config.modelId)
+    return AutoTokenizer.from_pretrained(config.tokenizerModelId ?? config.modelId, { progress_callback: trackModelFiles(report) })
   })
-  const modelResource = createModelResource(async () => {
+  const modelResource = createModelResource(async (report) => {
     const { AutoConfig, AutoModel, Tensor } = await loadTransformers()
-    const modelOptions: Record<string, unknown> = { dtype: config.dtype }
+    const progress_callback = trackModelFiles(report)
+    const modelOptions: Record<string, unknown> = { dtype: config.dtype, progress_callback }
 
     if (config.modelFileName) modelOptions.model_file_name = config.modelFileName
     if (config.subfolder !== undefined) modelOptions.subfolder = config.subfolder
     if (config.configModelId) {
-      modelOptions.config = await AutoConfig.from_pretrained(config.configModelId)
+      modelOptions.config = await AutoConfig.from_pretrained(config.configModelId, { progress_callback })
     }
 
     return {
@@ -119,12 +121,16 @@ function createAttentionResource(config: RealAttentionModelConfig) {
     }
   })
 
-  return createModelResource<RealAttentionResources>(async () => {
-    const [tokenizer, resources] = await Promise.all([
-      tokenizerResource.load(),
-      modelResource.load(),
-    ])
-    return { ...resources, tokenizer: tokenizer as TokenizerLike }
+  return createModelResource<RealAttentionResources>(async (report) => {
+    const stop = observeModelDownloads([tokenizerResource, modelResource], progress => {
+      if (progress) report(progress)
+    })
+    try {
+      const [tokenizer, resources] = await Promise.all([tokenizerResource.load(), modelResource.load()])
+      return { ...resources, tokenizer: tokenizer as TokenizerLike }
+    } finally {
+      stop()
+    }
   })
 }
 

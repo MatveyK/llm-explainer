@@ -168,3 +168,25 @@ test('CPU failure remains retryable without repeatedly trying GPU or creating ex
   assert.deepEqual(await retry, cpu)
   assert.equal(workers.length, 2)
 })
+
+test('worker progress follows the current load through fallback and ignores discarded workers', async () => {
+  const { client, workers } = fixture()
+  const ready = client.resource.load()
+  const gpu = workers[0]
+  const report = (worker, loaded) => worker.emit({
+    id: worker.messages[0].id, type: 'progress',
+    progress: { loaded, total: 100, downloading: true, unknownSize: false },
+  })
+  report(gpu, 75)
+  assert.equal(client.resource.getProgress().loaded, 75)
+  gpu.fail(gpu.messages[0])
+  await tick()
+  assert.equal(client.resource.getStatus(), 'loading')
+  assert.equal(client.resource.getProgress().loaded, 0)
+  report(workers[1], 20)
+  report(gpu, 90)
+  assert.equal(client.resource.getProgress().loaded, 20)
+  workers[1].result(workers[1].messages[0], cpu)
+  await ready
+  assert.equal(client.resource.getStatus(), 'ready')
+})

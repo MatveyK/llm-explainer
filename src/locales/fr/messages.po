@@ -532,9 +532,13 @@ msgstr "Explorateur de LLM"
 msgid "Loading model..."
 msgstr "Chargement du modèle..."
 
-#: src/components/GlobalModelLoadingIndicator.tsx:25
-msgid "Loading models..."
-msgstr "Chargement des modèles..."
+#: src/components/GlobalModelLoadingIndicator.tsx:21
+msgid "Downloading models…"
+msgstr "Téléchargement des modèles…"
+
+#: src/components/GlobalModelLoadingIndicator.tsx:21
+msgid "Preparing models…"
+msgstr "Préparation des modèles…"
 
 #: src/components/NextTokenPredictionDemo.tsx:38
 msgid "Loading Qwen in your browser. The first prediction may take a moment."

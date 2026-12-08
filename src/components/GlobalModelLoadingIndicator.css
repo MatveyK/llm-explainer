@@ -4,39 +4,54 @@
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.65rem;
+  width: min(14rem, calc(100% - 2rem));
+  padding: 0.6rem 0.8rem;
   border: 1px solid #e4dfd6;
-  border-radius: 50%;
-  background: rgba(251, 250, 247, 0.94);
+  border-radius: 0.65rem;
+  background: #fbfaf7;
   box-shadow: 0 2px 8px rgba(31, 36, 40, 0.05);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #474f49;
+  pointer-events: none;
 }
 
-.global-model-loading__spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #ded9d0;
-  border-top-color: #717973;
-  border-radius: 50%;
-  animation: model-loading-spin 1s linear infinite;
+.global-model-loading__percent {
+  font-variant-numeric: tabular-nums;
 }
 
-.global-model-loading__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+.global-model-loading progress {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 0.3rem;
   overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  border: 0;
+  border-radius: 1rem;
+  background: #ded9d0;
+  color: #65796a;
 }
 
-@keyframes model-loading-spin {
-  to { transform: rotate(360deg); }
+.global-model-loading progress::-webkit-progress-bar { background: transparent; }
+.global-model-loading progress::-webkit-progress-value { background: #65796a; }
+.global-model-loading progress::-moz-progress-bar { background: #65796a; }
+
+.global-model-loading progress:indeterminate {
+  background: linear-gradient(#65796a, #65796a) left center / 32% 100% no-repeat #ded9d0;
+  animation: model-loading-slide 1.3s ease-in-out infinite alternate;
+}
+
+.global-model-loading progress:indeterminate::-moz-progress-bar { background: transparent; }
+
+@keyframes model-loading-slide {
+  to { background-position: right center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .global-model-loading__spinner {
+  .global-model-loading progress:indeterminate {
     animation: none;
+    background-position: center;
   }
 }

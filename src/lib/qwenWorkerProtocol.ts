@@ -1,3 +1,4 @@
+import type { DownloadProgress } from './modelProgress'
 import type { AuthorGenerationStage, AuthorLocale, GenerationMetrics } from './authorGeneration'
 import type { PredictionOption } from './predictionOptions'
 
@@ -9,6 +10,7 @@ export type WorkerCommand =
 export type WorkerRequest = (WorkerCommand | { type: 'cancel' }) & { id: number }
 export type WorkerResult = QwenBackend | PredictionOption[] | string
 export type WorkerEvent = { id: number } & (
+  | { type: 'progress'; progress: DownloadProgress }
   | { type: 'result'; value: WorkerResult }
   | { type: 'error'; message: string; name: string; retryOnCpu: boolean }
   | { type: 'text'; text: string }

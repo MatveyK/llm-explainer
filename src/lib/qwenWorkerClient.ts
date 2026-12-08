@@ -1,3 +1,4 @@
+import { createLoadState } from './modelResource.ts'
 import type { AuthorRequest, GenerationMetrics } from './authorGeneration'
 import type { PredictionOption } from './predictionOptions'
 import type { QwenBackend, WorkerCommand, WorkerEvent, WorkerRequest, WorkerResult } from './qwenWorkerProtocol'
@@ -22,13 +23,14 @@ type Pending = {
 // Only plain data crosses this boundary. Model weights, GPU tensors and the
 // shared inference queue stay in one worker for both demos.
 export function createQwenWorkerClient(createWorker: () => WorkerPort) {
+  const state = createLoadState()
   let worker: WorkerPort | undefined
   let ready: Promise<QwenBackend> | undefined
   let forceCpu = false
   let nextId = 0
   const pending = new Map<number, Pending>()
 
-  function reset(error: Error) {
+  function reset(error: Error, status: 'idle' | 'failed' = 'failed') {
     worker?.terminate()
     worker = undefined
     ready = undefined
@@ -37,6 +39,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
       request.reject(error)
     }
     pending.clear()
+    state.setStatus(status)
   }
 
   function getWorker() {
@@ -47,7 +50,8 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
       if (worker !== instance) return
       const request = pending.get(data.id)
       if (!request) return // Cancelled requests cannot publish stale output.
-      if (data.type === 'text') request.callbacks?.onText(data.text)
+      if (data.type === 'progress') state.report(data.progress)
+      else if (data.type === 'text') request.callbacks?.onText(data.text)
       else if (data.type === 'stage') request.callbacks?.onStage?.(data.stage)
       else if (data.type === 'metrics') request.callbacks?.onMetrics?.(data.metrics, data.backend)
       else {
@@ -89,7 +93,7 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
     if (!forceCpu) {
       forceCpu = true
       // Release the failed GPU session and its WASM heap before loading q8.
-      reset(error instanceof Error ? error : new Error('gpu-failed'))
+      reset(error instanceof Error ? error : new Error('gpu-failed'), 'idle')
     }
   }
 
@@ -108,7 +112,16 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
       }
     })()
     ready = attempt
-    void attempt.catch(() => { if (ready === attempt) ready = undefined })
+    state.setStatus('loading')
+    void attempt.then(
+      () => { if (ready === attempt) state.setStatus('ready') },
+      () => {
+        if (ready === attempt) {
+          ready = undefined
+          state.setStatus('failed')
+        }
+      },
+    )
     return attempt
   }
 
@@ -130,12 +143,13 @@ export function createQwenWorkerClient(createWorker: () => WorkerPort) {
   }
 
   return {
+    resource: { load, getStatus: state.getStatus, getProgress: state.getProgress, subscribe: state.subscribe },
     load,
     predict: (prompt: string, temperature: number, signal?: AbortSignal) => run<PredictionOption[]>({ type: 'predict', prompt, temperature }, signal),
     generate: (request: AuthorRequest, onMetrics?: Callbacks['onMetrics']) => run<string>(
       { type: 'generate', locale: request.locale, prompt: request.prompt }, request.signal,
       { onText: request.onText, onStage: request.onStage, onMetrics },
     ),
-    dispose: () => reset(new DOMException('Aborted', 'AbortError')),
+    dispose: () => reset(new DOMException('Aborted', 'AbortError'), 'idle'),
   }
 }
