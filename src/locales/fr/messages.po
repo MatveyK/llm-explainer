@@ -48,11 +48,11 @@ msgstr "{tokensPerSecond} tokens/s"
 
 #: src/chapters/GenerationChapter.tsx:30
 msgid "The <0>temperature</0> changes how the probabilities are spread out. At a low temperature, the most likely token pulls further ahead. At a high temperature, the gaps narrow and less likely tokens have a better chance of being drawn."
-msgstr "La <0>température</0> change la façon dont les probabilités se répartissent. À basse température, le token en tête prend davantage d’avance sur les autres. À haute température, les écarts se resserrent et les tokens moins probables ont plus de chances d’être tirés."
+msgstr "TODO enlever. La <0>température</0> change la façon dont les probabilités se répartissent. À basse température, le token en tête prend davantage d’avance sur les autres. À haute température, les écarts se resserrent et les tokens moins probables ont plus de chances d’être tirés."
 
 #: src/chapters/TokensChapter.tsx:28
 msgid "With <0>tokenization</0>, the model can represent almost any text using a <1>finite vocabulary</1> of tokens. A word we read as a whole can span several tokens."
-msgstr "Grâce à la <0>tokenisation</0>, le modèle peut représenter presque n’importe quel texte avec un <1>vocabulaire fini</1> de tokens. Un mot que nous lisons d’un seul bloc peut ainsi correspondre à plusieurs tokens."
+msgstr "TODO enlever Grâce à la <0>tokenisation</0>, le modèle peut représenter presque n’importe quel texte avec un <1>vocabulaire fini</1> de tokens. Un mot que nous lisons d’un seul bloc peut ainsi correspondre à plusieurs tokens."
 
 #: src/chapters/Chapter0Introduction.tsx:13
 #~ msgid "A <0>large language model (LLM)</0> can look uncannily fluent from the outside. Inside, it is a layered machine that turns <1>text into numbers</1>, compares those numbers, and chooses the <2>next token</2> one step at a time."
@@ -60,11 +60,11 @@ msgstr "Grâce à la <0>tokenisation</0>, le modèle peut représenter presque n
 
 #: src/chapters/IntroductionChapter.tsx:12
 msgid "A <0>large language model (LLM)</0> can write fluent text, but its central task is to predict the <1>next token</1> from the context it has already received. Many mechanisms contribute to that prediction; the result is a set of <2>probabilities</2> for what could come next."
-msgstr "Un <0>grand modèle de langage (LLM)</0> peut rédiger un texte fluide, mais sa tâche centrale consiste à prédire le <1>token suivant</1> à partir du contexte déjà reçu. De nombreux mécanismes contribuent à cette prédiction ; le résultat est un ensemble de <2>probabilités</2> pour les suites possibles."
+msgstr "Un <0>LLM</0> est un <0>grand modèle de langage</0> qui peut générer du texte de bonne qualité. Découvrez, étape par étape, ce qui rend ce résultat possible."
 
 #: src/chapters/GenerationChapter.tsx:13
 msgid "How would you finish “The capital of Switzerland is”? You may already have thought of “Bern”. The model works with pieces of text called <0>tokens</0>. A token can be a word, part of a word, or a punctuation mark. In the French version of the demo, you can build “Berne” by choosing “Ber” and then “ne”."
-msgstr "Comment compléter « La capitale de la Suisse est » ? Vous avez peut-être déjà pensé à « Berne ». Le modèle, lui, avance par morceaux de texte appelés <0>tokens</0>. Un token peut être un mot, une partie de mot ou un signe de ponctuation. Dans la démo, vous pouvez ainsi construire « Berne » en choisissant d’abord « Ber », puis « ne »."
+msgstr "Comment compléter la phrase « La capitale de la Suisse est » ? Le LLM calcule la <1>probabilité</1> de chaque bout de mot qui pourrait suivre. Il en sélectionne un en tenant compte de ces probabilités et l'ajoute à la phrase. Il répète ensuite cette opération pour choisir le bout de mot suivant. Et ainsi de suite..."
 
 #: src/chapters/ConclusionChapter.tsx:122
 msgid "A compact set of questions to keep beside any model response."
@@ -84,7 +84,7 @@ msgstr "Une machine faite de petites étapes"
 
 #: src/chapters/TokensChapter.tsx:15
 msgid "Before the model can read a paragraph, the text is split into <0>tokens</0>. A token can be a common word, a <1>word fragment</1>, a punctuation mark, or even a single space."
-msgstr "Avant que le modèle puisse lire un paragraphe, le texte est découpé en <0>tokens</0>. Un token peut être un mot fréquent, un <1>fragment de mot</1>, un signe de ponctuation ou parfois un simple espace."
+msgstr "Un token est un bout de mot. La tokenisation est le processus qui permet de découper des mots en tokens. Mais pourquoi travaille-t-on avec des tokens plutôt qu'avec des mots entiers ? "
 
 #: src/chapters/TokensChapter.tsx:46
 msgid "See how a phrase splits into tokens and find the numeric ID for each one."
@@ -152,7 +152,7 @@ msgstr "Ajouter le token au contexte et prédire à nouveau."
 
 #: src/components/AuthorStyleDemo.tsx:88
 msgid "Ask a question to hear a different voice."
-msgstr "Posez une question pour découvrir une autre voix."
+msgstr "TODO enlever Posez une question pour découvrir une autre voix."
 
 #: src/components/AttentionMechanismExplorer.tsx:1365
 msgid "attends to"
@@ -292,15 +292,15 @@ msgstr "Phrase terminée. Modifiez votre phrase ou cliquez sur « Prédire » po
 
 #: src/components/NextTokenPredictionDemo.tsx:142
 msgid "Enter your own phrase or keep the one provided."
-msgstr "Saisissez votre phrase ou gardez la phrase proposée."
+msgstr "Cliquer sur <Prédire> pour choisir le bout de mot le plus probable ou cliquer sur un bout de mot au choix. Vous pouvez aussi changer la phrase."
 
 #: src/components/NextTokenPredictionDemo.tsx:143
 msgid "Click “Predict” in the center of the wheel."
-msgstr "Cliquez sur « Prédire » au centre de la roue."
+msgstr " TODO enlever Cliquez sur « Prédire » au centre de la roue."
 
 #: src/components/NextTokenPredictionDemo.tsx:144
 msgid "Choose the next token from the options on the wheel."
-msgstr "Choisissez le token suivant parmi ceux proposés dans la roue."
+msgstr "TODO enlever Choisissez le token suivant parmi ceux proposés dans la roue."
 
 #: src/components/NextTokenPredictionDemo.tsx:226
 #~ msgid "Choose a token from the list to continue."
@@ -448,7 +448,7 @@ msgstr "Cliquez à nouveau sur Générer pour réessayer."
 
 #: src/chapters/GenerationChapter.tsx:10
 msgid "How an Answer Takes Shape Step by Step"
-msgstr "Une réponse se construit pas à pas"
+msgstr "Un bout de mot à la fois"
 
 #: src/components/AuthorStyleDemo.tsx:93
 msgid "Generation stopped. You can generate a new reply."
@@ -660,7 +660,7 @@ msgstr "Choix du prochain token avec des petites parts agrandies"
 
 #: src/components/NextTokenPredictionDemo.tsx:139
 msgid "Next-token prediction wheel"
-msgstr "Roue de prédiction du prochain token"
+msgstr "Roue de prédiction du prochain bout de mot"
 
 #: src/components/NextTokenPredictionDemo.tsx:44
 msgid "No token predictions are available. Try another phrase."
@@ -696,7 +696,7 @@ msgstr "Une tête montre où elle lit l’information, sans forcément révéler
 
 #: src/components/NextTokenPredictionDemo.tsx:137
 msgid "One token at a time"
-msgstr "Un token à la fois"
+msgstr "Compléter la phrase"
 
 #: src/components/TrainingSimulation.tsx:33
 msgid "Other tokens"
@@ -825,7 +825,7 @@ msgstr "Tirer un token au sort ou appliquer une règle déterministe."
 
 #: src/chapters/GenerationChapter.tsx:37
 msgid "How do we choose the next token? On the wheel, <0>you choose</0>. A computer can also <1>draw a token at random</1>, giving more likely tokens a better chance of being drawn. The same starting phrase can then lead to different texts. Another rule is to <2>always choose the most likely token</2>. Under the same conditions, this gives the same continuation each time."
-msgstr "Comment choisir le prochain token ? Dans la roue, <0>c’est vous qui choisissez</0>. On peut aussi faire un <1>tirage au sort</1> où les tokens les plus probables ont plus de chances de sortir. Une même phrase de départ peut alors mener à des textes différents. Une autre règle consiste à <2>toujours choisir le token le plus probable</2>. Dans les mêmes conditions, on retrouve alors la même suite."
+msgstr "***"
 
 #. placeholder {0}: scenarioCopy.label
 #: src/components/AttentionMechanismExplorer.tsx:1345
@@ -961,7 +961,7 @@ msgstr "Le modèle d'embedding n'a pas pu être chargé."
 
 #: src/components/AuthorStyleDemo.tsx:105
 msgid "The instructions set the style. The model then replies to your question."
-msgstr "Les consignes définissent le style. Le modèle répond ensuite à votre question."
+msgstr "Si les données textuelles sont surtout des textes de Molière, le modèle générera des textes dans le style de Molière. La qualité et la diversité des données d'entraînement est donc essentielle."
 
 #: src/components/AttentionMechanismExplorer.tsx:1044
 #: src/components/AuthorStyleDemo.tsx:83
@@ -1067,7 +1067,7 @@ msgstr "Le tokenizer n’a pas pu être chargé. Utilisez le bouton de la démo 
 
 #: src/chapters/TrainingChapter.tsx:24
 msgid "The training algorithm adjusts the parameters to reduce this error. Repeating this process across many texts teaches the model patterns of language, facts, and styles. During generation, those learned parameters stay fixed: the context changes with each new token, and the model calculates new probabilities from it."
-msgstr "L’algorithme d’entraînement ajuste les paramètres pour réduire cette erreur. En répétant ce processus sur de nombreux textes, le modèle apprend des régularités de la langue, des faits et des styles. Pendant la génération, ces paramètres restent fixes : le contexte change à chaque nouveau token, et le modèle en déduit de nouvelles probabilités."
+msgstr "TODO enlever L’algorithme d’entraînement ajuste les paramètres pour réduire cette erreur. En répétant ce processus sur de nombreux textes, le modèle apprend des régularités de la langue, des faits et des styles. Pendant la génération, ces paramètres restent fixes : le contexte change à chaque nouveau token, et le modèle en déduit de nouvelles probabilités."
 
 #: src/components/NextTokenPredictionDemo.tsx:206
 msgid "The wheel shows up to five of the most likely tokens. Slice sizes are adjusted for easy selection. Labels show probabilities rescaled to total 100%. The list shows up to seven of the most likely tokens with their original probabilities."
@@ -1087,7 +1087,8 @@ msgstr "Ces mécanismes expliquent pourquoi un modèle peut sembler cohérent, m
 
 #: src/chapters/GenerationChapter.tsx:21
 msgid "At each step, the model uses the <0>context</0>. That’s all the text it has so far, including the facts about Switzerland and the start of your sentence. It gives each possible next token a <1>probability</1>. As soon as you choose a token, it becomes part of the context and the model calculates the probabilities for the next token. Later, we’ll see how it calculates them using what it learned during training."
-msgstr "À chaque étape, le modèle s’appuie sur le <0>contexte</0>. C’est tout le texte dont il dispose à ce moment-là, y compris les informations sur la Suisse et le début de votre phrase. Il attribue une <1>probabilité</1> à chaque token qui pourrait venir ensuite. Dès que vous en choisissez un, il rejoint le contexte et le modèle calcule les probabilités du token suivant. Nous verrons plus loin comment il les calcule à partir de ce qu’il a appris pendant son entraînement."
+msgstr "*** "
+#msgstr "À chaque étape, le modèle s’appuie sur le <0>contexte</0>. C’est tout le texte dont il dispose à ce moment-là, y compris les informations sur la Suisse et le début de votre phrase. Il attribue une <1>probabilité</1> à chaque token qui pourrait venir ensuite. Dès que vous en choisissez un, il rejoint le contexte et le modèle calcule les probabilités du token suivant. Nous verrons plus loin comment il les calcule à partir de ce qu’il a appris pendant son entraînement."
 
 #. placeholder {0}: realAttention.modelLabel
 #: src/components/AttentionMechanismExplorer.tsx:1321
@@ -1238,7 +1239,7 @@ msgstr "Tokens et identifiants du vocabulaire"
 
 #: src/chapters/TokensChapter.tsx:12
 msgid "From Text to Numbers"
-msgstr "Du texte aux nombres"
+msgstr "Tokens et tokenisation"
 
 #: src/components/PredictionWheel.tsx:207
 msgid "Most likely next tokens"
@@ -1339,7 +1340,7 @@ msgstr "Qu'est-ce qui changerait si le prompt changeait légèrement ?"
 
 #: src/chapters/TrainingChapter.tsx:14
 msgid "Where do the probabilities in the previous chapter come from? A model contains <0>parameters</0>: numbers that shape how it processes text. During <1>training</1>, it predicts the next token in a text, then compares its probabilities with the token that actually follows. Giving that token a low probability produces a larger prediction error, called the loss."
-msgstr "D’où viennent les probabilités du chapitre précédent ? Un modèle contient des <0>paramètres</0> : des nombres qui déterminent sa façon de traiter le texte. Pendant l’<1>entraînement</1>, il prédit le token suivant d’un texte, puis compare ses probabilités avec le token qui suit réellement. Attribuer une faible probabilité à ce token produit une erreur de prédiction plus grande, appelée la perte."
+msgstr "D’où viennent les probabilités du chapitre précédent ? Un LLM contient un grand nombre de **paramètres** : des nombres qui influencent ses prédictions. Pendant l’**entraînement**, le modèle améliore progressivement ses prédictions en s’appuyant sur des données textuelles. Voyons comment."
 
 #: src/chapters/ConclusionChapter.tsx:129
 msgid "Which part depends on hidden context?"
@@ -1393,7 +1394,7 @@ msgstr "Comparer aux données d’entraînement"
 
 #: src/components/TrainingSimulation.tsx:73
 msgid "How data influences probabilities"
-msgstr "Comment les données influent sur les probabilités"
+msgstr "Comment est entraîné le modèle ?"
 
 #: src/components/TrainingSimulation.tsx:81
 msgid "Each training round"
@@ -1748,23 +1749,23 @@ msgstr "Choisissez un mot"
 
 #: src/components/TokenWordExplanation.tsx:98
 msgid "Each token in the tokenizer’s vocabulary has a unique number called its ID. The model receives one number per token, in the order the tokens appear in the word."
-msgstr "Dans le vocabulaire du tokenizer, chaque token a un numéro unique, son identifiant. Le modèle reçoit un nombre par token, dans l’ordre où les tokens apparaissent dans le mot."
+msgstr "À chaque token correspond un nombre unique. Le mot est alors remplacé par des nombres dans l’ordre d'apparition des tokens."
 
 #: src/components/TokenWordExplanation.tsx:56
 msgid "These three fragments can form several English words. Both “raincoat” and “rainfall” start with “rain” and end with a different fragment."
-msgstr "Avec ces quatre fragments, on peut former au moins 13 mots français. Regardez « mise » et « semi ». Ces deux mots utilisent les mêmes fragments dans un ordre différent."
+msgstr "Avec les quatre tokens ci-dessous, on peut former au moins treize mots. Ainsi, quatre tokens suffisent pour représeter treize mots. En combinant les tokens, on peut représenter les 100000 mots du dictionnaire français par un vocabulaire beaucoup plus petit (une dizaine de milliers de tokens)."
 
 #: src/components/TokenWordExplanation.tsx:96
 msgid "How do words become numbers?"
-msgstr "Comment les mots deviennent des nombres ?"
+msgstr "Un mot devient un ou plusieurs nombres."
 
 #: src/components/TokenWordExplanation.tsx:49
 msgid "Imagine a French dictionary with 135,000 words. If each word had its own token, the vocabulary would need 135,000 different tokens. By reusing word fragments, we can build many words with a smaller vocabulary."
-msgstr "Imaginons un dictionnaire français de 135 000 mots. Avec un token par mot, il faudrait 135 000 tokens différents. En découpant les mots en fragments réutilisables, on peut écrire beaucoup de mots avec un vocabulaire plus petit."
+msgstr "TODO enlever Imaginons un dictionnaire français de 135 000 mots. Avec un token par mot, il faudrait 135 000 tokens différents. En découpant les mots en fragments réutilisables, on peut écrire beaucoup de mots avec un vocabulaire plus petit."
 
 #: src/components/TokenWordExplanation.tsx:47
 msgid "A word can be one token or several."
-msgstr "Un mot devient un token, ou plusieurs."
+msgstr "Un mot devient un ou plusieurs tokens."
 
 #: src/components/TokenWordExplanation.tsx:129
 msgid "We chose these IDs for this example. Try the tokenizer below to see which tokens and IDs it uses for the same word."
@@ -1919,7 +1920,7 @@ msgstr "Recommencer"
 
 #: src/components/TrainingDataSources.tsx:16
 msgid "Where does the training text come from?"
-msgstr "D’où viennent les textes d’entraînement ?"
+msgstr "D’où viennent les données textuelles ?"
 
 #: src/components/TrainingDataSources.tsx:7
 msgid "Books"
@@ -1951,19 +1952,19 @@ msgstr "Articles scientifiques"
 
 #: src/components/TrainingDataSources.tsx:9
 msgid "A scientist’s written account of an experiment"
-msgstr "Le récit d’une expérience par un scientifique"
+msgstr "Travaux de recherche scientifiques"
 
 #: src/components/TrainingDataSources.tsx:10
 msgid "Computer code"
-msgstr "Code informatique"
+msgstr "Programmes informatiques"
 
 #: src/components/TrainingDataSources.tsx:10
 msgid "Programs people share, along with comments explaining how they work"
-msgstr "Des programmes partagés et des commentaires qui expliquent leur fonctionnement"
+msgstr "Du code informatique partagé sur Internet"
 
 #: src/components/TrainingDataSources.tsx:31
 msgid "People select and filter material from sources like these. The mix is different for each model."
-msgstr "Les équipes qui entraînent les modèles choisissent et trient des textes issus de ces sources. Le mélange varie d’un modèle à l’autre."
+msgstr "Les équipes qui entraînent les modèles sélectionnent des textes issus de ces sources. La sélection varie d’un modèle à l’autre."
 
 #: src/components/TrainingSimulation.tsx:120
 msgid "Before training, the model gives Zurich the highest chance of coming next."
@@ -1999,7 +2000,7 @@ msgstr "<0>L’entraînement est fini. Après trois tours, la probabilité de ch
 
 #: src/components/TrainingSimulation.tsx:74
 msgid "Consider the following sentence from the training texts."
-msgstr "Prenons la phrase suivante qui apparaît dans les textes"
+msgstr "Prenons la phrase suivante :"
 
 #: src/components/TrainingSimulation.tsx:123
 msgid "Training on the sentence “The capital of Switzerland is Bern.” made the model more likely to predict Bern."
@@ -2011,7 +2012,7 @@ msgstr "Tour {nextRound} en cours…"
 
 #: src/components/TrainingSimulation.tsx:76
 msgid "We want the model to predict “Bern” after “The capital of Switzerland is …”"
-msgstr "Nous voulons que le modèle prédise « Berne » après « La capitale de la Suisse est … »."
+msgstr "TODO enlever Nous voulons que le modèle prédise « Berne » après « La capitale de la Suisse est … »."
 
 #: src/components/TrainingSimulation.tsx:33
 msgid "Zurich"
@@ -2035,15 +2036,15 @@ msgstr "Tracé en cours…"
 
 #: src/components/EmbeddingExamples.tsx:117
 msgid "Words with similar meanings are close together in space."
-msgstr "Les mots avec du sens similaire sont proches dans l’espace."
+msgstr "Les mots avec un sens similaire sont proches dans l’espace (poisson et truite)."
 
 #: src/chapters/EmbeddingsChapter.tsx:15
 msgid "In the previous chapter’s example, <0>tokenization</0> splits “raincoat” into “rain” and “coat”. The model receives <1>[17, 42]</1>. How does it get from those numbers to the meaning of words?"
-msgstr "Dans l’exemple du chapitre précédent, la <0>tokenisation</0> découpe « remise » en « re », « mi » et « se ». Le modèle reçoit les numéros de ces trois tokens sous la forme <1>[1, 2, 3]</1>. Mais comment passe-t-il de ces numéros au sens des mots ?"
+msgstr "En représentant les mots par des nombres, on arrive à capturer leur sens et même calculer avec. Mais comment passe-t-on des nombres associés aux tokens au sens des mots ?"
 
 #: src/chapters/EmbeddingsChapter.tsx:21
 msgid "With <0>embeddings</0>, the model can represent the meaning of words using numbers. Take “fish” and “trout”. Since their meanings are related, the model can learn to place them close together on a map."
-msgstr "Grâce aux <0>embeddings</0>, le modèle peut représenter le sens des mots avec des nombres. Prenons « poisson » et « truite ». Comme ces mots sont liés par le sens, le modèle peut apprendre à les placer près l’un de l’autre sur une carte."
+msgstr "TODO enlever Grâce aux <0>embeddings</0>, le modèle peut représenter le sens des mots avec des nombres. Prenons « poisson » et « truite ». Comme ces mots sont liés par le sens, le modèle peut apprendre à les placer près l’un de l’autre sur une carte."
 
 #: src/components/EmbeddingExamples.tsx:90
 msgid "Example token number 42 identifies “{animal}”."
@@ -2071,7 +2072,7 @@ msgstr "cheval, poisson, âne, poney, hippocampe, baleine, requin"
 
 #: src/components/EmbeddingExamples.tsx:97
 msgid "From a token number to an arrow"
-msgstr "Du numéro à la flèche"
+msgstr "Des nombres à une direction"
 
 #: src/components/EmbeddingExamples.tsx:194
 msgid "horse"
@@ -2089,7 +2090,7 @@ msgstr "poisson"
 
 #: src/components/EmbeddingExamples.tsx:115
 msgid "An embedding is a representation of a token in space."
-msgstr "L’embedding est une représentation d’un token dans l’espace."
+msgstr "L’embedding est une représentation d’un mot dans l’espace."
 
 #: src/components/EmbeddingExamples.tsx:180
 #~ msgid "A change in direction is a change in meaning"
@@ -2101,7 +2102,7 @@ msgstr "hippocampe"
 
 #: src/components/EmbeddingExamples.tsx:120
 msgid "Show the arrow"
-msgstr "Montrer la flèche"
+msgstr "Montrer la direction"
 
 #: src/components/EmbeddingExamples.tsx:103
 msgid "Origin"
@@ -2137,7 +2138,7 @@ msgstr "La direction dans l’espace (flèche) représente le sens du mot « {an
 
 #: src/chapters/EmbeddingsChapter.tsx:33
 msgid "Real models are way more complex than our map. Their <0>vectors</0> can have thousands of <1>dimensions</1>. A word’s meaning is spread across several of them. That makes it hard to say what any one dimension means, as we did with “animals”. Some information is also lost when we draw everything on a flat map."
-msgstr "Les vrais modèles sont vachement plus complexes que notre carte. Leurs <0>vecteurs</0> peuvent avoir des milliers de <1>dimensions</1>. Le sens d’un mot se répartit entre plusieurs d’entre elles. Il est donc souvent difficile de dire ce que représente une dimension à elle seule, comme on l’a fait avec « les animaux ». Pour afficher tout ça sur une carte à plat, on perd aussi une partie de l’information."
+msgstr "Les vrais modèles sont bien plus complexes que notre exemple. Leurs <0>directions</0> peuvent avoir des milliers de <1>dimensions</1>. Il est donc souvent difficile de dire ce que représente une direction à elle seule, comme on l’a fait avec « les animaux ». Pour affichant tout ceci sur une carte en deux dimensions, on perd une grande partie de l’information."
 
 #: src/components/EmbeddingExamples.tsx:144
 #~ msgid "What can a direction tell us?"
@@ -2145,7 +2146,7 @@ msgstr "Les vrais modèles sont vachement plus complexes que notre carte. Leurs 
 
 #: src/components/EmbeddingExamples.tsx:177
 msgid "Where do “horse” and “fish” take us?"
-msgstr "Où mènent « cheval » et « poisson » ?"
+msgstr "Peut-on additionner « cheval » et « poisson » ?"
 
 #: src/chapters/EmbeddingsChapter.tsx:39
 msgid "Which animals will a real model place near “fish”? Draw the map below, then select “fish” to see its closest neighbors."
@@ -2231,11 +2232,11 @@ msgstr "poissons"
 
 #: src/components/EmbeddingExamples.tsx:226
 msgid "What happens if we add the purple “more than one” arrow to the tip of each arrow? All three tips move the same distance to the right. On this map, that same step takes us from one horse to several horses, from one fish to several fish, and from one seahorse to several seahorses."
-msgstr "Que se passe-t-il si on ajoute la flèche violette « vers plusieurs » au bout de chaque flèche ? Les trois pointes avancent de la même distance vers la droite. Sur cette carte, ce même déplacement fait passer de « cheval » à « chevaux », de « poisson » à « poissons » et d’« hippocampe » à « hippocampes »."
+msgstr "Si on ajoute la flèche violette « plusieurs » à chacun de nos mots, on obtient les mêmes mots au pluriel."
 
 #: src/components/EmbeddingExamples.tsx:225
 msgid "What happens if we add the “fish” arrow to the tip of the “horse” arrow? The green arrow shows the result. It ends near the word “<0>seahorse</0>”. This animal brings the two words together: it’s a fish with a head shaped like a horse’s."
-msgstr "Que se passe-t-il si on ajoute la flèche « poisson » au bout de la flèche « cheval » ? La flèche verte montre le résultat. Elle arrive près du mot « <0>hippocampe</0> ». On retrouve un peu des deux mots chez cet animal, un poisson dont la tête rappelle celle d’un cheval."
+msgstr "Si on ajoute la flèche « poisson » au bout de la flèche « cheval », on obtient le mot « <0>hippocampe</0> ». Le modèle a identifié que l'hippocampe est un poisson dont la tête rappelle celle d’un cheval."
 
 #: src/components/EmbeddingExamples.tsx:194
 msgid "horses"
@@ -2251,7 +2252,7 @@ msgstr "Passer au pluriel"
 
 #: src/components/EmbeddingExamples.tsx:224
 msgid "A direction in space gives a clue about the meaning of a word. Here, the arrows for “horse” and “fish” both point in the direction marked “animals”."
-msgstr "Une direction dans l’espace donne un indice sur le sens d’un mot. Ici, les flèches de « cheval » et de « poisson » suivent toutes les deux la direction « les animaux »."
+msgstr "La direction dans l’espace représente le sens du mot."
 
 #: src/components/EmbeddingExamples.tsx:171
 msgid "The horse and fish arrows start at the same dot and point toward animals. A second dashed guide points toward transport."
