@@ -13,7 +13,8 @@ export function TokensChapter() {
     >
       <p>
         <Trans>
-          A token is a piece of a word. Tokenization splits words into tokens.
+          A <mark className="keyword-highlight keyword-highlight-red">token</mark> is a piece of a word.{' '}
+          <mark className="keyword-highlight keyword-highlight-red">Tokenization</mark> splits words into tokens.
           Why use tokens instead of whole words?
         </Trans>
       </p>
@@ -24,7 +25,8 @@ export function TokensChapter() {
         title={<Trans>Explore tokenization</Trans>}
         caption={
           <Trans>
-            See how a phrase splits into tokens and find the numeric ID for each one.
+            See how a phrase splits into tokens and find the{' '}
+            <mark className="keyword-highlight keyword-highlight-red">numeric ID</mark> for each one.
           </Trans>
         }
       >

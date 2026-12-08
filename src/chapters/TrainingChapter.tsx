@@ -13,8 +13,9 @@ export function TrainingChapter() {
     >
       <p>
         <Trans>
-          Where do the probabilities in the previous chapter come from? An LLM has many{' '}
-          <mark className="keyword-highlight keyword-highlight-blue">parameters</mark>, numbers that influence
+          Where do the <mark className="keyword-highlight keyword-highlight-blue">probabilities</mark> in the previous
+          chapter come from? An LLM has many{' '}
+          <mark className="keyword-highlight keyword-highlight-green">parameters</mark>, numbers that influence
           its predictions. During <mark className="keyword-highlight keyword-highlight-green">training</mark>,
           the model gradually improves its predictions by learning from text. Let’s see how.
         </Trans>

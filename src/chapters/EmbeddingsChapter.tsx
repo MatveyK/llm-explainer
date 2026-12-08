@@ -26,7 +26,7 @@ export function EmbeddingsChapter() {
       <p>
         <Trans>
           Real models are far more complex than this example. The{' '}
-          <mark className="keyword-highlight keyword-highlight-blue">directions</mark> they learn can have
+          <mark className="keyword-highlight keyword-highlight-yellow">directions</mark> they learn can have
           thousands of <mark className="keyword-highlight keyword-highlight-yellow">dimensions</mark>.
           It’s often hard to say what a single direction represents, as we did with “animals”.
           We lose much of that information when we draw a two-dimensional map.

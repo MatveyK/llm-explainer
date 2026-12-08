@@ -49,7 +49,7 @@ export function TokenWordExplanation() {
             <Trans>
               With just three tokens, we can write “rain”, “raincoat”, and “rainfall”.
               By combining tokens this way, a model can represent the words in an entire
-              dictionary with a much smaller vocabulary of tokens.
+              dictionary with a much smaller <mark className="keyword-highlight keyword-highlight-red">vocabulary</mark> of tokens.
             </Trans>
           </p>
         </figcaption>
@@ -90,7 +90,8 @@ function TokenIdExplanation({ example }: { example: WordExample }) {
         <h3 id="token-id-title"><Trans>A word becomes one or more numbers.</Trans></h3>
         <p>
           <Trans>
-            Each token has a unique number. We replace the word with those numbers
+            Each token has a <mark className="keyword-highlight keyword-highlight-red">unique number</mark>. We replace the
+            word with those numbers
             in the order the tokens appear.
           </Trans>
         </p>

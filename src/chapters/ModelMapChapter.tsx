@@ -25,7 +25,10 @@ export function ModelMapChapter({ locale }: { locale: AppLocale }) {
   return (
     <ChapterFrame id="model-map" title={<Trans>Inside the model</Trans>}>
       <figure className="model-map">
-        <figcaption><Trans>Follow the prompt from chapter 1 through one prediction. The token splits, numbers and probabilities are illustrative.</Trans></figcaption>
+        <figcaption><Trans>
+          Follow the <mark className="keyword-highlight keyword-highlight-blue">prompt</mark> from chapter 1 through one
+          prediction. The token splits, numbers and probabilities are illustrative.
+        </Trans></figcaption>
         <div className="map-flow">
           <div className="map-endpoint">
             <strong><Trans>Prompt</Trans></strong> {prompt}
@@ -33,7 +36,10 @@ export function ModelMapChapter({ locale }: { locale: AppLocale }) {
 
           <section className="map-stage map-tokenization">
             <h3><a href="#tokens"><Trans>Chapter 3 · Tokenization</Trans></a></h3>
-            <p><Trans>The tokenizer splits the prompt into pieces and gives each piece an ID.</Trans></p>
+            <p><Trans>
+              The <mark className="keyword-highlight keyword-highlight-red">tokenizer</mark> splits the prompt into pieces
+              and gives each piece an <mark className="keyword-highlight keyword-highlight-red">ID</mark>.
+            </Trans></p>
             <ul className="map-tokens" role="list">
               {tokens.map(([piece, id]) => (
                 <li key={id}><b>{piece}</b><small>ID {id}</small></li>
@@ -48,13 +54,23 @@ export function ModelMapChapter({ locale }: { locale: AppLocale }) {
             </section>
 
             <section className="map-stage map-layers">
-              <h3><Trans>Repeated transformer layers</Trans></h3>
-              <p><Trans>Each layer updates the vectors using the context so far.</Trans></p>
+              <h3><Trans>Repeated <mark className="keyword-highlight keyword-highlight-lavender">transformer layers</mark></Trans></h3>
+              <p><Trans>
+                Each <mark className="keyword-highlight keyword-highlight-lavender">layer</mark> updates the{' '}
+                <mark className="keyword-highlight keyword-highlight-yellow">vectors</mark> using the{' '}
+                <mark className="keyword-highlight keyword-highlight-lavender">context</mark> so far.
+              </Trans></p>
             </section>
 
             <section className="map-stage map-prediction">
-              <h3><a href="#generation"><Trans>Chapter 1 · Next-token prediction</Trans></a></h3>
-              <p><Trans>The output weights turn the last vector into a score for each possible next token. The scores become probabilities.</Trans></p>
+              <h3><a href="#generation"><Trans>
+                Chapter 1 · <mark className="keyword-highlight keyword-highlight-blue">Next-token prediction</mark>
+              </Trans></a></h3>
+              <p><Trans>
+                The <mark className="keyword-highlight keyword-highlight-green">output weights</mark> turn the last vector
+                into a score for each possible next token. The scores become{' '}
+                <mark className="keyword-highlight keyword-highlight-blue">probabilities</mark>.
+              </Trans></p>
               <ul className="map-probabilities" role="list" aria-label={t`Illustrative probabilities`}>
                 {candidates.map(({ label, probability }) => (
                   <li key={label}>
@@ -74,7 +90,13 @@ export function ModelMapChapter({ locale }: { locale: AppLocale }) {
 
           <aside className="map-training">
             <h3><a href="#training"><Trans>Chapter 2 · Training</Trans></a></h3>
-            <p><Trans>Before this prompt arrived, training on examples adjusted the embedding table, the layers and the output weights. Those numbers stay fixed during generation.</Trans></p>
+            <p><Trans>
+              Before this prompt arrived, <mark className="keyword-highlight keyword-highlight-green">training</mark> on
+              examples adjusted the <mark className="keyword-highlight keyword-highlight-yellow">embedding table</mark>, the{' '}
+              <mark className="keyword-highlight keyword-highlight-lavender">layers</mark> and the{' '}
+              <mark className="keyword-highlight keyword-highlight-green">output weights</mark>. Those numbers stay fixed
+              during <mark className="keyword-highlight keyword-highlight-blue">generation</mark>.
+            </Trans></p>
           </aside>
         </div>
       </figure>

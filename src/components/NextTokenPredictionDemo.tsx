@@ -167,7 +167,7 @@ export function NextTokenPredictionDemo() {
         <div className="next-token-temperature">
           <label className="next-token-field">
             <span>
-              <Trans>Temperature</Trans>
+              <Trans><mark className="keyword-highlight keyword-highlight-blue">Temperature</mark></Trans>
               <output>{temperature.toFixed(1)}</output>
             </span>
             <input

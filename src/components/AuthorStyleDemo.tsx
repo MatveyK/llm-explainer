@@ -103,7 +103,7 @@ export function AuthorStyleDemo() {
         <p>
           <Trans>
             If most of the training text comes from Shakespeare, the model will write in Shakespeare’s style.
-            That’s why the quality and variety of the training data matter.
+            That’s why the quality and variety of the <mark className="keyword-highlight keyword-highlight-green">training data</mark> matter.
           </Trans>
         </p>
       </header>

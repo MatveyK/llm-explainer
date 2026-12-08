@@ -115,7 +115,12 @@ export function TrainingSimulation() {
                 <div className="training-callout-reveal">
                   <div>
                     <p className="training-explanation training-callout">
-                      <Trans><strong>Training is complete. After three rounds, the probability of choosing Bern reaches {bernProbability}%. Even though this probability is high, it’s still below 100%.</strong> That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva.</Trans>
+                      <Trans>
+                        <strong>Training is complete. After three rounds, the{' '}
+                        <mark className="keyword-highlight keyword-highlight-blue">probability</mark> of choosing Bern
+                        reaches {bernProbability}%. Even though this probability is high, it’s still below 100%.</strong>{' '}
+                        That leaves a {otherProbability}% chance of choosing another answer, such as Zurich or Geneva.
+                      </Trans>
                     </p>
                   </div>
                 </div>

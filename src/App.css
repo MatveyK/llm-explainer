@@ -208,6 +208,10 @@ p {
   --highlight-bg: #f1c9bb;
 }
 
+.keyword-highlight-lavender {
+  --highlight-bg: #e3d8f2;
+}
+
 .chapter {
   padding: 3.5rem 0 0;
 }

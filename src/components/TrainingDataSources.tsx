@@ -16,7 +16,10 @@ export function TrainingDataSources() {
     <figure className="training-demo training-sources">
       <figcaption className="training-demo__header">
         <h3><Trans>Where does the text data come from?</Trans></h3>
-        <p><Trans>For many language models, the vast majority of training text comes from the internet.</Trans></p>
+        <p><Trans>
+          For many language models, the vast majority of{' '}
+          <mark className="keyword-highlight keyword-highlight-green">training text</mark> comes from the internet.
+        </Trans></p>
       </figcaption>
       <div className="training-sources__flow">
         <ul className="training-sources__list" role="list">

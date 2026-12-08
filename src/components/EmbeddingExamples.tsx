@@ -83,7 +83,12 @@ export function WordDirectionRecap({ token }: { token: readonly [string, number]
   const neighbor = t`city`
   return (
     <>
-      <p><Trans>In the prompt, “{word}” has ID {id}. The model uses this ID to find its vector. On this simplified map, its arrow points near “{neighbor}”, a word with a related meaning.</Trans></p>
+      <p><Trans>
+        In the prompt, “{word}” has ID {id}. The model uses this{' '}
+        <mark className="keyword-highlight keyword-highlight-red">ID</mark> to find its{' '}
+        <mark className="keyword-highlight keyword-highlight-yellow">vector</mark>. On this simplified map, its arrow points
+        near “{neighbor}”, a word with a related meaning.
+      </Trans></p>
       <svg className="embedding-example-map" viewBox="12 47 224 85" role="img"
         aria-label={t`The arrows for “${word}” and “${neighbor}” start at the same point and end close together.`}>
         <Arrow from={start} to={singular} />
@@ -132,8 +137,11 @@ export function TokenDirection() {
         </button>
       }>
       <div id={explanationId} className="map-explanations" role="status" aria-atomic="false">
-        <p><strong><Trans>An embedding represents a word in space.</Trans></strong></p>
-        {revealed && <p><Trans>The direction in space (the arrow) represents the meaning of the word “{animal}”.</Trans></p>}
+        <p><Trans>An <mark className="keyword-highlight keyword-highlight-yellow">embedding</mark> represents a word in space.</Trans></p>
+        {revealed && <p><Trans>
+          The <mark className="keyword-highlight keyword-highlight-yellow">direction</mark> in space (the arrow) represents
+          the meaning of the word “{animal}”.
+        </Trans></p>}
         {comparing && <p><Trans>Words with similar meanings, like “fish” and “trout”, are close together in space.</Trans></p>}
       </div>
     </Example>
@@ -242,7 +250,10 @@ export function CombinedDirections() {
         </button>
       }>
       <div id={explanationId} className="map-explanations" role="status" aria-atomic="false">
-        <p><Trans>The direction in space represents the meaning of the word.</Trans></p>
+        <p><Trans>
+          The <mark className="keyword-highlight keyword-highlight-yellow">direction</mark> in space represents the meaning
+          of the word.
+        </Trans></p>
         {stage !== 'words' && <p><Trans>If we add the “fish” arrow to the tip of the “horse” arrow, we get “<strong>seahorse</strong>”. The model has picked up on what connects the words. A seahorse is a fish with a head shaped like a horse’s.</Trans></p>}
         {plural && <p><Trans>Adding the purple “more than one” arrow to each word gives us its plural form.</Trans></p>}
       </div>

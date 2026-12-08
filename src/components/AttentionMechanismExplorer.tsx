@@ -1227,7 +1227,10 @@ export function AttentionMechanismExplorer({
           </div>
           {hasRealResult ? (
             <p className="attention-interpretation-note">
-              <Trans>One head shows where it reads information, which may not match an obvious word relationship.</Trans>
+              <Trans>
+                One <mark className="keyword-highlight keyword-highlight-lavender">head</mark> shows where it reads
+                information, which may not match an obvious word relationship.
+              </Trans>
             </p>
           ) : null}
           <div className="attention-diagram">

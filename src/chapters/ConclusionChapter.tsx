@@ -11,18 +11,24 @@ export function ConclusionChapter() {
     >
       <p>
         <Trans>
-          We began with the next-token prediction. Tokenization breaks the
-          context into pieces, embeddings turn those pieces into vectors, and
-          attention lets each position draw on the context available to it.
+          We began with the <mark className="keyword-highlight keyword-highlight-blue">next-token prediction</mark>.{' '}
+          <mark className="keyword-highlight keyword-highlight-red">Tokenization</mark> breaks the{' '}
+          <mark className="keyword-highlight keyword-highlight-lavender">context</mark> into pieces,{' '}
+          <mark className="keyword-highlight keyword-highlight-yellow">embeddings</mark> turn those pieces into{' '}
+          <mark className="keyword-highlight keyword-highlight-yellow">vectors</mark>, and{' '}
+          <mark className="keyword-highlight keyword-highlight-lavender">attention</mark> lets each position draw on the
+          context available to it.
           Together with other learned transformations, these mechanisms
-          produce the probabilities used to choose the next token.
+          produce the <mark className="keyword-highlight keyword-highlight-blue">probabilities</mark> used to choose the next token.
         </Trans>
       </p>
       <p>
         <Trans>
-          A real model combines these operations in many layers. This simplified
-          decoder-only transformer shows where the ideas from the lesson fit
-          during generation.
+          A real model combines these operations in many{' '}
+          <mark className="keyword-highlight keyword-highlight-lavender">layers</mark>. This simplified
+          decoder-only <mark className="keyword-highlight keyword-highlight-lavender">transformer</mark> shows where the
+          ideas from the lesson fit
+          during <mark className="keyword-highlight keyword-highlight-blue">generation</mark>.
         </Trans>
       </p>
 
@@ -39,7 +45,8 @@ export function ConclusionChapter() {
           <strong><Trans>Before generation: training</Trans></strong>
           <p>
             <Trans>
-              Training adjusts the model's parameters using examples. During
+              <mark className="keyword-highlight keyword-highlight-green">Training</mark> adjusts the model's{' '}
+              <mark className="keyword-highlight keyword-highlight-green">parameters</mark> using examples. During
               generation, the model uses those learned parameters to process
               the context; it does not retrain them for each new token.
             </Trans>
@@ -49,23 +56,32 @@ export function ConclusionChapter() {
         <ol className="model-pipeline" role="list">
           <li>
             <strong><Trans>Text</Trans></strong>
-            <p><Trans>The prompt and tokens generated so far.</Trans></p>
+            <p><Trans>
+              The <mark className="keyword-highlight keyword-highlight-blue">prompt</mark> and{' '}
+              <mark className="keyword-highlight keyword-highlight-red">tokens</mark> generated so far.
+            </Trans></p>
           </li>
           <li>
             <strong><Trans>Tokenization</Trans></strong>
-            <p><Trans>Split the text into token IDs.</Trans></p>
+            <p><Trans>Split the text into <mark className="keyword-highlight keyword-highlight-red">token IDs</mark>.</Trans></p>
           </li>
           <li>
             <strong><Trans>Embeddings</Trans></strong>
-            <p><Trans>Token vectors with position information.</Trans></p>
+            <p><Trans>Token <mark className="keyword-highlight keyword-highlight-yellow">vectors</mark> with position information.</Trans></p>
           </li>
           <li className="model-pipeline__layers">
             <strong><Trans>Transformer blocks</Trans></strong>
-            <p><Trans>Attention and feed-forward transformations, repeated over many layers.</Trans></p>
+            <p><Trans>
+              <mark className="keyword-highlight keyword-highlight-lavender">Attention</mark> and feed-forward
+              transformations, repeated over many layers.
+            </Trans></p>
           </li>
           <li>
             <strong><Trans>Probabilities</Trans></strong>
-            <p><Trans>Output scores become next-token probabilities.</Trans></p>
+            <p><Trans>
+              Output scores become next-token{' '}
+              <mark className="keyword-highlight keyword-highlight-blue">probabilities</mark>.
+            </Trans></p>
           </li>
           <li>
             <strong><Trans>Selection</Trans></strong>
@@ -100,13 +116,11 @@ export function ConclusionChapter() {
           <Trans>
             These mechanisms explain why a model can sound coherent, but they
             also reveal its weak spots. The model is optimizing a{' '}
-            <mark className="keyword-highlight keyword-highlight-green">
+            <mark className="keyword-highlight keyword-highlight-blue">
               continuation
             </mark>
             , not directly checking{' '}
-            <mark className="keyword-highlight keyword-highlight-blue">
-              truth
-            </mark>
+            <em>truth</em>
             , intent, or consequences.
           </Trans>
         </p>
@@ -136,8 +150,9 @@ export function ConclusionChapter() {
         <p>
           <strong>
             <Trans>
-              If you remember one thing: all these mechanisms produce
-              probabilities for the next token. Fluent output does not
+              If you remember one thing: all these mechanisms produce{' '}
+              <mark className="keyword-highlight keyword-highlight-blue">probabilities</mark> for the next{' '}
+              <mark className="keyword-highlight keyword-highlight-red">token</mark>. Fluent output does not
               guarantee truth.
             </Trans>
           </strong>
