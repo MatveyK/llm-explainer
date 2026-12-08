@@ -18,7 +18,7 @@ export type WheelOption = PredictionOption & {
 }
 
 const MIN_LIST_PROBABILITY = 0.0025
-const MAX_WHEEL_OPTIONS = 5
+const MAX_WHEEL_OPTIONS = 7
 const MAX_INPUT_TOKENS = 256
 const MIN_WHEEL_SHARE = 0.1
 

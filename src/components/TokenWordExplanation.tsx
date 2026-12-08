@@ -44,18 +44,12 @@ export function TokenWordExplanation() {
     <>
       <figure className="token-word-explanation" aria-labelledby="token-word-title">
         <figcaption>
-          <h3 id="token-word-title"><Trans>A word can be one token or several.</Trans></h3>
+          <h3 id="token-word-title"><Trans>A word becomes one or more tokens.</Trans></h3>
           <p>
             <Trans>
-              Imagine a French dictionary with 135,000 words. If each word had its own token,
-              the vocabulary would need 135,000 different tokens. By reusing word fragments,
-              we can build many words with a smaller vocabulary.
-            </Trans>
-          </p>
-          <p>
-            <Trans>
-              These three fragments can form several English words. Both “raincoat” and
-              “rainfall” start with “rain” and end with a different fragment.
+              With just three tokens, we can write “rain”, “raincoat”, and “rainfall”.
+              By combining tokens this way, a model can represent the words in an entire
+              dictionary with a much smaller vocabulary of tokens.
             </Trans>
           </p>
         </figcaption>
@@ -93,11 +87,11 @@ function TokenIdExplanation({ example }: { example: WordExample }) {
   return (
     <figure className="token-word-explanation" aria-labelledby="token-id-title">
       <figcaption>
-        <h3 id="token-id-title"><Trans>How do words become numbers?</Trans></h3>
+        <h3 id="token-id-title"><Trans>A word becomes one or more numbers.</Trans></h3>
         <p>
           <Trans>
-            Each token in the tokenizer’s vocabulary has a unique number called its ID.
-            The model receives one number per token, in the order the tokens appear in the word.
+            Each token has a unique number. We replace the word with those numbers
+            in the order the tokens appear.
           </Trans>
         </p>
       </figcaption>

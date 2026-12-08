@@ -9,32 +9,12 @@ export function TokensChapter() {
     <ChapterFrame
       eyebrow={<Trans>Chapter 3</Trans>}
       id="tokens"
-      title={<Trans>From Text to Numbers</Trans>}
+      title={<Trans>Tokens and Tokenization</Trans>}
     >
       <p>
         <Trans>
-          Before the model can read a paragraph, the text is split into{' '}
-          <mark className="keyword-highlight keyword-highlight-green">
-            tokens
-          </mark>
-          . A token can be a common word, a{' '}
-          <mark className="keyword-highlight keyword-highlight-yellow">
-            word fragment
-          </mark>
-          , a punctuation mark, or even a single space.
-        </Trans>
-      </p>
-      <p>
-        <Trans>
-          With{' '}
-          <mark className="keyword-highlight keyword-highlight-green">
-            tokenization
-          </mark>
-          , the model can represent almost any text using a{' '}
-          <mark className="keyword-highlight keyword-highlight-blue">
-            finite vocabulary
-          </mark>{' '}
-          of tokens. A word we read as a whole can span several tokens.
+          A token is a piece of a word. Tokenization splits words into tokens.
+          Why use tokens instead of whole words?
         </Trans>
       </p>
 

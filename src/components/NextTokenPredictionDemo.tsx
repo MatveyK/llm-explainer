@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PredictionWheel } from './PredictionWheel'
 import type { PredictionOption } from '../lib/predictionOptions'
@@ -7,14 +7,12 @@ import { createPredictionPrompt, endsPredictionSentence, getPredictionInput, pre
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 import './NextTokenPredictionDemo.css'
 
-type PredictionStatus = 'idle' | 'loading' | 'predicting' | 'ready' | 'paused' | 'failed'
+type PredictionStatus = 'initial' | 'idle' | 'loading' | 'predicting' | 'ready' | 'paused' | 'failed'
 type PredictionError = '' | 'empty-prompt' | 'load-failed' | 'predict-failed'
 
 export function NextTokenPredictionDemo() {
   const { t, i18n } = useLingui()
   const locale = i18n.locale === 'fr' ? 'fr' : 'en'
-  const requestIdRef = useRef(0)
-  const busyRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
   const [realPrompt, dispatchPrompt] = useReducer(
     predictionPromptReducer,
@@ -23,9 +21,10 @@ export function NextTokenPredictionDemo() {
   )
   const [temperature, setTemperature] = useState(0.8)
   const [realOptions, setRealOptions] = useState<PredictionOption[]>([])
-  const [status, setStatus] = useState<PredictionStatus>('idle')
+  const [status, setStatus] = useState<PredictionStatus>('initial')
   const [error, setError] = useState<PredictionError>('')
   const [lastAddedToken, setLastAddedToken] = useState('')
+  const changingLocale = realPrompt.locale !== locale
   const isBusy = status === 'loading' || status === 'predicting'
   const temperatureExplanation =
     temperature < 1
@@ -40,7 +39,7 @@ export function NextTokenPredictionDemo() {
         ? t`Calculating the next-token distribution...`
         : status === 'ready'
           ? realOptions.length
-            ? t`Choose a token from the wheel or list to continue.`
+            ? t`Click Predict or choose a token from the wheel or list to continue.`
             : t`No token predictions are available. Try another phrase.`
           : status === 'paused'
             ? t`Sentence complete. Edit your phrase or click Predict to continue.`
@@ -58,7 +57,6 @@ export function NextTokenPredictionDemo() {
 
   useEffect(() => () => {
     abortRef.current?.abort()
-    requestIdRef.current += 1
   }, [])
 
   useEffect(() => {
@@ -70,31 +68,33 @@ export function NextTokenPredictionDemo() {
 
   function clearPredictions() {
     abortRef.current?.abort()
-    requestIdRef.current += 1
+    abortRef.current = null
     setRealOptions([])
-    // A language change can invalidate a request while the model is still running.
-    setStatus(busyRef.current ? 'predicting' : 'idle')
+    setStatus(current => current === 'initial' ? 'initial' : 'idle')
     setError('')
     setLastAddedToken('')
   }
 
-  async function predictRealTokens(prompt = realPrompt) {
-    // React state updates are batched; the ref also guards rapid input events.
-    if (busyRef.current || prompt.locale !== i18n.locale) return
+  const appendToken = useCallback((option: PredictionOption) => {
+    dispatchPrompt({ type: 'append', token: option.token })
+    setLastAddedToken(option.token)
+    setRealOptions([])
+    setStatus(endsPredictionSentence(option.token) ? 'paused' : 'idle')
+  }, [])
+
+  const predictRealTokens = useCallback(async (action: 'start' | 'refresh' | 'append' = 'refresh') => {
+    if (abortRef.current || realPrompt.locale !== i18n.locale) return
     setError('')
 
-    if (!prompt.phrase.trim()) {
+    if (!realPrompt.phrase.trim()) {
       setError('empty-prompt')
       return
     }
 
     const controller = new AbortController()
     abortRef.current = controller
-    const nextRequestId = ++requestIdRef.current
-    const isCurrentRequest = () =>
-      requestIdRef.current === nextRequestId && prompt.locale === i18n.locale
+    const isCurrentRequest = () => !controller.signal.aborted && realPrompt.locale === i18n.locale
     let failureStage: PredictionError = 'load-failed'
-    busyRef.current = true
     setStatus(predictionResource.getStatus() === 'ready' ? 'predicting' : 'loading')
 
     try {
@@ -103,9 +103,13 @@ export function NextTokenPredictionDemo() {
 
       failureStage = 'predict-failed'
       setStatus('predicting')
-      const predictions = await predictNextTokens(getPredictionInput(prompt), temperature, controller.signal)
+      const predictions = await predictNextTokens(getPredictionInput(realPrompt), temperature, controller.signal)
       if (!isCurrentRequest()) return
 
+      if (action === 'append' && predictions.length) {
+        appendToken(predictions[0])
+        return
+      }
       setRealOptions(predictions)
       setStatus('ready')
     } catch (caughtError) {
@@ -116,47 +120,42 @@ export function NextTokenPredictionDemo() {
           ? 'empty-prompt'
           : failureStage,
       )
-      setStatus('failed')
+      setStatus(action === 'start' ? 'initial' : 'failed')
     } finally {
-      busyRef.current = false
-      if (!isCurrentRequest()) setStatus('idle')
+      if (abortRef.current === controller) abortRef.current = null
     }
-  }
+  }, [realPrompt, temperature, i18n, appendToken])
 
-  function appendRealToken(option: PredictionOption) {
-    if (busyRef.current || status !== 'ready') return
+  useEffect(() => {
+    if (status !== 'idle' || !realPrompt.phrase.trim() || realPrompt.locale !== locale) return
+    const timer = window.setTimeout(() => { void predictRealTokens() }, lastAddedToken ? 0 : 200)
+    return () => window.clearTimeout(timer)
+  }, [status, realPrompt, locale, lastAddedToken, predictRealTokens])
 
-    const action = { type: 'append', token: option.token } as const
-    const nextPrompt = predictionPromptReducer(realPrompt, action)
-    dispatchPrompt(action)
-    setLastAddedToken(option.token)
-    if (endsPredictionSentence(option.token)) {
-      setRealOptions([])
-      setStatus('paused')
-      return
-    }
-    void predictRealTokens(nextPrompt)
+  function handlePredict() {
+    if (status === 'ready' && realOptions.length) appendToken(realOptions[0])
+    else void predictRealTokens(status === 'initial' ? 'start' : 'append')
   }
 
   return (
     <section className="next-token-demo" aria-labelledby="next-token-demo-title">
       <div className="next-token-demo__header">
-        <span className="next-token-label"><Trans>One token at a time</Trans></span>
+        <span className="next-token-label"><Trans>Complete the sentence</Trans></span>
         <h3 id="next-token-demo-title">
-          <Trans>Next-token prediction wheel</Trans>
+          <Trans>Predict the next word piece with the wheel</Trans>
         </h3>
-        <ol className="next-token-steps">
-          <li><Trans>Enter your own phrase or keep the one provided.</Trans></li>
-          <li><Trans>Click “Predict” in the center of the wheel.</Trans></li>
-          <li><Trans>Choose the next token from the options on the wheel.</Trans></li>
-        </ol>
+        <p className="next-token-instructions">
+          <Trans>
+            Click “Start” to see the choices. Then click “Predict” to add the most likely word piece,
+            or select one yourself. You can also edit the sentence.
+          </Trans>
+        </p>
       </div>
 
       <div className="next-token-composer">
         <label className="next-token-field">
           <span><Trans>Your phrase</Trans></span>
           <textarea
-            disabled={isBusy}
             onChange={(event) => {
               dispatchPrompt({ type: 'edit', phrase: event.currentTarget.value })
               clearPredictions()
@@ -173,7 +172,6 @@ export function NextTokenPredictionDemo() {
             </span>
             <input
               aria-describedby="next-token-temperature-help"
-              disabled={isBusy}
               max="1.8"
               min="0.2"
               onChange={(event) => {
@@ -192,31 +190,25 @@ export function NextTokenPredictionDemo() {
       </div>
 
       <div className="next-token-stage">
-        {!isBusy && status !== 'failed' ? <ModelLoadingStatus resource={predictionResource} /> : null}
-        <p className="next-token-status" role="status" aria-atomic="true">
-          {lastAddedToken && (status === 'ready' || status === 'paused') ? (
-            <span className="next-token-sr-only">
-              <Trans>Added {lastAddedToken} to your phrase.</Trans>{' '}
-            </span>
-          ) : null}
-          {statusMessage}
-        </p>
-        {errorMessage ? <p className="next-token-error" role="alert">{errorMessage}</p> : null}
         <PredictionWheel
-          busy={isBusy}
+          busy={changingLocale || isBusy || (status === 'idle' && lastAddedToken !== '')}
           disabled={status !== 'ready'}
-          onPredict={() => { void predictRealTokens() }}
-          onSelect={appendRealToken}
-          options={realOptions}
-        />
-        <p className="next-token-caption">
-          <Trans>
-            The wheel shows up to five of the most likely tokens. Slice sizes are
-            adjusted for easy selection. Labels show probabilities rescaled to
-            total 100%. The list shows up to seven of the most likely tokens
-            with their original probabilities.
-          </Trans>
-        </p>
+          buttonLabel={status === 'initial' ? t`Start` : t`Predict`}
+          onPredict={handlePredict}
+          onSelect={appendToken}
+          options={changingLocale ? [] : realOptions}
+        >
+          {status !== 'initial' && !isBusy && status !== 'failed' ? <ModelLoadingStatus resource={predictionResource} /> : null}
+          <p className="next-token-status" role="status" aria-atomic="true">
+            {lastAddedToken && (status === 'ready' || status === 'paused') ? (
+              <span className="next-token-sr-only">
+                <Trans>Added {lastAddedToken} to your phrase.</Trans>{' '}
+              </span>
+            ) : null}
+            {statusMessage}
+          </p>
+          {errorMessage ? <p className="next-token-error" role="alert">{errorMessage}</p> : null}
+        </PredictionWheel>
       </div>
     </section>
   )

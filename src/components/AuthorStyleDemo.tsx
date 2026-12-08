@@ -85,7 +85,7 @@ export function AuthorStyleDemo() {
           ? t`The model ended without a reply. Try another question or generate again.`
           : error ? t`The reply could not be generated. Try again.` : ''
   const statusMessage = {
-    idle: t`Ask a question to hear a different voice.`,
+    idle: null,
     loading: t`Preparing the shared Qwen model…`,
     waiting: t`Waiting for the other demo to finish using the model…`,
     generating: t`Writing the reply, one token at a time…`,
@@ -102,7 +102,12 @@ export function AuthorStyleDemo() {
       <header className="training-demo__header">
         <span className="training-demo__eyebrow"><Trans>Same model, a different voice</Trans></span>
         <h3 id="author-demo-title"><Trans>A reply inspired by {author}</Trans></h3>
-        <p><Trans>The instructions set the style. The model then replies to your question.</Trans></p>
+        <p>
+          <Trans>
+            If most of the training text comes from Shakespeare, the model will write in Shakespeare’s style.
+            That’s why the quality and variety of the training data matter.
+          </Trans>
+        </p>
       </header>
       <form className="author-composer" onSubmit={(event) => { event.preventDefault(); void generate() }}>
         <div className="author-starters" role="group" aria-label={t`Starter questions`}>
@@ -117,7 +122,7 @@ export function AuthorStyleDemo() {
           {busy && <button type="button" className="training-secondary" onClick={stop}><Trans>Stop</Trans></button>}
         </div>
         {!busy && <ModelLoadingStatus resource={predictionResource} />}
-        <p className="author-status" role="status" aria-atomic="true">{statusMessage}</p>
+        {statusMessage && <p className="author-status" role="status" aria-atomic="true">{statusMessage}</p>}
         {errorMessage && <p className="training-error" role="alert">{errorMessage}</p>}
       </form>
       <div className="author-reply" aria-labelledby="author-reply-label" aria-busy={busy}>

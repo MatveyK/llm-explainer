@@ -93,7 +93,7 @@ export function TokenDirection() {
     description = t`Token 42 leads to an arrow whose tip marks the place of “${animal}”.`
   }
   return (
-    <Example title={<Trans>From a token number to an arrow</Trans>}
+    <Example title={<Trans>From numbers to a direction</Trans>}
       description={description}
       diagram={<>
         <rect x="18" y="12" width="264" height="34" rx="6" className="embedding-token-card" />
@@ -106,15 +106,15 @@ export function TokenDirection() {
       afterDiagram={
         <button type="button" aria-controls={explanationId}
           onClick={() => setStage(nextTokenStage[stage])}>
-          {stage === 'start' && <Trans>Show the arrow</Trans>}
+          {stage === 'start' && <Trans>Show the direction</Trans>}
           {stage === 'word' && <Trans>Show two more words</Trans>}
           {stage === 'comparison' && <Trans>Reset example</Trans>}
         </button>
       }>
       <div id={explanationId} className="map-explanations" role="status" aria-atomic="false">
-        <p><strong><Trans>An embedding is a representation of a token in space.</Trans></strong></p>
+        <p><strong><Trans>An embedding represents a word in space.</Trans></strong></p>
         {revealed && <p><Trans>The direction in space (the arrow) represents the meaning of the word “{animal}”.</Trans></p>}
-        {comparing && <p><Trans>Words with similar meanings are close together in space.</Trans></p>}
+        {comparing && <p><Trans>Words with similar meanings, like “fish” and “trout”, are close together in space.</Trans></p>}
       </div>
     </Example>
   )
@@ -169,7 +169,7 @@ export function CombinedDirections() {
   }
 
   return (
-    <Example title={<Trans>Where do “horse” and “fish” take us?</Trans>}
+    <Example title={<Trans>Can we add “horse” and “fish”?</Trans>}
       viewBox="0 0 300 252"
       description={descriptions[stage]}
       diagram={<>
@@ -222,9 +222,9 @@ export function CombinedDirections() {
         </button>
       }>
       <div id={explanationId} className="map-explanations" role="status" aria-atomic="false">
-        <p><Trans>A direction in space gives a clue about the meaning of a word. Here, the arrows for “horse” and “fish” both point in the direction marked “animals”.</Trans></p>
-        {stage !== 'words' && <p><Trans>What happens if we add the “fish” arrow to the tip of the “horse” arrow? The green arrow shows the result. It ends near the word “<strong>seahorse</strong>”. This animal brings the two words together: it’s a fish with a head shaped like a horse’s.</Trans></p>}
-        {plural && <p><Trans>What happens if we add the purple “more than one” arrow to the tip of each arrow? All three tips move the same distance to the right. On this map, that same step takes us from one horse to several horses, from one fish to several fish, and from one seahorse to several seahorses.</Trans></p>}
+        <p><Trans>The direction in space represents the meaning of the word.</Trans></p>
+        {stage !== 'words' && <p><Trans>If we add the “fish” arrow to the tip of the “horse” arrow, we get “<strong>seahorse</strong>”. The model has picked up on what connects the words. A seahorse is a fish with a head shaped like a horse’s.</Trans></p>}
+        {plural && <p><Trans>Adding the purple “more than one” arrow to each word gives us its plural form.</Trans></p>}
       </div>
     </Example>
   )

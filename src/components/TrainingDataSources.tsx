@@ -7,15 +7,15 @@ export function TrainingDataSources() {
   const sources = [
     { icon: 'internet', name: t`Internet`, example: t`Wikipedia, news sites, blogs, forums… All kinds of web content get collected on a massive scale.` },
     { icon: 'books', name: t`Books`, example: t`Novels and textbooks` },
-    { icon: 'paper', name: t`Research papers`, example: t`A scientist’s written account of an experiment` },
-    { icon: 'code', name: t`Computer code`, example: t`Programs people share, along with comments explaining how they work` },
+    { icon: 'paper', name: t`Research papers`, example: t`Scientific research` },
+    { icon: 'code', name: t`Computer programs`, example: t`Code shared online` },
     { icon: 'more', name: t`And many other sources` },
   ]
 
   return (
     <figure className="training-demo training-sources">
       <figcaption className="training-demo__header">
-        <h3><Trans>Where does the training text come from?</Trans></h3>
+        <h3><Trans>Where does the text data come from?</Trans></h3>
         <p><Trans>For many language models, the vast majority of training text comes from the internet.</Trans></p>
       </figcaption>
       <div className="training-sources__flow">
@@ -45,7 +45,7 @@ export function TrainingDataSources() {
           <strong><Trans>Training data</Trans></strong>
         </div>
       </div>
-      <p className="training-sources__note"><Trans>People select and filter material from sources like these. The mix is different for each model.</Trans></p>
+      <p className="training-sources__note"><Trans>The teams that train models choose texts from these sources. Their selections vary from model to model.</Trans></p>
     </figure>
   )
 }

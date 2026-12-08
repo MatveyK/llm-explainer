@@ -13,21 +13,10 @@ export function TrainingChapter() {
     >
       <p>
         <Trans>
-          Where do the probabilities in the previous chapter come from? A model
-          contains <mark className="keyword-highlight keyword-highlight-blue">parameters</mark>:
-          numbers that shape how it processes text. During <mark className="keyword-highlight keyword-highlight-green">training</mark>,
-          it predicts the next token in a text, then compares its probabilities
-          with the token that actually follows. Giving that token a low
-          probability produces a larger prediction error, called the loss.
-        </Trans>
-      </p>
-      <p>
-        <Trans>
-          The training algorithm adjusts the parameters to reduce this error.
-          Repeating this process across many texts teaches the model patterns
-          of language, facts, and styles. During generation, those learned
-          parameters stay fixed: the context changes with each new token,
-          and the model calculates new probabilities from it.
+          Where do the probabilities in the previous chapter come from? An LLM has many{' '}
+          <mark className="keyword-highlight keyword-highlight-blue">parameters</mark>, numbers that influence
+          its predictions. During <mark className="keyword-highlight keyword-highlight-green">training</mark>,
+          the model gradually improves its predictions by learning from text. Let’s see how.
         </Trans>
       </p>
       <TrainingDataSources />

@@ -7,7 +7,7 @@ const optionsFrom = (probabilities) => probabilities.map((probability, index) =>
   id: String(index), token: ` token ${index}`, probability,
 }))
 
-test('candidates include every token at the list cutoff and exclude smaller scores outside the top five', () => {
+test('candidates include every token at the list cutoff and exclude smaller scores outside the top seven', () => {
   const probabilities = [0.00249, 0.0025, 0.1, 0, 0.03, 0.02, 0.04, 0.05, 0.06, 0.07, 0.08, NaN, Infinity]
   const candidates = getPredictionCandidates(probabilities)
   assert.deepEqual(candidates.map(({ tokenId }) => tokenId), [2, 10, 9, 8, 7, 6, 4, 5, 1])
@@ -17,18 +17,18 @@ test('candidates include every token at the list cutoff and exclude smaller scor
   }
 })
 
-test('the wheel selects the five most likely tokens without changing list probabilities or ordering', () => {
+test('the wheel selects the seven most likely tokens without changing list probabilities or ordering', () => {
   const options = optionsFrom([0.04, 0.1, 0.12, 0.08, 0.09, 0.06, 0.07, 0.02])
   const before = structuredClone(options)
   const wheel = getWheelOptions(options)
-  assert.deepEqual(wheel.map(({ id }) => id), ['2', '1', '4', '3', '6'])
+  assert.deepEqual(wheel.map(({ id }) => id), ['2', '1', '4', '3', '6', '5', '0'])
   assert.deepEqual(options, before)
   assert.equal(options.length, 8)
-  const selectedMass = 0.12 + 0.1 + 0.09 + 0.08 + 0.07
+  const selectedMass = 0.12 + 0.1 + 0.09 + 0.08 + 0.07 + 0.06 + 0.04
   for (const option of wheel) {
     assert.equal(option.probability, options[Number(option.id)].probability)
     assert.ok(Math.abs(option.wheelProbability - option.probability / selectedMass) < 1e-12)
-    assert.ok(Math.abs(option.wheelShare - option.wheelProbability) < 1e-12)
+    assert.ok(option.wheelShare >= 0.1)
   }
 })
 
@@ -50,11 +50,11 @@ test('99.8% and 0.2% predictions both survive candidate selection and appear on 
   assert.deepEqual(wheel.map(({ wheelShare }) => wheelShare), [0.9, 0.1])
 })
 
-test('every slice remains selectable, even with one dominant token and four tiny alternatives', () => {
-  const wheel = getWheelOptions(optionsFrom([0.998, 0.001, 0.0004, 0.0003, 0.0002, 0.0001]))
-  assert.equal(wheel.length, 5)
-  assert.ok(Math.abs(wheel[0].wheelShare - 0.6) < 1e-12)
-  assert.deepEqual(wheel.slice(1).map(({ wheelShare }) => wheelShare), [0.1, 0.1, 0.1, 0.1])
+test('every slice remains selectable, even with one dominant token and six tiny alternatives', () => {
+  const wheel = getWheelOptions(optionsFrom([0.998, 0.001, 0.0004, 0.0003, 0.0002, 0.00006, 0.00004]))
+  assert.equal(wheel.length, 7)
+  assert.ok(Math.abs(wheel[0].wheelShare - 0.4) < 1e-12)
+  assert.deepEqual(wheel.slice(1).map(({ wheelShare }) => wheelShare), Array(6).fill(0.1))
   assert.ok(Math.abs(wheel.reduce((sum, option) => sum + option.wheelShare, 0) - 1) < 1e-12)
   assert.equal(wheel[0].probability, 0.998)
   assert.ok(wheel[0].wheelPercentage > 99)
@@ -80,17 +80,17 @@ test('slices already at or above the minimum keep their proportional sizes', () 
   }
 })
 
-test('low-probability candidates fill the wheel only up to its five-token limit', () => {
-  const probabilities = [0.0001, 0.998, 0.0002, 0.0003, 0.0004, 0.001]
+test('low-probability candidates fill the wheel only up to its seven-token limit', () => {
+  const probabilities = [0.0001, 0.998, 0.0002, 0.0003, 0.0004, 0.001, 0.00005, 0.00001]
   const candidates = getPredictionCandidates(probabilities)
-  assert.deepEqual(candidates.map(({ tokenId }) => tokenId), [1, 5, 4, 3, 2])
+  assert.deepEqual(candidates.map(({ tokenId }) => tokenId), [1, 5, 4, 3, 2, 0, 6])
   const wheel = getWheelOptions(optionsFrom(probabilities))
-  assert.deepEqual(wheel.map(({ id }) => id), ['1', '5', '4', '3', '2'])
+  assert.deepEqual(wheel.map(({ id }) => id), ['1', '5', '4', '3', '2', '0', '6'])
 })
 
-test('a diffuse distribution still supplies five tokens below the list cutoff', () => {
+test('a diffuse distribution still supplies seven tokens below the list cutoff', () => {
   const candidates = getPredictionCandidates(Array(1000).fill(0.001))
-  assert.deepEqual(candidates.map(({ tokenId }) => tokenId), [0, 1, 2, 3, 4])
+  assert.deepEqual(candidates.map(({ tokenId }) => tokenId), [0, 1, 2, 3, 4, 5, 6])
 })
 
 test('one positive token fills the wheel', () => {
@@ -106,7 +106,7 @@ test('equal probabilities have stable order and labels total exactly 100.0%', ()
   const wheel = getWheelOptions(optionsFrom([0.1, 0.1, 0.1]))
   assert.deepEqual(wheel.map(({ id }) => id), ['0', '1', '2'])
   assert.deepEqual(wheel.map(({ wheelPercentage }) => wheelPercentage), [33.4, 33.3, 33.3])
-  assert.deepEqual(getWheelOptions(optionsFrom(Array(9).fill(0.1))).map(({ wheelPercentage }) => wheelPercentage), [20, 20, 20, 20, 20])
+  assert.deepEqual(getWheelOptions(optionsFrom(Array(9).fill(0.1))).map(({ wheelPercentage }) => wheelPercentage), [14.3, 14.3, 14.3, 14.3, 14.3, 14.3, 14.2])
 })
 
 test('rounding preserves geometry and assigns the last tenth to the largest remainder', () => {

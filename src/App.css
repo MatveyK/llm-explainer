@@ -132,6 +132,7 @@
 
 .site-header,
 .page-title,
+.lede,
 .chapter {
   width: min(100%, 760px);
   margin-inline: auto;
@@ -159,7 +160,7 @@ h2 {
 
 h1 {
   max-width: 11ch;
-  font-size: 4.4rem;
+  font-size: 4rem;
   line-height: 0.96;
 }
 
@@ -776,7 +777,7 @@ p {
 
   h1 {
     max-width: 12ch;
-    font-size: clamp(2.5rem, 13vw, 3.1rem);
+    font-size: clamp(2.25rem, 12vw, 2.8rem);
   }
 
   h2 {

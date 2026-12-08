@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { getWheelOptions } from '../lib/predictionOptions'
 import type { PredictionOption } from '../lib/predictionOptions'
@@ -7,14 +7,14 @@ import type { PredictionOption } from '../lib/predictionOptions'
 const WHEEL_SIZE = 360
 const WHEEL_CENTER = WHEEL_SIZE / 2
 const WHEEL_RADIUS = 154
-const MAX_LIST_OPTIONS = 7
-// Match the token chips in TokenizationDemo.css, including their text and borders.
 const COLORS = [
   { fill: '#edf3e7', ink: '#324727', border: '#bdc7b2' },
   { fill: '#e9f1f7', ink: '#244e70', border: '#b9cddd' },
   { fill: '#fbf2d5', ink: '#69501d', border: '#dfc98c' },
   { fill: '#f6e8e2', ink: '#793f30', border: '#d8b7ae' },
   { fill: '#eee8f5', ink: '#5c447a', border: '#cbbddd' },
+  { fill: '#dff1ed', ink: '#285c56', border: '#a8cdc7' },
+  { fill: '#f6e2eb', ink: '#743953', border: '#dbb3c5' },
 ]
 const EMPTY_OPTIONS = [
   { id: 'empty-1', probability: 0.34, token: '' },
@@ -57,6 +57,8 @@ function slicePath(startAngle: number, endAngle: number) {
 }
 
 type PredictionWheelProps = {
+  children: ReactNode
+  buttonLabel: string
   busy: boolean
   disabled: boolean
   onPredict: () => void
@@ -64,26 +66,23 @@ type PredictionWheelProps = {
   options: PredictionOption[]
 }
 
-export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }: PredictionWheelProps) {
+export function PredictionWheel({ children, buttonLabel, busy, disabled, onPredict, onSelect, options }: PredictionWheelProps) {
   const { t, i18n } = useLingui()
   const containerRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const restoreFocusRef = useRef<'wheel' | 'list' | 'predict' | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
-  const empty = options.length === 0
   const unavailable = busy || disabled
-  const predictDisabled = busy || (!disabled && !empty)
   const listFormat = useMemo(() => new Intl.NumberFormat(i18n.locale, {
     style: 'percent', maximumFractionDigits: 2,
   }), [i18n.locale])
   const wheelFormat = useMemo(() => new Intl.NumberFormat(i18n.locale, {
     style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1,
   }), [i18n.locale])
-  const sortedOptions = useMemo(() => [...options].sort((a, b) => b.probability - a.probability), [options])
-  const wheelOptions = useMemo(() => getWheelOptions(sortedOptions).map((option, index) => ({
+  const wheelOptions = useMemo(() => getWheelOptions(options).map((option, index) => ({
     ...option, colors: COLORS[index],
-  })), [sortedOptions])
-  const wheelColors = useMemo(() => new Map(wheelOptions.map((option) => [option.id, option.colors])), [wheelOptions])
+  })), [options])
+  const empty = wheelOptions.length === 0
   const slices = useMemo(() => {
     let cursor = 0
     const visible = empty ? EMPTY_OPTIONS : wheelOptions
@@ -108,8 +107,7 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
 
   useEffect(() => {
     if (!busy && restoreFocusRef.current) {
-      // Successful predictions move keyboard focus to a token; Predict is now disabled.
-      const selector = unavailable || empty
+      const selector = restoreFocusRef.current === 'predict' || unavailable || empty
         ? '.next-token-wheel__predict:not(:disabled)'
         : restoreFocusRef.current === 'list'
           ? '.next-token-options button:not(:disabled)'
@@ -142,16 +140,16 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
       <div className="next-token-wheel-wrap">
         <button
           aria-busy={busy}
-          aria-label={busy ? t`Predicting...` : t`Predict`}
+          aria-label={busy ? t`Predicting...` : undefined}
           className="next-token-wheel__predict"
-          disabled={predictDisabled}
+          disabled={busy}
           onClick={(event) => {
             restoreFocusRef.current = event.detail === 0 ? 'predict' : null
             onPredict()
           }}
           type="button"
         >
-          {!predictDisabled ? t`Predict` : null}
+          {buttonLabel}
         </button>
         <svg
           aria-busy={busy}
@@ -218,45 +216,48 @@ export function PredictionWheel({ busy, disabled, onPredict, onSelect, options }
           })}
         </svg>
       </div>
-      {!empty && (
-        <div className="next-token-list">
-          <p className="next-token-list__heading">{t`Tokens · original probabilities`}</p>
-          <ul aria-label={t`Most likely next tokens`} className="next-token-options" ref={listRef}>
-            {sortedOptions.slice(0, MAX_LIST_OPTIONS).map((option) => {
-              const token = displayToken(option.token)
-              const probability = listFormat.format(option.probability)
-              const colors = wheelColors.get(option.id)
-              return (
-                <li key={option.id}>
-                  <button
-                    aria-label={t`Add ${token}, ${probability}`}
-                    data-active={!unavailable && option.id === activeId}
-                    disabled={unavailable}
-                    onClick={(event) => selectOption(option, event.detail === 0 ? 'list' : null)}
-                    onFocus={() => setActiveId(option.id)}
-                    onPointerEnter={() => { if (!unavailable) setActiveId(option.id) }}
-                    onPointerLeave={(event) => {
-                      if (document.activeElement !== event.currentTarget) setActiveId(null)
-                    }}
-                    style={{
-                      '--option-color': colors?.fill ?? '#b4ada3',
-                      '--option-background': colors?.fill ?? '#f5eee4',
-                      '--option-ink': colors?.ink ?? '#273039',
-                      '--option-border': colors?.border ?? '#b4ada3',
-                    } as CSSProperties}
-                    title={token}
-                    type="button"
-                  >
-                    <span aria-hidden="true" className="next-token-swatch" />
-                    <span className="next-token-option-text">{token}</span>
-                    <strong>{probability}</strong>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      )}
+      <div className="next-token-sidebar">
+        {children}
+        {!empty && (
+          <div className="next-token-list">
+            <p className="next-token-list__heading">{t`Tokens · original probabilities`}</p>
+            <ul aria-label={t`Most likely next tokens`} className="next-token-options" ref={listRef}>
+              {wheelOptions.map((option) => {
+                const token = displayToken(option.token)
+                const probability = listFormat.format(option.probability)
+                const colors = option.colors
+                return (
+                  <li key={option.id}>
+                    <button
+                      aria-label={t`Add ${token}, ${probability}`}
+                      data-active={!unavailable && option.id === activeId}
+                      disabled={unavailable}
+                      onClick={(event) => selectOption(option, event.detail === 0 ? 'list' : null)}
+                      onFocus={() => setActiveId(option.id)}
+                      onPointerEnter={() => { if (!unavailable) setActiveId(option.id) }}
+                      onPointerLeave={(event) => {
+                        if (document.activeElement !== event.currentTarget) setActiveId(null)
+                      }}
+                      style={{
+                        '--option-color': colors.fill,
+                        '--option-background': colors.fill,
+                        '--option-ink': colors.ink,
+                        '--option-border': colors.border,
+                      } as CSSProperties}
+                      title={token}
+                      type="button"
+                    >
+                      <span aria-hidden="true" className="next-token-swatch" />
+                      <span className="next-token-option-text">{token}</span>
+                      <strong>{probability}</strong>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

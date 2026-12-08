@@ -70,15 +70,13 @@ export function TrainingSimulation() {
   return (
     <section className="training-demo" aria-labelledby="training-simulation-title">
       <header className="training-demo__header">
-        <h3 id="training-simulation-title"><Trans>How data influences probabilities</Trans></h3>
-        <p><Trans>Consider the following sentence from the training texts.</Trans></p>
+        <h3 id="training-simulation-title"><Trans>How is the model trained?</Trans></h3>
+        <p><Trans>Consider this sentence.</Trans></p>
         <p className="training-phrase"><Trans>The capital of Switzerland is <mark className="training-target">Bern</mark>.</Trans></p>
       </header>
 
       <div className="training-process">
         <div className="training-simulation">
-          <p><Trans>We want the model to predict “Bern” after “The capital of Switzerland is …”</Trans></p>
-
           <div className="training-loop">
             <ol className="training-steps" aria-label={t`Each training round`}>
               {steps.map((step, index) => (
