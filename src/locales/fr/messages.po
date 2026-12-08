@@ -348,7 +348,7 @@ msgstr "Création des embeddings et projection..."
 
 #: src/chapters/ConclusionChapter.tsx:59
 msgid "Embeddings"
-msgstr "Plongements"
+msgstr "Embeddings"
 
 #: src/components/NextTokenPredictionDemo.tsx:50
 msgid "Enter a prompt before asking the model for the next token."
@@ -1238,7 +1238,7 @@ msgstr "En attente de la fin de l’autre démonstration utilisant le modèle…
 
 #: src/chapters/ConclusionChapter.tsx:13
 msgid "We began with the next-token prediction. Tokenization breaks the context into pieces, embeddings turn those pieces into vectors, and attention lets each position draw on the context available to it. Together with other learned transformations, these mechanisms produce the probabilities used to choose the next token."
-msgstr "Nous avons commencé par la prédiction du token suivant. La tokenisation découpe le contexte en morceaux, les plongements les transforment en vecteurs, et l'attention permet à chaque position de s'appuyer sur le contexte auquel elle a accès. Avec d'autres transformations apprises, ces mécanismes produisent les probabilités qui servent à choisir le token suivant."
+msgstr "Nous avons commencé par la prédiction du token suivant. La tokenisation découpe le contexte en morceaux, les embeddings les transforment en vecteurs, et l'attention permet à chaque position de s'appuyer sur le contexte auquel elle a accès. Avec d'autres transformations apprises, ces mécanismes produisent les probabilités qui servent à choisir le token suivant."
 
 #: src/chapters/TrainingChapter.tsx:43
 #~ msgid "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
@@ -1266,7 +1266,7 @@ msgstr "Quelle partie dépend d'un contexte caché ?"
 
 #: src/App.tsx:58
 msgid "Word embeddings"
-msgstr "Plongements de mots"
+msgstr "Embeddings de mots"
 
 #: src/chapters/EmbeddingsChapter.tsx:12
 msgid "Word Embeddings"
@@ -2167,3 +2167,64 @@ msgstr "Les flèches « cheval » et « poisson » partent du même point et von
 #: src/components/EmbeddingExamples.tsx:173
 msgid "The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses."
 msgstr "Les trois flèches partent du même point. Leurs pointes ont avancé de la même distance vers la droite, dans la direction « plusieurs ». Elles indiquent maintenant « chevaux », « poissons » et « hippocampes »."
+
+#: src/chapters/ModelMapChapter.tsx:90
+msgid "Before this prompt arrived, training on examples adjusted the embedding table, the layers and the output weights. Those numbers stay fixed during generation."
+msgstr "Avant même de recevoir cette phrase, le modèle a appris sur des exemples. Cet entraînement a ajusté la table des embeddings, les paramètres des couches et les poids de sortie. Ces valeurs restent fixes pendant la génération."
+
+#: src/chapters/ModelMapChapter.tsx:74
+msgid "Chapter 1 · Next-token prediction"
+msgstr "Chapitre 1 · Prédiction du prochain token"
+
+#: src/chapters/ModelMapChapter.tsx:89
+msgid "Chapter 2 · Training"
+msgstr "Chapitre 2 · Entraînement"
+
+#: src/chapters/ModelMapChapter.tsx:38
+msgid "Chapter 3 · Tokenization"
+msgstr "Chapitre 3 · Tokenisation"
+
+#: src/chapters/ModelMapChapter.tsx:70
+msgid "Each layer updates the vectors using the context so far."
+msgstr "Chaque couche met à jour les vecteurs en tenant compte du contexte disponible."
+
+#: src/chapters/ModelMapChapter.tsx:31
+msgid "Follow the prompt from chapter 1 through one prediction. The token splits, numbers and probabilities are illustrative."
+msgstr "Suivons la phrase du chapitre 1 le temps d’une prédiction. Le découpage en tokens, les valeurs et les probabilités sont donnés à titre d’exemple."
+
+#: src/chapters/ModelMapChapter.tsx:29
+#: src/components/ContentsNav.tsx:59
+msgid "Inside the model"
+msgstr "À l’intérieur du modèle"
+
+#: src/chapters/ModelMapChapter.tsx:89
+msgid "The model starts again with this phrase to predict the next token."
+msgstr "Le modèle recommence avec cette phrase pour prédire le token suivant."
+
+#: src/chapters/ModelMapChapter.tsx:34
+msgid "Prompt"
+msgstr "Phrase de départ"
+
+#: src/chapters/ModelMapChapter.tsx:69
+msgid "Repeated transformer layers"
+msgstr "Couches successives du transformeur"
+
+#: src/chapters/ModelMapChapter.tsx:75
+msgid "The output weights turn the last vector into a score for each possible next token. The scores become probabilities."
+msgstr "Les poids de sortie transforment le dernier vecteur en un score pour chaque token possible. Ces scores sont ensuite convertis en probabilités."
+
+#: src/chapters/ModelMapChapter.tsx:39
+msgid "The tokenizer splits the prompt into pieces and gives each piece an ID."
+msgstr "On découpe la phrase en tokens et on associe un identifiant à chaque token."
+
+#: src/components/EmbeddingExamples.tsx:83
+msgid "city"
+msgstr "ville"
+
+#: src/components/EmbeddingExamples.tsx:86
+msgid "In the prompt, “{word}” has ID {id}. The model uses this ID to find its vector. On this simplified map, its arrow points near “{neighbor}”, a word with a related meaning."
+msgstr "Dans la phrase de départ, « {word} » porte le numéro {id}. Le modèle utilise ce numéro pour retrouver son vecteur. Sur cette carte simplifiée, sa flèche pointe près de « {neighbor} », un mot de sens voisin."
+
+#: src/components/EmbeddingExamples.tsx:88
+msgid "The arrows for “{word}” and “{neighbor}” start at the same point and end close together."
+msgstr "Les flèches de « {word} » et de « {neighbor} » partent du même point et leurs extrémités sont proches."

@@ -4,8 +4,10 @@ import { ConclusionChapter } from './chapters/ConclusionChapter'
 import { EmbeddingsChapter } from './chapters/EmbeddingsChapter'
 import { GenerationChapter } from './chapters/GenerationChapter'
 import { IntroductionChapter } from './chapters/IntroductionChapter'
+import { ModelMapChapter } from './chapters/ModelMapChapter'
 import { TokensChapter } from './chapters/TokensChapter'
 import { TrainingChapter } from './chapters/TrainingChapter'
+import { showChaptersFiveAndSix } from './chapters/visibility'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { ContentsNav } from './components/ContentsNav'
 import { GlobalModelLoadingIndicator } from './components/GlobalModelLoadingIndicator'
@@ -47,8 +49,12 @@ export function App() {
         <TrainingChapter />
         <TokensChapter />
         <EmbeddingsChapter />
-        <AttentionChapter />
-        <ConclusionChapter />
+        {showChaptersFiveAndSix ? (
+          <>
+            <AttentionChapter />
+            <ConclusionChapter />
+          </>
+        ) : <ModelMapChapter locale={locale} />}
       </article>
     </main>
   )

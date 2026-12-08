@@ -76,6 +76,26 @@ function WordArrows({ words, comparing }: { words: ReturnType<typeof useComparis
   )
 }
 
+export function WordDirectionRecap({ token }: { token: readonly [string, number] }) {
+  const { t } = useLingui()
+  const [piece, id] = token
+  const word = piece.trim()
+  const neighbor = t`city`
+  return (
+    <>
+      <p><Trans>In the prompt, “{word}” has ID {id}. The model uses this ID to find its vector. On this simplified map, its arrow points near “{neighbor}”, a word with a related meaning.</Trans></p>
+      <svg className="embedding-example-map" viewBox="12 47 224 85" role="img"
+        aria-label={t`The arrows for “${word}” and “${neighbor}” start at the same point and end close together.`}>
+        <Arrow from={start} to={singular} />
+        <text x="136" y="70">{word}</text>
+        <Arrow from={start} to={[140, 87]} />
+        <text x="149" y="93">{neighbor}</text>
+        <circle cx={start[0]} cy={start[1]} r="4" />
+      </svg>
+    </>
+  )
+}
+
 const nextTokenStage = { start: 'word', word: 'comparison', comparison: 'start' } as const
 
 export function TokenDirection() {

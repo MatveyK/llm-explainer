@@ -2171,3 +2171,64 @@ msgstr "The horse and fish arrows start at the same dot and point toward animals
 #: src/components/EmbeddingExamples.tsx:173
 msgid "The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses."
 msgstr "The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses."
+
+#: src/chapters/ModelMapChapter.tsx:90
+msgid "Before this prompt arrived, training on examples adjusted the embedding table, the layers and the output weights. Those numbers stay fixed during generation."
+msgstr "Before this prompt arrived, training on examples adjusted the embedding table, the layers and the output weights. Those numbers stay fixed during generation."
+
+#: src/chapters/ModelMapChapter.tsx:74
+msgid "Chapter 1 · Next-token prediction"
+msgstr "Chapter 1 · Next-token prediction"
+
+#: src/chapters/ModelMapChapter.tsx:89
+msgid "Chapter 2 · Training"
+msgstr "Chapter 2 · Training"
+
+#: src/chapters/ModelMapChapter.tsx:38
+msgid "Chapter 3 · Tokenization"
+msgstr "Chapter 3 · Tokenization"
+
+#: src/chapters/ModelMapChapter.tsx:70
+msgid "Each layer updates the vectors using the context so far."
+msgstr "Each layer updates the vectors using the context so far."
+
+#: src/chapters/ModelMapChapter.tsx:31
+msgid "Follow the prompt from chapter 1 through one prediction. The token splits, numbers and probabilities are illustrative."
+msgstr "Follow the prompt from chapter 1 through one prediction. The token splits, numbers and probabilities are illustrative."
+
+#: src/chapters/ModelMapChapter.tsx:29
+#: src/components/ContentsNav.tsx:59
+msgid "Inside the model"
+msgstr "Inside the model"
+
+#: src/chapters/ModelMapChapter.tsx:89
+msgid "The model starts again with this phrase to predict the next token."
+msgstr "The model starts again with this phrase to predict the next token."
+
+#: src/chapters/ModelMapChapter.tsx:34
+msgid "Prompt"
+msgstr "Prompt"
+
+#: src/chapters/ModelMapChapter.tsx:69
+msgid "Repeated transformer layers"
+msgstr "Repeated transformer layers"
+
+#: src/chapters/ModelMapChapter.tsx:75
+msgid "The output weights turn the last vector into a score for each possible next token. The scores become probabilities."
+msgstr "The output weights turn the last vector into a score for each possible next token. The scores become probabilities."
+
+#: src/chapters/ModelMapChapter.tsx:39
+msgid "The tokenizer splits the prompt into pieces and gives each piece an ID."
+msgstr "The tokenizer splits the prompt into pieces and gives each piece an ID."
+
+#: src/components/EmbeddingExamples.tsx:83
+msgid "city"
+msgstr "city"
+
+#: src/components/EmbeddingExamples.tsx:86
+msgid "In the prompt, “{word}” has ID {id}. The model uses this ID to find its vector. On this simplified map, its arrow points near “{neighbor}”, a word with a related meaning."
+msgstr "In the prompt, “{word}” has ID {id}. The model uses this ID to find its vector. On this simplified map, its arrow points near “{neighbor}”, a word with a related meaning."
+
+#: src/components/EmbeddingExamples.tsx:88
+msgid "The arrows for “{word}” and “{neighbor}” start at the same point and end close together."
+msgstr "The arrows for “{word}” and “{neighbor}” start at the same point and end close together."

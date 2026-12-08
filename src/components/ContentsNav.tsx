@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
+import { showChaptersFiveAndSix } from '../chapters/visibility'
 
 export function ContentsNav() {
   const { t } = useLingui()
@@ -48,9 +49,14 @@ export function ContentsNav() {
             <li><a href="#training"><Trans>Data and Training</Trans></a></li>
             <li><a href="#tokens"><Trans>Tokenization</Trans></a></li>
             <li><a href="#embeddings"><Trans>Word embeddings</Trans></a></li>
-            <li><a href="#attention"><Trans>Attention</Trans></a></li>
-            <li><a href="#conclusion"><Trans>Conclusion</Trans></a></li>
+            {showChaptersFiveAndSix && (
+              <>
+                <li><a href="#attention"><Trans>Attention</Trans></a></li>
+                <li><a href="#conclusion"><Trans>Conclusion</Trans></a></li>
+              </>
+            )}
           </ol>
+          {!showChaptersFiveAndSix && <a href="#model-map"><Trans>Inside the model</Trans></a>}
         </div>
       </details>
     </nav>
