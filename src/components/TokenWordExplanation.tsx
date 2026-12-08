@@ -10,7 +10,7 @@ type WordExample = {
 
 const examples: Record<'fr' | 'en', WordExample> = {
   fr: {
-    vocabulary: { re: 1, mi: 2, se: 3, s: 4 },
+    vocabulary: { re: 137, mi: 824, se: 56, s: 19 },
     words: {
       mi: ['mi'],
       se: ['se'],
@@ -120,10 +120,7 @@ function TokenIdExplanation({ example }: { example: WordExample }) {
         </li>
       </ol>
       <p className="token-word-footnote">
-        <Trans>
-          We chose these IDs for this example. Try the tokenizer below to see
-          which tokens and IDs it uses for the same word.
-        </Trans>
+        <Trans>These numbers are examples. Try the same word in the tokenizer below.</Trans>
       </p>
     </figure>
   )

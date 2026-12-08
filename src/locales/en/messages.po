@@ -330,10 +330,6 @@ msgstr "CPU"
 #~ msgid "Each block represents a transformation the model applies before it can produce a continuation."
 #~ msgstr "Each block represents a transformation the model applies before it can produce a continuation."
 
-#: src/components/TokenizationDemo.tsx:186
-msgid "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
-msgstr "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
-
 #: src/components/AttentionMechanismExplorer.tsx:1356
 msgid "EARLIER TOKENS + ITSELF"
 msgstr "EARLIER TOKENS + ITSELF"
@@ -714,10 +710,6 @@ msgstr "Previous token"
 #: src/chapters/ConclusionChapter.tsx:67
 msgid "Probabilities"
 msgstr "Probabilities"
-
-#: src/components/EmbeddingExplorer.tsx:219
-msgid "Projected {projectedCount} entries with {MODEL_ID}."
-msgstr "Projected {projectedCount} entries with {MODEL_ID}."
 
 #: src/components/AttentionMechanismExplorer.tsx:961
 msgid "Pronoun link"
@@ -1693,9 +1685,9 @@ msgstr "A word becomes one or more numbers."
 msgid "A word becomes one or more tokens."
 msgstr "A word becomes one or more tokens."
 
-#: src/components/TokenWordExplanation.tsx:129
-msgid "We chose these IDs for this example. Try the tokenizer below to see which tokens and IDs it uses for the same word."
-msgstr "We chose these IDs for this example. Try the tokenizer below to see which tokens and IDs it uses for the same word."
+#: src/components/TokenWordExplanation.tsx:123
+msgid "These numbers are examples. Try the same word in the tokenizer below."
+msgstr "These numbers are examples. Try the same word in the tokenizer below."
 
 #: src/components/TokenWordExplanation.tsx:125
 msgid "Token IDs"

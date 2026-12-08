@@ -326,10 +326,6 @@ msgstr "Processeur"
 #~ msgid "Each block represents a transformation the model applies before it can produce a continuation."
 #~ msgstr "Chaque bloc représente une transformation que le modèle applique avant de pouvoir produire une continuation."
 
-#: src/components/TokenizationDemo.tsx:186
-msgid "Each number is a token's ID in the model's vocabulary. A token can be a word, part of a word, or punctuation. Other models may split the same phrase differently."
-msgstr "Chaque nombre est l’identifiant d’un token dans le vocabulaire du modèle. Un token peut être un mot, un fragment de mot ou un signe de ponctuation. D’autres modèles peuvent découper la même phrase différemment."
-
 #: src/components/AttentionMechanismExplorer.tsx:1356
 msgid "EARLIER TOKENS + ITSELF"
 msgstr "TOKENS PRÉCÉDENTS + LUI-MÊME"
@@ -710,10 +706,6 @@ msgstr "Token précédent"
 #: src/chapters/ConclusionChapter.tsx:67
 msgid "Probabilities"
 msgstr "Probabilités"
-
-#: src/components/EmbeddingExplorer.tsx:219
-msgid "Projected {projectedCount} entries with {MODEL_ID}."
-msgstr "{projectedCount} entrées projetées avec {MODEL_ID}."
 
 #: src/components/AttentionMechanismExplorer.tsx:961
 msgid "Pronoun link"
@@ -1689,9 +1681,9 @@ msgstr "Un mot devient un ou plusieurs nombres."
 msgid "A word becomes one or more tokens."
 msgstr "Un mot devient un ou plusieurs tokens."
 
-#: src/components/TokenWordExplanation.tsx:129
-msgid "We chose these IDs for this example. Try the tokenizer below to see which tokens and IDs it uses for the same word."
-msgstr "Ces identifiants ont été choisis pour cet exemple. Essayez le même mot dans le tokenizer ci-dessous pour découvrir les tokens et les identifiants qu’il utilise."
+#: src/components/TokenWordExplanation.tsx:123
+msgid "These numbers are examples. Try the same word in the tokenizer below."
+msgstr "Ces numéros servent d’exemple. Testez le même mot dans le tokenizer ci-dessous."
 
 #: src/components/TokenWordExplanation.tsx:125
 msgid "Token IDs"
@@ -2117,7 +2109,7 @@ msgstr "les transports"
 
 #: src/components/EmbeddingExamples.tsx:188
 msgid "more than one"
-msgstr "vers plusieurs"
+msgstr "plusieurs"
 
 #: src/components/EmbeddingExamples.tsx:218
 msgid "Add the two vectors"
@@ -2174,4 +2166,4 @@ msgstr "Les flèches « cheval » et « poisson » partent du même point et von
 
 #: src/components/EmbeddingExamples.tsx:173
 msgid "The three arrows share a starting point. Their tips have moved equally far to the right, toward “more than one”. They now point to horses, fish and seahorses."
-msgstr "Les trois flèches partent du même point. Leurs pointes ont avancé de la même distance vers la droite, dans la direction « vers plusieurs ». Elles indiquent maintenant « chevaux », « poissons » et « hippocampes »."
+msgstr "Les trois flèches partent du même point. Leurs pointes ont avancé de la même distance vers la droite, dans la direction « plusieurs ». Elles indiquent maintenant « chevaux », « poissons » et « hippocampes »."

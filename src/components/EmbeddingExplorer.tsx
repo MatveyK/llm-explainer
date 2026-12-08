@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { PCA } from 'ml-pca'
-import { embeddingResource, EMBEDDING_MODEL_ID as MODEL_ID } from '../lib/embeddingModel'
+import { embeddingResource } from '../lib/embeddingModel'
 import type { TensorLike } from '../lib/embeddingModel'
 import { ModelLoadingStatus } from './ModelLoadingStatus'
 
@@ -196,7 +196,6 @@ export default function EmbeddingExplorer() {
   const [selectedLabel, setSelectedLabel] = useState('')
   const [status, setStatus] = useState<ExplorerStatus>('idle')
   const [error, setError] = useState<ExplorerError>('')
-  const [projectedCount, setProjectedCount] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
 
   const selected = points.find((point) => point.label === selectedLabel)
@@ -215,11 +214,11 @@ export default function EmbeddingExplorer() {
       ? t`Loading the embedding model...`
       : status === 'projecting'
         ? t`Embedding words and projecting them...`
-        : status === 'complete'
-          ? t`Projected ${projectedCount} entries with ${MODEL_ID}.`
-          : status === 'failed'
-            ? t`The previous map is still shown.`
-            : t`Enter at least two words or short phrases to project them on the map.`
+        : status === 'failed'
+          ? t`The previous map is still shown.`
+          : status === 'idle'
+            ? t`Enter at least two words or short phrases to project them on the map.`
+            : null
   const errorMessage =
     error === 'too-few'
       ? t`Enter at least two unique words or phrases to draw the map.`
@@ -255,7 +254,6 @@ export default function EmbeddingExplorer() {
 
       setPoints(projectedPoints)
       setSelectedLabel(projectedPoints[0].label)
-      setProjectedCount(projectedPoints.length)
       setStatus('complete')
     } catch {
       setError('model-failed')
@@ -272,7 +270,7 @@ export default function EmbeddingExplorer() {
           <h3 id="embedding-explorer-title">
             <Trans>Explore embeddings</Trans>
           </h3>
-          <p>{statusMessage}</p>
+          {statusMessage && <p>{statusMessage}</p>}
         </div>
         <button disabled={isLoading} onClick={embedWords} type="button">
           {isLoading ? <Trans>Drawing…</Trans> : <Trans>Draw the map</Trans>}

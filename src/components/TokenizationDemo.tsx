@@ -187,13 +187,6 @@ export function TokenizationDemo() {
         </div>
       ) : null}
 
-      <p className="tokenization-note">
-        <Trans>
-          Each number is a token's ID in the model's vocabulary. A token can be a
-          word, part of a word, or punctuation. Other models may split the same
-          phrase differently.
-        </Trans>
-      </p>
     </div>
   )
 }
