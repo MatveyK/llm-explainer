@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { generateAuthorReply } from '../lib/authorModel'
-import { getAuthorContext } from '../lib/authorGeneration'
 import type { AuthorGenerationStage, AuthorLocale, GenerationMetrics } from '../lib/authorGeneration'
 import type { QwenBackend } from '../lib/qwenWorkerProtocol'
 import { predictionResource } from '../lib/predictionModel'
@@ -14,7 +13,7 @@ export function AuthorStyleDemo() {
   const { t, i18n } = useLingui()
   const locale: AuthorLocale = i18n.locale === 'fr' ? 'fr' : 'en'
   const author = locale === 'fr' ? 'Molière' : 'Shakespeare'
-  const starters = [t`How can I politely decline an invitation?`, t`Give me advice for studying.`, t`What is a telephone?`]
+  const starters = [t`How can I politely decline an invitation?`, t`Give me advice for studying.`]
   const [preset, setPreset] = useState<number | null>(0)
   const [customPrompt, setCustomPrompt] = useState('')
   const prompt = preset === null ? customPrompt : starters[preset]
@@ -100,7 +99,6 @@ export function AuthorStyleDemo() {
   return (
     <section className="training-demo author-demo" aria-labelledby="author-demo-title">
       <header className="training-demo__header">
-        <span className="training-demo__eyebrow"><Trans>Same model, a different voice</Trans></span>
         <h3 id="author-demo-title"><Trans>A reply inspired by {author}</Trans></h3>
         <p>
           <Trans>
@@ -134,12 +132,6 @@ export function AuthorStyleDemo() {
           {' · '}{performanceResult?.backend.device === 'webgpu' ? t`GPU acceleration` : t`CPU`}
         </p>}
       </div>
-      <details className="author-context">
-        <summary><Trans>See the context</Trans></summary>
-        <p><Trans>These are the instructions sent before your question.</Trans></p>
-        <pre>{getAuthorContext(locale)}</pre>
-        <p><Trans>The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges.</Trans></p>
-      </details>
     </section>
   )
 }

@@ -12,7 +12,6 @@
 }
 .training-demo p, .training-demo h3 { margin: 0; }
 .training-demo__header { display: grid; gap: 0.55rem; padding: 1.5rem 1.75rem 1.1rem; }
-.training-demo__eyebrow { color: #8d4b33; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
 .training-demo h3 { color: #111416; font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; line-height: 1.15; }
 .training-demo__header p, .author-status { color: #596066; }
 .training-demo button { border: 1px solid #1f2428; border-radius: 7px; padding: 0.6rem 1rem; background: #1f2428; color: #fffdfa; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
@@ -157,10 +156,6 @@
 .author-demo .author-reply__text { margin-top: 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; line-height: 1.65; }
 .author-demo .author-reply__placeholder { margin-top: 1rem; color: #68625b; font-style: italic; }
 .author-demo .author-performance { margin-top: 1rem; color: #596066; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-.author-context { padding: 1rem 1.75rem; }
-.author-context summary { width: fit-content; cursor: pointer; font-weight: 600; color: #785343; }
-.author-context p { margin-top: 0.8rem; color: #596066; font-size: 0.82rem; }
-.author-context pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 1rem 0 0; padding: 1rem; border: 1px solid #e5dfd5; border-radius: 7px; background: #fbfaf7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.7; }
 @media (max-width: 700px) {
   .training-loop { --arrow-gap: 1.8rem; display: grid; grid-template-columns: 1fr 1.2rem; }
   .training-steps { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
@@ -189,7 +184,7 @@
   .training-demo__header { padding: 1.2rem 1rem 0.9rem; }
   .training-demo h3 { font-size: 1.55rem; }
   .training-simulation, .author-composer { padding-inline: 1rem; }
-  .training-demo__footnote, .author-reply, .author-context { padding-inline: 1rem; }
+  .training-demo__footnote, .author-reply { padding-inline: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .training-demo *, .training-demo *::before, .training-demo *::after { transition: none !important; animation: none !important; }

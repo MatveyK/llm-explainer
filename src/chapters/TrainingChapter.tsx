@@ -21,25 +21,6 @@ export function TrainingChapter() {
       </p>
       <TrainingDataSources />
       <TrainingSimulation />
-      <h3><Trans>Learning a style, or giving it context?</Trans></h3>
-      <p>
-        <Trans>
-          Training also exposes a model to different ways of writing. Further
-          training on examples of a particular style can adjust its parameters
-          so that this style becomes more natural to it. This is called
-          <mark className="keyword-highlight keyword-highlight-yellow"> fine-tuning</mark>.
-        </Trans>
-      </p>
-      <p>
-        <Trans>
-          We can also describe the desired style in an existing model's
-          <mark className="keyword-highlight keyword-highlight-red"> context</mark>.
-          It follows these instructions using what it has already learned. Try this
-          below: the author changes with the language, but the model's
-          parameters do not change. These instructions guide this reply; they
-          do not permanently teach the model a new style.
-        </Trans>
-      </p>
       <AuthorStyleDemo />
     </ChapterFrame>
   )

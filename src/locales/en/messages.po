@@ -524,10 +524,6 @@ msgstr "Layer"
 #~ msgid "Layer {0}, head {1}"
 #~ msgstr "Layer {0}, head {1}"
 
-#: src/chapters/TrainingChapter.tsx:33
-msgid "Learning a style, or giving it context?"
-msgstr "Learning a style, or giving it context?"
-
 #: src/App.tsx:42
 msgid "LLM Explainer"
 msgstr "LLM Explainer"
@@ -798,10 +794,6 @@ msgstr "Retry"
 #~ msgid "Running..."
 #~ msgstr "Running..."
 
-#: src/components/AuthorStyleDemo.tsx:103
-msgid "Same model, a different voice"
-msgstr "Same model, a different voice"
-
 #: src/chapters/ConclusionChapter.tsx:72
 msgid "Sample a token or apply a deterministic rule."
 msgstr "Sample a token or apply a deterministic rule."
@@ -810,10 +802,6 @@ msgstr "Sample a token or apply a deterministic rule."
 #: src/components/AttentionMechanismExplorer.tsx:1345
 #~ msgid "Scenario: {0}"
 #~ msgstr "Scenario: {0}"
-
-#: src/components/AuthorStyleDemo.tsx:133
-msgid "See the context"
-msgstr "See the context"
 
 #: src/chapters/AttentionChapter.tsx:45
 msgid "See which tokens receive the most attention."
@@ -976,10 +964,6 @@ msgstr "The model ended without a reply. Try another question or generate again.
 #~ msgid "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
 #~ msgstr "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
 
-#: src/components/AuthorStyleDemo.tsx:136
-msgid "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
-msgstr "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
-
 #: src/components/AttentionMechanismExplorer.tsx:1198
 #~ msgid "The model run failed. The fixed scenarios are still available."
 #~ msgstr "The model run failed. The fixed scenarios are still available."
@@ -1047,10 +1031,6 @@ msgstr "The tokenizer could not be loaded. Use the demo button to try again."
 #: src/components/AuthorStyleDemo.tsx:134
 #~ msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
 #~ msgstr "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
-
-#: src/components/AuthorStyleDemo.tsx:134
-msgid "These are the instructions sent before your question."
-msgstr "These are the instructions sent before your question."
 
 #: src/chapters/ConclusionChapter.tsx:100
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
@@ -1224,10 +1204,6 @@ msgstr "Data and Training"
 msgid "Training adjusts the model's parameters using examples. During generation, the model uses those learned parameters to process the context; it does not retrain them for each new token."
 msgstr "Training adjusts the model's parameters using examples. During generation, the model uses those learned parameters to process the context; it does not retrain them for each new token."
 
-#: src/chapters/TrainingChapter.tsx:35
-msgid "Training also exposes a model to different ways of writing. Further training on examples of a particular style can adjust its parameters so that this style becomes more natural to it. This is called<0> fine-tuning</0>."
-msgstr "Training also exposes a model to different ways of writing. Further training on examples of a particular style can adjust its parameters so that this style becomes more natural to it. This is called<0> fine-tuning</0>."
-
 #: src/chapters/ConclusionChapter.tsx:63
 msgid "Transformer blocks"
 msgstr "Transformer blocks"
@@ -1277,20 +1253,12 @@ msgid "We began with the next-token prediction. Tokenization breaks the context 
 msgstr "We began with the next-token prediction. Tokenization breaks the context into pieces, embeddings turn those pieces into vectors, and attention lets each position draw on the context available to it. Together with other learned transformations, these mechanisms produce the probabilities used to choose the next token."
 
 #: src/chapters/TrainingChapter.tsx:43
-msgid "We can also describe the desired style in an existing model's<0> context</0>. It follows these instructions using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These instructions guide this reply; they do not permanently teach the model a new style."
-msgstr "We can also describe the desired style in an existing model's<0> context</0>. It follows these instructions using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These instructions guide this reply; they do not permanently teach the model a new style."
-
-#: src/chapters/TrainingChapter.tsx:43
 #~ msgid "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
 #~ msgstr "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
 
 #: src/chapters/ConclusionChapter.tsx:128
 msgid "What evidence would confirm this answer?"
 msgstr "What evidence would confirm this answer?"
-
-#: src/components/AuthorStyleDemo.tsx:17
-msgid "What is a telephone?"
-msgstr "What is a telephone?"
 
 #: src/components/AttentionMechanismExplorer.tsx:1312
 #~ msgid "What to notice"

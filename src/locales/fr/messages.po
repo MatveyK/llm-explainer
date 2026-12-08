@@ -520,10 +520,6 @@ msgstr "Couche"
 #~ msgid "Layer {0}, head {1}"
 #~ msgstr "Couche {0}, tête {1}"
 
-#: src/chapters/TrainingChapter.tsx:33
-msgid "Learning a style, or giving it context?"
-msgstr "Apprendre un style ou le suggérer par le contexte ?"
-
 #: src/App.tsx:42
 msgid "LLM Explainer"
 msgstr "Explorateur de LLM"
@@ -794,10 +790,6 @@ msgstr "Réessayer"
 #~ msgid "Running..."
 #~ msgstr "Exécution..."
 
-#: src/components/AuthorStyleDemo.tsx:103
-msgid "Same model, a different voice"
-msgstr "Même modèle, autre voix"
-
 #: src/chapters/ConclusionChapter.tsx:72
 msgid "Sample a token or apply a deterministic rule."
 msgstr "Tirer un token au sort ou appliquer une règle déterministe."
@@ -806,10 +798,6 @@ msgstr "Tirer un token au sort ou appliquer une règle déterministe."
 #: src/components/AttentionMechanismExplorer.tsx:1345
 #~ msgid "Scenario: {0}"
 #~ msgstr "Scénario : {0}"
-
-#: src/components/AuthorStyleDemo.tsx:133
-msgid "See the context"
-msgstr "Voir le contexte"
 
 #: src/chapters/AttentionChapter.tsx:45
 msgid "See which tokens receive the most attention."
@@ -972,10 +960,6 @@ msgstr "Le modèle s’est arrêté sans répondre. Essayez une autre question o
 #~ msgid "The model receives these instructions and examples as a conversation, then answers your question. Each new reply starts with this same context, without previous exchanges."
 #~ msgstr "Le modèle reçoit ces consignes et ces exemples sous forme de conversation, puis répond à votre question. Chaque nouvelle réponse repart de ce même contexte, sans les échanges précédents."
 
-#: src/components/AuthorStyleDemo.tsx:136
-msgid "The model receives these instructions, then answers your question. Each new reply starts with this same context, without previous exchanges."
-msgstr "Le modèle reçoit ces consignes, puis répond à votre question. Chaque nouvelle réponse repart de ce même contexte, sans les échanges précédents."
-
 #: src/components/AttentionMechanismExplorer.tsx:1198
 #~ msgid "The model run failed. The fixed scenarios are still available."
 #~ msgstr "L'exécution du modèle a échoué. Les scénarios fixes restent disponibles."
@@ -1043,10 +1027,6 @@ msgstr "Le tokenizer n’a pas pu être chargé. Utilisez le bouton de la démo 
 #: src/components/AuthorStyleDemo.tsx:134
 #~ msgid "These are the instructions and three original examples sent before your question. They are imagined replies, not quotations."
 #~ msgstr "Voici les consignes et les trois exemples originaux envoyés avant votre question. Ces répliques sont imaginées, ce ne sont pas des citations."
-
-#: src/components/AuthorStyleDemo.tsx:134
-msgid "These are the instructions sent before your question."
-msgstr "Voici les consignes envoyées avant votre question."
 
 #: src/chapters/ConclusionChapter.tsx:100
 msgid "These mechanisms explain why a model can sound coherent, but they also reveal its weak spots. The model is optimizing a <0>continuation</0>, not directly checking <1>truth</1>, intent, or consequences."
@@ -1220,10 +1200,6 @@ msgstr "Données et entraînement"
 msgid "Training adjusts the model's parameters using examples. During generation, the model uses those learned parameters to process the context; it does not retrain them for each new token."
 msgstr "L'entraînement ajuste les paramètres du modèle à partir d'exemples. Pendant la génération, le modèle utilise ces paramètres appris pour traiter le contexte ; il ne les réentraîne pas à chaque nouveau token."
 
-#: src/chapters/TrainingChapter.tsx:35
-msgid "Training also exposes a model to different ways of writing. Further training on examples of a particular style can adjust its parameters so that this style becomes more natural to it. This is called<0> fine-tuning</0>."
-msgstr "L’entraînement expose aussi le modèle à différentes façons d’écrire. Un entraînement supplémentaire sur des exemples d’un style particulier peut ajuster ses paramètres pour rendre ce style plus naturel. C’est ce qu’on appelle l’<0>ajustement fin (fine-tuning)</0>."
-
 #: src/chapters/ConclusionChapter.tsx:63
 msgid "Transformer blocks"
 msgstr "Blocs du transformeur"
@@ -1273,20 +1249,12 @@ msgid "We began with the next-token prediction. Tokenization breaks the context 
 msgstr "Nous avons commencé par la prédiction du token suivant. La tokenisation découpe le contexte en morceaux, les plongements les transforment en vecteurs, et l'attention permet à chaque position de s'appuyer sur le contexte auquel elle a accès. Avec d'autres transformations apprises, ces mécanismes produisent les probabilités qui servent à choisir le token suivant."
 
 #: src/chapters/TrainingChapter.tsx:43
-msgid "We can also describe the desired style in an existing model's<0> context</0>. It follows these instructions using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These instructions guide this reply; they do not permanently teach the model a new style."
-msgstr "On peut aussi décrire le style souhaité dans le<0> contexte</0> d’un modèle existant. Il suit ces consignes en s’appuyant sur ce qu’il a déjà appris. Essayez ci-dessous : l’auteur change selon la langue, mais les paramètres du modèle ne changent pas. Ces consignes guident cette réponse ; elles n’apprennent pas durablement un nouveau style au modèle."
-
-#: src/chapters/TrainingChapter.tsx:43
 #~ msgid "We can also give an existing model a few examples in its<0> context</0>. It continues the pattern using what it has already learned. Try this below: the author changes with the language, but the model's parameters do not change. These examples guide this reply; they do not permanently teach the model a new style."
 #~ msgstr "On peut aussi fournir à un modèle existant quelques exemples dans son <0>contexte</0>. Il poursuit alors le motif en s’appuyant sur ce qu’il a déjà appris. Essayez ci-dessous : l’auteur change avec la langue, mais les paramètres du modèle restent les mêmes. Ces exemples guident cette réponse ; ils n’apprennent pas durablement un nouveau style au modèle."
 
 #: src/chapters/ConclusionChapter.tsx:128
 msgid "What evidence would confirm this answer?"
 msgstr "Quelles preuves confirmeraient cette réponse ?"
-
-#: src/components/AuthorStyleDemo.tsx:17
-msgid "What is a telephone?"
-msgstr "Qu’est-ce qu’un téléphone ?"
 
 #: src/components/AttentionMechanismExplorer.tsx:1312
 #~ msgid "What to notice"
